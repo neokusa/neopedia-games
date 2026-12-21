@@ -1,0 +1,229 @@
+{
+  "updatedAt": "2026-12-21T14:03:58.453Z",
+  "count": 7,
+  "types": [
+    {
+      "key": "mencari_kata",
+      "label": "Mencari Kata",
+      "icon": "fa-search",
+      "color": "#f7630c",
+      "emoji": "🔍",
+      "slug": "mencari-kata.html",
+      "engineUrl": "",
+      "urutan": 1,
+      "minItems": 3,
+      "validationMode": "word_alpha",
+      "col1Placeholder": "Kata Target (contoh: MERDEKA)",
+      "col2Placeholder": "Petunjuk (contoh: Semangat kemerdekaan)",
+      "helpText": "Masukkan minimal 3 kata (hanya huruf A sampai Z, tanpa spasi). Sistem akan menyusun kotak huruf acak secara otomatis.",
+      "aiInstruction": "",
+      "samples": [
+        [
+          "MERDEKA",
+          "Semangat kemerdekaan Indonesia"
+        ],
+        [
+          "BELAJAR",
+          "Kegiatan menuntut ilmu di sekolah"
+        ],
+        [
+          "SEKOLAH",
+          "Tempat siswa menimba ilmu"
+        ]
+      ],
+      "updatedAt": 1797861838367
+    },
+    {
+      "key": "tts",
+      "label": "Teka Teki Silang",
+      "icon": "fa-th",
+      "color": "#2563eb",
+      "emoji": "🧩",
+      "slug": "tts.html",
+      "engineUrl": "",
+      "urutan": 2,
+      "minItems": 3,
+      "validationMode": "word_alpha",
+      "col1Placeholder": "Jawaban (contoh: PANCASILA)",
+      "col2Placeholder": "Pertanyaan / Petunjuk",
+      "helpText": "Masukkan minimal 3 pasangan jawaban (huruf A sampai Z) dan pertanyaannya. Kata akan disusun saling berpotongan otomatis.",
+      "aiInstruction": "",
+      "samples": [
+        [
+          "PANCASILA",
+          "Dasar negara Republik Indonesia"
+        ],
+        [
+          "GARUDA",
+          "Lambang negara Indonesia"
+        ],
+        [
+          "JAKARTA",
+          "Ibu kota negara Indonesia"
+        ]
+      ]
+    },
+    {
+      "key": "anagram",
+      "label": "Anagram",
+      "icon": "fa-random",
+      "color": "#10b981",
+      "emoji": "🔀",
+      "slug": "anagram.html",
+      "engineUrl": "",
+      "urutan": 3,
+      "minItems": 2,
+      "validationMode": "word_alpha",
+      "col1Placeholder": "Kata Jawaban (contoh: FOTOSINTESIS)",
+      "col2Placeholder": "Petunjuk / Pertanyaan",
+      "helpText": "Masukkan kata jawaban (min. 3 huruf A sampai Z) beserta petunjuknya. Huruf akan diacak untuk disusun kembali oleh pemain.",
+      "aiInstruction": "",
+      "samples": [
+        [
+          "FOTOSINTESIS",
+          "Proses tumbuhan membuat makanan dengan bantuan cahaya matahari"
+        ],
+        [
+          "KLOROFIL",
+          "Zat hijau daun pada tumbuhan"
+        ],
+        [
+          "EKOSISTEM",
+          "Hubungan timbal balik antara makhluk hidup dan lingkungannya"
+        ]
+      ]
+    },
+    {
+      "key": "benarkan_kalimat",
+      "label": "Benarkan Kalimat",
+      "icon": "fa-align-left",
+      "color": "#8b5cf6",
+      "emoji": "📝",
+      "slug": "benarkan-kalimat.html",
+      "engineUrl": "",
+      "urutan": 4,
+      "minItems": 2,
+      "validationMode": "sentence",
+      "col1Placeholder": "Kalimat Benar (min. 3 kata, pisahkan spasi)",
+      "col2Placeholder": "Petunjuk / Konteks (opsional)",
+      "helpText": "Tulis kalimat utuh yang benar (minimal 3 kata). Sistem akan memecah dan mengacak urutan katanya untuk disusun siswa.",
+      "aiInstruction": "",
+      "samples": [
+        [
+          "Ibu pergi ke pasar membeli sayur",
+          "Susun menjadi kalimat berpola S-P-O-K"
+        ],
+        [
+          "Siswa kelas dua rajin membaca buku",
+          "Urutkan kata menjadi kalimat yang padu"
+        ],
+        [
+          "Buanglah sampah pada tempatnya",
+          "Susun kalimat perintah dengan tepat"
+        ]
+      ]
+    },
+    {
+      "key": "pencocokan",
+      "label": "Permainan Pencocokan",
+      "icon": "fa-link",
+      "color": "#ec4899",
+      "emoji": "🔗",
+      "slug": "pencocokan.html",
+      "engineUrl": "",
+      "urutan": 5,
+      "minItems": 3,
+      "validationMode": "pair",
+      "col1Placeholder": "Kata Kunci / Pertanyaan",
+      "col2Placeholder": "Pasangan / Jawaban Benar",
+      "helpText": "Masukkan minimal 3 pasangan item (kiri dan kanan). Pemain akan mencocokkan setiap kata kunci dengan pasangannya.",
+      "aiInstruction": "",
+      "samples": [
+        [
+          "Sila ke-1 Pancasila",
+          "Bintang Emas"
+        ],
+        [
+          "Sila ke-2 Pancasila",
+          "Rantai Emas"
+        ],
+        [
+          "Sila ke-3 Pancasila",
+          "Pohon Beringin"
+        ],
+        [
+          "Sila ke-4 Pancasila",
+          "Kepala Banteng"
+        ]
+      ]
+    },
+    {
+      "key": "roda_acak",
+      "label": "Roda Acak",
+      "icon": "fa-dharmachakra",
+      "color": "#f59e0b",
+      "emoji": "🎡",
+      "slug": "roda-acak.html",
+      "engineUrl": "",
+      "urutan": 6,
+      "minItems": 2,
+      "validationMode": "generic",
+      "col1Placeholder": "Teks Potongan Roda (Nama / Pertanyaan)",
+      "col2Placeholder": "Keterangan Tambahan (opsional)",
+      "helpText": "Masukkan minimal 2 item untuk mengisi potongan Roda Acak. Cocok untuk mengundi pertanyaan atau giliran siswa.",
+      "aiInstruction": "",
+      "samples": [
+        [
+          "Sebutkan 3 contoh benda padat!",
+          "Pertanyaan IPA"
+        ],
+        [
+          "Sebutkan 3 contoh benda cair!",
+          "Pertanyaan IPA"
+        ],
+        [
+          "Sebutkan bunyi Sila ke-3!",
+          "Pertanyaan Pancasila"
+        ],
+        [
+          "Hitung hasil dari 6 x 7!",
+          "Pertanyaan Matematika"
+        ]
+      ]
+    },
+    {
+      "key": "pecah_balon",
+      "label": "Pecah Balon",
+      "icon": "fa-bullseye",
+      "color": "#06b6d4",
+      "emoji": "🎈",
+      "slug": "pecah-balon.html",
+      "engineUrl": "",
+      "urutan": 7,
+      "minItems": 3,
+      "validationMode": "pair",
+      "col1Placeholder": "Pertanyaan / Soal",
+      "col2Placeholder": "Jawaban Benar (akan muncul di balon)",
+      "helpText": "Masukkan minimal 3 soal beserta jawaban benarnya. Jawaban dari soal lain otomatis menjadi balon pengecoh!",
+      "aiInstruction": "",
+      "samples": [
+        [
+          "Hewan pemakan tumbuhan disebut...",
+          "Herbivora"
+        ],
+        [
+          "Hewan pemakan daging disebut...",
+          "Karnivora"
+        ],
+        [
+          "Hewan pemakan tumbuhan dan daging disebut...",
+          "Omnivora"
+        ],
+        [
+          "Alat pernapasan pada ikan adalah...",
+          "Insang"
+        ]
+      ]
+    }
+  ]
+}
