@@ -287,6 +287,30 @@
     }
 
     window.NeopediaQuizBridge.init({ stageEl: root, timerEl: document.getElementById('qz-timer'), render: mountQuiz });
+
+
+// Opsi A: kirim skor/progres terbaru kedua pemain
+window.parent.postMessage({
+  source: 'neopedia-quiz',
+  type: 'PROGRESS', // atau 'SCORE'
+  payload: { p1: skorBenarP1, p2: skorBenarP2, total: totalSoal }
+}, '*');
+
+// Opsi B: cukup laporkan siapa yang baru benar (+1)
+window.parent.postMessage({
+  source: 'neopedia-quiz',
+  type: 'PROGRESS',
+  payload: { player: 1, delta: 1 } // player: 1 atau 2
+}, '*');
+
+// Saat selesai:
+window.parent.postMessage({
+  source: 'neopedia-quiz',
+  type: 'COMPLETE',
+  payload: { modePemain: 2, winner: 1 } // 1 = Oranye, 2 = Putih, 0 = Seri
+}, '*');
+
+
   </script>
 </body>
 </html>
