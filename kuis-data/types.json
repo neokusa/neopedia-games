@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T14:03:58.453Z",
+  "updatedAt": "2026-12-21T14:39:36.403Z",
   "count": 7,
   "types": [
     {
@@ -31,7 +31,7 @@
           "Tempat siswa menimba ilmu"
         ]
       ],
-      "updatedAt": 1797861838367
+      "updatedAt": 1797863976414
     },
     {
       "key": "tts",
@@ -61,7 +61,8 @@
           "JAKARTA",
           "Ibu kota negara Indonesia"
         ]
-      ]
+      ],
+      "updatedAt": 1797863976403
     },
     {
       "key": "anagram",
@@ -91,7 +92,8 @@
           "EKOSISTEM",
           "Hubungan timbal balik antara makhluk hidup dan lingkungannya"
         ]
-      ]
+      ],
+      "updatedAt": 1797863976403
     },
     {
       "key": "benarkan_kalimat",
@@ -121,7 +123,8 @@
           "Buanglah sampah pada tempatnya",
           "Susun kalimat perintah dengan tepat"
         ]
-      ]
+      ],
+      "updatedAt": 1797863976403
     },
     {
       "key": "pencocokan",
@@ -155,7 +158,8 @@
           "Sila ke-4 Pancasila",
           "Kepala Banteng"
         ]
-      ]
+      ],
+      "updatedAt": 1797863976403
     },
     {
       "key": "roda_acak",
@@ -189,7 +193,8 @@
           "Hitung hasil dari 6 x 7!",
           "Pertanyaan Matematika"
         ]
-      ]
+      ],
+      "updatedAt": 1797863976403
     },
     {
       "key": "pecah_balon",
@@ -223,7 +228,8 @@
           "Alat pernapasan pada ikan adalah...",
           "Insang"
         ]
-      ]
+      ],
+      "updatedAt": 1797863976403
     }
   ]
 }
