@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roda Acak - Neopedia</title>
+  <style>
+    :root { --primary:#f7630c; --bg:#f8fafc; --card:#fff; --bg-card:#fff; --border:#e2e8f0; --text:#0f172a; --muted:#64748b; --text-secondary:#64748b; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:12px; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); }
+    .topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:13px; font-weight:700; color:var(--muted); }
+    .dual { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .pane { position:relative; background:var(--card); border:2px solid var(--border); border-radius:16px; padding:12px; }
+    .pane.p1 { border-color:#f7630c; } .pane.p2 { border-color:#2563eb; }
+    .pane-head { display:flex; justify-content:space-between; align-items:center; color:#fff; font-weight:800; font-size:13px; padding:6px 10px; border-radius:10px; margin-bottom:10px; }
+    .p1 .pane-head { background:#f7630c; } .p2 .pane-head { background:#2563eb; }
+    .wheel-layout { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr); gap:16px; align-items:start; }
+    .wheel-stage-wrap { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; padding-top:8px; }
+    .wheel-pointer { position:absolute; top:2px; left:50%; transform:translateX(-50%); width:0; height:0; border-left:14px solid transparent; border-right:14px solid transparent; border-top:26px solid #1e293b; filter:drop-shadow(0 3px 4px rgba(0,0,0,.3)); z-index:5; pointer-events:none; }
+    .neo-wheel-canvas { max-width:100%; height:auto; cursor:pointer; display:block; }
+    .wheel-result-banner { margin-top:12px; padding:14px 16px; border-radius:14px; background:linear-gradient(135deg,#f7630c,#fb923c); color:#fff; text-align:center; width:100%; box-shadow:0 8px 20px rgba(247,99,12,.22); }
+    .wheel-list-box { background:var(--bg-card); border:1.5px solid var(--border); border-radius:14px; padding:12px; max-height:380px; overflow:auto; }
+    .wheel-list-box h4 { margin:0 0 8px; font-size:13.5px; color:var(--primary); }
+    .wheel-list-item { padding:6px 10px; border-radius:10px; background:var(--bg); border:1px solid var(--border); margin-bottom:6px; font-size:12.5px; display:flex; align-items:center; gap:8px; }
+    .actions { display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; justify-content:center; }
+    .btn { border:1.5px solid var(--border); background:#fff; padding:8px 13px; border-radius:10px; font-weight:700; cursor:pointer; font-size:12.5px; color:var(--text); }
+    .btn:disabled { opacity:.5; cursor:not-allowed; }
+    .btn-primary { background:var(--primary); border-color:var(--primary); color:#fff; }
+    .btn-finish { background:#10b981; border-color:#10b981; color:#fff; }
+    .btn-elim { background:#fff; border-color:#fecaca; color:#dc2626; font-weight:800; }
+    .empty-state { text-align:center; padding:24px; color:var(--muted); font-size:14px; font-weight:600; }
+    .done-veil { position:absolute; inset:0; background:rgba(15,23,42,.82); color:#fff; border-radius:14px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:16px; gap:6px; z-index:20; }
+    .done-veil h4 { margin:0; font-size:18px; color:#ffd43b; } .done-veil p { margin:0 0 8px; font-size:13px; }
+    @media (max-width:740px) { .dual, .wheel-layout { grid-template-columns:1fr; } .wheel-list-box { max-height:220px; } }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <span id="qz-title">Memuat Roda Acak...</span>
+    <span>Waktu: <b id="qz-timer">00:00</b></span>
+  </div>
+  <div id="stage"></div>
+
+  <script src="./quiz-bridge.js"></script>
+  <script>
+    const { escapeHtml } = window.NeopediaQuizBridge;
+    const root = document.getElementById('stage');
+    let cleanups = [];
+    function addCleanup(fn) { cleanups.push(fn); }
+    function addTimeout(fn, ms) { const id = setTimeout(fn, ms); addCleanup(() => clearTimeout(id)); return id; }
+    function runCleanups() { while (cleanups.length) { try { cleanups.pop()(); } catch (e) {} } }
+
+    function renderRandomWheelPlayer(quizObj, stage, playerCtx) {
+      const allItems = (quizObj.items || [])
+        .map((it, i) => ({
+          id: i,
+          label: String((it && it.kata) || '').trim(),
+          desc: String((it && it.petunjuk) || '').trim()
+        }))
+        .filter((it) => it.label.length > 0);
+
+      if (!allItems.length) {
+        stage.innerHTML = '<div class="empty-state">Belum ada item untuk mengisi Roda Acak.</div>';
+        return;
+      }
+
+      let activeSlices = allItems.slice();
+      let currentAngle = 0;
+      let isSpinning = false;
+      let lastPicked = null;
+      let spinCount = 0;
+      let rafId = null;
+
+      addCleanup(() => { if (rafId) { cancelAnimationFrame(rafId); rafId = null; } });
+
+      const sliceColors = ['#f7630c', '#2563eb', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899', '#06b6d4', '#ef4444'];
+
+      function drawWheelCanvas() {
+        const canvas = stage.querySelector('.neo-wheel-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const size = (playerCtx && playerCtx.mode === 2) ? 260 : 320;
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = size * dpr;
+        canvas.height = size * dpr;
+        canvas.style.width = size + 'px';
+        ctx.scale(dpr, dpr);
+
+        const cx = size / 2;
+        const cy = size / 2;
+        const radius = cx - 10;
+        ctx.clearRect(0, 0, size, size);
+
+        if (!activeSlices.length) {
+          ctx.beginPath();
+          ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+          ctx.fillStyle = '#cbd5e1';
+          ctx.fill();
+          return;
+        }
+
+        const arc = (Math.PI * 2) / activeSlices.length;
+        activeSlices.forEach((sl, i) => {
+          const startA = currentAngle + i * arc;
+          const endA = startA + arc;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.arc(cx, cy, radius, startA, endA);
+          ctx.closePath();
+          ctx.fillStyle = sliceColors[i % sliceColors.length];
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = '#ffffff';
+          ctx.stroke();
+
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(startA + arc / 2);
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 12px system-ui, sans-serif';
+          const shortText = sl.label.length > 18 ? sl.label.slice(0, 17) + '…' : sl.label;
+          ctx.fillText(shortText, radius - 14, 4);
+          ctx.restore();
+        });
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, 24, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#1e293b';
+        ctx.stroke();
+        ctx.fillStyle = '#1e293b';
+        ctx.font = 'bold 10.5px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('PUTAR', cx, cy + 4);
+      }
+
+      function renderWheelUI() {
+        const resultHtml = lastPicked ? `
+          <div class="wheel-result-banner">
+            <div style="font-size:11px;text-transform:uppercase;letter-spacing:.6px;opacity:.9;">Hasil Pilihan Roda:</div>
+            <div style="font-size:17px;font-weight:900;margin:4px 0;">${escapeHtml(lastPicked.label)}</div>
+            ${lastPicked.desc ? `<div style="font-size:12.5px;opacity:.95;">${escapeHtml(lastPicked.desc)}</div>` : ''}
+            <div class="actions" style="margin-top:10px;">
+              <button type="button" class="btn btn-elim btn-wheel-eliminate">⊘ Singkirkan</button>
+            </div>
+          </div>` : '';
+
+        stage.innerHTML = `
+          <div class="wheel-layout">
+            <div class="wheel-stage-wrap">
+              <div class="wheel-pointer"></div>
+              <canvas class="neo-wheel-canvas"></canvas>
+              <div class="actions">
+                <button type="button" class="btn btn-primary btn-wheel-spin" ${!activeSlices.length ? 'disabled' : ''}>↻ Putar Roda!</button>
+                <button type="button" class="btn btn-wheel-restore">↺ Pulihkan (${allItems.length})</button>
+                <button type="button" class="btn btn-finish btn-wheel-finish">🏁 Selesai</button>
+              </div>
+              ${resultHtml}
+            </div>
+            <div class="wheel-list-box">
+              <h4>Daftar Item di Roda (${activeSlices.length}/${allItems.length})</h4>
+              ${activeSlices.map((sl, i) =>
+                `<div class="wheel-list-item">` +
+                  `<span style="width:11px;height:11px;border-radius:50%;background:${sliceColors[i % sliceColors.length]};flex-shrink:0;"></span>` +
+                  `<span>${escapeHtml(sl.label)}</span>` +
+                `</div>`
+              ).join('') || '<p style="font-size:12px;color:var(--text-secondary);">Semua item sudah disingkirkan.</p>'}
+            </div>
+          </div>`;
+
+        drawWheelCanvas();
+
+        const triggerSpin = () => {
+          if (isSpinning || !activeSlices.length) return;
+          isSpinning = true;
+          lastPicked = null;
+          const startAngle = currentAngle;
+          const extraSpins = (5 + Math.random() * 4) * Math.PI * 2;
+          const duration = 3400;
+          const startTime = performance.now();
+
+          function animateSpin(now) {
+            const elapsed = now - startTime;
+            const t = Math.min(1, elapsed / duration);
+            const easeOut = 1 - Math.pow(1 - t, 4);
+            currentAngle = startAngle + extraSpins * easeOut;
+            drawWheelCanvas();
+            if (t < 1) {
+              rafId = requestAnimationFrame(animateSpin);
+            } else {
+              rafId = null;
+              isSpinning = false;
+              spinCount++;
+              const arc = (Math.PI * 2) / activeSlices.length;
+              const pointerAngle = (-Math.PI / 2 - currentAngle) % (Math.PI * 2);
+              const normalized = (pointerAngle + Math.PI * 2) % (Math.PI * 2);
+              const pickedIndex = Math.floor(normalized / arc) % activeSlices.length;
+              lastPicked = activeSlices[pickedIndex];
+              renderWheelUI();
+            }
+          }
+          rafId = requestAnimationFrame(animateSpin);
+        };
+
+        stage.querySelector('.btn-wheel-spin').onclick = triggerSpin;
+        stage.querySelector('.neo-wheel-canvas').onclick = triggerSpin;
+
+        stage.querySelector('.btn-wheel-restore').onclick = () => {
+          if (isSpinning) return;
+          activeSlices = allItems.slice();
+          lastPicked = null;
+          renderWheelUI();
+        };
+
+        stage.querySelector('.btn-wheel-finish').onclick = () => {
+          if (isSpinning) return;
+          const eliminatedCount = allItems.length - activeSlices.length;
+          const finalScore = Math.max(100, (eliminatedCount + spinCount) * 50);
+          if (playerCtx && playerCtx.onComplete) {
+            playerCtx.onComplete({ icon: '🎡', title: 'Putaran Roda Acak Selesai!', score: finalScore });
+          }
+        };
+
+        const elimBtn = stage.querySelector('.btn-wheel-eliminate');
+        if (elimBtn && lastPicked) {
+          elimBtn.onclick = () => {
+            if (isSpinning || !lastPicked) return;
+            activeSlices = activeSlices.filter((s) => s.id !== lastPicked.id);
+            lastPicked = null;
+            renderWheelUI();
+            if (!activeSlices.length && playerCtx && playerCtx.onComplete) {
+              playerCtx.onComplete({ icon: '🎡', title: 'Semua Item Roda Terpilih!', score: allItems.length * 100 });
+            }
+          };
+        }
+      }
+
+      renderWheelUI();
+    }
+
+    function mountQuiz(quiz) {
+      runCleanups();
+      document.getElementById('qz-title').textContent = quiz.judul || 'Roda Acak';
+      if (Number(quiz.playerMode) === 2) {
+        root.innerHTML =
+          `<div class="dual">` +
+            `<div class="pane p1" id="pane-p1"><div class="pane-head"><span>Pemain 1</span><span id="st-p1">Bermain...</span></div><div id="s1"></div></div>` +
+            `<div class="pane p2" id="pane-p2"><div class="pane-head"><span>Pemain 2</span><span id="st-p2">Bermain...</span></div><div id="s2"></div></div>` +
+          `</div>`;
+        const results = {};
+        const finishOrder = [];
+        let finalized = false;
+
+        const finalize = () => {
+          if (finalized) return;
+          finalized = true;
+          const r1 = results[1] || { score: 0 };
+          const r2 = results[2] || { score: 0 };
+          let title = 'Pertandingan Seri! 🤝';
+          if (r1.score > r2.score) title = 'Pemain 1 Menang! 🏆';
+          else if (r2.score > r1.score) title = 'Pemain 2 Menang! 🏆';
+          else if (finishOrder.length > 0) title = `Pemain ${finishOrder[0]} Menang! ⚡`;
+          window.NeopediaQuizBridge.complete({
+            icon: '🏆', title, score: Math.max(r1.score, r2.score),
+            stats: [{ label: 'Skor P1', value: String(r1.score) }, { label: 'Skor P2', value: String(r2.score) }]
+          });
+        };
+
+        const finishCheck = (p, res) => {
+          if (results[p] !== undefined || finalized) return;
+          const bonus = finishOrder.length === 0 ? 25 : 0;
+          const total = Number((res && res.score) || 0) + bonus;
+          results[p] = { score: total };
+          finishOrder.push(p);
+          const stEl = document.getElementById('st-p' + p);
+          if (stEl) stEl.textContent = `Selesai (${total})`;
+          if (results[1] !== undefined && results[2] !== undefined) {
+            addTimeout(finalize, 350);
+          } else {
+            const pane = document.getElementById('pane-p' + p);
+            if (pane && !pane.querySelector('.done-veil')) {
+              const veil = document.createElement('div');
+              veil.className = 'done-veil';
+              veil.innerHTML = `<div style="font-size:38px;">🎉</div><h4>Pemain ${p} Selesai Duluan!</h4><p>Skor: <b>${total}</b> (+${bonus} Bonus Tercepat)</p><button type="button" class="btn btn-primary">Lihat Hasil Sekarang</button>`;
+              veil.querySelector('button').onclick = finalize;
+              pane.appendChild(veil);
+            }
+          }
+        };
+
+        renderRandomWheelPlayer(quiz, document.getElementById('s1'), { mode: 2, playerNum: 1, onComplete: (r) => finishCheck(1, r) });
+        renderRandomWheelPlayer(quiz, document.getElementById('s2'), { mode: 2, playerNum: 2, onComplete: (r) => finishCheck(2, r) });
+      } else {
+        root.innerHTML = `<div class="pane"><div id="s1"></div></div>`;
+        renderRandomWheelPlayer(quiz, document.getElementById('s1'), {
+          mode: 1, playerNum: 1,
+          onComplete: (r) => window.NeopediaQuizBridge.complete(r)
+        });
+      }
+    }
+
+    window.NeopediaQuizBridge.init({ stageEl: root, timerEl: document.getElementById('qz-timer'), render: mountQuiz });
+  </script>
+</body>
+</html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mencari Kata - Neopedia</title>
+  <style>
+    :root { --primary:#f7630c; --bg:#f8fafc; --card:#fff; --bg-card:#fff; --bg-card-soft:#f1f5f9; --border:#e2e8f0; --text:#0f172a; --muted:#64748b; --text-secondary:#64748b; --accent-yellow:#ffd43b; --accent-yellow-lip:#eab308; --accent-mint:#10b981; --accent-mint-lip:#059669; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:12px; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); }
+    .topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:13px; font-weight:700; color:var(--muted); }
+    .dual { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .pane { position:relative; background:var(--card); border:2px solid var(--border); border-radius:16px; padding:12px; }
+    .pane.p1 { border-color:#f7630c; } .pane.p2 { border-color:#2563eb; }
+    .pane-head { display:flex; justify-content:space-between; align-items:center; color:#fff; font-weight:800; font-size:13px; padding:6px 10px; border-radius:10px; margin-bottom:10px; }
+    .p1 .pane-head { background:#f7630c; } .p2 .pane-head { background:#2563eb; }
+    .ws-play-layout { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,0.7fr); gap:14px; align-items:start; }
+    .ws-grid-board { display:grid; gap:4px; background:var(--bg-card-soft); padding:8px; border-radius:16px; border:2px solid var(--border); user-select:none; -webkit-user-select:none; touch-action:none; justify-content:center; width:100%; }
+    .ws-cell { aspect-ratio:1 / 1; width:100%; border-radius:8px; background:var(--bg-card); border:1.5px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:clamp(11px,2.2vw,16px); font-weight:800; color:var(--text); cursor:pointer; transition:transform .12s, background .15s, color .15s; }
+    .ws-cell.selecting { background:var(--accent-yellow); color:#2b2100; border-color:var(--accent-yellow-lip); transform:scale(1.06); }
+    .ws-cell.found { background:var(--accent-mint); color:#fff; border-color:var(--accent-mint-lip); }
+    .ws-clues-panel h4 { margin:0 0 8px; color:var(--primary); font-size:14px; }
+    .ws-word-list { display:flex; flex-direction:column; gap:8px; max-height:360px; overflow:auto; padding-right:2px; }
+    .ws-word-pill { padding:8px 10px; border-radius:12px; background:var(--bg-card-soft); border:1.5px solid var(--border); font-weight:800; font-size:13px; display:flex; flex-direction:column; gap:2px; }
+    .ws-word-pill small { font-weight:600; font-size:11.5px; color:var(--text-secondary); }
+    .ws-word-pill.done { background:rgba(16,185,129,.16); border-color:#10b981; text-decoration:line-through; opacity:.75; }
+    .empty-state { text-align:center; padding:24px; color:var(--muted); font-size:14px; font-weight:600; }
+    .done-veil { position:absolute; inset:0; background:rgba(15,23,42,.82); color:#fff; border-radius:14px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:16px; gap:6px; z-index:20; }
+    .done-veil h4 { margin:0; font-size:18px; color:#ffd43b; } .done-veil p { margin:0 0 8px; font-size:13px; }
+    .btn { border:1.5px solid var(--border); background:#fff; padding:8px 14px; border-radius:10px; font-weight:700; cursor:pointer; font-size:12.5px; }
+    .btn-primary { background:var(--primary); border-color:var(--primary); color:#fff; }
+    @media (max-width:760px) { .dual, .ws-play-layout { grid-template-columns:1fr; } .ws-word-list { max-height:220px; } }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <span id="qz-title">Memuat Kuis Mencari Kata...</span>
+    <span>Waktu: <b id="qz-timer">00:00</b></span>
+  </div>
+  <div id="stage"></div>
+
+  <script src="./quiz-bridge.js"></script>
+  <script>
+    const { escapeHtml } = window.NeopediaQuizBridge;
+    const root = document.getElementById('stage');
+    let cleanups = [];
+    function addCleanup(fn) { cleanups.push(fn); }
+    function addTimeout(fn, ms) { const id = setTimeout(fn, ms); addCleanup(() => clearTimeout(id)); return id; }
+    function runCleanups() { while (cleanups.length) { try { cleanups.pop()(); } catch (e) {} } }
+
+    function renderWordSearchPlayer(quizObj, stage, playerCtx) {
+      const seen = new Set();
+      const cleanItems = [];
+      (quizObj.items || []).forEach((it) => {
+        const kata = String((it && it.kata) || '').toUpperCase().replace(/[^A-Z]/g, '');
+        if (kata.length >= 2 && !seen.has(kata)) {
+          seen.add(kata);
+          cleanItems.push({ kata, petunjuk: String((it && it.petunjuk) || '').trim() });
+        }
+      });
+
+      if (!cleanItems.length) {
+        stage.innerHTML = '<div class="empty-state">Daftar kata kosong atau belum valid (minimal 2 huruf A-Z).</div>';
+        return;
+      }
+
+      const words = cleanItems.map((i) => i.kata);
+      const maxLen = Math.max.apply(null, words.map((w) => w.length));
+      const size = Math.max(10, Math.min(14, maxLen + 3));
+
+      const grid = Array.from({ length: size }, () => Array(size).fill(''));
+      const dirs = [[0, 1], [1, 0], [1, 1], [-1, 1]];
+      const placedWords = [];
+
+      words.slice().sort((a, b) => b.length - a.length).forEach((word) => {
+        let placed = false;
+        for (let attempt = 0; attempt < 120 && !placed; attempt++) {
+          const d = dirs[Math.floor(Math.random() * dirs.length)];
+          const r0 = Math.floor(Math.random() * size);
+          const c0 = Math.floor(Math.random() * size);
+          const rEnd = r0 + d[0] * (word.length - 1);
+          const cEnd = c0 + d[1] * (word.length - 1);
+          if (rEnd < 0 || rEnd >= size || cEnd < 0 || cEnd >= size) continue;
+
+          let ok = true;
+          for (let k = 0; k < word.length; k++) {
+            const ch = grid[r0 + d[0] * k][c0 + d[1] * k];
+            if (ch !== '' && ch !== word[k]) { ok = false; break; }
+          }
+          if (ok) {
+            for (let k = 0; k < word.length; k++) {
+              grid[r0 + d[0] * k][c0 + d[1] * k] = word[k];
+            }
+            placedWords.push(word);
+            placed = true;
+          }
+        }
+      });
+
+      if (!placedWords.length) {
+        stage.innerHTML = '<div class="empty-state">Tidak ada kata yang dapat ditempatkan di papan (coba perpendek kata, maks. 14 huruf).</div>';
+        return;
+      }
+
+      const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (!grid[r][c]) grid[r][c] = letters[Math.floor(Math.random() * letters.length)];
+        }
+      }
+
+      let gridHtml = `<div class="ws-grid-board" style="grid-template-columns:repeat(${size}, minmax(0, 1fr));">`;
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          gridHtml += `<div class="ws-cell" data-r="${r}" data-c="${c}">${grid[r][c]}</div>`;
+        }
+      }
+      gridHtml += '</div>';
+
+      const listHtml = cleanItems
+        .filter((it) => placedWords.includes(it.kata))
+        .map((it) =>
+          `<div class="ws-word-pill" data-word="${escapeHtml(it.kata)}">` +
+            `<span>${escapeHtml(it.kata)}</span>` +
+            (it.petunjuk ? `<small>${escapeHtml(it.petunjuk)}</small>` : '') +
+          `</div>`
+        ).join('');
+
+      stage.innerHTML = `
+        <div class="ws-play-layout">
+          <div>${gridHtml}</div>
+          <div class="ws-clues-panel">
+            <h4>Daftar Kata (<span class="ws-found-count">0</span>/${placedWords.length})</h4>
+            <div class="ws-word-list">${listHtml}</div>
+          </div>
+        </div>`;
+
+      const board = stage.querySelector('.ws-grid-board');
+      let activePointerId = null;
+      let startCell = null;
+      let currentSelection = [];
+      const foundSet = new Set();
+
+      function getLineCells(r1, c1, r2, c2) {
+        const dr = r2 - r1;
+        const dc = c2 - c1;
+        const steps = Math.max(Math.abs(dr), Math.abs(dc));
+        if (steps === 0) return [[r1, c1]];
+        if (dr !== 0 && dc !== 0 && Math.abs(dr) !== Math.abs(dc)) return [];
+        const sr = dr === 0 ? 0 : dr / Math.abs(dr);
+        const sc = dc === 0 ? 0 : dc / Math.abs(dc);
+        const res = [];
+        for (let i = 0; i <= steps; i++) res.push([r1 + sr * i, c1 + sc * i]);
+        return res;
+      }
+
+      function paintSelection(cells) {
+        board.querySelectorAll('.ws-cell.selecting').forEach((el) => el.classList.remove('selecting'));
+        cells.forEach((rc) => {
+          const cell = board.querySelector(`.ws-cell[data-r="${rc[0]}"][data-c="${rc[1]}"]`);
+          if (cell) cell.classList.add('selecting');
+        });
+      }
+
+      board.addEventListener('pointerdown', (e) => {
+        if (activePointerId !== null) return;
+        const cell = e.target.closest('.ws-cell');
+        if (!cell) return;
+        if (e.cancelable) e.preventDefault();
+        activePointerId = e.pointerId;
+        startCell = [parseInt(cell.dataset.r, 10), parseInt(cell.dataset.c, 10)];
+        currentSelection = [startCell];
+        paintSelection(currentSelection);
+      });
+
+      board.addEventListener('pointermove', (e) => {
+        if (!startCell || e.pointerId !== activePointerId) return;
+        const el = document.elementFromPoint(e.clientX, e.clientY);
+        const cell = el ? el.closest('.ws-cell') : null;
+        if (!cell || !board.contains(cell)) return;
+        const r2 = parseInt(cell.dataset.r, 10);
+        const c2 = parseInt(cell.dataset.c, 10);
+        const line = getLineCells(startCell[0], startCell[1], r2, c2);
+        if (line.length > 0) {
+          currentSelection = line;
+          paintSelection(currentSelection);
+        }
+      });
+
+      function endWsDrag(e) {
+        if (!startCell) return;
+        if (e && e.pointerId !== undefined && e.pointerId !== activePointerId) return;
+        const selectedWord = currentSelection.map((rc) => grid[rc[0]][rc[1]]).join('');
+        const reversedWord = selectedWord.split('').reverse().join('');
+        const matched = placedWords.find((w) => w === selectedWord || w === reversedWord);
+
+        if (matched && !foundSet.has(matched)) {
+          foundSet.add(matched);
+          currentSelection.forEach((rc) => {
+            const cell = board.querySelector(`.ws-cell[data-r="${rc[0]}"][data-c="${rc[1]}"]`);
+            if (cell) cell.classList.add('found');
+          });
+          const pill = stage.querySelector(`.ws-word-pill[data-word="${matched}"]`);
+          if (pill) pill.classList.add('done');
+          const cntEl = stage.querySelector('.ws-found-count');
+          if (cntEl) cntEl.textContent = foundSet.size;
+
+          if (foundSet.size === placedWords.length && playerCtx && playerCtx.onComplete) {
+            addTimeout(() => {
+              playerCtx.onComplete({ icon: '🔍', title: 'Semua Kata Ditemukan!', score: foundSet.size * 100 });
+            }, 250);
+          }
+        }
+        paintSelection([]);
+        startCell = null;
+        activePointerId = null;
+        currentSelection = [];
+      }
+
+      window.addEventListener('pointerup', endWsDrag);
+      window.addEventListener('pointercancel', endWsDrag);
+      addCleanup(() => {
+        window.removeEventListener('pointerup', endWsDrag);
+        window.removeEventListener('pointercancel', endWsDrag);
+      });
+    }
+
+    function mountQuiz(quiz) {
+      runCleanups();
+      document.getElementById('qz-title').textContent = quiz.judul || 'Mencari Kata';
+      if (Number(quiz.playerMode) === 2) {
+        root.innerHTML =
+          `<div class="dual">` +
+            `<div class="pane p1" id="pane-p1"><div class="pane-head"><span>Pemain 1</span><span id="st-p1">Bermain...</span></div><div id="s1"></div></div>` +
+            `<div class="pane p2" id="pane-p2"><div class="pane-head"><span>Pemain 2</span><span id="st-p2">Bermain...</span></div><div id="s2"></div></div>` +
+          `</div>`;
+        const results = {};
+        const finishOrder = [];
+        let finalized = false;
+
+        const finalize = () => {
+          if (finalized) return;
+          finalized = true;
+          const r1 = results[1] || { score: 0 };
+          const r2 = results[2] || { score: 0 };
+          let title = 'Pertandingan Seri! 🤝';
+          if (r1.score > r2.score) title = 'Pemain 1 Menang! 🏆';
+          else if (r2.score > r1.score) title = 'Pemain 2 Menang! 🏆';
+          else if (finishOrder.length > 0) title = `Pemain ${finishOrder[0]} Menang! ⚡`;
+          window.NeopediaQuizBridge.complete({
+            icon: '🏆', title, score: Math.max(r1.score, r2.score),
+            stats: [{ label: 'Skor P1', value: String(r1.score) }, { label: 'Skor P2', value: String(r2.score) }]
+          });
+        };
+
+        const finishCheck = (p, res) => {
+          if (results[p] !== undefined || finalized) return;
+          const bonus = finishOrder.length === 0 ? 25 : 0;
+          const total = Number((res && res.score) || 0) + bonus;
+          results[p] = { score: total };
+          finishOrder.push(p);
+          const stEl = document.getElementById('st-p' + p);
+          if (stEl) stEl.textContent = `Selesai (${total})`;
+          if (results[1] !== undefined && results[2] !== undefined) {
+            addTimeout(finalize, 350);
+          } else {
+            const pane = document.getElementById('pane-p' + p);
+            if (pane && !pane.querySelector('.done-veil')) {
+              const veil = document.createElement('div');
+              veil.className = 'done-veil';
+              veil.innerHTML = `<div style="font-size:38px;">🎉</div><h4>Pemain ${p} Selesai Duluan!</h4><p>Skor: <b>${total}</b> (+${bonus} Bonus Tercepat)</p><button type="button" class="btn btn-primary">Lihat Hasil Sekarang</button>`;
+              veil.querySelector('button').onclick = finalize;
+              pane.appendChild(veil);
+            }
+          }
+        };
+
+        renderWordSearchPlayer(quiz, document.getElementById('s1'), { mode: 2, playerNum: 1, onComplete: (r) => finishCheck(1, r) });
+        renderWordSearchPlayer(quiz, document.getElementById('s2'), { mode: 2, playerNum: 2, onComplete: (r) => finishCheck(2, r) });
+      } else {
+        root.innerHTML = `<div class="pane"><div id="s1"></div></div>`;
+        renderWordSearchPlayer(quiz, document.getElementById('s1'), {
+          mode: 1, playerNum: 1,
+          onComplete: (r) => window.NeopediaQuizBridge.complete(r)
+        });
+      }
+    }
+
+    window.NeopediaQuizBridge.init({ stageEl: root, timerEl: document.getElementById('qz-timer'), render: mountQuiz });
+  </script>
+</body>
+</html>

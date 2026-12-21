@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teka Teki Silang - Neopedia</title>
+  <style>
+    :root { --primary:#f7630c; --bg:#f8fafc; --card:#fff; --bg-card:#fff; --bg-card-soft:#f1f5f9; --border:#e2e8f0; --text:#0f172a; --muted:#64748b; --accent-mint:#10b981; --accent-mint-lip:#059669; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:12px; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); }
+    .topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:13px; font-weight:700; color:var(--muted); }
+    .dual { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .pane { position:relative; background:var(--card); border:2px solid var(--border); border-radius:16px; padding:12px; }
+    .pane.p1 { border-color:#f7630c; } .pane.p2 { border-color:#2563eb; }
+    .pane-head { display:flex; justify-content:space-between; align-items:center; color:#fff; font-weight:800; font-size:13px; padding:6px 10px; border-radius:10px; margin-bottom:10px; }
+    .p1 .pane-head { background:#f7630c; } .p2 .pane-head { background:#2563eb; }
+    .tts-play-layout { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,0.85fr); gap:16px; align-items:start; }
+    .tts-board-scroll { overflow:auto; padding:12px; background:var(--bg-card-soft); border-radius:16px; border:2px solid var(--border); display:flex; justify-content:flex-start; }
+    .tts-grid { display:grid; gap:3px; margin:0 auto; }
+    .tts-cell-empty { width:34px; height:34px; background:transparent; }
+    .tts-cell-box { width:34px; height:34px; position:relative; background:var(--bg-card); border:2px solid var(--text); border-radius:6px; }
+    .tts-cell-box.correct-cell { background:rgba(16,185,129,.22); border-color:#059669; }
+    .tts-cell-box.wrong-cell { background:rgba(239,68,68,.2); border-color:#dc2626; }
+    .tts-cell-num { position:absolute; top:1px; left:3px; font-size:9px; font-weight:800; color:var(--primary); line-height:1; pointer-events:none; }
+    .tts-cell-input { width:100%; height:100%; border:none; background:transparent; text-align:center; font-size:16px; font-weight:800; text-transform:uppercase; color:var(--text); outline:none; padding:4px 0 0; font-family:inherit; }
+    .tts-clues-panel { max-height:380px; overflow:auto; padding-right:2px; }
+    .tts-clues-panel h4 { color:var(--primary); margin:0 0 6px; font-size:13.5px; }
+    .tts-clue-item { padding:8px 10px; border-radius:12px; background:var(--bg-card-soft); border:1.5px solid var(--border); margin-bottom:6px; font-size:13px; }
+    .actions { display:flex; gap:10px; margin-top:12px; flex-wrap:wrap; }
+    .btn { border:1.5px solid var(--border); background:#fff; padding:8px 14px; border-radius:10px; font-weight:700; cursor:pointer; font-size:12.5px; color:var(--text); }
+    .btn-check { background:var(--accent-mint); border-color:var(--accent-mint); color:#fff; box-shadow:0 3px 0 var(--accent-mint-lip); }
+    .btn-primary { background:var(--primary); border-color:var(--primary); color:#fff; }
+    .empty-state { text-align:center; padding:24px; color:var(--muted); font-size:14px; font-weight:600; }
+    .done-veil { position:absolute; inset:0; background:rgba(15,23,42,.82); color:#fff; border-radius:14px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:16px; gap:6px; z-index:20; }
+    .done-veil h4 { margin:0; font-size:18px; color:#ffd43b; } .done-veil p { margin:0 0 8px; font-size:13px; }
+    @media (max-width:780px) { .dual, .tts-play-layout { grid-template-columns:1fr; } .tts-clues-panel { max-height:240px; } }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <span id="qz-title">Memuat Kuis TTS...</span>
+    <span>Waktu: <b id="qz-timer">00:00</b></span>
+  </div>
+  <div id="stage"></div>
+
+  <script src="./quiz-bridge.js"></script>
+  <script>
+    const { escapeHtml } = window.NeopediaQuizBridge;
+    const root = document.getElementById('stage');
+    let cleanups = [];
+    function addCleanup(fn) { cleanups.push(fn); }
+    function addTimeout(fn, ms) { const id = setTimeout(fn, ms); addCleanup(() => clearTimeout(id)); return id; }
+    function runCleanups() { while (cleanups.length) { try { cleanups.pop()(); } catch (e) {} } }
+
+    function canPlaceCrosswordWord(grid, word, r, c, dir, size) {
+      if (r < 1 || c < 1) return false;
+      if (dir === 'across' && c + word.length >= size - 1) return false;
+      if (dir === 'down' && r + word.length >= size - 1) return false;
+      if (dir === 'across') {
+        if (grid[r][c - 1] !== null || grid[r][c + word.length] !== null) return false;
+      } else {
+        if (grid[r - 1][c] !== null || grid[r + word.length][c] !== null) return false;
+      }
+      let intersections = 0;
+      for (let k = 0; k < word.length; k++) {
+        const rr = dir === 'down' ? r + k : r;
+        const cc = dir === 'across' ? c + k : c;
+        const existing = grid[rr][cc];
+        if (existing !== null) {
+          if (existing !== word[k]) return false;
+          intersections++;
+        } else {
+          if (dir === 'across') {
+            if (grid[rr - 1][cc] !== null || grid[rr + 1][cc] !== null) return false;
+          } else {
+            if (grid[rr][cc - 1] !== null || grid[rr][cc + 1] !== null) return false;
+          }
+        }
+      }
+      return intersections >= 1;
+    }
+
+    function renderCrosswordPlayer(quizObj, stage, playerCtx) {
+      const seen = new Set();
+      const cleanItems = [];
+      (quizObj.items || []).forEach((it) => {
+        const kata = String((it && it.kata) || '').toUpperCase().replace(/[^A-Z]/g, '');
+        if (kata.length >= 2 && !seen.has(kata)) {
+          seen.add(kata);
+          cleanItems.push({ kata, petunjuk: String((it && it.petunjuk) || '').trim() || `Kata (${kata.length} huruf)` });
+        }
+      });
+
+      if (!cleanItems.length) {
+        stage.innerHTML = '<div class="empty-state">Daftar soal TTS kosong atau belum valid (minimal 2 huruf A-Z).</div>';
+        return;
+      }
+
+      const sorted = cleanItems.slice().sort((a, b) => b.kata.length - a.kata.length);
+      const boardSize = Math.max(18, sorted[0].kata.length + 4);
+      const grid = Array.from({ length: boardSize }, () => Array(boardSize).fill(null));
+      const placed = [];
+
+      const first = sorted[0];
+      const startR = Math.floor(boardSize / 2);
+      const startC = Math.max(1, Math.floor((boardSize - first.kata.length) / 2));
+      for (let i = 0; i < first.kata.length; i++) grid[startR][startC + i] = first.kata[i];
+      placed.push({ kata: first.kata, petunjuk: first.petunjuk, r: startR, c: startC, dir: 'across' });
+
+      for (let idx = 1; idx < sorted.length; idx++) {
+        const item = sorted[idx];
+        let didPlace = false;
+        for (let p = 0; p < placed.length && !didPlace; p++) {
+          const ref = placed[p];
+          const newDir = ref.dir === 'across' ? 'down' : 'across';
+          for (let i = 0; i < ref.kata.length && !didPlace; i++) {
+            for (let j = 0; j < item.kata.length && !didPlace; j++) {
+              if (ref.kata[i] !== item.kata[j]) continue;
+              const interR = ref.dir === 'across' ? ref.r : ref.r + i;
+              const interC = ref.dir === 'across' ? ref.c + i : ref.c;
+              const candR = newDir === 'down' ? interR - j : interR;
+              const candC = newDir === 'across' ? interC - j : interC;
+              if (canPlaceCrosswordWord(grid, item.kata, candR, candC, newDir, boardSize)) {
+                for (let k = 0; k < item.kata.length; k++) {
+                  const rr = newDir === 'down' ? candR + k : candR;
+                  const cc = newDir === 'across' ? candC + k : candC;
+                  grid[rr][cc] = item.kata[k];
+                }
+                placed.push({ kata: item.kata, petunjuk: item.petunjuk, r: candR, c: candC, dir: newDir });
+                didPlace = true;
+              }
+            }
+          }
+        }
+      }
+
+      let minR = boardSize, maxR = 0, minC = boardSize, maxC = 0;
+      placed.forEach((w) => {
+        for (let k = 0; k < w.kata.length; k++) {
+          const rr = w.dir === 'down' ? w.r + k : w.r;
+          const cc = w.dir === 'across' ? w.c + k : w.c;
+          if (rr < minR) minR = rr;
+          if (rr > maxR) maxR = rr;
+          if (cc < minC) minC = cc;
+          if (cc > maxC) maxC = cc;
+        }
+      });
+
+      placed.sort((a, b) => (a.r !== b.r ? a.r - b.r : a.c - b.c));
+      const numberMap = {};
+      let numCounter = 1;
+      placed.forEach((w) => {
+        const key = `${w.r},${w.c}`;
+        if (!numberMap[key]) numberMap[key] = numCounter++;
+        w.num = numberMap[key];
+      });
+
+      const cols = maxC - minC + 1;
+      let boardHtml = `<div class="tts-grid" style="grid-template-columns:repeat(${cols}, 34px);">`;
+      for (let r = minR; r <= maxR; r++) {
+        for (let c = minC; c <= maxC; c++) {
+          const ch = grid[r][c];
+          if (!ch) {
+            boardHtml += '<div class="tts-cell-empty"></div>';
+          } else {
+            const num = numberMap[`${r},${c}`] || '';
+            boardHtml +=
+              `<div class="tts-cell-box" data-r="${r}" data-c="${c}">` +
+                (num ? `<span class="tts-cell-num">${num}</span>` : '') +
+                `<input class="tts-cell-input" maxlength="1" data-ans="${ch}" data-r="${r}" data-c="${c}" autocomplete="off" />` +
+              `</div>`;
+          }
+        }
+      }
+      boardHtml += '</div>';
+
+      const acrossClues = placed.filter((w) => w.dir === 'across');
+      const downClues = placed.filter((w) => w.dir === 'down');
+
+      stage.innerHTML = `
+        <div class="tts-play-layout">
+          <div>
+            <div class="tts-board-scroll">${boardHtml}</div>
+            <div class="actions">
+              <button type="button" class="btn btn-check btn-tts-check">✓ Periksa Jawaban</button>
+              <button type="button" class="btn btn-tts-reveal">💡 Tampilkan Kunci</button>
+            </div>
+          </div>
+          <div class="tts-clues-panel">
+            <h4>Mendatar</h4>
+            ${acrossClues.map((w) => `<div class="tts-clue-item"><b>${w.num}.</b> ${escapeHtml(w.petunjuk)} <small style="opacity:.7">(${w.kata.length} huruf)</small></div>`).join('') || '<p style="font-size:12px;opacity:.6">-</p>'}
+            <h4 style="margin-top:12px;">Menurun</h4>
+            ${downClues.map((w) => `<div class="tts-clue-item"><b>${w.num}.</b> ${escapeHtml(w.petunjuk)} <small style="opacity:.7">(${w.kata.length} huruf)</small></div>`).join('') || '<p style="font-size:12px;opacity:.6">-</p>'}
+          </div>
+        </div>`;
+
+      const inputs = Array.from(stage.querySelectorAll('.tts-cell-input'));
+      let completed = false;
+
+      inputs.forEach((inp, i) => {
+        inp.addEventListener('input', () => {
+          inp.value = inp.value.toUpperCase().replace(/[^A-Z]/g, '');
+          if (inp.value && inputs[i + 1]) inputs[i + 1].focus();
+        });
+        inp.addEventListener('keydown', (e) => {
+          if (e.key === 'Backspace' && !inp.value && inputs[i - 1]) inputs[i - 1].focus();
+        });
+      });
+
+      stage.querySelector('.btn-tts-check').onclick = () => {
+        if (completed) return;
+        let correct = 0;
+        inputs.forEach((inp) => {
+          const box = inp.parentElement;
+          box.classList.remove('correct-cell', 'wrong-cell');
+          if (inp.value === inp.dataset.ans) {
+            box.classList.add('correct-cell');
+            correct++;
+          } else {
+            box.classList.add('wrong-cell');
+          }
+        });
+        if (correct === inputs.length && playerCtx && playerCtx.onComplete) {
+          completed = true;
+          playerCtx.onComplete({ icon: '🧩', title: 'Teka-Teki Silang Tuntas!', score: placed.length * 100 });
+        }
+      };
+
+      stage.querySelector('.btn-tts-reveal').onclick = () => {
+        inputs.forEach((inp) => {
+          inp.value = inp.dataset.ans;
+          inp.parentElement.classList.remove('wrong-cell');
+          inp.parentElement.classList.add('correct-cell');
+        });
+      };
+    }
+
+    function mountQuiz(quiz) {
+      runCleanups();
+      document.getElementById('qz-title').textContent = quiz.judul || 'Teka Teki Silang';
+      if (Number(quiz.playerMode) === 2) {
+        root.innerHTML =
+          `<div class="dual">` +
+            `<div class="pane p1" id="pane-p1"><div class="pane-head"><span>Pemain 1</span><span id="st-p1">Bermain...</span></div><div id="s1"></div></div>` +
+            `<div class="pane p2" id="pane-p2"><div class="pane-head"><span>Pemain 2</span><span id="st-p2">Bermain...</span></div><div id="s2"></div></div>` +
+          `</div>`;
+        const results = {};
+        const finishOrder = [];
+        let finalized = false;
+
+        const finalize = () => {
+          if (finalized) return;
+          finalized = true;
+          const r1 = results[1] || { score: 0 };
+          const r2 = results[2] || { score: 0 };
+          let title = 'Pertandingan Seri! 🤝';
+          if (r1.score > r2.score) title = 'Pemain 1 Menang! 🏆';
+          else if (r2.score > r1.score) title = 'Pemain 2 Menang! 🏆';
+          else if (finishOrder.length > 0) title = `Pemain ${finishOrder[0]} Menang! ⚡`;
+          window.NeopediaQuizBridge.complete({
+            icon: '🏆', title, score: Math.max(r1.score, r2.score),
+            stats: [{ label: 'Skor P1', value: String(r1.score) }, { label: 'Skor P2', value: String(r2.score) }]
+          });
+        };
+
+        const finishCheck = (p, res) => {
+          if (results[p] !== undefined || finalized) return;
+          const bonus = finishOrder.length === 0 ? 25 : 0;
+          const total = Number((res && res.score) || 0) + bonus;
+          results[p] = { score: total };
+          finishOrder.push(p);
+          const stEl = document.getElementById('st-p' + p);
+          if (stEl) stEl.textContent = `Selesai (${total})`;
+          if (results[1] !== undefined && results[2] !== undefined) {
+            addTimeout(finalize, 350);
+          } else {
+            const pane = document.getElementById('pane-p' + p);
+            if (pane && !pane.querySelector('.done-veil')) {
+              const veil = document.createElement('div');
+              veil.className = 'done-veil';
+              veil.innerHTML = `<div style="font-size:38px;">🎉</div><h4>Pemain ${p} Selesai Duluan!</h4><p>Skor: <b>${total}</b> (+${bonus} Bonus Tercepat)</p><button type="button" class="btn btn-primary">Lihat Hasil Sekarang</button>`;
+              veil.querySelector('button').onclick = finalize;
+              pane.appendChild(veil);
+            }
+          }
+        };
+
+        renderCrosswordPlayer(quiz, document.getElementById('s1'), { mode: 2, playerNum: 1, onComplete: (r) => finishCheck(1, r) });
+        renderCrosswordPlayer(quiz, document.getElementById('s2'), { mode: 2, playerNum: 2, onComplete: (r) => finishCheck(2, r) });
+      } else {
+        root.innerHTML = `<div class="pane"><div id="s1"></div></div>`;
+        renderCrosswordPlayer(quiz, document.getElementById('s1'), {
+          mode: 1, playerNum: 1,
+          onComplete: (r) => window.NeopediaQuizBridge.complete(r)
+        });
+      }
+    }
+
+    window.NeopediaQuizBridge.init({ stageEl: root, timerEl: document.getElementById('qz-timer'), render: mountQuiz });
+  </script>
+</body>
+</html>

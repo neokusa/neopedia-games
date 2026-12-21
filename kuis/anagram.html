@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anagram - Neopedia</title>
+  <style>
+    :root { --primary:#f7630c; --bg:#f8fafc; --card:#fff; --border:#e2e8f0; --text:#0f172a; --muted:#64748b; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:12px; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); }
+    .topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:13px; font-weight:700; color:var(--muted); }
+    .dual { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .pane { background:var(--card); border:2px solid var(--border); border-radius:16px; padding:12px; }
+    .pane.p1 { border-color:#f7630c; } .pane.p2 { border-color:#2563eb; }
+    .pane-head { color:#fff; font-weight:800; font-size:13px; padding:6px 10px; border-radius:10px; margin-bottom:10px; }
+    .p1 .pane-head { background:#f7630c; } .p2 .pane-head { background:#2563eb; }
+    .qz-progress-bar { display:flex; justify-content:space-between; font-weight:800; font-size:13px; margin-bottom:8px; }
+    .qz-clue-card { background:#fff7ed; border:1.5px solid #fed7aa; border-radius:12px; padding:10px 12px; margin-bottom:12px; }
+    .qz-clue-card h4 { margin:0 0 4px; font-size:12px; color:var(--primary); text-transform:uppercase; }
+    .qz-clue-card p { margin:0; font-size:14px; font-weight:600; }
+    .anagram-slots,.anagram-bank { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; min-height:48px; margin-bottom:12px; }
+    .anagram-tile { min-width:40px; height:42px; padding:0 10px; border-radius:10px; border:2px solid var(--border); background:#fff; font-weight:900; font-size:17px; cursor:pointer; }
+    .anagram-tile.in-slot { background:#f7630c; color:#fff; border-color:#f7630c; }
+    .anagram-tile.empty-slot { background:#e2e8f0; color:#94a3b8; border-style:dashed; cursor:default; }
+    .wrong-shake { animation:shake .35s; } @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+    .correct-shake .anagram-tile.in-slot { background:#10b981; border-color:#10b981; }
+    .actions { display:flex; justify-content:center; gap:8px; }
+    .btn { border:1.5px solid var(--border); background:#fff; padding:7px 14px; border-radius:10px; font-weight:700; cursor:pointer; font-size:12.5px; }
+    @media (max-width:720px) { .dual { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <span id="qz-title">Memuat Kuis Anagram...</span>
+    <span>Waktu: <b id="qz-timer">00:00</b></span>
+  </div>
+  <div id="stage"></div>
+
+  <script src="./quiz-bridge.js"></script>
+  <script>
+    const { escapeHtml, shuffleArray } = window.NeopediaQuizBridge;
+
+    function renderAnagramPlayer(quizObj, stage, playerCtx) {
+      const items = playerCtx && playerCtx.playerNum === 2 ? shuffleArray(quizObj.items) : quizObj.items.slice();
+      let currentIdx = 0, score = 0, tiles = [], slots = [], locked = false;
+
+      function loadQuestion(idx) {
+        locked = false;
+        const chars = items[idx].kata.split('');
+        let scrambled = shuffleArray(chars.map((ch, i) => ({ id: i, ch })));
+        if (chars.length > 1 && scrambled.map((t) => t.ch).join('') === items[idx].kata) scrambled.push(scrambled.shift());
+        tiles = scrambled;
+        slots = Array(chars.length).fill(null);
+        renderView();
+      }
+
+      function renderView(statusClass) {
+        const cur = items[currentIdx];
+        const slotsHtml = slots.map((t, sIdx) =>
+          t ? `<button type="button" class="anagram-tile in-slot" data-slot="${sIdx}">${t.ch}</button>`
+            : `<button type="button" class="anagram-tile empty-slot" disabled>_</button>`
+        ).join('');
+        const bankHtml = tiles.map((t) =>
+          slots.some((s) => s && s.id === t.id) ? '' : `<button type="button" class="anagram-tile" data-tile-id="${t.id}">${t.ch}</button>`
+        ).join('');
+
+        stage.innerHTML = `
+          <div class="qz-progress-bar"><span>Soal ${currentIdx + 1} dari ${items.length}</span><span style="color:var(--primary)">Skor: ${score}</span></div>
+          <div class="qz-clue-card"><h4>Petunjuk Kata (${cur.kata.length} Huruf)</h4><p>${escapeHtml(cur.petunjuk)}</p></div>
+          <div class="anagram-slots ${statusClass || ''}">${slotsHtml}</div>
+          <div class="anagram-bank">${bankHtml || '<span style="font-size:12px;color:#64748b">Semua huruf dipasang</span>'}</div>
+          <div class="actions">
+            <button type="button" class="btn btn-clear">Kosongkan</button>
+            <button type="button" class="btn btn-shuffle">Acak Ulang</button>
+          </div>`;
+
+        stage.querySelectorAll('.anagram-bank .anagram-tile').forEach((btn) => {
+          btn.onclick = () => {
+            if (locked) return;
+            const tileObj = tiles.find((t) => t.id === parseInt(btn.dataset.tileId, 10));
+            const emptyPos = slots.indexOf(null);
+            if (tileObj && emptyPos !== -1) { slots[emptyPos] = tileObj; checkDone(); }
+          };
+        });
+        stage.querySelectorAll('.anagram-slots .in-slot').forEach((btn) => {
+          btn.onclick = () => { if (!locked) { slots[parseInt(btn.dataset.slot, 10)] = null; renderView(); } };
+        });
+        stage.querySelector('.btn-clear').onclick = () => { if (!locked) { slots = Array(cur.kata.length).fill(null); renderView(); } };
+        stage.querySelector('.btn-shuffle').onclick = () => { if (!locked) { tiles = shuffleArray(tiles); renderView(); } };
+      }
+
+      function checkDone() {
+        const cur = items[currentIdx];
+        if (slots.indexOf(null) !== -1) return renderView();
+        if (slots.map((s) => s.ch).join('') === cur.kata) {
+          locked = true; score += 100; renderView('correct-shake');
+          setTimeout(() => {
+            if (currentIdx + 1 < items.length) { currentIdx++; loadQuestion(currentIdx); }
+            else if (playerCtx && playerCtx.onComplete) playerCtx.onComplete({ icon: '🔤', title: 'Anagram Selesai!', score });
+          }, 600);
+        } else {
+          renderView('wrong-shake');
+        }
+      }
+
+      loadQuestion(0);
+    }
+
+    const root = document.getElementById('stage');
+    window.NeopediaQuizBridge.init({
+      stageEl: root,
+      timerEl: document.getElementById('qz-timer'),
+      render: function (quiz) {
+        document.getElementById('qz-title').textContent = quiz.judul;
+        if (Number(quiz.playerMode) === 2) {
+          root.innerHTML = `<div class="dual"><div class="pane p1"><div class="pane-head">Pemain 1</div><div id="s1"></div></div><div class="pane p2"><div class="pane-head">Pemain 2</div><div id="s2"></div></div></div>`;
+          const done = {};
+          const finishCheck = (p, res) => {
+            done[p] = res.score;
+            if (done[1] !== undefined && done[2] !== undefined) {
+              window.NeopediaQuizBridge.complete({
+                icon: '🏆', title: done[1] >= done[2] ? 'Pemain 1 Menang!' : 'Pemain 2 Menang!',
+                score: Math.max(done[1], done[2]),
+                stats: [{ label: 'Skor P1', value: String(done[1]) }, { label: 'Skor P2', value: String(done[2]) }]
+              });
+            }
+          };
+          renderAnagramPlayer(quiz, document.getElementById('s1'), { mode: 2, playerNum: 1, onComplete: (r) => finishCheck(1, r) });
+          renderAnagramPlayer(quiz, document.getElementById('s2'), { mode: 2, playerNum: 2, onComplete: (r) => finishCheck(2, r) });
+        } else {
+          root.innerHTML = `<div class="pane"><div id="s1"></div></div>`;
+          renderAnagramPlayer(quiz, document.getElementById('s1'), {
+            mode: 1, playerNum: 1,
+            onComplete: (r) => window.NeopediaQuizBridge.complete(r)
+          });
+        }
+      }
+    });
+  </script>
+</body>
+</html>

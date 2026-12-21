@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Permainan Pencocokan - Neopedia</title>
+  <style>
+    :root { --primary:#f7630c; --bg:#f8fafc; --card:#fff; --bg-card:#fff; --border:#e2e8f0; --text:#0f172a; --muted:#64748b; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:12px; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); }
+    .topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:13px; font-weight:700; color:var(--muted); }
+    .dual { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .pane { position:relative; background:var(--card); border:2px solid var(--border); border-radius:16px; padding:12px; }
+    .pane.p1 { border-color:#f7630c; } .pane.p2 { border-color:#2563eb; }
+    .pane-head { display:flex; justify-content:space-between; align-items:center; color:#fff; font-weight:800; font-size:13px; padding:6px 10px; border-radius:10px; margin-bottom:10px; }
+    .p1 .pane-head { background:#f7630c; } .p2 .pane-head { background:#2563eb; }
+    .qz-progress-bar { display:flex; justify-content:space-between; align-items:center; background:var(--bg); border:1.5px solid var(--border); border-radius:12px; padding:9px 12px; margin-bottom:12px; font-size:13px; font-weight:700; gap:8px; flex-wrap:wrap; }
+    .matchup-scroll-wrap { max-height:420px; overflow:auto; padding:2px; }
+    .matchup-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .matchup-col { display:flex; flex-direction:column; gap:10px; }
+    .matchup-card { padding:13px 14px; border-radius:14px; border:2px solid var(--border); background:var(--bg-card); color:var(--text); font-size:13.5px; font-weight:700; cursor:pointer; text-align:left; transition:all .18s ease; min-height:52px; display:flex; align-items:center; justify-content:space-between; gap:8px; font-family:inherit; }
+    .matchup-card.selected { border-color:var(--primary); background:rgba(247,99,12,.14); transform:scale(1.02); }
+    .matchup-card.matched { cursor:default; color:#fff; border-color:transparent; }
+    .matchup-card.wrong-flash { border-color:#ef4444; background:rgba(239,68,68,.15); animation:qzShake .35s ease; }
+    @keyframes qzShake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+    .empty-state { text-align:center; padding:24px; color:var(--muted); font-size:14px; font-weight:600; }
+    .done-veil { position:absolute; inset:0; background:rgba(15,23,42,.82); color:#fff; border-radius:14px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:16px; gap:6px; z-index:20; }
+    .done-veil h4 { margin:0; font-size:18px; color:#ffd43b; } .done-veil p { margin:0 0 8px; font-size:13px; }
+    .btn { border:1.5px solid var(--border); background:#fff; padding:8px 14px; border-radius:10px; font-weight:700; cursor:pointer; font-size:12.5px; }
+    .btn-primary { background:var(--primary); border-color:var(--primary); color:#fff; }
+    @media (max-width:720px) { .dual { grid-template-columns:1fr; } .matchup-grid { gap:8px; } .matchup-card { padding:10px; font-size:12.5px; } }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <span id="qz-title">Memuat Kuis Pencocokan...</span>
+    <span>Waktu: <b id="qz-timer">00:00</b></span>
+  </div>
+  <div id="stage"></div>
+
+  <script src="./quiz-bridge.js"></script>
+  <script>
+    const { escapeHtml, shuffleArray } = window.NeopediaQuizBridge;
+    const root = document.getElementById('stage');
+    let cleanups = [];
+    function addCleanup(fn) { cleanups.push(fn); }
+    function addTimeout(fn, ms) { const id = setTimeout(fn, ms); addCleanup(() => clearTimeout(id)); return id; }
+    function runCleanups() { while (cleanups.length) { try { cleanups.pop()(); } catch (e) {} } }
+
+    function renderMatchUpPlayer(quizObj, stage, playerCtx) {
+      const pairs = (quizObj.items || [])
+        .map((it, idx) => ({
+          id: idx,
+          left: String((it && it.kata) || '').trim(),
+          right: String((it && it.petunjuk) || '').trim() || '-'
+        }))
+        .filter((p) => p.left.length > 0);
+
+      if (!pairs.length) {
+        stage.innerHTML = '<div class="empty-state">Belum ada pasangan yang dapat dimainkan.</div>';
+        return;
+      }
+
+      const leftList = playerCtx && playerCtx.playerNum === 2 ? shuffleArray(pairs) : pairs.slice();
+      const rightList = shuffleArray(pairs.slice());
+      const matchedIds = new Set();
+      const pairColors = ['#10b981', '#3b82f6', '#8b5cf6', '#f59e0b', '#ec4899', '#06b6d4', '#f7630c', '#14b8a6'];
+      let selectedLeft = null;
+      let selectedRight = null;
+
+      function renderBoard(wrongLeft, wrongRight) {
+        const makeCard = (item, side, selId, wrongId) => {
+          const isMatched = matchedIds.has(item.id);
+          const isSel = selId === item.id;
+          const isWrong = wrongId === item.id;
+          const bgStyle = isMatched ? `background:${pairColors[item.id % pairColors.length]};` : '';
+          const text = side === 'left' ? item.left : item.right;
+          return (
+            `<button type="button" class="matchup-card ${isMatched ? 'matched' : ''} ${isSel ? 'selected' : ''} ${isWrong ? 'wrong-flash' : ''}" ` +
+              `style="${bgStyle}" data-${side}-id="${item.id}" ${isMatched ? 'disabled' : ''}>` +
+              `<span>${escapeHtml(text)}</span>${isMatched ? '<span>✓</span>' : ''}` +
+            `</button>`
+          );
+        };
+
+        stage.innerHTML = `
+          <div class="qz-progress-bar">
+            <span>Klik item kiri lalu klik pasangannya di kanan</span>
+            <span style="color:var(--primary)">Cocok: ${matchedIds.size} / ${pairs.length}</span>
+          </div>
+          <div class="matchup-scroll-wrap">
+            <div class="matchup-grid">
+              <div class="matchup-col">${leftList.map((it) => makeCard(it, 'left', selectedLeft, wrongLeft)).join('')}</div>
+              <div class="matchup-col">${rightList.map((it) => makeCard(it, 'right', selectedRight, wrongRight)).join('')}</div>
+            </div>
+          </div>`;
+
+        stage.querySelectorAll('[data-left-id]').forEach((btn) => {
+          btn.onclick = () => {
+            const id = parseInt(btn.dataset.leftId, 10);
+            selectedLeft = selectedLeft === id ? null : id;
+            evaluatePair();
+          };
+        });
+        stage.querySelectorAll('[data-right-id]').forEach((btn) => {
+          btn.onclick = () => {
+            const id = parseInt(btn.dataset.rightId, 10);
+            selectedRight = selectedRight === id ? null : id;
+            evaluatePair();
+          };
+        });
+      }
+
+      function evaluatePair() {
+        if (selectedLeft !== null && selectedRight !== null) {
+          if (selectedLeft === selectedRight) {
+            matchedIds.add(selectedLeft);
+            selectedLeft = null;
+            selectedRight = null;
+            renderBoard();
+            if (matchedIds.size === pairs.length && playerCtx && playerCtx.onComplete) {
+              addTimeout(() => {
+                playerCtx.onComplete({ icon: '🔗', title: 'Semua Pasangan Cocok!', score: pairs.length * 100 });
+              }, 250);
+            }
+          } else {
+            const wl = selectedLeft;
+            const wr = selectedRight;
+            selectedLeft = null;
+            selectedRight = null;
+            renderBoard(wl, wr);
+          }
+        } else {
+          renderBoard();
+        }
+      }
+
+      renderBoard();
+    }
+
+    function mountQuiz(quiz) {
+      runCleanups();
+      document.getElementById('qz-title').textContent = quiz.judul || 'Permainan Pencocokan';
+      if (Number(quiz.playerMode) === 2) {
+        root.innerHTML =
+          `<div class="dual">` +
+            `<div class="pane p1" id="pane-p1"><div class="pane-head"><span>Pemain 1</span><span id="st-p1">Bermain...</span></div><div id="s1"></div></div>` +
+            `<div class="pane p2" id="pane-p2"><div class="pane-head"><span>Pemain 2</span><span id="st-p2">Bermain...</span></div><div id="s2"></div></div>` +
+          `</div>`;
+        const results = {};
+        const finishOrder = [];
+        let finalized = false;
+
+        const finalize = () => {
+          if (finalized) return;
+          finalized = true;
+          const r1 = results[1] || { score: 0 };
+          const r2 = results[2] || { score: 0 };
+          let title = 'Pertandingan Seri! 🤝';
+          if (r1.score > r2.score) title = 'Pemain 1 Menang! 🏆';
+          else if (r2.score > r1.score) title = 'Pemain 2 Menang! 🏆';
+          else if (finishOrder.length > 0) title = `Pemain ${finishOrder[0]} Menang! ⚡`;
+          window.NeopediaQuizBridge.complete({
+            icon: '🏆', title, score: Math.max(r1.score, r2.score),
+            stats: [{ label: 'Skor P1', value: String(r1.score) }, { label: 'Skor P2', value: String(r2.score) }]
+          });
+        };
+
+        const finishCheck = (p, res) => {
+          if (results[p] !== undefined || finalized) return;
+          const bonus = finishOrder.length === 0 ? 25 : 0;
+          const total = Number((res && res.score) || 0) + bonus;
+          results[p] = { score: total };
+          finishOrder.push(p);
+          const stEl = document.getElementById('st-p' + p);
+          if (stEl) stEl.textContent = `Selesai (${total})`;
+          if (results[1] !== undefined && results[2] !== undefined) {
+            addTimeout(finalize, 350);
+          } else {
+            const pane = document.getElementById('pane-p' + p);
+            if (pane && !pane.querySelector('.done-veil')) {
+              const veil = document.createElement('div');
+              veil.className = 'done-veil';
+              veil.innerHTML = `<div style="font-size:38px;">🎉</div><h4>Pemain ${p} Selesai Duluan!</h4><p>Skor: <b>${total}</b> (+${bonus} Bonus Tercepat)</p><button type="button" class="btn btn-primary">Lihat Hasil Sekarang</button>`;
+              veil.querySelector('button').onclick = finalize;
+              pane.appendChild(veil);
+            }
+          }
+        };
+
+        renderMatchUpPlayer(quiz, document.getElementById('s1'), { mode: 2, playerNum: 1, onComplete: (r) => finishCheck(1, r) });
+        renderMatchUpPlayer(quiz, document.getElementById('s2'), { mode: 2, playerNum: 2, onComplete: (r) => finishCheck(2, r) });
+      } else {
+        root.innerHTML = `<div class="pane"><div id="s1"></div></div>`;
+        renderMatchUpPlayer(quiz, document.getElementById('s1'), {
+          mode: 1, playerNum: 1,
+          onComplete: (r) => window.NeopediaQuizBridge.complete(r)
+        });
+      }
+    }
+
+    window.NeopediaQuizBridge.init({ stageEl: root, timerEl: document.getElementById('qz-timer'), render: mountQuiz });
+  </script>
+</body>
+</html>
