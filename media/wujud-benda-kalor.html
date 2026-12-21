@@ -1,0 +1,2437 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Lab Wujud Benda & Kalor - Media Presentasi Interaktif Kelas</title>
+  <!-- Google Fonts: Lilita One & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Lilita+One&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-cream: #fffaf5;
+      --surface-white: #ffffff;
+      --surface-soft: #fff7ed;
+      --accent-orange: #f7630c;
+      --accent-orange-dark: #c2410c;
+      --accent-blue: #0284c7;
+      --accent-cyan: #06b6d4;
+      --accent-yellow: #facc15;
+      --accent-green: #16a34a;
+      --accent-red: #dc2626;
+      --ink-dark: #0f172a;
+      --ink-muted: #475569;
+      --border-bold: 3px solid #0f172a;
+      --shadow-bold: 4px 4px 0 #0f172a;
+      --shadow-sm: 2.5px 2.5px 0 #0f172a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(#fed7aa 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+      color: var(--ink-dark);
+      touch-action: manipulation;
+    }
+
+    .font-display {
+      font-family: 'Lilita One', 'Inter', sans-serif;
+      letter-spacing: 0.03em;
+    }
+
+    /* ==================== TOMBOL & KARTU BERGAYA PROYEKTOR KELAS ==================== */
+    .neo-btn {
+      border: 2.5px solid #0f172a;
+      box-shadow: var(--shadow-sm);
+      border-radius: 14px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.14s ease, color 0.14s ease;
+      touch-action: manipulation;
+      white-space: nowrap;
+    }
+
+    .neo-btn:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 #0f172a;
+    }
+
+    .neo-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 #0f172a;
+    }
+
+    .neo-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-orange { background: var(--accent-orange); color: #ffffff; }
+    .btn-blue   { background: var(--accent-blue); color: #ffffff; }
+    .btn-cyan   { background: #e0f2fe; color: #0369a1; }
+    .btn-yellow { background: var(--accent-yellow); color: var(--ink-dark); }
+    .btn-green  { background: var(--accent-green); color: #ffffff; }
+    .btn-red    { background: var(--accent-red); color: #ffffff; }
+    .btn-white  { background: #ffffff; color: var(--ink-dark); }
+    .btn-slate  { background: #f1f5f9; color: var(--ink-dark); }
+
+    /* ==================== KERANGKA UTAMA 100VH ==================== */
+    #app-shell {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 10px 14px;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    /* 1. HEADER & NAVIGASI 3 MODE */
+    .top-header {
+      background: var(--surface-white);
+      border: var(--border-bold);
+      box-shadow: var(--shadow-bold);
+      border-radius: 20px;
+      padding: 7px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+      z-index: 20;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: var(--accent-orange);
+      border: 2.5px solid #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      flex-shrink: 0;
+      box-shadow: 2px 2px 0 #0f172a;
+    }
+
+    .brand-title {
+      font-family: 'Lilita One', sans-serif;
+      font-size: clamp(1.15rem, 2.1vw, 1.65rem);
+      color: var(--ink-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-title span {
+      color: var(--accent-orange);
+    }
+
+    .mode-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffedd5;
+      padding: 4px;
+      border-radius: 16px;
+      border: 2px solid #0f172a;
+    }
+
+    .mode-tab-btn {
+      border: 2px solid transparent;
+      border-radius: 12px;
+      padding: 7px 13px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: clamp(0.76rem, 1.1vw, 0.88rem);
+      color: var(--ink-dark);
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+
+    .mode-tab-btn:hover {
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .mode-tab-btn.active {
+      background: var(--accent-orange);
+      color: #ffffff;
+      border-color: #0f172a;
+      box-shadow: 2px 2px 0 #0f172a;
+    }
+
+    .header-utils {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .util-btn {
+      padding: 7px 11px;
+      font-size: 0.8rem;
+      border-radius: 12px;
+    }
+
+    /* ==================== CONTAINER MODE UTAMA ==================== */
+    .mode-panel {
+      flex: 1;
+      display: none;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .mode-panel.active {
+      display: flex;
+    }
+
+    /* ==================== MODE 1: LAB SIMULASI (3 KOLOM) ==================== */
+    #panel-lab {
+      gap: 12px;
+    }
+
+    /* KOLOM KIRI (~25%): TERMOMETER RAKSASA & KONTROL KALOR */
+    .thermo-column {
+      flex: 0 0 26%;
+      max-width: 26%;
+      height: 100%;
+      background: var(--surface-white);
+      border: var(--border-bold);
+      box-shadow: var(--shadow-bold);
+      border-radius: 20px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .thermo-top-readout {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-soft);
+      border: 2.5px solid #0f172a;
+      border-radius: 15px;
+      padding: 6px 10px;
+      gap: 6px;
+    }
+
+    .temp-digital-display {
+      font-family: 'Lilita One', sans-serif;
+      font-size: clamp(1.7rem, 2.7vw, 2.35rem);
+      line-height: 1;
+      color: var(--accent-blue);
+      min-width: 90px;
+      text-align: center;
+    }
+
+    .step-temp-btn {
+      padding: 7px 10px;
+      font-size: 0.84rem;
+      border-radius: 11px;
+    }
+
+    /* Visual Termometer Raksasa + Slider Interaktif */
+    .thermo-interactive-zone {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 8px 10px;
+      min-height: 0;
+      position: relative;
+      cursor: ns-resize;
+      touch-action: none;
+    }
+
+    #thermo-svg {
+      height: 100%;
+      max-height: 255px;
+      width: auto;
+      overflow: visible;
+    }
+
+    .thermo-scale-notes {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 88%;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .scale-tag {
+      padding: 3px 7px;
+      border-radius: 8px;
+      border: 1.5px solid #0f172a;
+      background: #ffffff;
+    }
+
+    .scale-tag.boil { background: #fee2e2; color: #991b1b; }
+    .scale-tag.freeze { background: #e0f2fe; color: #075985; }
+
+    /* Sumber Kalor Otomatis (3 Tombol) */
+    .heat-source-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+
+    .heat-btn {
+      padding: 6px 4px;
+      font-size: 0.7rem;
+      border-radius: 11px;
+      flex-direction: column;
+      gap: 2px;
+      line-height: 1.15;
+      text-align: center;
+      white-space: normal;
+    }
+
+    .heat-btn.active-heat {
+      outline: 3px solid var(--accent-orange);
+      outline-offset: 1px;
+      transform: translateY(-1px);
+    }
+
+    /* 4 Preset Suhu Cepat */
+    .preset-grid-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5px;
+    }
+
+    .temp-preset-btn {
+      padding: 6px 6px;
+      font-size: 0.73rem;
+      border-radius: 11px;
+    }
+
+    /* KOLOM TENGAH (~46%): DUA KANVAS VISUALISASI 60FPS BERDAMPINGAN */
+    .dual-canvas-column {
+      flex: 0 0 46%;
+      max-width: 46%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .canvases-pair {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      min-height: 0;
+    }
+
+    .sim-card-box {
+      background: var(--surface-white);
+      border: var(--border-bold);
+      box-shadow: var(--shadow-bold);
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    .sim-card-header {
+      padding: 8px 12px;
+      border-bottom: 2.5px solid #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+    }
+
+    .header-macro { background: #ffedd5; color: #9a3412; }
+    .header-micro { background: #e0f2fe; color: #075985; }
+
+    .canvas-body-wrap {
+      flex: 1;
+      position: relative;
+      min-height: 0;
+      background: #f8fafc;
+    }
+
+    .canvas-body-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Strip Kontrol Tutup Dingin & Keterangan Wadah di Bawah Kanvas */
+    .lab-bottom-strip {
+      background: var(--surface-white);
+      border: var(--border-bold);
+      box-shadow: var(--shadow-bold);
+      border-radius: 18px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .lid-toggle-btn {
+      padding: 7px 13px;
+      font-size: 0.82rem;
+    }
+
+    .lid-toggle-btn.lid-on {
+      background: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .drag-hint-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      background: #f1f5f9;
+      padding: 5px 10px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+    }
+
+    /* KOLOM KANAN (~28%): KARTU INFO SAINS DINAMIS */
+    .science-column {
+      flex: 1;
+      height: 100%;
+      background: var(--surface-white);
+      border: var(--border-bold);
+      box-shadow: var(--shadow-bold);
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .science-hero {
+      padding: 12px 14px;
+      border-bottom: var(--border-bold);
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .state-badges-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .matter-pill {
+      background: var(--accent-yellow);
+      color: #0f172a;
+      border: 2px solid #0f172a;
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .calor-pill {
+      background: rgba(15, 23, 42, 0.75);
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .science-state-title {
+      font-family: 'Lilita One', sans-serif;
+      font-size: clamp(1.35rem, 2vw, 1.75rem);
+      line-height: 1.08;
+      text-shadow: 1.5px 1.5px 0 #0f172a;
+    }
+
+    .science-process-sub {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #e0f2fe;
+    }
+
+    .science-scroll {
+      flex: 1;
+      padding: 11px 13px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      background: #f8fafc;
+    }
+
+    .info-card-block {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 9px 11px;
+    }
+
+    .info-block-label {
+      font-size: 0.72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      margin-bottom: 3px;
+    }
+
+    .info-block-text {
+      font-size: 0.81rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+      line-height: 1.42;
+    }
+
+    .did-you-know-block {
+      background: var(--surface-soft);
+      border: 2.5px solid var(--accent-orange);
+      border-radius: 14px;
+      padding: 9px 11px;
+    }
+
+    .did-you-know-block .info-block-label {
+      color: var(--accent-orange);
+    }
+
+    /* ==================== MODE 2: 6 PERUBAHAN WUJUD (DIAGRAM SEGITIGA + SLIDE) ==================== */
+    #panel-changes {
+      gap: 14px;
+    }
+
+    .triangle-diagram-card {
+      flex: 0 0 56%;
+      max-width: 56%;
+      height: 100%;
+      background: var(--surface-white);
+      border: var(--border-bold);
+      box-shadow: var(--shadow-bold);
+      border-radius: 20px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+    }
+
+    .diagram-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .diagram-header h2 {
+      font-family: 'Lilita One', sans-serif;
+      font-size: clamp(1.2rem, 2vw, 1.6rem);
+      color: var(--ink-dark);
+    }
+
+    .legend-badges {
+      display: flex;
+      gap: 8px;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .legend-chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 2px solid #0f172a;
+    }
+
+    .legend-absorb { background: #ffedd5; color: #c2410c; }
+    .legend-release { background: #e0f2fe; color: #0369a1; }
+
+    .triangle-svg-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+    }
+
+    #triangle-svg {
+      width: 100%;
+      height: 100%;
+      max-height: 410px;
+    }
+
+    .arrow-btn-node {
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .arrow-btn-node:hover {
+      transform: scale(1.04);
+    }
+
+    /* Kartu Detail 6 Perubahan Wujud di Kanan */
+    .change-detail-card {
+      flex: 1;
+      height: 100%;
+      background: var(--surface-white);
+      border: var(--border-bold);
+      box-shadow: var(--shadow-bold);
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .change-detail-hero {
+      padding: 14px 16px;
+      border-bottom: var(--border-bold);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .change-detail-body {
+      flex: 1;
+      padding: 12px 15px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #f8fafc;
+    }
+
+    .examples-3grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .example-item-box {
+      background: #ffffff;
+      border: 2px solid #0f172a;
+      box-shadow: 2px 2px 0 #0f172a;
+      border-radius: 14px;
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 5px;
+    }
+
+    .example-svg-icon {
+      width: 44px;
+      height: 44px;
+    }
+
+    .example-caption {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--ink-dark);
+      line-height: 1.25;
+    }
+
+    .change-detail-footer {
+      padding: 10px 14px;
+      border-top: var(--border-bold);
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    /* ==================== MODE 3: KUIS KILAT ==================== */
+    #panel-quiz {
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+    }
+
+    .quiz-box-shell {
+      width: 100%;
+      max-width: 820px;
+      background: var(--surface-white);
+      border: var(--border-bold);
+      box-shadow: 6px 6px 0 #0f172a;
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      max-height: 100%;
+    }
+
+    .quiz-top-bar {
+      background: var(--accent-orange);
+      color: #ffffff;
+      padding: 12px 20px;
+      border-bottom: var(--border-bold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .quiz-main-body {
+      padding: 18px 22px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+    }
+
+    .quiz-q-card {
+      background: #ffffff;
+      border: 2.5px solid #0f172a;
+      border-radius: 16px;
+      padding: 16px 20px;
+      font-size: clamp(1.05rem, 1.8vw, 1.32rem);
+      font-weight: 800;
+      color: var(--ink-dark);
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .quiz-opts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 11px;
+    }
+
+    @media (max-width: 640px) {
+      .quiz-opts-grid { grid-template-columns: 1fr; }
+    }
+
+    .quiz-opt-card {
+      background: #ffffff;
+      border: 2.5px solid #0f172a;
+      box-shadow: 3px 3px 0 #0f172a;
+      border-radius: 15px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-align: left;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: var(--ink-dark);
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.08s ease, background 0.12s ease;
+    }
+
+    .quiz-opt-card:hover:not(:disabled) {
+      background: #fef9c3;
+      transform: translate(-1px, -1px);
+    }
+
+    .quiz-opt-card.correct {
+      background: #bbf7d0 !important;
+      border-color: #15803d !important;
+      color: #14532d !important;
+    }
+
+    .quiz-opt-card.wrong {
+      background: #fecaca !important;
+      border-color: #b91c1c !important;
+      color: #7f1d1d !important;
+    }
+
+    .quiz-char-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-orange);
+      color: #ffffff;
+      border: 2px solid #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Lilita One', sans-serif;
+      flex-shrink: 0;
+    }
+
+    .quiz-fb-box {
+      display: none;
+      border: 2.5px solid #0f172a;
+      border-radius: 14px;
+      padding: 11px 15px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.42;
+    }
+
+    .quiz-fb-box.ok { display: block; background: #dcfce7; color: #14532d; }
+    .quiz-fb-box.no { display: block; background: #fee2e2; color: #7f1d1d; }
+
+    /* Responsif Layar Kecil / Tablet Potret */
+    @media (max-width: 960px) {
+      html, body { overflow-y: auto; height: auto; }
+      #app-shell { height: auto; min-height: 100vh; overflow: visible; }
+      #panel-lab, #panel-changes { flex-direction: column; overflow: visible; }
+      .thermo-column, .dual-canvas-column, .triangle-diagram-card {
+        flex: none;
+        max-width: 100%;
+        height: auto;
+      }
+      .canvases-pair { height: 320px; }
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 90;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="app-shell">
+    <!-- ==================== 1. HEADER & NAVIGASI 3 MODE ==================== -->
+    <header class="top-header">
+      <div class="brand-group">
+        <div class="brand-icon" aria-hidden="true">🧪</div>
+        <h1 class="brand-title">Lab <span>Wujud Benda & Kalor</span></h1>
+      </div>
+
+      <nav class="mode-tabs" aria-label="Pilih Mode Pembelajaran">
+        <button type="button" class="mode-tab-btn active" data-mode="lab">🔬 Lab Simulasi</button>
+        <button type="button" class="mode-tab-btn" data-mode="changes">🔄 6 Perubahan Wujud</button>
+        <button type="button" class="mode-tab-btn" data-mode="quiz">🎯 Kuis Kilat</button>
+      </nav>
+
+      <div class="header-utils">
+        <button type="button" id="btn-sound" class="neo-btn btn-white util-btn" title="Aktif atau Bisukan Suara Lab">🔊 Suara Lab</button>
+        <button type="button" id="btn-fullscreen" class="neo-btn btn-yellow util-btn" title="Layar Penuh Proyektor">⛶ Layar Penuh</button>
+      </div>
+    </header>
+
+    <!-- ==================== 2. MODE 1: LAB SIMULASI ==================== -->
+    <main id="panel-lab" class="mode-panel active">
+      <!-- KIRI: TERMOMETER RAKSASA & KONTROL KALOR -->
+      <section class="thermo-column" aria-label="Termometer dan Pengatur Kalor">
+        <div class="thermo-top-readout">
+          <button type="button" id="btn-temp-down" class="neo-btn btn-cyan step-temp-btn" title="Turunkan 5°C">-5°C</button>
+          <div class="temp-digital-display" id="digital-temp-text">25°C</div>
+          <button type="button" id="btn-temp-up" class="neo-btn btn-orange step-temp-btn" title="Naikkan 5°C">+5°C</button>
+        </div>
+
+        <!-- Termometer Visual Raksasa (Bisa di-drag langsung dengan jari/mouse) -->
+        <div class="thermo-interactive-zone" id="thermo-drag-area" title="Geser ke atas atau bawah untuk mengubah suhu">
+          <svg id="thermo-svg" viewBox="0 0 110 280">
+            <!-- Badan Luar Kaca Termometer -->
+            <rect x="34" y="14" width="24" height="214" rx="12" fill="#e2e8f0" stroke="#0f172a" stroke-width="3.5" />
+            <!-- Garis Skala Utama -->
+            <g stroke="#0f172a" stroke-width="2" font-family="Inter, sans-serif" font-weight="800" font-size="10">
+              <!-- 120°C (y=24) -->
+              <line x1="58" y1="24" x2="68" y2="24" />
+              <text x="71" y="28" stroke="none" fill="#0f172a">120°</text>
+              <!-- 100°C Titik Didih (y=54.8) -->
+              <line x1="30" y1="55" x2="70" y2="55" stroke="#dc2626" stroke-width="2.5" />
+              <text x="72" y="59" stroke="none" fill="#dc2626">100°</text>
+              <!-- 50°C (y=131.5) -->
+              <line x1="58" y1="132" x2="67" y2="132" />
+              <text x="71" y="136" stroke="none" fill="#475569">50°</text>
+              <!-- 0°C Titik Beku/Leleh (y=208.5) -->
+              <line x1="30" y1="208" x2="70" y2="208" stroke="#0284c7" stroke-width="2.5" />
+              <text x="72" y="212" stroke="none" fill="#0284c7">0°</text>
+              <!-- -10°C (y=224) -->
+              <line x1="58" y1="224" x2="67" y2="224" />
+              <text x="71" y="227" stroke="none" fill="#0f172a">-10°</text>
+            </g>
+            <!-- Kolom Cairan Raksa Dinamis -->
+            <rect id="thermo-mercury-bar" x="39" y="170" width="14" height="65" rx="6" fill="#0284c7" />
+            <!-- Bola Reservoir Bawah -->
+            <circle id="thermo-bulb" cx="46" cy="245" r="22" fill="#0284c7" stroke="#0f172a" stroke-width="3.5" />
+            <circle cx="40" cy="239" r="5" fill="#ffffff" opacity="0.55" />
+            <!-- Penunjuk Panah Geser -->
+            <g id="thermo-pointer-thumb" transform="translate(24, 170)">
+              <polygon points="0,-7 11,0 0,7" fill="#f7630c" stroke="#0f172a" stroke-width="2" />
+            </g>
+          </svg>
+
+          <div class="thermo-scale-notes">
+            <div class="scale-tag boil">♨️ 100°C<br/>Titik Didih</div>
+            <div style="text-align:center; color:#64748b; font-size:0.68rem;">↕ Geser<br/>Termometer</div>
+            <div class="scale-tag freeze">🧊 0°C<br/>Titik Beku</div>
+          </div>
+        </div>
+
+        <!-- Kontrol Sumber Kalor Otomatis -->
+        <div>
+          <div style="font-size:0.7rem; font-weight:800; color:var(--ink-muted); margin-bottom:4px; text-transform:uppercase;">
+            Sumber Kalor Otomatis:
+          </div>
+          <div class="heat-source-group">
+            <button type="button" class="neo-btn btn-cyan heat-btn" data-heat="cool">❄️ Pendingin<br/>Lepas Kalor</button>
+            <button type="button" class="neo-btn btn-slate heat-btn active-heat" data-heat="hold">⏸️ Tahan<br/>Suhu</button>
+            <button type="button" class="neo-btn btn-orange heat-btn" data-heat="heat">🔥 Kompor Api<br/>Serap Kalor</button>
+          </div>
+        </div>
+
+        <!-- 4 Tombol Preset Suhu Cepat -->
+        <div>
+          <div style="font-size:0.7rem; font-weight:800; color:var(--ink-muted); margin-bottom:4px; text-transform:uppercase;">
+            Preset Suhu Cepat:
+          </div>
+          <div class="preset-grid-2x2">
+            <button type="button" class="neo-btn btn-cyan temp-preset-btn" data-preset-temp="-10">🧊 Es Beku (-10°C)</button>
+            <button type="button" class="neo-btn btn-white temp-preset-btn" data-preset-temp="25">💧 Air Cair (25°C)</button>
+            <button type="button" class="neo-btn btn-yellow temp-preset-btn" data-preset-temp="100">♨️ Mendidih (100°C)</button>
+            <button type="button" class="neo-btn btn-red temp-preset-btn" data-preset-temp="115">☁️ Uap Panas (115°C)</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TENGAH: DUA KANVAS 60FPS BERDAMPINGAN -->
+      <section class="dual-canvas-column" aria-label="Visualisasi Wadah dan Mikroskop Partikel">
+        <div class="canvases-pair">
+          <!-- Kanvas A: Wadah Pengamatan (Makro) -->
+          <div class="sim-card-box">
+            <div class="sim-card-header header-macro">
+              <span>🧪 Wadah Pengamatan (Makro)</span>
+              <span id="macro-phase-badge" style="font-size:0.72rem; background:#ffffff; padding:2px 8px; border-radius:999px; border:1.5px solid #0f172a;">Air Cair</span>
+            </div>
+            <div class="canvas-body-wrap" id="macro-canvas-wrap">
+              <canvas id="macro-canvas"></canvas>
+            </div>
+          </div>
+
+          <!-- Kanvas B: Mikroskop Partikel (Zoom Molekul) -->
+          <div class="sim-card-box">
+            <div class="sim-card-header header-micro">
+              <span>🔬 Mikroskop Partikel (36 Molekul)</span>
+              <span id="micro-motion-badge" style="font-size:0.72rem; background:#ffffff; padding:2px 8px; border-radius:999px; border:1.5px solid #0f172a;">Mengalir Bebas</span>
+            </div>
+            <div class="canvas-body-wrap" id="micro-canvas-wrap">
+              <canvas id="micro-canvas"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Strip Bawah: Toggle Tutup Dingin untuk Demo Mengembun -->
+        <div class="lab-bottom-strip">
+          <button type="button" id="btn-toggle-lid" class="neo-btn btn-white lid-toggle-btn">
+            🧊 Pasang Tutup Dingin (Demo Mengembun)
+          </button>
+          <span class="drag-hint-pill" id="lid-status-note">
+            💡 Pasang tutup dingin saat air hangat/mendidih untuk melihat proses <strong>mengembun</strong>!
+          </span>
+        </div>
+      </section>
+
+      <!-- KANAN: KARTU INFO SAINS DINAMIS -->
+      <aside class="science-column" aria-live="polite">
+        <div class="science-hero" id="sci-hero-box">
+          <div class="state-badges-row">
+            <span class="matter-pill" id="sci-matter-badge">CAIR (AIR)</span>
+            <span class="calor-pill" id="sci-calor-badge">⚖️ Suhu Stabil</span>
+          </div>
+          <h2 class="science-state-title" id="sci-title">Wujud Cair (Air)</h2>
+          <div class="science-process-sub" id="sci-process-sub">Status: Air berwujud cair pada suhu ruang</div>
+        </div>
+
+        <div class="science-scroll">
+          <div class="info-card-block">
+            <div class="info-block-label">🔬 Pengamatan Wadah (Makro)</div>
+            <div class="info-block-text" id="sci-macro-desc"></div>
+          </div>
+
+          <div class="info-card-block">
+            <div class="info-block-label">⚛️ Jarak & Gerak Partikel (Mikro)</div>
+            <div class="info-block-text" id="sci-micro-desc"></div>
+          </div>
+
+          <div class="did-you-know-block">
+            <div class="info-block-label">💡 Tahukah Kamu?</div>
+            <div class="info-block-text" id="sci-funfact"></div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- ==================== 3. MODE 2: 6 PERUBAHAN WUJUD ==================== -->
+    <section id="panel-changes" class="mode-panel" aria-label="Diagram 6 Perubahan Wujud Benda">
+      <!-- Kiri: Diagram Segitiga Interaktif -->
+      <div class="triangle-diagram-card">
+        <div class="diagram-header">
+          <h2>🔄 Diagram 6 Perubahan Wujud Benda</h2>
+          <div class="legend-badges">
+            <span class="legend-chip legend-absorb">🔥 Menyerap Kalor</span>
+            <span class="legend-chip legend-release">❄️ Melepas Kalor</span>
+          </div>
+        </div>
+
+        <div class="triangle-svg-wrap">
+          <svg id="triangle-svg" viewBox="0 0 620 420">
+            <defs>
+              <marker id="arr-orange" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#f7630c" />
+              </marker>
+              <marker id="arr-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7" />
+              </marker>
+            </defs>
+
+            <!-- 1. MENCAIR (Padat Kiri Bawah -> Cair Kanan Bawah, garis atas) -->
+            <g class="arrow-btn-node" data-change-idx="0">
+              <line x1="175" y1="322" x2="435" y2="322" stroke="#f7630c" stroke-width="5" marker-end="url(#arr-orange)" />
+              <rect id="pill-change-0" x="235" y="294" width="144" height="26" rx="13" fill="#f7630c" stroke="#0f172a" stroke-width="2.5" />
+              <text x="307" y="311" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="800" font-size="12">1. MENCAIR 🔥</text>
+            </g>
+
+            <!-- 4. MEMBEKU (Cair Kanan Bawah -> Padat Kiri Bawah, garis bawah) -->
+            <g class="arrow-btn-node" data-change-idx="3">
+              <line x1="440" y1="352" x2="180" y2="352" stroke="#0284c7" stroke-width="5" marker-end="url(#arr-blue)" />
+              <rect id="pill-change-3" x="235" y="358" width="144" height="26" rx="13" fill="#0284c7" stroke="#0f172a" stroke-width="2.5" />
+              <text x="307" y="375" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="800" font-size="12">4. MEMBEKU ❄️</text>
+            </g>
+
+            <!-- 2. MENGUAP (Cair Kanan Bawah -> Gas Atas, sisi luar kanan) -->
+            <g class="arrow-btn-node" data-change-idx="1">
+              <line x1="495" y1="286" x2="365" y2="105" stroke="#f7630c" stroke-width="5" marker-end="url(#arr-orange)" />
+              <rect id="pill-change-1" x="434" y="176" width="146" height="26" rx="13" fill="#f7630c" stroke="#0f172a" stroke-width="2.5" />
+              <text x="507" y="193" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="800" font-size="12">2. MENGUAP 🔥</text>
+            </g>
+
+            <!-- 5. MENGEMBUN (Gas Atas -> Cair Kanan Bawah, sisi dalam kanan) -->
+            <g class="arrow-btn-node" data-change-idx="4">
+              <line x1="340" y1="115" x2="465" y2="292" stroke="#0284c7" stroke-width="5" marker-end="url(#arr-blue)" />
+              <rect id="pill-change-4" x="315" y="212" width="152" height="26" rx="13" fill="#0284c7" stroke="#0f172a" stroke-width="2.5" />
+              <text x="391" y="229" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="800" font-size="12">5. MENGEMBUN ❄️</text>
+            </g>
+
+            <!-- 3. MENYUBLIM (Padat Kiri Bawah -> Gas Atas, sisi luar kiri) -->
+            <g class="arrow-btn-node" data-change-idx="2">
+              <line x1="125" y1="286" x2="255" y2="105" stroke="#f7630c" stroke-width="5" marker-end="url(#arr-orange)" />
+              <rect id="pill-change-2" x="38" y="176" width="152" height="26" rx="13" fill="#f7630c" stroke="#0f172a" stroke-width="2.5" />
+              <text x="114" y="193" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="800" font-size="12">3. MENYUBLIM 🔥</text>
+            </g>
+
+            <!-- 6. MENGKRISTAL (Gas Atas -> Padat Kiri Bawah, sisi dalam kiri) -->
+            <g class="arrow-btn-node" data-change-idx="5">
+              <line x1="280" y1="115" x2="155" y2="292" stroke="#0284c7" stroke-width="5" marker-end="url(#arr-blue)" />
+              <rect id="pill-change-5" x="152" y="212" width="156" height="26" rx="13" fill="#0284c7" stroke="#0f172a" stroke-width="2.5" />
+              <text x="230" y="229" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="800" font-size="12">6. MENGKRISTAL ❄️</text>
+            </g>
+
+            <!-- SIMPUL ATAS: GAS -->
+            <g transform="translate(310, 66)">
+              <rect x="-78" y="-38" width="156" height="76" rx="20" fill="#fef08a" stroke="#0f172a" stroke-width="3.5" />
+              <text x="0" y="-4" text-anchor="middle" font-family="Lilita One, sans-serif" font-size="24" fill="#0f172a">☁️ GAS</text>
+              <text x="0" y="18" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="11" fill="#854d0e">Partikel Bebas & Cepat</text>
+            </g>
+
+            <!-- SIMPUL KIRI BAWAH: PADAT -->
+            <g transform="translate(105, 336)">
+              <rect x="-78" y="-38" width="156" height="76" rx="20" fill="#bae6fd" stroke="#0f172a" stroke-width="3.5" />
+              <text x="0" y="-4" text-anchor="middle" font-family="Lilita One, sans-serif" font-size="24" fill="#0f172a">🧊 PADAT</text>
+              <text x="0" y="18" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="11" fill="#075985">Partikel Rapat Teratur</text>
+            </g>
+
+            <!-- SIMPUL KANAN BAWAH: CAIR -->
+            <g transform="translate(515, 336)">
+              <rect x="-78" y="-38" width="156" height="76" rx="20" fill="#bbf7d0" stroke="#0f172a" stroke-width="3.5" />
+              <text x="0" y="-4" text-anchor="middle" font-family="Lilita One, sans-serif" font-size="24" fill="#0f172a">💧 CAIR</text>
+              <text x="0" y="18" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="11" fill="#166534">Partikel Mengalir</text>
+            </g>
+          </svg>
+        </div>
+
+        <div style="text-align:center; font-size:0.8rem; font-weight:700; color:var(--ink-muted);">
+          👆 Ketuk salah satu dari <strong>6 tombol panah</strong> di atas untuk melihat penjelasan & contoh sehari-hari!
+        </div>
+      </div>
+
+      <!-- Kanan: Kartu Penjelasan & Contoh Sehari-hari -->
+      <aside class="change-detail-card" aria-live="polite">
+        <div class="change-detail-hero" id="chg-hero-box" style="background:#f7630c;">
+          <div class="state-badges-row">
+            <span class="matter-pill" id="chg-direction-badge">PADAT ➔ CAIR</span>
+            <span class="calor-pill" id="chg-calor-badge">🔥 Menyerap Kalor</span>
+          </div>
+          <h2 class="science-state-title" id="chg-title">1. Mencair (Melebur)</h2>
+          <div class="science-process-sub" id="chg-subtitle">Perubahan wujud benda padat menjadi benda cair</div>
+        </div>
+
+        <div class="change-detail-body">
+          <div class="info-card-block">
+            <div class="info-block-label">📖 Penjelasan Proses</div>
+            <div class="info-block-text" id="chg-desc"></div>
+          </div>
+
+          <div class="info-card-block">
+            <div class="info-block-label">⚛️ Perubahan Gerak Partikel</div>
+            <div class="info-block-text" id="chg-particle"></div>
+          </div>
+
+          <div>
+            <div class="info-block-label" style="margin-bottom:6px;">🏡 3 Contoh dalam Kehidupan Sehari-hari:</div>
+            <div class="examples-3grid" id="chg-examples-grid"></div>
+          </div>
+        </div>
+
+        <div class="change-detail-footer">
+          <button type="button" id="btn-chg-prev" class="neo-btn btn-white util-btn">◄ Sebelumnya</button>
+          <button type="button" id="btn-test-in-lab" class="neo-btn btn-yellow util-btn">🧪 Uji di Lab Simulasi</button>
+          <button type="button" id="btn-chg-next" class="neo-btn btn-orange util-btn">Selanjutnya ►</button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ==================== 4. MODE 3: KUIS KILAT ==================== -->
+    <section id="panel-quiz" class="mode-panel" aria-label="Kuis Kilat Wujud Benda dan Kalor">
+      <div class="quiz-box-shell">
+        <div class="quiz-top-bar">
+          <span id="quiz-prog-label">🎯 Soal 1 dari 10</span>
+          <span id="quiz-score-label">⭐ Skor Kelas: 0 / 100</span>
+        </div>
+        <div class="quiz-main-body" id="quiz-main-body">
+          <!-- Dirender secara dinamis -->
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <script>
+    /**
+     * 1. EFEK SUARA SINTETIS LABORATORIUM (WEB AUDIO API MANDIRI)
+     */
+    const LabAudio = (() => {
+      let ctx = null;
+      let muted = false;
+
+      function getCtx() {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) ctx = new AC();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume();
+        return ctx;
+      }
+
+      function tone(f1, f2, type, dur, delay = 0, vol = 0.16) {
+        if (muted) return;
+        const c = getCtx();
+        if (!c) return;
+        const t0 = c.currentTime + delay;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(f1, t0);
+        if (f2 && f2 !== f1) {
+          osc.frequency.exponentialRampToValueAtTime(f2, t0 + dur);
+        }
+        gain.gain.setValueAtTime(vol, t0);
+        gain.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(t0);
+        osc.stop(t0 + dur);
+      }
+
+      return {
+        toggleMute() {
+          muted = !muted;
+          return muted;
+        },
+        click() {
+          tone(540, 700, 'sine', 0.06, 0, 0.14);
+        },
+        bubble() {
+          tone(320 + Math.random() * 180, 620, 'sine', 0.07, 0, 0.06);
+        },
+        chime() {
+          tone(523.25, 659.25, 'sine', 0.14, 0, 0.2);
+          tone(783.99, 1046.5, 'triangle', 0.22, 0.07, 0.2);
+        },
+        wrong() {
+          tone(220, 130, 'sawtooth', 0.22, 0, 0.15);
+        }
+      };
+    })();
+
+    /**
+     * 2. DATA EDUKATIF 6 PERUBAHAN WUJUD BENDA (BAHASA INDONESIA)
+     */
+    const STATE_CHANGES_DATA = [
+      {
+        id: 'mencair',
+        title: '1. Mencair (Melebur)',
+        direction: 'PADAT ➔ CAIR',
+        calorType: '🔥 Menyerap Kalor',
+        isAbsorb: true,
+        subtitle: 'Perubahan wujud benda padat menjadi benda cair karena menerima panas',
+        desc: 'Mencair terjadi ketika benda padat menerima energi panas (kalor) sehingga suhunya naik melewati titik leleh. Air beku (es) mulai mencair pada suhu 0°C.',
+        particle: 'Partikel-partikel zat padat yang tadinya terikat rapat mulai bergetar semakin kencang hingga ikatannya melonggar dan bebas mengalir.',
+        testTemp: 15,
+        testHeat: 'heat',
+        examples: [
+          { label: 'Es batu mencair di gelas', icon: `<svg viewBox="0 0 60 60"><rect x="14" y="24" width="22" height="22" rx="4" fill="#bae6fd" stroke="#0f172a" stroke-width="2.5"/><path d="M10 48 Q30 43 50 48 L50 54 L10 54 Z" fill="#0284c7"/></svg>` },
+          { label: 'Mentega meleleh di wajan', icon: `<svg viewBox="0 0 60 60"><ellipse cx="30" cy="40" rx="22" ry="8" fill="#475569" stroke="#0f172a" stroke-width="2.5"/><rect x="20" y="25" width="20" height="12" rx="3" fill="#fde047" stroke="#0f172a" stroke-width="2"/></svg>` },
+          { label: 'Lilin meleleh terkena api', icon: `<svg viewBox="0 0 60 60"><rect x="23" y="24" width="14" height="28" rx="3" fill="#fed7aa" stroke="#0f172a" stroke-width="2.5"/><path d="M30 8 C35 15 35 21 30 23 C25 21 25 15 30 8 Z" fill="#f7630c"/></svg>` }
+        ]
+      },
+      {
+        id: 'menguap',
+        title: '2. Menguap (Evaporasi)',
+        direction: 'CAIR ➔ GAS',
+        calorType: '🔥 Menyerap Kalor',
+        isAbsorb: true,
+        subtitle: 'Perubahan wujud benda cair menjadi benda gas (uap)',
+        desc: 'Menguap terjadi saat zat cair menyerap energi panas sehingga partikel-partikel di permukaannya terlepas ke udara bebas sebagai gas. Air mendidih cepat menguap pada suhu 100°C.',
+        particle: 'Energi panas membuat partikel cair bergerak sangat cepat hingga mampu melepaskan diri dari kelompoknya dan terbang bebas ke segala arah.',
+        testTemp: 105,
+        testHeat: 'heat',
+        examples: [
+          { label: 'Air mendidih mengeluarkan uap', icon: `<svg viewBox="0 0 60 60"><rect x="15" y="26" width="30" height="24" rx="4" fill="#94a3b8" stroke="#0f172a" stroke-width="2.5"/><path d="M22 20 Q20 14 24 10 M30 18 Q28 12 32 8 M38 20 Q36 14 40 10" stroke="#0284c7" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>` },
+          { label: 'Baju basah mengering dijemur', icon: `<svg viewBox="0 0 60 60"><path d="M16 18 L24 14 L36 14 L44 18 L40 26 L36 24 L36 46 L24 46 L24 24 L20 26 Z" fill="#38bdf8" stroke="#0f172a" stroke-width="2.5"/></svg>` },
+          { label: 'Bensin atau parfum menguap', icon: `<svg viewBox="0 0 60 60"><rect x="20" y="24" width="20" height="26" rx="5" fill="#facc15" stroke="#0f172a" stroke-width="2.5"/><rect x="26" y="16" width="8" height="8" fill="#0f172a"/></svg>` }
+        ]
+      },
+      {
+        id: 'menyublim',
+        title: '3. Menyublim',
+        direction: 'PADAT ➔ GAS',
+        calorType: '🔥 Menyerap Kalor',
+        isAbsorb: true,
+        subtitle: 'Perubahan wujud benda padat langsung menjadi gas tanpa mencair dulu',
+        desc: 'Menyublim terjadi ketika benda padat tertentu menyerap panas dari udara sekitar lalu berubah langsung menjadi gas tanpa melewati wujud cair terlebih dahulu.',
+        particle: 'Partikel di permukaan zat padat langsung menyerap energi panas yang cukup untuk terlepas ke udara sebagai molekul gas.',
+        testTemp: 112,
+        testHeat: 'hold',
+        examples: [
+          { label: 'Kapur barus mengecil di lemari', icon: `<svg viewBox="0 0 60 60"><circle cx="30" cy="36" r="14" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5"/><path d="M22 18 Q30 10 38 18" stroke="#f7630c" stroke-width="2.5" fill="none" stroke-dasharray="3 3"/></svg>` },
+          { label: 'Es kering (dry ice) berasap', icon: `<svg viewBox="0 0 60 60"><polygon points="18,32 30,24 42,32 42,46 30,52 18,46" fill="#e0f2fe" stroke="#0f172a" stroke-width="2.5"/><circle cx="24" cy="16" r="4" fill="#cbd5e1"/><circle cx="35" cy="14" r="5" fill="#cbd5e1"/></svg>` },
+          { label: 'Pengharum ruangan padat habis', icon: `<svg viewBox="0 0 60 60"><rect x="18" y="22" width="24" height="26" rx="8" fill="#fbcfe8" stroke="#0f172a" stroke-width="2.5"/><path d="M24 14 L36 14" stroke="#f7630c" stroke-width="3" stroke-linecap="round"/></svg>` }
+        ]
+      },
+      {
+        id: 'membeku',
+        title: '4. Membeku',
+        direction: 'CAIR ➔ PADAT',
+        calorType: '❄️ Melepas Kalor',
+        isAbsorb: false,
+        subtitle: 'Perubahan wujud benda cair menjadi benda padat karena didinginkan',
+        desc: 'Membeku terjadi ketika benda cair melepaskan energi panas (didinginkan) sehingga suhunya turun mencapai titik beku. Air murni membeku menjadi es pada suhu 0°C.',
+        particle: 'Gerakan partikel cair melambat saat suhunya turun, lalu saling mendekat dan terkunci rapi membentuk susunan kisi kristal yang padat.',
+        testTemp: -8,
+        testHeat: 'cool',
+        examples: [
+          { label: 'Air menjadi es batu di freezer', icon: `<svg viewBox="0 0 60 60"><rect x="16" y="16" width="28" height="28" rx="6" fill="#7dd3fc" stroke="#0f172a" stroke-width="2.5"/><line x1="22" y1="22" x2="32" y2="32" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/></svg>` },
+          { label: 'Adonan es krim mengeras', icon: `<svg viewBox="0 0 60 60"><polygon points="22,30 38,30 30,52" fill="#f59e0b" stroke="#0f172a" stroke-width="2.5"/><circle cx="30" cy="24" r="11" fill="#f472b6" stroke="#0f172a" stroke-width="2.5"/></svg>` },
+          { label: 'Lelehan lilin mengeras kembali', icon: `<svg viewBox="0 0 60 60"><rect x="22" y="20" width="16" height="32" rx="4" fill="#fde68a" stroke="#0f172a" stroke-width="2.5"/></svg>` }
+        ]
+      },
+      {
+        id: 'mengembun',
+        title: '5. Mengembun (Kondensasi)',
+        direction: 'GAS ➔ CAIR',
+        calorType: '❄️ Melepas Kalor',
+        isAbsorb: false,
+        subtitle: 'Perubahan wujud benda gas (uap) menjadi titik-titik benda cair',
+        desc: 'Mengembun terjadi ketika uap air yang hangat menyentuh permukaan benda yang dingin sehingga melepaskan kalor dan berubah menjadi butiran air.',
+        particle: 'Partikel gas yang bergerak cepat kehilangan energi panas saat menyentuh bidang dingin, lalu melambat dan berkumpul menjadi tetesan cair.',
+        testTemp: 85,
+        testHeat: 'hold',
+        enableLid: true,
+        examples: [
+          { label: 'Titik air di luar gelas berisi es', icon: `<svg viewBox="0 0 60 60"><rect x="18" y="16" width="24" height="34" rx="4" fill="#bae6fd" stroke="#0f172a" stroke-width="2.5"/><circle cx="14" cy="30" r="3" fill="#0284c7"/><circle cx="46" cy="36" r="3" fill="#0284c7"/></svg>` },
+          { label: 'Embun pagi di permukaan daun', icon: `<svg viewBox="0 0 60 60"><path d="M12 40 Q30 14 48 34 Q30 50 12 40 Z" fill="#22c55e" stroke="#0f172a" stroke-width="2.5"/><circle cx="32" cy="32" r="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/></svg>` },
+          { label: 'Butiran air di tutup panci panas', icon: `<svg viewBox="0 0 60 60"><path d="M12 34 L48 34" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/><circle cx="22" cy="40" r="3" fill="#0284c7"/><circle cx="36" cy="42" r="3" fill="#0284c7"/></svg>` }
+        ]
+      },
+      {
+        id: 'mengkristal',
+        title: '6. Mengkristal (Deposisi)',
+        direction: 'GAS ➔ PADAT',
+        calorType: '❄️ Melepas Kalor',
+        isAbsorb: false,
+        subtitle: 'Perubahan wujud benda gas langsung menjadi benda padat tanpa mencair',
+        desc: 'Mengkristal (deposisi) terjadi saat gas mengalami pendinginan yang sangat drastis sehingga partikelnya langsung membentuk kristal padat tanpa menjadi cair dulu.',
+        particle: 'Molekul gas langsung kehilangan energi kinetik secara cepat dan tersusun membentuk kristal es atau padatan yang kaku.',
+        testTemp: -10,
+        testHeat: 'cool',
+        examples: [
+          { label: 'Terbentuknya butiran salju di awan', icon: `<svg viewBox="0 0 60 60"><g stroke="#0284c7" stroke-width="3" stroke-linecap="round"><line x1="30" y1="12" x2="30" y2="48"/><line x1="12" y1="30" x2="48" y2="30"/><line x1="18" y1="18" x2="42" y2="42"/><line x1="42" y1="18" x2="18" y2="42"/></g></svg>` },
+          { label: 'Bunga es di dinding freezer', icon: `<svg viewBox="0 0 60 60"><rect x="14" y="14" width="32" height="32" rx="6" fill="#e0f2fe" stroke="#0f172a" stroke-width="2.5"/><polygon points="30,18 35,30 30,42 25,30" fill="#38bdf8"/></svg>` },
+          { label: 'Jelaga hitam di lubang knalpot', icon: `<svg viewBox="0 0 60 60"><rect x="14" y="24" width="32" height="14" rx="5" fill="#334155" stroke="#0f172a" stroke-width="2.5"/><circle cx="48" cy="31" r="4" fill="#0f172a"/></svg>` }
+        ]
+      }
+    ];
+
+    /**
+     * 3. BANK SOAL KUIS KILAT IPAS SD (10 SOAL)
+     */
+    const QUIZ_ITEMS = [
+      {
+        q: 'Pada suhu berapakah air murni mulai membeku menjadi es atau es batu mulai mencair?',
+        opts: ['100°C', '50°C', '0°C', '25°C'],
+        ans: 2,
+        exp: 'Suhu 0°C adalah titik beku sekaligus titik leleh air murni pada tekanan udara normal.'
+      },
+      {
+        q: 'Bagaimanakah susunan dan gerak partikel pada benda berwujud PADAT seperti es batu?',
+        opts: [
+          'Sangat renggang dan terbang bebas ke segala arah',
+          'Tersusun sangat rapat teratur dan hanya bergetar di tempat',
+          'Agak renggang dan mengalir mengikuti bentuk wadah',
+          'Hilang sama sekali saat suhu dingin'
+        ],
+        ans: 1,
+        exp: 'Partikel zat padat tersusun sangat rapat dan teratur sehingga bentuk dan volumenya tetap.'
+      },
+      {
+        q: 'Ketika air dipanaskan di atas kompor hingga mencapai suhu 100°C, air akan mendidih dan mengalami proses...',
+        opts: ['Membeku', 'Mengembun', 'Menguap', 'Menyublim'],
+        ans: 2,
+        exp: 'Pada suhu 100°C (titik didih), air menyerap kalor dan berubah wujud dari cair menjadi gas (menguap).'
+      },
+      {
+        q: 'Munculnya titik-titik air di bagian luar gelas yang berisi es batu merupakan contoh peristiwa...',
+        opts: ['Mengembun', 'Menyublim', 'Mencair', 'Mengkristal'],
+        ans: 0,
+        exp: 'Uap air di udara sekitar gelas melepaskan kalor saat menyentuh dinding gelas dingin lalu mengembun menjadi titik air.'
+      },
+      {
+        q: 'Manakah kelompok perubahan wujud berikut yang memerlukan atau MENYERAP KALOR (panas)?',
+        opts: [
+          'Membeku, mengembun, dan mengkristal',
+          'Mencair, menguap, dan menyublim',
+          'Membeku, mencair, dan mengembun',
+          'Mengembun, menyublim, dan membeku'
+        ],
+        ans: 1,
+        exp: 'Mencair (padat→cair), menguap (cair→gas), dan menyublim (padat→gas) membutuhkan penyerapan kalor.'
+      },
+      {
+        q: 'Kapur barus yang diletakkan di dalam lemari pakaian lama-kelamaan mengecil dan habis. Peristiwa ini disebut...',
+        opts: ['Mencair', 'Menguap', 'Menyublim', 'Membeku'],
+        ans: 2,
+        exp: 'Kapur barus adalah benda padat yang berubah langsung menjadi gas harum tanpa mencair terlebih dahulu (menyublim).'
+      },
+      {
+        q: 'Apa yang terjadi pada gerak partikel air ketika suhunya terus dipanaskan dari 25°C menjadi 95°C?',
+        opts: [
+          'Gerak partikel semakin melambat dan diam',
+          'Gerak partikel semakin cepat dan jaraknya makin renggang',
+          'Partikel membeku menjadi kristal es',
+          'Ukuran partikel membesar menjadi dua kali lipat'
+        ],
+        ans: 1,
+        exp: 'Semakin tinggi suhu benda, energi kinetik partikel meningkat sehingga partikel bergerak makin cepat.'
+      },
+      {
+        q: 'Terbentuknya bunga es pada dinding freezer atau butiran salju di awan yang sangat dingin merupakan contoh...',
+        opts: ['Mengkristal (Deposisi)', 'Mencair', 'Menguap', 'Menyublim'],
+        ans: 0,
+        exp: 'Uap air yang melepaskan kalor secara drastis pada suhu sangat dingin langsung berubah menjadi kristal es padat.'
+      },
+      {
+        q: 'Mengapa bentuk benda CAIR seperti air selalu berubah mengikuti bentuk wadahnya?',
+        opts: [
+          'Karena partikel zat cair tidak memiliki massa',
+          'Karena ikatan partikel zat cair agak longgar sehingga dapat saling meluncur dan mengalir',
+          'Karena zat cair selalu bersuhu di atas 100°C',
+          'Karena partikel zat cair diam di tempat'
+        ],
+        ans: 1,
+        exp: 'Partikel zat cair tersusun agak renggang dan bebas bergerak meluncur sehingga mudah mengalir mengikuti wadah.'
+      },
+      {
+        q: 'Saat Ibu memasak air lalu menutup panci dengan tutup dingin, bagian bawah tutup panci menjadi basah oleh titik air. Urutan proses yang terjadi adalah...',
+        opts: [
+          'Membeku lalu mencair',
+          'Menguap lalu mengembun',
+          'Menyublim lalu membeku',
+          'Mencair lalu mengkristal'
+        ],
+        ans: 1,
+        exp: 'Air panas menguap menjadi uap air, kemudian uap air menyentuh tutup panci yang lebih dingin sehingga mengembun kembali menjadi air.'
+      }
+    ];
+
+    /**
+     * 4. STATE UTAMA SIMULASI LAB (SUHU -10°C .. 120°C & 36 PARTIKEL)
+     */
+    const LabState = {
+      mode: 'lab', // 'lab' | 'changes' | 'quiz'
+      temp: 25,    // -10 .. 120
+      prevTemp: 25,
+      heatSource: 'hold', // 'cool' | 'hold' | 'heat'
+      coldLidOn: false,
+      isDraggingThermo: false,
+
+      // Animasi Makro (Gelembung, Uap, Embun Tutup)
+      bubbles: [],
+      macroVapors: [],
+      lidDrops: [],
+      bubbleSoundCooldown: 0,
+
+      // 36 Partikel Mikroskop Molekul
+      particles: [],
+
+      // Mode 2: Indeks 6 Perubahan Wujud
+      selectedChangeIdx: 0,
+
+      // Mode 3: Kuis Kilat
+      quiz: {
+        idx: 0,
+        score: 0,
+        answered: false
+      }
+    };
+
+    /**
+     * 5. INISIALISASI 36 PARTIKEL MOLEKUL
+     */
+    function initParticles36() {
+      LabState.particles = [];
+      const cols = 9;
+      const rows = 4;
+      for (let i = 0; i < 36; i++) {
+        const c = i % cols;
+        const r = Math.floor(i / cols);
+        // Posisi kisi kristal teratur untuk wujud padat
+        const homeX = 0.16 + (c / (cols - 1)) * 0.68;
+        const homeY = 0.66 + (r / (rows - 1)) * 0.24;
+
+        LabState.particles.push({
+          x: homeX,
+          y: homeY,
+          homeX,
+          homeY,
+          vx: (Math.random() - 0.5) * 0.6,
+          vy: (Math.random() - 0.5) * 0.6,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+    }
+
+    /**
+     * 6. KONTROL SUHU, TERMOMETER RAKSASA & PANEL SAINS KANAN
+     */
+    function setTemperature(newTemp, updatePrev = true) {
+      if (updatePrev) {
+        LabState.prevTemp = LabState.temp;
+      }
+      LabState.temp = Math.max(-10, Math.min(120, Math.round(newTemp * 10) / 10));
+      updateThermometerSVG();
+      updateScienceInfoPanel();
+    }
+
+    function updateThermometerSVG() {
+      const t = LabState.temp;
+      const displayTemp = Math.round(t);
+      const digitalEl = document.getElementById('digital-temp-text');
+      digitalEl.textContent = `${displayTemp}°C`;
+
+      // Warna kolom raksa sesuai rentang suhu
+      let color = '#0284c7'; // Air sejuk
+      if (t <= 0) color = '#38bdf8';       // Es beku
+      else if (t < 45) color = '#0284c7';  // Air ruang
+      else if (t < 85) color = '#f7630c';  // Air hangat
+      else color = '#dc2626';              // Mendidih / Uap panas
+
+      digitalEl.style.color = color;
+
+      // Pemetaan skala -10°C (y=224) hingga 120°C (y=24)
+      const ratio = (t - (-10)) / 130; // 0 .. 1
+      const topY = 224 - ratio * 200;
+      const barHeight = Math.max(12, 245 - topY);
+
+      const bar = document.getElementById('thermo-mercury-bar');
+      const bulb = document.getElementById('thermo-bulb');
+      const thumb = document.getElementById('thermo-pointer-thumb');
+
+      bar.setAttribute('y', topY.toFixed(1));
+      bar.setAttribute('height', barHeight.toFixed(1));
+      bar.setAttribute('fill', color);
+      bulb.setAttribute('fill', color);
+      thumb.setAttribute('transform', `translate(24, ${topY.toFixed(1)})`);
+    }
+
+    function updateScienceInfoPanel() {
+      const t = LabState.temp;
+      const hero = document.getElementById('sci-hero-box');
+      const matterBadge = document.getElementById('sci-matter-badge');
+      const calorBadge = document.getElementById('sci-calor-badge');
+      const titleEl = document.getElementById('sci-title');
+      const subEl = document.getElementById('sci-process-sub');
+      const macroDesc = document.getElementById('sci-macro-desc');
+      const microDesc = document.getElementById('sci-micro-desc');
+      const funFact = document.getElementById('sci-funfact');
+      const macroBadge = document.getElementById('macro-phase-badge');
+      const microBadge = document.getElementById('micro-motion-badge');
+
+      // Status arah kalor
+      if (LabState.heatSource === 'heat' || t > LabState.prevTemp + 0.1) {
+        calorBadge.textContent = '🔥 Menyerap Kalor';
+      } else if (LabState.heatSource === 'cool' || t < LabState.prevTemp - 0.1) {
+        calorBadge.textContent = '❄️ Melepas Kalor';
+      } else {
+        calorBadge.textContent = '⚖️ Suhu Stabil';
+      }
+
+      if (t <= 0) {
+        hero.style.background = 'linear-gradient(135deg, #0369a1 0%, #1e3a8a 100%)';
+        matterBadge.textContent = '🧊 PADAT (ES)';
+        macroBadge.textContent = 'Es Padat';
+        microBadge.textContent = 'Bergetar Rapat';
+        titleEl.textContent = 'Wujud Padat (Es Batu)';
+        subEl.textContent = t === 0
+          ? 'Titik Beku / Titik Leleh (0°C): Transisi Padat ↔ Cair'
+          : 'Air membeku menjadi es padat yang keras';
+        macroDesc.textContent =
+          'Di dalam gelas kimia terlihat bongkahan es padat berwarna biru kristal dengan kabut dingin. Bentuk dan volumenya tetap meskipun berada di dalam wadah.';
+        microDesc.textContent =
+          'Ke-36 partikel tersusun sangat rapat dan teratur dalam kisi kristal di dasar wadah. Partikel tidak berpindah tempat, melainkan hanya bergetar kecil di posisinya.';
+        funFact.textContent =
+          'Pada suhu 0°C, air murni mengalami titik beku sekaligus titik leleh. Uniknya, es batu sedikit lebih ringan daripada air cair sehingga es dapat mengapung di atas air!';
+      } else if (t < 100) {
+        hero.style.background = t >= 60
+          ? 'linear-gradient(135deg, #ea580c 0%, #9a3412 100%)'
+          : 'linear-gradient(135deg, #0284c7 0%, #0f172a 135%)';
+        matterBadge.textContent = '💧 CAIR (AIR)';
+        macroBadge.textContent = t <= 15 && LabState.heatSource === 'heat' ? 'Es Mencair' : 'Air Cair';
+        microBadge.textContent = 'Mengalir Bebas';
+        titleEl.textContent = t <= 15 && LabState.heatSource === 'heat'
+          ? 'Proses Mencair (Padat ➔ Cair)'
+          : 'Wujud Cair (Air)';
+        subEl.textContent = LabState.coldLidOn && t >= 45
+          ? 'Tutup dingin terpasang: Uap air MENGEMBUN menjadi tetesan!'
+          : (t >= 60 ? 'Air hangat mulai melepaskan uap tipis ke udara' : 'Air berwujud cair dengan permukaan datar');
+        macroDesc.textContent = t <= 15 && LabState.heatSource === 'heat'
+          ? 'Bongkahan es menyerap panas dan perlahan meleleh menjadi genangan air biru yang permukaannya selalu mendatar mengikuti bentuk gelas.'
+          : (LabState.coldLidOn && t >= 45
+              ? 'Uap hangat yang naik menyentuh tutup dingin di atas gelas sehingga melepaskan kalor dan MENGEMBUN menjadi butiran air yang menetes turun!'
+              : 'Air berwujud cair memenuhi bagian bawah gelas kimia. Permukaannya beriak lembut dan bentuknya mengikuti wadah gelas.');
+        microDesc.textContent =
+          'Partikel-partikel masih saling berdekatan di bagian bawah wadah, tetapi ikatannya longgar sehingga partikel bebas saling meluncur dan mengalir.';
+        funFact.textContent =
+          'Semakin dinaikkan suhunya mendekati 100°C, partikel-partikel air bergerak semakin lincah hingga sebagian partikel di permukaan mulai terlepas ke udara (menguap).';
+      } else {
+        hero.style.background = 'linear-gradient(135deg, #dc2626 0%, #7f1d1d 100%)';
+        matterBadge.textContent = '☁️ GAS (UAP AIR)';
+        macroBadge.textContent = t === 100 ? 'Air Mendidih' : 'Uap Panas';
+        microBadge.textContent = 'Terbang Bebas Cepat';
+        titleEl.textContent = t === 100
+          ? 'Titik Didih (100°C) • Menguap'
+          : 'Wujud Gas (Uap Air Panas)';
+        subEl.textContent = LabState.coldLidOn
+          ? 'Uap panas menyentuh tutup dingin ➔ MENGEMBUN deras!'
+          : 'Partikel terlepas ke udara memenuhi seluruh ruangan';
+        macroDesc.textContent =
+          'Pada suhu 100°C ke atas, air mendidih dengan gelembung-gelembung uap besar yang naik deras dari dasar gelas dan kepulan uap putih memenuhi wadah.';
+        microDesc.textContent =
+          'Partikel-partikel menyerap kalor sangat besar sehingga bergerak super cepat ke segala arah, menyebar memenuhi seluruh kotak mikroskop, dan memantul di dinding!';
+        funFact.textContent =
+          'Suhu 100°C disebut titik didih air. Pada suhu ini seluruh bagian air berubah dari wujud cair menjadi gas (uap air) yang volumenya mengembang memenuhi ruangan.';
+      }
+    }
+
+    /**
+     * 7. MESIN RENDER DUA KANVAS 60FPS (MAKRO & MIKROSKOP PARTIKEL)
+     */
+    const macroCanvas = document.getElementById('macro-canvas');
+    const macroCtx = macroCanvas.getContext('2d');
+    const microCanvas = document.getElementById('micro-canvas');
+    const microCtx = microCanvas.getContext('2d');
+
+    function resizeLabCanvases() {
+      const pairs = [
+        { canvas: macroCanvas, ctx: macroCtx, wrap: document.getElementById('macro-canvas-wrap') },
+        { canvas: microCanvas, ctx: microCtx, wrap: document.getElementById('micro-canvas-wrap') }
+      ];
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      pairs.forEach(item => {
+        if (!item.wrap) return;
+        const w = item.wrap.clientWidth;
+        const h = item.wrap.clientHeight;
+        if (w > 0 && h > 0) {
+          item.canvas.width = Math.floor(w * dpr);
+          item.canvas.height = Math.floor(h * dpr);
+          item.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+      });
+    }
+
+    function renderMacroBeaker(W, H, dt, timestamp) {
+      const t = LabState.temp;
+      macroCtx.clearRect(0, 0, W, H);
+
+      // Latar laboratorium lembut
+      const bgGrad = macroCtx.createLinearGradient(0, 0, 0, H);
+      bgGrad.addColorStop(0, '#f8fafc');
+      bgGrad.addColorStop(1, '#e2e8f0');
+      macroCtx.fillStyle = bgGrad;
+      macroCtx.fillRect(0, 0, W, H);
+
+      // Meja laboratorium
+      macroCtx.fillStyle = '#cbd5e1';
+      macroCtx.fillRect(0, H * 0.84, W, H * 0.16);
+      macroCtx.strokeStyle = '#0f172a';
+      macroCtx.lineWidth = 2.5;
+      macroCtx.beginPath();
+      macroCtx.moveTo(0, H * 0.84);
+      macroCtx.lineTo(W, H * 0.84);
+      macroCtx.stroke();
+
+      // Kaki penyangga kompor & sumber panas/dingin di bawah gelas
+      const cx = W * 0.5;
+      const beakerW = Math.min(150, W * 0.56);
+      const beakerH = H * 0.52;
+      const beakerLeft = cx - beakerW / 2;
+      const beakerTop = H * 0.20;
+      const beakerBot = beakerTop + beakerH;
+
+      // Tungku kompor laboratorium
+      macroCtx.fillStyle = '#334155';
+      macroCtx.fillRect(cx - beakerW * 0.44, beakerBot + 4, beakerW * 0.88, 10);
+      macroCtx.strokeRect(cx - beakerW * 0.44, beakerBot + 4, beakerW * 0.88, 10);
+
+      // Animasi Api Kompor (jika heatSource === 'heat' atau suhu > 65°C)
+      if (LabState.heatSource === 'heat' || t >= 65) {
+        const intensity = LabState.heatSource === 'heat' ? 1.0 : 0.65;
+        for (let f = -2; f <= 2; f++) {
+          const fx = cx + f * 18;
+          const flicker = Math.sin(timestamp * 0.02 + f * 1.7) * 4;
+          const fh = (18 + flicker) * intensity;
+
+          // Lidah api luar oranye
+          macroCtx.fillStyle = '#f7630c';
+          macroCtx.beginPath();
+          macroCtx.moveTo(fx - 7, beakerBot + 36);
+          macroCtx.quadraticCurveTo(fx, beakerBot + 36 - fh * 1.4, fx + 7, beakerBot + 36);
+          macroCtx.closePath();
+          macroCtx.fill();
+
+          // Inti api biru panas
+          macroCtx.fillStyle = '#38bdf8';
+          macroCtx.beginPath();
+          macroCtx.moveTo(fx - 3.5, beakerBot + 36);
+          macroCtx.quadraticCurveTo(fx, beakerBot + 36 - fh * 0.8, fx + 3.5, beakerBot + 36);
+          macroCtx.closePath();
+          macroCtx.fill();
+        }
+      } else if (LabState.heatSource === 'cool' || t <= 0) {
+        // Efek kristal pendingin biru di bawah gelas
+        macroCtx.fillStyle = '#bae6fd';
+        macroCtx.strokeStyle = '#0284c7';
+        macroCtx.lineWidth = 2;
+        for (let k = -2; k <= 2; k++) {
+          const kx = cx + k * 20;
+          macroCtx.beginPath();
+          macroCtx.arc(kx, beakerBot + 24 + Math.sin(timestamp * 0.005 + k) * 2, 6, 0, Math.PI * 2);
+          macroCtx.fill();
+          macroCtx.stroke();
+        }
+      }
+
+      // Isi di dalam Gelas Kimia:
+      // Hitung fraksi es vs air cair vs uap
+      let iceRatio = 0;
+      let waterLevelRatio = 0.55;
+
+      if (t <= 0) {
+        iceRatio = 1.0;
+        waterLevelRatio = 0.08;
+      } else if (t < 15) {
+        iceRatio = Math.max(0, 1 - t / 15);
+        waterLevelRatio = 0.55 - iceRatio * 0.35;
+      } else if (t <= 100) {
+        iceRatio = 0;
+        waterLevelRatio = 0.55;
+      } else {
+        // Di atas 100°C air berkurang karena menguap menjadi gas
+        iceRatio = 0;
+        waterLevelRatio = Math.max(0.14, 0.55 - ((t - 100) / 20) * 0.40);
+      }
+
+      // Gambar Air Cair Biru dengan gelombang lembut
+      if (waterLevelRatio > 0.05) {
+        const waterTop = beakerBot - beakerH * waterLevelRatio;
+        const waterGrad = macroCtx.createLinearGradient(0, waterTop, 0, beakerBot);
+        waterGrad.addColorStop(0, t >= 85 ? '#38bdf8' : '#0ea5e9');
+        waterGrad.addColorStop(1, '#0369a1');
+
+        macroCtx.fillStyle = waterGrad;
+        macroCtx.beginPath();
+        macroCtx.moveTo(beakerLeft + 4, waterTop);
+        for (let x = beakerLeft + 4; x <= beakerLeft + beakerW - 4; x += 8) {
+          const amp = t >= 100 ? 4.5 : 2;
+          const wy = waterTop + Math.sin(x * 0.08 + timestamp * 0.008) * amp;
+          macroCtx.lineTo(x, wy);
+        }
+        macroCtx.lineTo(beakerLeft + beakerW - 4, beakerBot - 4);
+        macroCtx.lineTo(beakerLeft + 4, beakerBot - 4);
+        macroCtx.closePath();
+        macroCtx.fill();
+      }
+
+      // Gambar Bongkahan Es Padat (jika iceRatio > 0)
+      if (iceRatio > 0.02) {
+        const cubes = [
+          { dx: -26, dy: -22, size: 34 * Math.sqrt(iceRatio), rot: -0.08 },
+          { dx: 14,  dy: -20, size: 32 * Math.sqrt(iceRatio), rot: 0.1 },
+          { dx: -6,  dy: -44 * Math.sqrt(iceRatio), size: 30 * Math.sqrt(iceRatio), rot: 0.04 }
+        ];
+        cubes.forEach(cb => {
+          if (cb.size < 6) return;
+          macroCtx.save();
+          macroCtx.translate(cx + cb.dx, beakerBot + cb.dy);
+          macroCtx.rotate(cb.rot);
+          macroCtx.fillStyle = 'rgba(186, 230, 253, 0.92)';
+          macroCtx.strokeStyle = '#0284c7';
+          macroCtx.lineWidth = 2.2;
+          macroCtx.beginPath();
+          macroCtx.roundRect(-cb.size / 2, -cb.size / 2, cb.size, cb.size, 6);
+          macroCtx.fill();
+          macroCtx.stroke();
+
+          // Kilau es putih
+          macroCtx.strokeStyle = '#ffffff';
+          macroCtx.lineWidth = 2;
+          macroCtx.beginPath();
+          macroCtx.moveTo(-cb.size * 0.25, -cb.size * 0.25);
+          macroCtx.lineTo(cb.size * 0.15, cb.size * 0.15);
+          macroCtx.stroke();
+          macroCtx.restore();
+        });
+      }
+
+      // Gelembung Mendidih (jika suhu >= 88°C)
+      if (t >= 88 && waterLevelRatio > 0.1) {
+        const spawnChance = t >= 100 ? 0.65 : 0.2;
+        if (Math.random() < spawnChance) {
+          LabState.bubbles.push({
+            x: beakerLeft + 14 + Math.random() * (beakerW - 28),
+            y: beakerBot - 8,
+            r: 2.5 + Math.random() * 4,
+            vy: 55 + Math.random() * 55
+          });
+          LabState.bubbleSoundCooldown -= dt;
+          if (LabState.bubbleSoundCooldown <= 0 && t >= 100) {
+            LabState.bubbleSoundCooldown = 0.35;
+            LabAudio.bubble();
+          }
+        }
+      }
+
+      const waterSurfaceY = beakerBot - beakerH * waterLevelRatio;
+      for (let i = LabState.bubbles.length - 1; i >= 0; i--) {
+        const b = LabState.bubbles[i];
+        b.y -= b.vy * dt;
+        if (b.y <= waterSurfaceY) {
+          LabState.bubbles.splice(i, 1);
+          continue;
+        }
+        macroCtx.strokeStyle = '#ffffff';
+        macroCtx.lineWidth = 1.6;
+        macroCtx.beginPath();
+        macroCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        macroCtx.stroke();
+      }
+
+      // Kepulan Uap Air Menguap ke Atas (jika suhu >= 55°C)
+      if (t >= 55) {
+        const vaporProb = t >= 100 ? 0.65 : ((t - 55) / 45) * 0.35;
+        if (Math.random() < vaporProb) {
+          LabState.macroVapors.push({
+            x: beakerLeft + 16 + Math.random() * (beakerW - 32),
+            y: waterSurfaceY - 4,
+            vy: 35 + ((t - 50) / 70) * 45,
+            r: 5 + Math.random() * 5,
+            alpha: 0.72,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      const ceilingY = LabState.coldLidOn ? beakerTop + 6 : beakerTop - 36;
+      for (let i = LabState.macroVapors.length - 1; i >= 0; i--) {
+        const v = LabState.macroVapors[i];
+        v.y -= v.vy * dt;
+        v.x += Math.sin(timestamp * 0.006 + v.phase) * 14 * dt;
+        v.alpha -= 0.42 * dt;
+
+        // Jika tutup dingin terpasang dan uap menyentuhnya -> MENGEMBUN menjadi tetesan air!
+        if (LabState.coldLidOn && v.y <= ceilingY + 4) {
+          if (LabState.lidDrops.length < 22) {
+            LabState.lidDrops.push({
+              x: Math.max(beakerLeft + 10, Math.min(beakerLeft + beakerW - 10, v.x)),
+              y: beakerTop + 7,
+              r: 2.2,
+              falling: false,
+              vy: 0
+            });
+          }
+          LabState.macroVapors.splice(i, 1);
+          continue;
+        }
+
+        if (v.alpha <= 0.04 || v.y < ceilingY) {
+          LabState.macroVapors.splice(i, 1);
+          continue;
+        }
+
+        macroCtx.save();
+        macroCtx.globalAlpha = v.alpha;
+        macroCtx.fillStyle = '#cbd5e1';
+        macroCtx.beginPath();
+        macroCtx.arc(v.x, v.y, v.r, 0, Math.PI * 2);
+        macroCtx.fill();
+        macroCtx.restore();
+      }
+
+      // Dinding Kaca Gelas Kimia (Beaker) + Garis Takaran
+      macroCtx.strokeStyle = '#0f172a';
+      macroCtx.lineWidth = 3.5;
+      macroCtx.lineCap = 'round';
+      macroCtx.beginPath();
+      macroCtx.moveTo(beakerLeft - 5, beakerTop);
+      macroCtx.lineTo(beakerLeft, beakerTop + 6);
+      macroCtx.lineTo(beakerLeft, beakerBot - 6);
+      macroCtx.quadraticCurveTo(beakerLeft, beakerBot, beakerLeft + 6, beakerBot);
+      macroCtx.lineTo(beakerLeft + beakerW - 6, beakerBot);
+      macroCtx.quadraticCurveTo(beakerLeft + beakerW, beakerBot, beakerLeft + beakerW, beakerBot - 6);
+      macroCtx.lineTo(beakerLeft + beakerW, beakerTop + 6);
+      macroCtx.lineTo(beakerLeft + beakerW + 5, beakerTop);
+      macroCtx.stroke();
+
+      // Garis skala mililiter pada kaca beaker
+      macroCtx.strokeStyle = 'rgba(15, 23, 42, 0.45)';
+      macroCtx.lineWidth = 2;
+      for (let m = 1; m <= 4; m++) {
+        const my = beakerBot - (m / 5) * beakerH;
+        macroCtx.beginPath();
+        macroCtx.moveTo(beakerLeft + 8, my);
+        macroCtx.lineTo(beakerLeft + 22, my);
+        macroCtx.stroke();
+      }
+
+      // TUTUP DINGIN DI ATAS GELAS KIMIA & TETESAN EMBUN
+      if (LabState.coldLidOn) {
+        macroCtx.fillStyle = '#38bdf8';
+        macroCtx.strokeStyle = '#0f172a';
+        macroCtx.lineWidth = 3;
+        macroCtx.beginPath();
+        macroCtx.roundRect(beakerLeft - 8, beakerTop - 8, beakerW + 16, 12, 6);
+        macroCtx.fill();
+        macroCtx.stroke();
+
+        // Gambar butiran embun yang membesar lalu menetes jatuh ke air
+        for (let i = LabState.lidDrops.length - 1; i >= 0; i--) {
+          const d = LabState.lidDrops[i];
+          if (!d.falling) {
+            d.r += 1.4 * dt;
+            if (d.r >= 4.4) {
+              d.falling = true;
+              d.vy = 95;
+            }
+          } else {
+            d.y += d.vy * dt;
+            d.vy += 180 * dt;
+            if (d.y >= waterSurfaceY) {
+              LabState.lidDrops.splice(i, 1);
+              continue;
+            }
+          }
+
+          macroCtx.fillStyle = '#0284c7';
+          macroCtx.beginPath();
+          macroCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          macroCtx.fill();
+        }
+      }
+    }
+
+    function renderMicroParticles(W, H, dt, timestamp) {
+      const t = LabState.temp;
+      microCtx.clearRect(0, 0, W, H);
+
+      // Latar ruang mikroskop
+      microCtx.fillStyle = t <= 0 ? '#f0f9ff' : (t >= 100 ? '#fef2f2' : '#f8fafc');
+      microCtx.fillRect(0, 0, W, H);
+
+      // Grid halus lensa mikroskop
+      microCtx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
+      microCtx.lineWidth = 1;
+      for (let gx = 24; gx < W; gx += 28) {
+        microCtx.beginPath();
+        microCtx.moveTo(gx, 0);
+        microCtx.lineTo(gx, H);
+        microCtx.stroke();
+      }
+      for (let gy = 24; gy < H; gy += 28) {
+        microCtx.beginPath();
+        microCtx.moveTo(0, gy);
+        microCtx.lineTo(W, gy);
+        microCtx.stroke();
+      }
+
+      const rPx = Math.max(7, Math.min(11, W * 0.042));
+
+      LabState.particles.forEach((p, idx) => {
+        if (t <= 0) {
+          // WUJUD PADAT: Kisi kristal teratur di bawah + getaran di tempat
+          const vibAmp = 0.004 + ((t + 10) / 10) * 0.011; // Makin mendekati 0°C makin bergetar
+          const targetX = p.homeX + Math.sin(timestamp * 0.035 + p.phase) * vibAmp;
+          const targetY = p.homeY + Math.cos(timestamp * 0.038 + idx) * vibAmp;
+          p.x += (targetX - p.x) * 0.22;
+          p.y += (targetY - p.y) * 0.22;
+        } else if (t < 100) {
+          // WUJUD CAIR: Mengalir bebas di separuh bawah kotak (y: 0.45 .. 0.92)
+          const speedScale = 0.14 + (t / 100) * 0.48;
+          p.vx += (Math.random() - 0.5) * 1.4 * dt;
+          p.vy += (Math.random() - 0.5) * 1.4 * dt + 0.35 * dt; // Gravitasi lembut ke bawah
+
+          const spd = Math.hypot(p.vx, p.vy) || 1;
+          p.vx = (p.vx / spd) * speedScale;
+          p.vy = (p.vy / spd) * speedScale;
+
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+
+          const minY = 0.46 - (t / 100) * 0.12;
+          if (p.x < 0.08) { p.x = 0.08; p.vx = Math.abs(p.vx); }
+          if (p.x > 0.92) { p.x = 0.92; p.vx = -Math.abs(p.vx); }
+          if (p.y < minY) { p.y = minY; p.vy = Math.abs(p.vy); }
+          if (p.y > 0.92) { p.y = 0.92; p.vy = -Math.abs(p.vy); }
+        } else {
+          // WUJUD GAS: Bergerak super cepat memenuhi seluruh ruangan & memantul di dinding
+          const gasSpeed = 0.85 + ((t - 100) / 20) * 0.55;
+          const spd = Math.hypot(p.vx, p.vy) || 1;
+          p.vx = (p.vx / spd) * gasSpeed;
+          p.vy = (p.vy / spd) * gasSpeed;
+
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+
+          if (p.x < 0.07) { p.x = 0.07; p.vx = Math.abs(p.vx); }
+          if (p.x > 0.93) { p.x = 0.93; p.vx = -Math.abs(p.vx); }
+          if (p.y < 0.07) { p.y = 0.07; p.vy = Math.abs(p.vy); }
+          if (p.y > 0.93) { p.y = 0.93; p.vy = -Math.abs(p.vy); }
+        }
+
+        const px = p.x * W;
+        const py = p.y * H;
+
+        // Gambar garis ikatan kristal tipis saat wujud padat
+        if (t <= 0 && idx % 9 < 8) {
+          const nextP = LabState.particles[idx + 1];
+          if (nextP) {
+            microCtx.strokeStyle = 'rgba(2, 132, 199, 0.35)';
+            microCtx.lineWidth = 2;
+            microCtx.beginPath();
+            microCtx.moveTo(px, py);
+            microCtx.lineTo(nextP.x * W, nextP.y * H);
+            microCtx.stroke();
+          }
+        }
+
+        // Gambar bola molekul air
+        const pColor = t <= 0 ? '#38bdf8' : (t < 100 ? '#0284c7' : '#f7630c');
+        microCtx.fillStyle = pColor;
+        microCtx.strokeStyle = '#0f172a';
+        microCtx.lineWidth = 2;
+        microCtx.beginPath();
+        microCtx.arc(px, py, rPx, 0, Math.PI * 2);
+        microCtx.fill();
+        microCtx.stroke();
+
+        // Titik kilau putih pada molekul
+        microCtx.fillStyle = '#ffffff';
+        microCtx.beginPath();
+        microCtx.arc(px - rPx * 0.3, py - rPx * 0.3, rPx * 0.28, 0, Math.PI * 2);
+        microCtx.fill();
+      });
+    }
+
+    let lastLoopTs = 0;
+    function labAnimationLoop(timestamp) {
+      if (!lastLoopTs) lastLoopTs = timestamp;
+      const dt = Math.min(0.05, (timestamp - lastLoopTs) / 1000);
+      lastLoopTs = timestamp;
+
+      // Perubahan suhu bertahap saat sumber kalor otomatis aktif
+      if (LabState.mode === 'lab') {
+        if (LabState.heatSource === 'heat' && LabState.temp < 120) {
+          setTemperature(LabState.temp + 9.5 * dt, true);
+        } else if (LabState.heatSource === 'cool' && LabState.temp > -10) {
+          setTemperature(LabState.temp - 9.5 * dt, true);
+        }
+
+        const macroWrap = document.getElementById('macro-canvas-wrap');
+        const microWrap = document.getElementById('micro-canvas-wrap');
+        if (macroWrap && microWrap) {
+          renderMacroBeaker(macroWrap.clientWidth, macroWrap.clientHeight, dt, timestamp);
+          renderMicroParticles(microWrap.clientWidth, microWrap.clientHeight, dt, timestamp);
+        }
+      }
+
+      requestAnimationFrame(labAnimationLoop);
+    }
+
+    /**
+     * 8. MODE 2: 6 PERUBAHAN WUJUD BENDA (DIAGRAM SEGITIGA + KARTU DETAIL)
+     */
+    function selectStateChange(idx) {
+      LabState.selectedChangeIdx = idx;
+      const item = STATE_CHANGES_DATA[idx];
+
+      // Sorot pill panah aktif di SVG segitiga
+      for (let i = 0; i < 6; i++) {
+        const pill = document.getElementById(`pill-change-${i}`);
+        if (pill) {
+          pill.setAttribute('stroke-width', i === idx ? '4.5' : '2.5');
+          pill.setAttribute('stroke', i === idx ? '#facc15' : '#0f172a');
+        }
+      }
+
+      const hero = document.getElementById('chg-hero-box');
+      hero.style.background = item.isAbsorb
+        ? 'linear-gradient(135deg, #f7630c 0%, #c2410c 100%)'
+        : 'linear-gradient(135deg, #0284c7 0%, #0369a1 100%)';
+
+      document.getElementById('chg-direction-badge').textContent = item.direction;
+      document.getElementById('chg-calor-badge').textContent = item.calorType;
+      document.getElementById('chg-title').textContent = item.title;
+      document.getElementById('chg-subtitle').textContent = item.subtitle;
+      document.getElementById('chg-desc').textContent = item.desc;
+      document.getElementById('chg-particle').textContent = item.particle;
+
+      const exGrid = document.getElementById('chg-examples-grid');
+      exGrid.innerHTML = '';
+      item.examples.forEach(ex => {
+        const card = document.createElement('div');
+        card.className = 'example-item-box';
+        card.innerHTML = `
+          <div class="example-svg-icon">${ex.icon}</div>
+          <div class="example-caption">${ex.label}</div>
+        `;
+        exGrid.appendChild(card);
+      });
+    }
+
+    /**
+     * 9. MODE 3: KUIS KILAT IPAS SD (10 SOAL)
+     */
+    function renderQuizPanel() {
+      const q = LabState.quiz;
+      const body = document.getElementById('quiz-main-body');
+      const prog = document.getElementById('quiz-prog-label');
+      const score = document.getElementById('quiz-score-label');
+
+      score.textContent = `⭐ Skor Kelas: ${q.score * 10} / 100`;
+
+      if (q.idx >= QUIZ_ITEMS.length) {
+        prog.textContent = '🏆 Kuis Kilat Selesai!';
+        LabAudio.chime();
+        startConfetti();
+
+        body.innerHTML = `
+          <div style="text-align:center; padding:14px 8px;">
+            <div class="font-display" style="font-size:2.1rem; color:#f7630c;">🎉 HEBAT! ILMUWAN CILIK!</div>
+            <p style="font-size:1.05rem; font-weight:700; color:#334155; margin-top:6px;">
+              Kelas berhasil menjawab benar <strong>${q.score} dari ${QUIZ_ITEMS.length}</strong> soal Wujud Benda & Kalor!
+            </p>
+            <div class="font-display" style="font-size:2.8rem; color:#0f172a; margin:14px 0;">
+              Nilai Akhir: ${q.score * 10}
+            </div>
+            <button type="button" id="btn-quiz-restart" class="neo-btn btn-green font-display" style="font-size:1.25rem; padding:11px 28px;">
+              🔄 ULANGI KUIS KILAT
+            </button>
+          </div>
+        `;
+
+        document.getElementById('btn-quiz-restart').addEventListener('click', () => {
+          LabAudio.click();
+          stopConfetti();
+          LabState.quiz = { idx: 0, score: 0, answered: false };
+          renderQuizPanel();
+        });
+        return;
+      }
+
+      prog.textContent = `🎯 Soal ${q.idx + 1} dari ${QUIZ_ITEMS.length}`;
+      const item = QUIZ_ITEMS[q.idx];
+      const chars = ['A', 'B', 'C', 'D'];
+
+      body.innerHTML = `
+        <div class="quiz-q-card">${item.q}</div>
+        <div class="quiz-opts-grid" id="quiz-opts-list"></div>
+        <div class="quiz-fb-box" id="quiz-fb-strip"></div>
+        <div style="display:flex; justify-content:flex-end;">
+          <button type="button" id="btn-quiz-next" class="neo-btn btn-orange" style="display:none; padding:10px 22px; font-size:0.92rem;">
+            ${q.idx + 1 === QUIZ_ITEMS.length ? 'Lihat Hasil Akhir 🏆' : 'Soal Berikutnya ➔'}
+          </button>
+        </div>
+      `;
+
+      const optsList = document.getElementById('quiz-opts-list');
+      item.opts.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'quiz-opt-card';
+        btn.innerHTML = `
+          <span class="quiz-char-badge">${chars[idx]}</span>
+          <span>${optText}</span>
+        `;
+        btn.addEventListener('click', () => {
+          if (q.answered) return;
+          q.answered = true;
+          const isCorrect = idx === item.ans;
+          if (isCorrect) {
+            q.score++;
+            LabAudio.chime();
+          } else {
+            LabAudio.wrong();
+          }
+
+          score.textContent = `⭐ Skor Kelas: ${q.score * 10} / 100`;
+
+          document.querySelectorAll('.quiz-opt-card').forEach((b, bIdx) => {
+            b.disabled = true;
+            if (bIdx === item.ans) b.classList.add('correct');
+            if (bIdx === idx && !isCorrect) b.classList.add('wrong');
+          });
+
+          const fb = document.getElementById('quiz-fb-strip');
+          fb.className = 'quiz-fb-box ' + (isCorrect ? 'ok' : 'no');
+          fb.innerHTML = isCorrect
+            ? `✅ <strong>BENAR!</strong> ${item.exp}`
+            : `❌ <strong>KURANG TEPAT!</strong> Jawaban yang benar adalah <strong>${chars[item.ans]}. ${item.opts[item.ans]}</strong>. ${item.exp}`;
+
+          document.getElementById('btn-quiz-next').style.display = 'inline-flex';
+        });
+        optsList.appendChild(btn);
+      });
+
+      document.getElementById('btn-quiz-next').addEventListener('click', () => {
+        LabAudio.click();
+        q.idx++;
+        q.answered = false;
+        renderQuizPanel();
+      });
+    }
+
+    /**
+     * 10. KONFETI KEMENANGAN KUIS
+     */
+    let confettiLoopId = null;
+    function startConfetti() {
+      const c = document.getElementById('confetti-canvas');
+      const cx = c.getContext('2d');
+      c.width = window.innerWidth;
+      c.height = window.innerHeight;
+
+      const colors = ['#f7630c', '#0284c7', '#facc15', '#16a34a', '#ec4899'];
+      const bits = Array.from({ length: 95 }, () => ({
+        x: Math.random() * c.width,
+        y: Math.random() * -c.height,
+        w: 8 + Math.random() * 8,
+        h: 5 + Math.random() * 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vy: 2.3 + Math.random() * 3,
+        vx: -1.4 + Math.random() * 2.8,
+        rot: Math.random() * Math.PI * 2,
+        vrot: -0.08 + Math.random() * 0.16
+      }));
+
+      function step() {
+        cx.clearRect(0, 0, c.width, c.height);
+        bits.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          if (p.y > c.height + 20) {
+            p.y = -15;
+            p.x = Math.random() * c.width;
+          }
+          cx.save();
+          cx.translate(p.x, p.y);
+          cx.rotate(p.rot);
+          cx.fillStyle = p.color;
+          cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          cx.restore();
+        });
+        confettiLoopId = requestAnimationFrame(step);
+      }
+      cancelAnimationFrame(confettiLoopId);
+      step();
+    }
+
+    function stopConfetti() {
+      cancelAnimationFrame(confettiLoopId);
+      const c = document.getElementById('confetti-canvas');
+      if (c) {
+        const cx = c.getContext('2d');
+        cx.clearRect(0, 0, c.width, c.height);
+      }
+    }
+
+    /**
+     * 11. EVENT LISTENERS (DRAG TERMOMETER, TOMBOL, & KEYBOARD)
+     */
+    function switchAppMode(targetMode) {
+      LabState.mode = targetMode;
+      stopConfetti();
+
+      document.querySelectorAll('.mode-tab-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.mode === targetMode);
+      });
+
+      document.getElementById('panel-lab').classList.toggle('active', targetMode === 'lab');
+      document.getElementById('panel-changes').classList.toggle('active', targetMode === 'changes');
+      document.getElementById('panel-quiz').classList.toggle('active', targetMode === 'quiz');
+
+      if (targetMode === 'lab') {
+        setTimeout(resizeLabCanvases, 30);
+      } else if (targetMode === 'changes') {
+        selectStateChange(LabState.selectedChangeIdx);
+      } else if (targetMode === 'quiz') {
+        renderQuizPanel();
+      }
+    }
+
+    function setHeatSourceMode(mode) {
+      LabState.heatSource = mode;
+      document.querySelectorAll('.heat-btn').forEach(btn => {
+        btn.classList.toggle('active-heat', btn.dataset.heat === mode);
+      });
+      updateScienceInfoPanel();
+    }
+
+    function bindAllEvents() {
+      document.addEventListener('contextmenu', e => e.preventDefault());
+
+      // Tab 3 Mode Utama
+      document.querySelectorAll('.mode-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          LabAudio.click();
+          switchAppMode(btn.dataset.mode);
+        });
+      });
+
+      // Tombol Langkah Suhu -5°C / +5°C
+      document.getElementById('btn-temp-down').addEventListener('click', () => {
+        LabAudio.click();
+        setHeatSourceMode('hold');
+        setTemperature(LabState.temp - 5, true);
+      });
+
+      document.getElementById('btn-temp-up').addEventListener('click', () => {
+        LabAudio.click();
+        setHeatSourceMode('hold');
+        setTemperature(LabState.temp + 5, true);
+      });
+
+      // Drag Termometer Raksasa (Mouse & Sentuhan IFP)
+      const thermoZone = document.getElementById('thermo-drag-area');
+      const applyDragClientY = (clientY) => {
+        const rect = thermoZone.getBoundingClientRect();
+        const pad = 20;
+        const usableH = Math.max(40, rect.height - pad * 2);
+        const relY = Math.max(0, Math.min(usableH, clientY - (rect.top + pad)));
+        const ratio = 1 - relY / usableH; // 0 bawah (-10°C) .. 1 atas (120°C)
+        const targetT = -10 + ratio * 130;
+        setHeatSourceMode('hold');
+        setTemperature(targetT, true);
+      };
+
+      thermoZone.addEventListener('pointerdown', (e) => {
+        LabState.isDraggingThermo = true;
+        thermoZone.setPointerCapture(e.pointerId);
+        applyDragClientY(e.clientY);
+      });
+
+      thermoZone.addEventListener('pointermove', (e) => {
+        if (!LabState.isDraggingThermo) return;
+        applyDragClientY(e.clientY);
+      });
+
+      thermoZone.addEventListener('pointerup', (e) => {
+        LabState.isDraggingThermo = false;
+        try { thermoZone.releasePointerCapture(e.pointerId); } catch (_) {}
+      });
+
+      // Kontrol Sumber Kalor Otomatis
+      document.querySelectorAll('.heat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          LabAudio.click();
+          setHeatSourceMode(btn.dataset.heat);
+        });
+      });
+
+      // 4 Preset Suhu Cepat
+      document.querySelectorAll('.temp-preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          LabAudio.click();
+          setHeatSourceMode('hold');
+          setTemperature(Number(btn.dataset.presetTemp), true);
+        });
+      });
+
+      // Toggle Tutup Dingin (Demo Mengembun)
+      const lidBtn = document.getElementById('btn-toggle-lid');
+      lidBtn.addEventListener('click', () => {
+        LabAudio.click();
+        LabState.coldLidOn = !LabState.coldLidOn;
+        LabState.lidDrops = [];
+        lidBtn.classList.toggle('lid-on', LabState.coldLidOn);
+        lidBtn.textContent = LabState.coldLidOn
+          ? '✅ Tutup Dingin Terpasang (Lepas Tutup)'
+          : '🧊 Pasang Tutup Dingin (Demo Mengembun)';
+        updateScienceInfoPanel();
+      });
+
+      // Mode 2: Klik 6 Panah Diagram Segitiga
+      document.querySelectorAll('.arrow-btn-node').forEach(node => {
+        node.addEventListener('click', () => {
+          LabAudio.click();
+          selectStateChange(Number(node.dataset.changeIdx));
+        });
+      });
+
+      document.getElementById('btn-chg-prev').addEventListener('click', () => {
+        LabAudio.click();
+        selectStateChange((LabState.selectedChangeIdx - 1 + 6) % 6);
+      });
+
+      document.getElementById('btn-chg-next').addEventListener('click', () => {
+        LabAudio.click();
+        selectStateChange((LabState.selectedChangeIdx + 1) % 6);
+      });
+
+      // Tombol "Uji di Lab Simulasi" dari Mode 6 Perubahan Wujud
+      document.getElementById('btn-test-in-lab').addEventListener('click', () => {
+        LabAudio.chime();
+        const item = STATE_CHANGES_DATA[LabState.selectedChangeIdx];
+        switchAppMode('lab');
+        LabState.coldLidOn = Boolean(item.enableLid);
+        LabState.lidDrops = [];
+        lidBtn.classList.toggle('lid-on', LabState.coldLidOn);
+        lidBtn.textContent = LabState.coldLidOn
+          ? '✅ Tutup Dingin Terpasang (Lepas Tutup)'
+          : '🧊 Pasang Tutup Dingin (Demo Mengembun)';
+        setHeatSourceMode(item.testHeat || 'hold');
+        setTemperature(item.testTemp, true);
+      });
+
+      // Suara & Layar Penuh
+      const soundBtn = document.getElementById('btn-sound');
+      soundBtn.addEventListener('click', () => {
+        const isMuted = LabAudio.toggleMute();
+        soundBtn.textContent = isMuted ? '🔇 Bisu' : '🔊 Suara Lab';
+      });
+
+      document.getElementById('btn-fullscreen').addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      });
+
+      // Pintasan Keyboard Panah Kiri / Kanan untuk Mode 6 Perubahan Wujud & Atas/Bawah untuk Suhu Lab
+      window.addEventListener('keydown', (e) => {
+        if (LabState.mode === 'changes') {
+          if (e.code === 'ArrowLeft') {
+            e.preventDefault();
+            selectStateChange((LabState.selectedChangeIdx - 1 + 6) % 6);
+          } else if (e.code === 'ArrowRight') {
+            e.preventDefault();
+            selectStateChange((LabState.selectedChangeIdx + 1) % 6);
+          }
+        } else if (LabState.mode === 'lab') {
+          if (e.code === 'ArrowUp') {
+            e.preventDefault();
+            setHeatSourceMode('hold');
+            setTemperature(LabState.temp + 5, true);
+          } else if (e.code === 'ArrowDown') {
+            e.preventDefault();
+            setHeatSourceMode('hold');
+            setTemperature(LabState.temp - 5, true);
+          }
+        }
+      });
+
+      window.addEventListener('resize', resizeLabCanvases);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initParticles36();
+      resizeLabCanvases();
+      setTemperature(25, false);
+      selectStateChange(0);
+      bindAllEvents();
+      requestAnimationFrame(labAnimationLoop);
+    });
+  </script>
+</body>
+</html>

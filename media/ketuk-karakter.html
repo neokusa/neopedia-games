@@ -1,0 +1,2264 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ketuk Karakter (Whack-a-Answer) - Game Edukasi Interaktif Kelas</title>
+  <!-- Google Fonts: Lilita One & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Lilita+One&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-cream: #fffbf5;
+      --bg-cream-dot: #f5ebd6;
+      --primary-orange: #f7630c;
+      --primary-orange-dark: #c2410c;
+      --team-blue: #0284c7;
+      --team-blue-dark: #0369a1;
+      --warm-yellow: #f59e0b;
+      --grass-light: #dcfce7;
+      --grass-mid: #bbf7d0;
+      --grass-rim: #16a34a;
+      --grass-rim-dark: #15803d;
+      --soil-brown: #78350f;
+      --soil-dark: #451a03;
+      --ink-dark: #1e293b;
+      --ink-slate: #334155;
+      --ink-muted: #64748b;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: manipulation;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(var(--bg-cream-dot) 2.2px, transparent 2.2px);
+      background-size: 26px 26px;
+      color: var(--ink-dark);
+    }
+
+    input, textarea, select {
+      user-select: text;
+      -webkit-user-select: text;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .font-display {
+      font-family: 'Lilita One', 'Inter', sans-serif;
+      letter-spacing: 0.03em;
+    }
+
+    /* ==================== TOMBOL 3D ==================== */
+    .btn-3d {
+      border: none;
+      border-radius: 16px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
+    }
+
+    .btn-3d:hover {
+      filter: brightness(1.04);
+    }
+
+    .btn-3d:active {
+      transform: translateY(4px);
+    }
+
+    .btn-orange {
+      background: var(--primary-orange);
+      color: var(--white);
+      box-shadow: 0 5px 0 var(--primary-orange-dark);
+      padding: 10px 16px;
+      font-size: 0.92rem;
+    }
+
+    .btn-orange:active { box-shadow: 0 1px 0 var(--primary-orange-dark); }
+
+    .btn-blue {
+      background: var(--team-blue);
+      color: var(--white);
+      box-shadow: 0 5px 0 var(--team-blue-dark);
+      padding: 10px 16px;
+      font-size: 0.92rem;
+    }
+
+    .btn-green {
+      background: #16a34a;
+      color: var(--white);
+      box-shadow: 0 6px 0 #14532d;
+      padding: 14px 36px;
+      font-size: 1.35rem;
+    }
+
+    .btn-green:active { box-shadow: 0 2px 0 #14532d; }
+
+    .btn-yellow {
+      background: #facc15;
+      color: var(--ink-dark);
+      box-shadow: 0 4px 0 #ca8a04;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+    }
+
+    .btn-slate {
+      background: #e2e8f0;
+      color: var(--ink-dark);
+      box-shadow: 0 4px 0 #94a3b8;
+      padding: 9px 13px;
+      font-size: 0.88rem;
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: #b91c1c;
+      box-shadow: 0 3px 0 #fca5a5;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      border-radius: 10px;
+    }
+
+    /* ==================== 1. LAYAR PENGATURAN AWAL (SETUP SCREEN) ==================== */
+    #setup-screen {
+      position: fixed;
+      inset: 0;
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(var(--bg-cream-dot) 2.5px, transparent 2.5px);
+      background-size: 28px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 50;
+      overflow-y: auto;
+    }
+
+    #setup-screen.hidden {
+      display: none;
+    }
+
+    .setup-container {
+      width: 100%;
+      max-width: 980px;
+      max-height: 95vh;
+      background: var(--white);
+      border: 5px solid var(--primary-orange);
+      border-radius: 32px;
+      box-shadow: 0 18px 40px rgba(247, 99, 12, 0.16);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .setup-header {
+      background: linear-gradient(90deg, var(--primary-orange) 0%, #fb923c 100%);
+      padding: 16px 26px;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .setup-header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .setup-mascot-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: var(--white);
+      border: 3px solid #fed7aa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 0 var(--primary-orange-dark);
+    }
+
+    .setup-title {
+      font-family: 'Lilita One', sans-serif;
+      font-size: clamp(1.55rem, 3vw, 2.3rem);
+      line-height: 1.05;
+      text-shadow: 0 3px 0 rgba(0, 0, 0, 0.2);
+    }
+
+    .setup-subtitle {
+      font-size: 0.85rem;
+      font-weight: 700;
+      opacity: 0.95;
+      margin-top: 2px;
+    }
+
+    .setup-body {
+      padding: 18px 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .setup-card {
+      background: var(--bg-cream);
+      border: 3px solid #fed7aa;
+      border-radius: 22px;
+      padding: 14px 16px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .section-label {
+      font-size: 0.82rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary-orange);
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+
+    @media (max-width: 720px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    .choice-btn {
+      background: var(--white);
+      border: 3px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 10px 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .choice-btn:hover {
+      border-color: #fdba74;
+      transform: translateY(-1px);
+    }
+
+    .choice-btn.selected {
+      background: #fff7ed;
+      border-color: var(--primary-orange);
+      box-shadow: 0 4px 0 #fed7aa;
+    }
+
+    .choice-title {
+      font-weight: 800;
+      font-size: 0.94rem;
+      color: var(--ink-dark);
+    }
+
+    .choice-btn.selected .choice-title {
+      color: var(--primary-orange);
+    }
+
+    .choice-desc {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 2.5px solid #cbd5e1;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--ink-dark);
+      background: var(--white);
+      outline: none;
+    }
+
+    .text-input:focus {
+      border-color: var(--primary-orange);
+    }
+
+    .setup-footer {
+      padding: 14px 24px;
+      background: var(--white);
+      border-top: 3px solid #ffedd5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    /* ==================== 2. ARENA PERMAINAN ==================== */
+    #game-screen {
+      display: none;
+      flex-direction: column;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(180deg, var(--grass-light) 0%, var(--grass-mid) 100%);
+    }
+
+    #game-screen.active {
+      display: flex;
+    }
+
+    /* Header Ringkas Atas */
+    #game-header {
+      height: 64px;
+      min-height: 58px;
+      background: var(--white);
+      border-bottom: 4px solid var(--primary-orange);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      z-index: 30;
+      flex-shrink: 0;
+    }
+
+    .header-left, .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .topic-badge {
+      background: #fff7ed;
+      border: 2px solid #fed7aa;
+      color: var(--primary-orange-dark);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 6px 12px;
+      border-radius: 12px;
+      max-width: 280px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (max-width: 780px) {
+      .topic-badge { display: none; }
+    }
+
+    /* Pengatur Waktu Mundur Besar di Tengah */
+    #timer-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fffbeb;
+      border: 3.5px solid var(--warm-yellow);
+      border-radius: 999px;
+      padding: 4px 20px;
+      box-shadow: 0 3px 0 #d97706;
+    }
+
+    #timer-box.urgent {
+      background: #fef2f2;
+      border-color: #ef4444;
+      box-shadow: 0 3px 0 #b91c1c;
+      animation: urgentPulse 0.45s infinite alternate;
+    }
+
+    #timer-display {
+      font-family: 'Lilita One', sans-serif;
+      font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+      color: var(--ink-dark);
+      min-width: 58px;
+      text-align: center;
+    }
+
+    #timer-box.urgent #timer-display {
+      color: #dc2626;
+    }
+
+    /* Kontainer Arena 1 Pemain vs 2 Pemain */
+    #arenas-wrapper {
+      flex: 1;
+      display: flex;
+      width: 100%;
+      height: calc(100vh - 64px);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .player-arena {
+      flex: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 10px 14px 14px;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #arena-divider {
+      display: none;
+      width: 8px;
+      background: repeating-linear-gradient(
+        180deg,
+        var(--primary-orange) 0px,
+        var(--primary-orange) 16px,
+        var(--team-blue) 16px,
+        var(--team-blue) 32px
+      );
+      border-left: 2px solid var(--white);
+      border-right: 2px solid var(--white);
+      z-index: 20;
+      flex-shrink: 0;
+    }
+
+    #arenas-wrapper.dual-mode #arena-divider {
+      display: block;
+    }
+
+    /* Papan Instruksi Soal, Skor, dan Kombo */
+    .question-board {
+      background: var(--white);
+      border-radius: 22px;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 5px 0 rgba(30, 41, 59, 0.14);
+      z-index: 15;
+      flex-shrink: 0;
+    }
+
+    .p1-board { border: 4px solid var(--primary-orange); }
+    .p2-board { border: 4px solid var(--team-blue); }
+
+    .team-info-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      min-width: 90px;
+    }
+
+    .team-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: var(--white);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .p1-board .team-pill { background: var(--primary-orange); }
+    .p2-board .team-pill { background: var(--team-blue); }
+
+    .combo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 900;
+      background: #f1f5f9;
+      color: var(--ink-muted);
+      border: 2px solid #cbd5e1;
+      transition: all 0.2s ease;
+    }
+
+    .combo-badge.active {
+      background: linear-gradient(135deg, #fef08a 0%, #f59e0b 100%);
+      color: #451a03;
+      border-color: #b45309;
+      transform: scale(1.06);
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.65);
+    }
+
+    .question-center {
+      flex: 1;
+      text-align: center;
+      background: var(--bg-cream);
+      border: 3px dashed #cbd5e1;
+      border-radius: 16px;
+      padding: 6px 12px;
+      min-width: 0;
+    }
+
+    .question-hint-label {
+      font-size: 0.68rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .question-text {
+      font-family: 'Lilita One', sans-serif;
+      font-size: clamp(1.35rem, 2.8vw, 2.35rem);
+      color: var(--ink-dark);
+      line-height: 1.12;
+      word-break: break-word;
+    }
+
+    .dual-mode .question-text {
+      font-size: clamp(1.15rem, 2.1vw, 1.85rem);
+    }
+
+    .score-col {
+      text-align: right;
+      min-width: 72px;
+    }
+
+    .score-caption {
+      font-size: 0.68rem;
+      font-weight: 900;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    .score-number {
+      font-family: 'Lilita One', sans-serif;
+      font-size: clamp(1.65rem, 3vw, 2.45rem);
+      color: var(--ink-dark);
+      line-height: 1;
+    }
+
+    /* ==================== GRID LUBANG PADANG RUMPUT ==================== */
+    .holes-grid {
+      flex: 1;
+      display: grid;
+      gap: 12px;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      padding: 4px;
+    }
+
+    /* 1 Pemain: Grid 3x3 (9 lubang) */
+    .holes-grid.grid-solo {
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+    }
+
+    /* 2 Pemain: Grid 2x3 (2 kolom x 3 baris = 6 lubang per sisi) */
+    .holes-grid.grid-dual {
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+    }
+
+    /* Slot Satu Lubang Tanah */
+    .hole-slot {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      overflow: hidden;
+      border-radius: 22px;
+      background: radial-gradient(circle at 50% 60%, rgba(255,255,255,0.35) 0%, transparent 72%);
+      cursor: pointer;
+    }
+
+    .hole-slot.shake-hole {
+      animation: holeShake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    /* Lubang Tanah Oval Belakang */
+    .hole-back-pit {
+      position: absolute;
+      bottom: 8px;
+      width: min(86%, 230px);
+      height: 36px;
+      background: var(--soil-dark);
+      border-radius: 50%;
+      border: 4px solid var(--grass-rim);
+      box-shadow: inset 0 8px 10px rgba(0, 0, 0, 0.55);
+      z-index: 1;
+    }
+
+    /* Bibir Depan Lubang Tanah & Rumput (Menutupi bagian bawah karakter saat turun) */
+    .hole-front-lip {
+      position: absolute;
+      bottom: 0;
+      width: min(92%, 245px);
+      height: 22px;
+      background: linear-gradient(180deg, var(--soil-brown) 0%, var(--soil-dark) 100%);
+      border-top: 5px solid var(--grass-rim);
+      border-radius: 0 0 28px 28px;
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    /* Dekorasi Helai Rumput Kiri & Kanan */
+    .grass-tuft {
+      position: absolute;
+      bottom: 14px;
+      z-index: 7;
+      pointer-events: none;
+    }
+
+    .grass-tuft.left { left: 8%; }
+    .grass-tuft.right { right: 8%; }
+
+    /* Wadah Karakter yang Naik-Turun dengan CSS transform translateY */
+    .critter-mover {
+      position: relative;
+      width: 100%;
+      height: 92%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 14px;
+      z-index: 4;
+      transform: translateY(112%);
+      transition: transform 0.24s cubic-bezier(0.34, 1.48, 0.64, 1);
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .hole-slot.up .critter-mover {
+      transform: translateY(0%);
+      pointer-events: auto;
+    }
+
+    .hole-slot.whacked-ok .critter-mover {
+      transform: translateY(8%) scale(1.06);
+      transition: transform 0.14s ease-out;
+    }
+
+    /* Visual SVG Karakter + Papan Jawaban Putih Besar */
+    .critter-figure {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      width: 100%;
+      max-width: 220px;
+      filter: drop-shadow(0 5px 6px rgba(0, 0, 0, 0.18));
+    }
+
+    .critter-svg {
+      width: clamp(66px, 9.5vh, 96px);
+      height: auto;
+      margin-bottom: -10px;
+      z-index: 2;
+      transition: transform 0.15s ease;
+    }
+
+    .dual-mode .critter-svg {
+      width: clamp(58px, 8.5vh, 84px);
+    }
+
+    .hole-slot.up:hover .critter-svg {
+      transform: scale(1.05);
+    }
+
+    /* Papan Jawaban Putih Berbingkai Tegas */
+    .answer-signboard {
+      position: relative;
+      width: min(92%, 205px);
+      min-height: 46px;
+      background: var(--white);
+      border: 4px solid var(--ink-dark);
+      border-radius: 15px;
+      box-shadow: 0 5px 0 var(--ink-dark);
+      padding: 5px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      z-index: 4;
+    }
+
+    .hole-slot.whacked-ok .answer-signboard {
+      background: #dcfce7;
+      border-color: #15803d;
+      box-shadow: 0 5px 0 #15803d;
+    }
+
+    .hole-slot.whacked-wrong .answer-signboard {
+      background: #fee2e2;
+      border-color: #b91c1c;
+      box-shadow: 0 5px 0 #b91c1c;
+    }
+
+    .answer-sign-text {
+      font-family: 'Lilita One', sans-serif;
+      font-size: clamp(1.25rem, 2.4vw, 1.95rem);
+      color: var(--ink-dark);
+      line-height: 1.05;
+      word-break: break-word;
+    }
+
+    .dual-mode .answer-sign-text {
+      font-size: clamp(1.1rem, 1.9vw, 1.65rem);
+    }
+
+    /* Efek Bintang Memancar & Teks Skor Melayang */
+    .floating-score {
+      position: absolute;
+      top: 14%;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Lilita One', sans-serif;
+      font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+      pointer-events: none;
+      z-index: 30;
+      white-space: nowrap;
+      text-shadow: 0 3px 0 #ffffff, 0 -2px 0 #ffffff, 2px 0 0 #ffffff, -2px 0 0 #ffffff;
+      animation: floatScoreUp 0.8s ease-out forwards;
+    }
+
+    .star-burst {
+      position: absolute;
+      top: 32%;
+      left: 50%;
+      width: 110px;
+      height: 110px;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 25;
+      animation: burstPop 0.55s ease-out forwards;
+    }
+
+    /* ==================== MODAL EDITOR SOAL KUSTOM & HASIL AKHIR ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 80;
+    }
+
+    .modal-backdrop.hidden {
+      display: none;
+    }
+
+    .modal-box {
+      background: var(--bg-cream);
+      border: 5px solid var(--primary-orange);
+      border-radius: 30px;
+      width: 100%;
+      max-width: 780px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.35);
+      animation: modalPop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .modal-header {
+      background: linear-gradient(90deg, var(--primary-orange) 0%, var(--warm-yellow) 100%);
+      padding: 16px 22px;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .modal-header h2 {
+      font-family: 'Lilita One', sans-serif;
+      font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+      text-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-body {
+      padding: 18px 22px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-footer {
+      padding: 14px 22px;
+      background: var(--white);
+      border-top: 3px solid #ffedd5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .custom-q-item {
+      background: var(--white);
+      border: 2.5px solid #fed7aa;
+      border-radius: 16px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Overlay Hitung Mundur 3-2-1 */
+    #countdown-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 75;
+      pointer-events: none;
+    }
+
+    #countdown-overlay.active {
+      display: flex;
+    }
+
+    #countdown-text {
+      font-family: 'Lilita One', sans-serif;
+      font-size: clamp(5rem, 16vw, 10rem);
+      color: #fde047;
+      text-shadow: 0 8px 0 var(--ink-dark);
+      animation: modalPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Layer Konfeti */
+    #confetti-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 95;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      top: -20px;
+      border-radius: 3px;
+      animation: confettiFall linear forwards;
+    }
+
+    /* ==================== KEYFRAMES ANIMASI ==================== */
+    @keyframes modalPop {
+      0% { transform: scale(0.5); opacity: 0; }
+      75% { transform: scale(1.05); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes urgentPulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.07); }
+    }
+
+    @keyframes holeShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-10px); }
+      40% { transform: translateX(10px); }
+      60% { transform: translateX(-7px); }
+      80% { transform: translateX(7px); }
+    }
+
+    @keyframes floatScoreUp {
+      0% { transform: translate(-50%, 10px) scale(0.7); opacity: 1; }
+      100% { transform: translate(-50%, -46px) scale(1.15); opacity: 0; }
+    }
+
+    @keyframes burstPop {
+      0% { transform: translate(-50%, -50%) scale(0.3) rotate(0deg); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(1.35) rotate(35deg); opacity: 0; }
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(108vh) rotate(720deg); opacity: 0.9; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 1. LAYAR PENGATURAN AWAL (SETUP SCREEN) ==================== -->
+  <section id="setup-screen">
+    <div class="setup-container">
+      <div class="setup-header">
+        <div class="setup-header-left">
+          <div class="setup-mascot-badge" aria-hidden="true">
+            <!-- Ikon Tupai Oranye Mini -->
+            <svg width="42" height="42" viewBox="0 0 100 100">
+              <circle cx="26" cy="24" r="14" fill="#ea580c" stroke="#1e293b" stroke-width="5"/>
+              <circle cx="74" cy="24" r="14" fill="#ea580c" stroke="#1e293b" stroke-width="5"/>
+              <ellipse cx="50" cy="56" rx="34" ry="32" fill="#f7630c" stroke="#1e293b" stroke-width="5"/>
+              <ellipse cx="50" cy="64" rx="22" ry="18" fill="#ffedd5"/>
+              <circle cx="38" cy="48" r="5" fill="#1e293b"/>
+              <circle cx="62" cy="48" r="5" fill="#1e293b"/>
+              <ellipse cx="50" cy="58" rx="6" ry="4" fill="#7c2d12"/>
+              <path d="M42 66 Q50 74 58 66" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="setup-title">KETUK KARAKTER (WHACK-A-ANSWER)</h1>
+            <p class="setup-subtitle">Ketuk karakter hewan yang memegang papan jawaban yang benar secepat mungkin!</p>
+          </div>
+        </div>
+        <button id="btn-setup-fullscreen" class="btn-3d btn-yellow" title="Layar Penuh IFP">
+          ⛶ Layar Penuh
+        </button>
+      </div>
+
+      <div class="setup-body">
+        <!-- 1. Mode Pemain & Nama Tim -->
+        <div class="setup-card">
+          <div class="section-heading">
+            <span class="section-label">1. Mode Pemain & Nama Tim</span>
+          </div>
+          <div class="grid-2" style="margin-bottom:10px;">
+            <button type="button" class="choice-btn selected" data-mode="1">
+              <div class="choice-title">👤 1 Pemain (Solo / Bergantian)</div>
+              <div class="choice-desc">1 arena besar dengan grid 3×3 (9 lubang karakter)</div>
+            </button>
+            <button type="button" class="choice-btn" data-mode="2">
+              <div class="choice-title">👥 2 Pemain (Duel Layar Terpisah IFP)</div>
+              <div class="choice-desc">Tim Kiri Oranye vs Tim Kanan Biru (2×3 lubang per sisi)</div>
+            </button>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label style="display:block; font-size:0.75rem; font-weight:800; color:#f7630c; margin-bottom:4px;">Nama Pemain / Tim Kiri</label>
+              <input id="inp-team1" class="text-input" type="text" value="Tim Oranye" maxlength="16" />
+            </div>
+            <div id="team2-input-wrap" style="display:none;">
+              <label style="display:block; font-size:0.75rem; font-weight:800; color:#0284c7; margin-bottom:4px;">Nama Pemain / Tim Kanan</label>
+              <input id="inp-team2" class="text-input" type="text" value="Tim Biru" maxlength="16" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Pilihan 6 Paket Materi SD -->
+        <div class="setup-card">
+          <div class="section-heading">
+            <span class="section-label">2. Pilih Paket Materi Pembelajaran SD</span>
+            <button type="button" id="btn-open-custom-editor" class="btn-3d btn-yellow">
+              ✏️ Edit Soal Kustom
+            </button>
+          </div>
+          <div class="grid-3">
+            <button type="button" class="choice-btn selected" data-topic="muldiv">
+              <div class="choice-title">1. Perkalian & Pembagian Dasar</div>
+              <div class="choice-desc">Contoh: 6 × 7 = ?, 48 ÷ 6 = ?</div>
+            </button>
+            <button type="button" class="choice-btn" data-topic="addsub">
+              <div class="choice-title">2. Penjumlahan & Pengurangan Cepat</div>
+              <div class="choice-desc">Contoh: 27 + 15 = ?, 64 - 19 = ?</div>
+            </button>
+            <button type="button" class="choice-btn" data-topic="numprops">
+              <div class="choice-title">3. Pengenalan Angka & Sifat Bilangan</div>
+              <div class="choice-desc">Bilangan Genap, Kelipatan 5, Prima, &gt; 50</div>
+            </button>
+            <button type="button" class="choice-btn" data-topic="english">
+              <div class="choice-title">4. Kosakata Bahasa Inggris</div>
+              <div class="choice-desc">Hewan, Warna, Angka, & Benda Sehari-hari</div>
+            </button>
+            <button type="button" class="choice-btn" data-topic="indo">
+              <div class="choice-title">5. Huruf, Suku Kata & Kata Baku</div>
+              <div class="choice-desc">Kata Baku, Awalan Vokal, Sinonim & Antonim</div>
+            </button>
+            <button type="button" class="choice-btn" data-topic="custom" id="choice-topic-custom">
+              <div class="choice-title">6. Soal Kustom Guru ⭐</div>
+              <div class="choice-desc" id="custom-topic-desc">Tersimpan otomatis di browser</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. Kecepatan Karakter & Durasi Waktu -->
+        <div class="grid-2">
+          <div class="setup-card">
+            <div class="section-heading">
+              <span class="section-label">3. Kecepatan Karakter</span>
+            </div>
+            <div class="grid-3">
+              <button type="button" class="choice-btn" data-speed="slow" style="text-align:center;">
+                <div class="choice-title">Santai</div>
+                <div class="choice-desc">Kelas 1–2</div>
+              </button>
+              <button type="button" class="choice-btn selected" data-speed="normal" style="text-align:center;">
+                <div class="choice-title">Normal</div>
+                <div class="choice-desc">Kelas 3–4</div>
+              </button>
+              <button type="button" class="choice-btn" data-speed="fast" style="text-align:center;">
+                <div class="choice-title">Cepat</div>
+                <div class="choice-desc">Kelas 5–6</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="setup-card">
+            <div class="section-heading">
+              <span class="section-label">4. Durasi Waktu Bermain</span>
+            </div>
+            <div class="grid-3">
+              <button type="button" class="choice-btn" data-duration="45" style="text-align:center;">
+                <div class="choice-title">45 Detik</div>
+                <div class="choice-desc">Kilat</div>
+              </button>
+              <button type="button" class="choice-btn selected" data-duration="60" style="text-align:center;">
+                <div class="choice-title">60 Detik</div>
+                <div class="choice-desc">Standar</div>
+              </button>
+              <button type="button" class="choice-btn" data-duration="90" style="text-align:center;">
+                <div class="choice-title">90 Detik</div>
+                <div class="choice-desc">Maraton</div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="setup-footer">
+        <button id="btn-start-match" class="btn-3d btn-green font-display" style="font-size:1.6rem; padding:14px 48px;">
+          MULAI BERMAIN!
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. LAYAR ARENA PERMAINAN ==================== -->
+  <section id="game-screen">
+    <!-- Header Ringkas Atas -->
+    <header id="game-header">
+      <div class="header-left">
+        <button id="btn-back-menu" class="btn-3d btn-slate">
+          ← Menu
+        </button>
+        <div id="active-topic-badge" class="topic-badge">Perkalian & Pembagian Dasar</div>
+      </div>
+
+      <!-- Pengatur Waktu Mundur Besar di Tengah -->
+      <div id="timer-box">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.8">
+          <circle cx="12" cy="13" r="8"/>
+          <path d="M12 9v4l2.5 2.5M9 2h6" stroke-linecap="round"/>
+        </svg>
+        <span id="timer-display">60</span>
+      </div>
+
+      <div class="header-right">
+        <button id="btn-toggle-mute" class="btn-3d btn-slate" title="Suara Efek">
+          <span id="mute-label">🔊 Suara</span>
+        </button>
+        <button id="btn-game-fullscreen" class="btn-3d btn-orange" title="Layar Penuh">
+          ⛶
+        </button>
+      </div>
+    </header>
+
+    <!-- Kontainer Arena Pemain -->
+    <main id="arenas-wrapper">
+      <!-- ARENA PEMAIN 1 (KIRI / SOLO) -->
+      <div id="arena-0" class="player-arena">
+        <div class="question-board p1-board">
+          <div class="team-info-col">
+            <span id="p1-name-label" class="team-pill">Tim Oranye</span>
+            <span id="p1-combo-badge" class="combo-badge">🔥 Kombo: 0</span>
+          </div>
+          <div class="question-center">
+            <div class="question-hint-label">KETUK JAWABAN YANG BENAR:</div>
+            <div id="p1-question-text" class="question-text">6 × 7 = ?</div>
+          </div>
+          <div class="score-col">
+            <div class="score-caption">SKOR</div>
+            <div id="p1-score-text" class="score-number">0</div>
+          </div>
+        </div>
+
+        <div id="p1-holes-grid" class="holes-grid grid-solo">
+          <!-- Lubang karakter dirender via JS -->
+        </div>
+      </div>
+
+      <!-- PEMBATAS TENGAH MODE 2 PEMAIN -->
+      <div id="arena-divider"></div>
+
+      <!-- ARENA PEMAIN 2 (KANAN) -->
+      <div id="arena-1" class="player-arena" style="display:none;">
+        <div class="question-board p2-board">
+          <div class="team-info-col">
+            <span id="p2-name-label" class="team-pill">Tim Biru</span>
+            <span id="p2-combo-badge" class="combo-badge">🔥 Kombo: 0</span>
+          </div>
+          <div class="question-center">
+            <div class="question-hint-label">KETUK JAWABAN YANG BENAR:</div>
+            <div id="p2-question-text" class="question-text">8 × 7 = ?</div>
+          </div>
+          <div class="score-col">
+            <div class="score-caption">SKOR</div>
+            <div id="p2-score-text" class="score-number">0</div>
+          </div>
+        </div>
+
+        <div id="p2-holes-grid" class="holes-grid grid-dual">
+          <!-- Lubang karakter dirender via JS -->
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- ==================== 3. MODAL EDITOR SOAL KUSTOM GURU ==================== -->
+  <div id="custom-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h2>EDITOR SOAL KUSTOM GURU</h2>
+          <p style="font-size:0.8rem; font-weight:700;">Tambahkan pertanyaan, jawaban benar, dan pengecoh (tersimpan otomatis di browser)</p>
+        </div>
+        <button id="btn-close-custom" class="btn-3d btn-slate">✕ Tutup</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="setup-card">
+          <span class="section-label" style="display:block; margin-bottom:8px;">Tambah Soal Baru</span>
+          <div class="grid-3" style="margin-bottom:10px;">
+            <div>
+              <label style="display:block; font-size:0.74rem; font-weight:800; margin-bottom:4px;">Pertanyaan / Instruksi</label>
+              <input id="cust-inp-q" class="text-input" type="text" placeholder="Contoh: Ibu kota Jawa Barat?" maxlength="36" />
+            </div>
+            <div>
+              <label style="display:block; font-size:0.74rem; font-weight:800; color:#15803d; margin-bottom:4px;">Jawaban Benar</label>
+              <input id="cust-inp-a" class="text-input" type="text" placeholder="Contoh: Bandung" maxlength="20" />
+            </div>
+            <div>
+              <label style="display:block; font-size:0.74rem; font-weight:800; color:#b91c1c; margin-bottom:4px;">Pengecoh (pisahkan koma)</label>
+              <input id="cust-inp-d" class="text-input" type="text" placeholder="Surabaya, Medan, Denpasar" maxlength="60" />
+            </div>
+          </div>
+          <button type="button" id="btn-add-custom-q" class="btn-3d btn-orange">+ Tambah ke Daftar Soal</button>
+        </div>
+
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span class="section-label">Daftar Soal Kustom Tersimpan (<span id="custom-count-badge">0</span>)</span>
+            <button type="button" id="btn-reset-custom-default" class="btn-3d btn-slate" style="padding:5px 10px; font-size:0.75rem;">Reset Contoh Bawaan</button>
+          </div>
+          <div id="custom-questions-list" style="display:flex; flex-direction:column; gap:8px;">
+            <!-- Daftar soal kustom dirender via JS -->
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="btn-save-use-custom" class="btn-3d btn-green font-display" style="font-size:1.25rem; padding:11px 32px;">
+          SIMPAN & GUNAKAN SOAL KUSTOM
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 4. MODAL PEMENANG / HASIL AKHIR ==================== -->
+  <div id="result-modal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width:680px; border-color:#f59e0b;">
+      <div class="modal-header" style="justify-content:center; text-align:center;">
+        <div>
+          <div style="font-size:0.78rem; font-weight:900; letter-spacing:0.08em;">WAKTU HABIS • HASIL PERTANDINGAN</div>
+          <h2 id="result-headline" style="font-size:clamp(1.7rem, 3.6vw, 2.5rem);">TIM ORANYE MENANG!</h2>
+        </div>
+      </div>
+
+      <div class="modal-body" style="text-align:center;">
+        <div id="result-cards-grid" class="grid-2">
+          <!-- Kartu statistik dirender via JS -->
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="btn-play-again" class="btn-3d btn-green font-display" style="font-size:1.35rem; padding:12px 32px;">
+          MAIN LAGI
+        </button>
+        <button id="btn-change-settings" class="btn-3d btn-orange font-display" style="font-size:1.35rem; padding:12px 26px;">
+          GANTI PENGATURAN
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERLAY HITUNG MUNDUR -->
+  <div id="countdown-overlay">
+    <div id="countdown-text">3</div>
+  </div>
+
+  <!-- LAYER KONFETI -->
+  <div id="confetti-layer"></div>
+
+  <!-- ==================== 5. SCRIPT LOGIKA GAME & AUDIO ==================== -->
+  <script>
+    /**
+     * 1. SINTESIS EFEK SUARA (WEB AUDIO API - TANPA FILE EKSTERNAL)
+     */
+    const SoundFX = (() => {
+      let ctx = null;
+      let isMuted = false;
+
+      function getCtx() {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) ctx = new AC();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume();
+        return ctx;
+      }
+
+      function tone(freqStart, freqEnd, type, duration, delay = 0, gainMax = 0.2) {
+        if (isMuted) return;
+        const c = getCtx();
+        if (!c) return;
+
+        const t0 = c.currentTime + delay;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+
+        osc.type = type;
+        osc.frequency.setValueAtTime(freqStart, t0);
+        if (freqEnd && freqEnd !== freqStart) {
+          osc.frequency.exponentialRampToValueAtTime(freqEnd, t0 + duration);
+        }
+
+        gain.gain.setValueAtTime(gainMax, t0);
+        gain.gain.exponentialRampToValueAtTime(0.001, t0 + duration);
+
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(t0);
+        osc.stop(t0 + duration);
+      }
+
+      return {
+        toggleMute() {
+          isMuted = !isMuted;
+          return isMuted;
+        },
+        click() {
+          tone(560, 620, 'sine', 0.05, 0, 0.12);
+        },
+        popUp() {
+          // Suara pop lembut saat karakter muncul dari lubang
+          tone(280, 480, 'sine', 0.08, 0, 0.06);
+        },
+        hitCorrect() {
+          // Denting ceria
+          tone(587.33, 783.99, 'sine', 0.12, 0, 0.24);
+          tone(880, 1174.66, 'triangle', 0.18, 0.05, 0.24);
+        },
+        comboActive() {
+          // Fanfare mini kombo 2x
+          tone(659.25, 880, 'triangle', 0.11, 0, 0.24);
+          tone(987.77, 1318.5, 'triangle', 0.14, 0.05, 0.25);
+          tone(1318.5, 1760, 'sine', 0.22, 0.1, 0.26);
+        },
+        hitWrong() {
+          // Suara boing lucu saat salah ketuk
+          tone(250, 115, 'sawtooth', 0.22, 0, 0.16);
+          tone(190, 240, 'sine', 0.16, 0.08, 0.16);
+        },
+        countdownBeep(isFinalGo = false) {
+          if (isFinalGo) {
+            tone(587.33, 880, 'triangle', 0.25, 0, 0.26);
+          } else {
+            tone(440, 440, 'sine', 0.12, 0, 0.2);
+          }
+        },
+        lastFiveTick() {
+          // Hitungan mundur 5 detik terakhir
+          tone(783.99, 783.99, 'square', 0.09, 0, 0.14);
+        },
+        victoryFanfare() {
+          const melody = [
+            { f: 523.25, d: 0.13, t: 0.0 },
+            { f: 659.25, d: 0.13, t: 0.13 },
+            { f: 783.99, d: 0.13, t: 0.26 },
+            { f: 1046.5, d: 0.34, t: 0.39 },
+            { f: 783.99, d: 0.14, t: 0.62 },
+            { f: 1046.5, d: 0.52, t: 0.76 }
+          ];
+          melody.forEach(n => tone(n.f, n.f, 'triangle', n.d, n.t, 0.26));
+        }
+      };
+    })();
+
+    /**
+     * 2. VEKTOR SVG 4 KARAKTER HEWAN LUCU (EKSPRESI NORMAL & SENANG BINTANG)
+     */
+    const CHARACTER_TYPES = ['squirrel', 'rabbit', 'cat', 'bear'];
+
+    function getCharacterSVG(type, isHappy = false) {
+      const eyesNormal = `
+        <circle cx="38" cy="48" r="5" fill="#1e293b"/>
+        <circle cx="39.5" cy="46.5" r="1.8" fill="#ffffff"/>
+        <circle cx="62" cy="48" r="5" fill="#1e293b"/>
+        <circle cx="63.5" cy="46.5" r="1.8" fill="#ffffff"/>
+      `;
+      const eyesHappy = `
+        <polygon points="38,39 40.5,45 47,45.5 42,49.5 43.5,56 38,52.5 32.5,56 34,49.5 29,45.5 35.5,45" fill="#facc15" stroke="#1e293b" stroke-width="2"/>
+        <polygon points="62,39 64.5,45 71,45.5 66,49.5 67.5,56 62,52.5 56.5,56 58,49.5 53,45.5 59.5,45" fill="#facc15" stroke="#1e293b" stroke-width="2"/>
+      `;
+      const eyes = isHappy ? eyesHappy : eyesNormal;
+      const mouth = isHappy
+        ? `<path d="M40 64 Q50 78 60 64 Z" fill="#ef4444" stroke="#1e293b" stroke-width="3.5" stroke-linejoin="round"/>`
+        : `<path d="M42 65 Q50 73 58 65" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>`;
+
+      if (type === 'squirrel') {
+        // Tupai Oranye
+        return `
+          <svg class="critter-svg" viewBox="0 0 100 92" aria-hidden="true">
+            <circle cx="25" cy="24" r="14" fill="#ea580c" stroke="#1e293b" stroke-width="4.5"/>
+            <circle cx="25" cy="24" r="7" fill="#fed7aa"/>
+            <circle cx="75" cy="24" r="14" fill="#ea580c" stroke="#1e293b" stroke-width="4.5"/>
+            <circle cx="75" cy="24" r="7" fill="#fed7aa"/>
+            <ellipse cx="50" cy="54" rx="34" ry="31" fill="#f7630c" stroke="#1e293b" stroke-width="4.5"/>
+            <ellipse cx="50" cy="62" rx="22" ry="17" fill="#ffedd5"/>
+            <circle cx="27" cy="57" r="5" fill="#fb7185" opacity="0.65"/>
+            <circle cx="73" cy="57" r="5" fill="#fb7185" opacity="0.65"/>
+            ${eyes}
+            <ellipse cx="50" cy="57" rx="5.5" ry="3.8" fill="#7c2d12"/>
+            ${mouth}
+          </svg>
+        `;
+      }
+
+      if (type === 'rabbit') {
+        // Kelinci Putih
+        return `
+          <svg class="critter-svg" viewBox="0 0 100 96" aria-hidden="true">
+            <ellipse cx="35" cy="22" rx="9" ry="20" transform="rotate(-10 35 22)" fill="#ffffff" stroke="#1e293b" stroke-width="4.5"/>
+            <ellipse cx="35" cy="22" rx="4.5" ry="13" transform="rotate(-10 35 22)" fill="#fbcfe8"/>
+            <ellipse cx="65" cy="22" rx="9" ry="20" transform="rotate(10 65 22)" fill="#ffffff" stroke="#1e293b" stroke-width="4.5"/>
+            <ellipse cx="65" cy="22" rx="4.5" ry="13" transform="rotate(10 65 22)" fill="#fbcfe8"/>
+            <ellipse cx="50" cy="58" rx="33" ry="30" fill="#ffffff" stroke="#1e293b" stroke-width="4.5"/>
+            <circle cx="27" cy="59" r="5.5" fill="#f472b6" opacity="0.55"/>
+            <circle cx="73" cy="59" r="5.5" fill="#f472b6" opacity="0.55"/>
+            ${eyes}
+            <polygon points="45,56 55,56 50,61" fill="#f43f5e"/>
+            ${mouth}
+          </svg>
+        `;
+      }
+
+      if (type === 'cat') {
+        // Kucing Abu-abu
+        return `
+          <svg class="critter-svg" viewBox="0 0 100 92" aria-hidden="true">
+            <polygon points="18,42 24,10 44,28" fill="#94a3b8" stroke="#1e293b" stroke-width="4.5" stroke-linejoin="round"/>
+            <polygon points="82,42 76,10 56,28" fill="#94a3b8" stroke="#1e293b" stroke-width="4.5" stroke-linejoin="round"/>
+            <ellipse cx="50" cy="55" rx="35" ry="30" fill="#cbd5e1" stroke="#1e293b" stroke-width="4.5"/>
+            <line x1="12" y1="53" x2="26" y2="56" stroke="#1e293b" stroke-width="3.2" stroke-linecap="round"/>
+            <line x1="12" y1="62" x2="26" y2="61" stroke="#1e293b" stroke-width="3.2" stroke-linecap="round"/>
+            <line x1="88" y1="53" x2="74" y2="56" stroke="#1e293b" stroke-width="3.2" stroke-linecap="round"/>
+            <line x1="88" y1="62" x2="74" y2="61" stroke="#1e293b" stroke-width="3.2" stroke-linecap="round"/>
+            ${eyes}
+            <ellipse cx="50" cy="57" rx="5" ry="3.5" fill="#fb7185"/>
+            ${mouth}
+          </svg>
+        `;
+      }
+
+      // Beruang Madu
+      return `
+        <svg class="critter-svg" viewBox="0 0 100 92" aria-hidden="true">
+          <circle cx="24" cy="26" r="13" fill="#92400e" stroke="#1e293b" stroke-width="4.5"/>
+          <circle cx="24" cy="26" r="6" fill="#fde68a"/>
+          <circle cx="76" cy="26" r="13" fill="#92400e" stroke="#1e293b" stroke-width="4.5"/>
+          <circle cx="76" cy="26" r="6" fill="#fde68a"/>
+          <ellipse cx="50" cy="55" rx="35" ry="31" fill="#b45309" stroke="#1e293b" stroke-width="4.5"/>
+          <ellipse cx="50" cy="61" rx="19" ry="15" fill="#fef3c7"/>
+          ${eyes}
+          <ellipse cx="50" cy="56" rx="6.5" ry="4.5" fill="#1e293b"/>
+          ${mouth}
+        </svg>
+      `;
+    }
+
+    /**
+     * 3. BANK GENERATOR & PAKET MATERI SD (6 PAKET)
+     */
+    const CUSTOM_STORAGE_KEY = 'ketuk_karakter_custom_questions_v1';
+
+    const DEFAULT_CUSTOM_QUESTIONS = [
+      { q: 'Ibu kota negara Indonesia?', correct: 'Nusantara', distractors: ['Bandung', 'Surabaya', 'Medan', 'Makassar'] },
+      { q: 'Hewan pemakan tumbuhan disebut?', correct: 'Herbivora', distractors: ['Karnivora', 'Omnivora', 'Insektivora', 'Reptil'] },
+      { q: '5 × 9 = ?', correct: '45', distractors: ['40', '54', '35', '50'] },
+      { q: 'Warna bendera Indonesia?', correct: 'Merah Putih', distractors: ['Merah Biru', 'Putih Hijau', 'Kuning Merah', 'Biru Putih'] }
+    ];
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function generateQuestionForTopic(topicKey, customList) {
+      // 1) Perkalian & Pembagian Dasar
+      if (topicKey === 'muldiv') {
+        if (Math.random() < 0.55) {
+          const a = randInt(2, 9);
+          const b = randInt(2, 9);
+          const ans = a * b;
+          const distSet = new Set();
+          while (distSet.size < 6) {
+            const candidate = ans + randInt(-12, 12);
+            if (candidate > 0 && candidate !== ans) distSet.add(String(candidate));
+          }
+          return { q: `${a} × ${b} = ?`, correct: String(ans), distractors: [...distSet] };
+        } else {
+          const b = randInt(2, 9);
+          const ans = randInt(2, 9);
+          const a = b * ans;
+          const distSet = new Set();
+          while (distSet.size < 6) {
+            const candidate = ans + randInt(-5, 6);
+            if (candidate > 0 && candidate !== ans) distSet.add(String(candidate));
+          }
+          return { q: `${a} ÷ ${b} = ?`, correct: String(ans), distractors: [...distSet] };
+        }
+      }
+
+      // 2) Penjumlahan & Pengurangan Cepat
+      if (topicKey === 'addsub') {
+        if (Math.random() < 0.5) {
+          const a = randInt(12, 58);
+          const b = randInt(11, 39);
+          const ans = a + b;
+          const distSet = new Set();
+          while (distSet.size < 6) {
+            const candidate = ans + randInt(-14, 14);
+            if (candidate > 0 && candidate !== ans) distSet.add(String(candidate));
+          }
+          return { q: `${a} + ${b} = ?`, correct: String(ans), distractors: [...distSet] };
+        } else {
+          const a = randInt(35, 89);
+          const b = randInt(11, a - 8);
+          const ans = a - b;
+          const distSet = new Set();
+          while (distSet.size < 6) {
+            const candidate = ans + randInt(-12, 12);
+            if (candidate >= 0 && candidate !== ans) distSet.add(String(candidate));
+          }
+          return { q: `${a} - ${b} = ?`, correct: String(ans), distractors: [...distSet] };
+        }
+      }
+
+      // 3) Pengenalan Angka & Sifat Bilangan
+      if (topicKey === 'numprops') {
+        const subType = randInt(1, 4);
+        if (subType === 1) {
+          const even = randInt(2, 48) * 2;
+          const odds = shuffleArray([11, 17, 23, 29, 35, 41, 53, 67, 79, 85, 91]).map(String);
+          return { q: 'Ketuk Bilangan Genap!', correct: String(even), distractors: odds };
+        }
+        if (subType === 2) {
+          const mult5 = randInt(2, 19) * 5;
+          const nonMult = shuffleArray([12, 18, 23, 27, 34, 41, 48, 56, 62, 74, 88]).map(String);
+          return { q: 'Ketuk Kelipatan 5!', correct: String(mult5), distractors: nonMult };
+        }
+        if (subType === 3) {
+          const primes = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31];
+          const nonPrimes = ['4', '6', '8', '9', '10', '12', '14', '15', '16', '18', '20', '21'];
+          const p = primes[randInt(0, primes.length - 1)];
+          return { q: 'Ketuk Bilangan Prima!', correct: String(p), distractors: shuffleArray(nonPrimes) };
+        }
+        const big = randInt(52, 98);
+        const smalls = shuffleArray([12, 19, 24, 31, 38, 42, 47, 49, 15, 28]).map(String);
+        return { q: 'Lebih Besar dari 50!', correct: String(big), distractors: smalls };
+      }
+
+      // 4) Kosakata Bahasa Inggris (English Vocabulary)
+      if (topicKey === 'english') {
+        const vocabBank = [
+          { q: 'B. Inggris: Kucing', correct: 'Cat', distractors: ['Dog', 'Bird', 'Fish', 'Rabbit', 'Cow'] },
+          { q: 'Arti: Elephant', correct: 'Gajah', distractors: ['Jerapah', 'Harimau', 'Singa', 'Kuda', 'Rusa'] },
+          { q: 'Warna: Hijau', correct: 'Green', distractors: ['Blue', 'Yellow', 'Red', 'Black', 'White'] },
+          { q: 'Angka: Twelve', correct: '12', distractors: ['20', '2', '11', '15', '21'] },
+          { q: 'B. Inggris: Buku', correct: 'Book', distractors: ['Pen', 'Bag', 'Desk', 'Chair', 'Ruler'] },
+          { q: 'Arti: Apple', correct: 'Apel', distractors: ['Pisang', 'Jeruk', 'Mangga', 'Anggur', 'Melon'] },
+          { q: 'Warna: Kuning', correct: 'Yellow', distractors: ['Purple', 'Orange', 'Brown', 'Pink', 'Grey'] },
+          { q: 'Angka: Fifteen', correct: '15', distractors: ['50', '5', '14', '16', '55'] },
+          { q: 'B. Inggris: Sekolah', correct: 'School', distractors: ['House', 'Market', 'Garden', 'Library', 'Room'] },
+          { q: 'Arti: Bird', correct: 'Burung', distractors: ['Ikan', 'Kupu-kupu', 'Ayam', 'Bebek', 'Katak'] }
+        ];
+        return vocabBank[randInt(0, vocabBank.length - 1)];
+      }
+
+      // 5) Huruf, Suku Kata & Kata Baku
+      if (topicKey === 'indo') {
+        const indoBank = [
+          { q: 'Ketuk Kata Baku!', correct: 'Apotek', distractors: ['Apotik', 'Praktek', 'Aktifitas', 'Ijin', 'Nafas'] },
+          { q: 'Ketuk Kata Baku!', correct: 'Praktik', distractors: ['Praktek', 'Resiko', 'Jadual', 'Sistim', 'Antri'] },
+          { q: 'Ketuk Kata Baku!', correct: 'Cabai', distractors: ['Cabe', 'Kwalitas', 'Obat-Obat', 'Analisa', 'Nopember'] },
+          { q: 'Awalan Huruf Vokal!', correct: 'Elang', distractors: ['Kucing', 'Harimau', 'Gajah', 'Bebek', 'Sapi'] },
+          { q: 'Awalan Huruf Vokal!', correct: 'Anggur', distractors: ['Mangga', 'Pisang', 'Jambu', 'Melon', 'Salak'] },
+          { q: 'Sinonim: Gembira', correct: 'Senang', distractors: ['Sedih', 'Marah', 'Takut', 'Kecewa', 'Murung'] },
+          { q: 'Sinonim: Cerdas', correct: 'Pandai', distractors: ['Malas', 'Lambat', 'Lupa', 'Bingung', 'Lemah'] },
+          { q: 'Antonim: Panjang', correct: 'Pendek', distractors: ['Tinggi', 'Besar', 'Luas', 'Lebar', 'Jauh'] },
+          { q: 'Antonim: Rajin', correct: 'Malas', distractors: ['Giat', 'Tekun', 'Cepat', 'Pintar', 'Sabar'] }
+        ];
+        return indoBank[randInt(0, indoBank.length - 1)];
+      }
+
+      // 6) Soal Kustom Guru
+      const list = customList && customList.length > 0 ? customList : DEFAULT_CUSTOM_QUESTIONS;
+      return list[randInt(0, list.length - 1)];
+    }
+
+    /**
+     * 4. KONFIGURASI KECEPATAN & STATE GAME
+     */
+    const SPEED_CONFIGS = {
+      slow:   { stayMin: 2600, stayMax: 3500, spawnTick: 750 }, // Santai (Kelas 1-2)
+      normal: { stayMin: 1850, stayMax: 2550, spawnTick: 560 }, // Normal (Kelas 3-4)
+      fast:   { stayMin: 1300, stayMax: 1850, spawnTick: 420 }  // Cepat (Kelas 5-6)
+    };
+
+    const TOPIC_LABELS = {
+      muldiv: 'Perkalian & Pembagian Dasar',
+      addsub: 'Penjumlahan & Pengurangan Cepat',
+      numprops: 'Pengenalan Angka & Sifat Bilangan',
+      english: 'Kosakata Bahasa Inggris',
+      indo: 'Huruf, Suku Kata & Kata Baku',
+      custom: 'Soal Kustom Guru ⭐'
+    };
+
+    const GameState = {
+      config: {
+        mode: 1,
+        team1: 'Tim Oranye',
+        team2: 'Tim Biru',
+        topic: 'muldiv',
+        speed: 'normal',
+        duration: 60
+      },
+      customQuestions: [],
+      status: 'setup', // 'setup' | 'countdown' | 'playing' | 'ended'
+      timeLeft: 60,
+      matchTimer: null,
+      players: []
+    };
+
+    /**
+     * 5. PENGELOLAAN SOAL KUSTOM DI LOCALSTORAGE
+     */
+    function loadCustomQuestions() {
+      try {
+        const raw = localStorage.getItem(CUSTOM_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            GameState.customQuestions = parsed;
+            updateCustomSummary();
+            return;
+          }
+        }
+      } catch (_) {}
+      GameState.customQuestions = JSON.parse(JSON.stringify(DEFAULT_CUSTOM_QUESTIONS));
+      updateCustomSummary();
+    }
+
+    function saveCustomQuestions() {
+      try {
+        localStorage.setItem(CUSTOM_STORAGE_KEY, JSON.stringify(GameState.customQuestions));
+      } catch (_) {}
+      updateCustomSummary();
+    }
+
+    function updateCustomSummary() {
+      const desc = document.getElementById('custom-topic-desc');
+      if (desc) {
+        desc.textContent = `${GameState.customQuestions.length} soal tersimpan di browser`;
+      }
+      const badge = document.getElementById('custom-count-badge');
+      if (badge) {
+        badge.textContent = GameState.customQuestions.length;
+      }
+    }
+
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderCustomQuestionsList() {
+      const listEl = document.getElementById('custom-questions-list');
+      listEl.innerHTML = '';
+      updateCustomSummary();
+
+      GameState.customQuestions.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'custom-q-item';
+        row.innerHTML = `
+          <div style="text-align:left; min-width:0;">
+            <div style="font-weight:900; font-size:0.9rem; color:#1e293b;">${idx + 1}. ${escapeHtml(item.q)}</div>
+            <div style="font-size:0.76rem; font-weight:700; color:#64748b;">
+              Benar: <strong style="color:#15803d;">${escapeHtml(item.correct)}</strong> •
+              Pengecoh: ${escapeHtml((item.distractors || []).join(', '))}
+            </div>
+          </div>
+          <button type="button" class="btn-3d btn-danger" data-del-idx="${idx}">Hapus</button>
+        `;
+        row.querySelector('button').addEventListener('click', () => {
+          SoundFX.click();
+          GameState.customQuestions.splice(idx, 1);
+          saveCustomQuestions();
+          renderCustomQuestionsList();
+        });
+        listEl.appendChild(row);
+      });
+    }
+
+    /**
+     * 6. LOGIKA ARENA PEMAIN & SMART SPAWNER (2–4 KARAKTER AKTIF, MINIMAL 1 BENAR)
+     */
+    function createPlayerArenaState(index, name, holeCount) {
+      return {
+        index,
+        name,
+        score: 0,
+        combo: 0,
+        maxCombo: 0,
+        correctHits: 0,
+        totalHits: 0,
+        currentQuestion: null,
+        holes: Array.from({ length: holeCount }, (_, hIdx) => ({
+          index: hIdx,
+          isUp: false,
+          locked: false,
+          answerText: '',
+          isCorrect: false,
+          characterType: CHARACTER_TYPES[hIdx % CHARACTER_TYPES.length],
+          hideTimeout: null
+        })),
+        spawnerInterval: null
+      };
+    }
+
+    function buildHolesDOM(player) {
+      const gridEl = document.getElementById(`p${player.index + 1}-holes-grid`);
+      gridEl.className = `holes-grid ${GameState.config.mode === 1 ? 'grid-solo' : 'grid-dual'}`;
+      gridEl.innerHTML = '';
+
+      player.holes.forEach((hole) => {
+        const slot = document.createElement('div');
+        slot.className = 'hole-slot';
+        slot.id = `p${player.index}-hole-${hole.index}`;
+
+        slot.innerHTML = `
+          <div class="hole-back-pit"></div>
+          <div class="critter-mover" id="p${player.index}-mover-${hole.index}">
+            <div class="critter-figure" id="p${player.index}-fig-${hole.index}">
+              ${getCharacterSVG(hole.characterType, false)}
+              <div class="answer-signboard">
+                <span class="answer-sign-text" id="p${player.index}-ans-${hole.index}">-</span>
+              </div>
+            </div>
+          </div>
+          <svg class="grass-tuft left" width="24" height="18" viewBox="0 0 24 18" aria-hidden="true">
+            <path d="M2 18 L5 4 L11 15 L15 2 L21 18 Z" fill="#16a34a"/>
+          </svg>
+          <svg class="grass-tuft right" width="24" height="18" viewBox="0 0 24 18" aria-hidden="true">
+            <path d="M3 18 L8 3 L13 15 L19 5 L22 18 Z" fill="#15803d"/>
+          </svg>
+          <div class="hole-front-lip"></div>
+        `;
+
+        // Respons sentuhan instan IFP tanpa delay 300ms
+        slot.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          handleHoleTap(player, hole);
+        });
+
+        gridEl.appendChild(slot);
+      });
+    }
+
+    function assignNewQuestion(player) {
+      let nextQ = generateQuestionForTopic(GameState.config.topic, GameState.customQuestions);
+      // Cegah soal yang sama persis muncul dua kali berturut-turut
+      if (player.currentQuestion && nextQ.q === player.currentQuestion.q) {
+        nextQ = generateQuestionForTopic(GameState.config.topic, GameState.customQuestions);
+      }
+      player.currentQuestion = nextQ;
+      document.getElementById(`p${player.index + 1}-question-text`).textContent = nextQ.q;
+
+      // Turunkan semua karakter lama agar segera muncul karakter baru sesuai soal baru
+      player.holes.forEach(h => hideHole(player, h));
+      setTimeout(() => {
+        if (GameState.status === 'playing') {
+          runSmartSpawnerTick(player, true);
+        }
+      }, 170);
+    }
+
+    function showCharacterInHole(player, hole, answerText, isCorrect) {
+      if (GameState.status !== 'playing') return;
+      clearTimeout(hole.hideTimeout);
+
+      hole.isUp = true;
+      hole.locked = false;
+      hole.answerText = answerText;
+      hole.isCorrect = isCorrect;
+      hole.characterType = CHARACTER_TYPES[randInt(0, CHARACTER_TYPES.length - 1)];
+
+      const slot = document.getElementById(`p${player.index}-hole-${hole.index}`);
+      const fig = document.getElementById(`p${player.index}-fig-${hole.index}`);
+      if (!slot || !fig) return;
+
+      slot.classList.remove('whacked-ok', 'whacked-wrong', 'shake-hole');
+      fig.innerHTML = `
+        ${getCharacterSVG(hole.characterType, false)}
+        <div class="answer-signboard">
+          <span class="answer-sign-text">${escapeHtml(answerText)}</span>
+        </div>
+      `;
+
+      slot.classList.add('up');
+
+      const spd = SPEED_CONFIGS[GameState.config.speed];
+      const stayDuration = randInt(spd.stayMin, spd.stayMax);
+
+      hole.hideTimeout = setTimeout(() => {
+        hideHole(player, hole);
+      }, stayDuration);
+    }
+
+    function hideHole(player, hole) {
+      clearTimeout(hole.hideTimeout);
+      hole.isUp = false;
+      hole.locked = false;
+      const slot = document.getElementById(`p${player.index}-hole-${hole.index}`);
+      if (slot) {
+        slot.classList.remove('up', 'whacked-ok', 'whacked-wrong');
+      }
+    }
+
+    /**
+     * LOGIKA SPAWNER CERDAS:
+     * Menjaga selalu ada 2 hingga 4 karakter yang muncul bersamaan di lubang berbeda,
+     * dan memastikan minimal 1 karakter membawa jawaban BENAR sesuai soal pemain.
+     */
+    function runSmartSpawnerTick(player, playSound = false) {
+      if (GameState.status !== 'playing' || !player.currentQuestion) return;
+
+      const activeHoles = player.holes.filter(h => h.isUp && !h.locked);
+      const freeHoles = shuffleArray(player.holes.filter(h => !h.isUp));
+
+      const hasCorrectOnBoard = activeHoles.some(h => h.isCorrect);
+      const targetActiveCount = randInt(2, 4);
+
+      if (freeHoles.length === 0) return;
+
+      // 1) Jika belum ada jawaban benar di papan, segera munculkan 1 karakter dengan jawaban benar
+      if (!hasCorrectOnBoard) {
+        const chosenHole = freeHoles.pop();
+        showCharacterInHole(player, chosenHole, player.currentQuestion.correct, true);
+        if (playSound) SoundFX.popUp();
+      }
+
+      // 2) Tambah pengecoh sampai jumlah karakter aktif mencapai 2-4
+      const currentUpCount = player.holes.filter(h => h.isUp).length;
+      const needed = Math.max(0, targetActiveCount - currentUpCount);
+
+      const usedTexts = new Set(player.holes.filter(h => h.isUp).map(h => h.answerText));
+      const availableDistractors = shuffleArray(
+        (player.currentQuestion.distractors || ['10', '20', '30']).filter(d => d !== player.currentQuestion.correct)
+      );
+
+      for (let i = 0; i < needed && freeHoles.length > 0; i++) {
+        const hole = freeHoles.pop();
+        let distText = availableDistractors.find(d => !usedTexts.has(d));
+        if (!distText) {
+          distText = availableDistractors[i % availableDistractors.length] || '?';
+        }
+        usedTexts.add(distText);
+        showCharacterInHole(player, hole, distText, false);
+      }
+    }
+
+    /**
+     * 7. PENANGANAN KETUKAN PEMAIN (BENAR vs SALAH)
+     */
+    function handleHoleTap(player, hole) {
+      if (GameState.status !== 'playing' || !hole.isUp || hole.locked) return;
+      hole.locked = true;
+      clearTimeout(hole.hideTimeout);
+
+      player.totalHits += 1;
+      const slot = document.getElementById(`p${player.index}-hole-${hole.index}`);
+      const fig = document.getElementById(`p${player.index}-fig-${hole.index}`);
+
+      if (hole.isCorrect) {
+        // JAWABAN BENAR!
+        player.correctHits += 1;
+        player.combo += 1;
+        if (player.combo > player.maxCombo) player.maxCombo = player.combo;
+
+        const isCombo2x = player.combo >= 3;
+        const gained = isCombo2x ? 20 : 10;
+        player.score += gained;
+
+        if (isCombo2x) {
+          SoundFX.comboActive();
+        } else {
+          SoundFX.hitCorrect();
+        }
+
+        // Karakter berubah ekspresi senang dengan mata bintang
+        if (slot && fig) {
+          slot.classList.add('whacked-ok');
+          fig.innerHTML = `
+            ${getCharacterSVG(hole.characterType, true)}
+            <div class="answer-signboard">
+              <span class="answer-sign-text">${escapeHtml(hole.answerText)}</span>
+            </div>
+          `;
+          spawnStarBurst(slot);
+          spawnFloatingScore(slot, isCombo2x ? `+${gained} KOMBO!` : `+${gained}`, isCombo2x ? '#f59e0b' : '#16a34a');
+        }
+
+        updatePlayerBoardHUD(player);
+
+        // Ganti ke soal berikutnya setelah umpan balik singkat
+        setTimeout(() => {
+          hideHole(player, hole);
+          if (GameState.status === 'playing') {
+            assignNewQuestion(player);
+          }
+        }, 280);
+      } else {
+        // JAWABAN SALAH!
+        player.combo = 0;
+        player.score = Math.max(0, player.score - 5);
+        SoundFX.hitWrong();
+
+        if (slot) {
+          slot.classList.remove('shake-hole');
+          void slot.offsetWidth;
+          slot.classList.add('whacked-wrong', 'shake-hole');
+          spawnFloatingScore(slot, '-5', '#dc2626');
+        }
+
+        updatePlayerBoardHUD(player);
+
+        setTimeout(() => {
+          hideHole(player, hole);
+        }, 360);
+      }
+    }
+
+    function spawnFloatingScore(slotEl, label, color) {
+      const badge = document.createElement('div');
+      badge.className = 'floating-score';
+      badge.textContent = label;
+      badge.style.color = color;
+      slotEl.appendChild(badge);
+      setTimeout(() => badge.remove(), 820);
+    }
+
+    function spawnStarBurst(slotEl) {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('viewBox', '0 0 100 100');
+      svg.setAttribute('class', 'star-burst');
+      svg.innerHTML = `
+        <polygon points="50,5 56,35 88,20 65,45 95,55 63,62 80,90 50,70 20,90 37,62 5,55 35,45 12,20 44,35"
+                 fill="#fde047" stroke="#f7630c" stroke-width="4" stroke-linejoin="round"/>
+      `;
+      slotEl.appendChild(svg);
+      setTimeout(() => svg.remove(), 560);
+    }
+
+    function updatePlayerBoardHUD(player) {
+      document.getElementById(`p${player.index + 1}-score-text`).textContent = player.score;
+      const badge = document.getElementById(`p${player.index + 1}-combo-badge`);
+      if (player.combo >= 3) {
+        badge.classList.add('active');
+        badge.textContent = `🔥 KOMBO 2x (${player.combo})`;
+      } else {
+        badge.classList.remove('active');
+        badge.textContent = `🔥 Kombo: ${player.combo}`;
+      }
+    }
+
+    /**
+     * 8. ALUR MULAI PERTANDINGAN, TIMER & LAYAR PEMENANG
+     */
+    function startMatch() {
+      stopAllTimers();
+
+      GameState.config.team1 = document.getElementById('inp-team1').value.trim() || 'Tim Oranye';
+      GameState.config.team2 = document.getElementById('inp-team2').value.trim() || 'Tim Biru';
+
+      document.getElementById('active-topic-badge').textContent = TOPIC_LABELS[GameState.config.topic];
+
+      const wrapper = document.getElementById('arenas-wrapper');
+      const arena1 = document.getElementById('arena-1');
+      if (GameState.config.mode === 2) {
+        wrapper.classList.add('dual-mode');
+        arena1.style.display = 'flex';
+      } else {
+        wrapper.classList.remove('dual-mode');
+        arena1.style.display = 'none';
+      }
+
+      // Inisialisasi State Pemain
+      GameState.players = [];
+      const holeCount = GameState.config.mode === 1 ? 9 : 6;
+
+      const p1 = createPlayerArenaState(0, GameState.config.team1, holeCount);
+      GameState.players.push(p1);
+      document.getElementById('p1-name-label').textContent = p1.name;
+      buildHolesDOM(p1);
+      updatePlayerBoardHUD(p1);
+
+      if (GameState.config.mode === 2) {
+        const p2 = createPlayerArenaState(1, GameState.config.team2, holeCount);
+        GameState.players.push(p2);
+        document.getElementById('p2-name-label').textContent = p2.name;
+        buildHolesDOM(p2);
+        updatePlayerBoardHUD(p2);
+      }
+
+      // Tampilkan Layar Arena
+      document.getElementById('setup-screen').classList.add('hidden');
+      document.getElementById('result-modal').classList.add('hidden');
+      document.getElementById('game-screen').classList.add('active');
+      document.getElementById('confetti-layer').innerHTML = '';
+
+      GameState.timeLeft = GameState.config.duration;
+      updateTimerUI();
+
+      // Hitung Mundur 3 - 2 - 1 - MULAI!
+      runCountdown(() => {
+        GameState.status = 'playing';
+        const spd = SPEED_CONFIGS[GameState.config.speed];
+
+        GameState.players.forEach(player => {
+          assignNewQuestion(player);
+          player.spawnerInterval = setInterval(() => {
+            runSmartSpawnerTick(player, false);
+          }, spd.spawnTick);
+        });
+
+        GameState.matchTimer = setInterval(() => {
+          if (GameState.status !== 'playing') return;
+          GameState.timeLeft -= 1;
+          updateTimerUI();
+
+          if (GameState.timeLeft <= 5 && GameState.timeLeft > 0) {
+            SoundFX.lastFiveTick();
+          }
+
+          if (GameState.timeLeft <= 0) {
+            finishMatch();
+          }
+        }, 1000);
+      });
+    }
+
+    function runCountdown(onReady) {
+      GameState.status = 'countdown';
+      const overlay = document.getElementById('countdown-overlay');
+      const textEl = document.getElementById('countdown-text');
+      overlay.classList.add('active');
+
+      const seq = ['3', '2', '1', 'MULAI!'];
+      let step = 0;
+
+      function next() {
+        if (GameState.status !== 'countdown') return;
+        if (step >= seq.length) {
+          overlay.classList.remove('active');
+          onReady();
+          return;
+        }
+        const val = seq[step];
+        textEl.textContent = val;
+        textEl.style.animation = 'none';
+        void textEl.offsetWidth;
+        textEl.style.animation = 'modalPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)';
+        SoundFX.countdownBeep(val === 'MULAI!');
+        step++;
+        setTimeout(next, 600);
+      }
+      next();
+    }
+
+    function updateTimerUI() {
+      const box = document.getElementById('timer-box');
+      const disp = document.getElementById('timer-display');
+      disp.textContent = Math.max(0, GameState.timeLeft);
+      box.classList.toggle('urgent', GameState.timeLeft <= 10 && GameState.timeLeft > 0);
+    }
+
+    function stopAllTimers() {
+      clearInterval(GameState.matchTimer);
+      GameState.players.forEach(p => {
+        clearInterval(p.spawnerInterval);
+        p.holes.forEach(h => clearTimeout(h.hideTimeout));
+      });
+    }
+
+    function finishMatch() {
+      stopAllTimers();
+      GameState.status = 'ended';
+      SoundFX.victoryFanfare();
+      launchConfetti();
+
+      const headline = document.getElementById('result-headline');
+      const grid = document.getElementById('result-cards-grid');
+
+      if (GameState.config.mode === 1) {
+        const p1 = GameState.players[0];
+        const stars = p1.score >= 150 ? '⭐⭐⭐' : (p1.score >= 70 ? '⭐⭐' : '⭐');
+        const predikat = p1.score >= 150 ? 'JUARA SUPER KILAT!' : (p1.score >= 70 ? 'HEBAT SEKALI!' : 'TERUS BERLATIH!');
+        headline.textContent = `${stars} ${predikat}`;
+        grid.className = '';
+        grid.innerHTML = renderResultCardHTML(p1, '#f7630c', true);
+      } else {
+        const [p1, p2] = GameState.players;
+        if (p1.score > p2.score) {
+          headline.textContent = `🏆 ${p1.name.toUpperCase()} MENANG!`;
+        } else if (p2.score > p1.score) {
+          headline.textContent = `🏆 ${p2.name.toUpperCase()} MENANG!`;
+        } else {
+          headline.textContent = '🤝 PERTANDINGAN SERI!';
+        }
+        grid.className = 'grid-2';
+        grid.innerHTML =
+          renderResultCardHTML(p1, '#f7630c', p1.score >= p2.score) +
+          renderResultCardHTML(p2, '#0284c7', p2.score >= p1.score);
+      }
+
+      document.getElementById('result-modal').classList.remove('hidden');
+    }
+
+    function renderResultCardHTML(player, accent, isTop) {
+      const accuracy = player.totalHits > 0
+        ? Math.round((player.correctHits / player.totalHits) * 100)
+        : 0;
+
+      return `
+        <div class="setup-card" style="background:#ffffff; border-color:${accent}; position:relative;">
+          ${isTop ? `<span style="position:absolute; top:-12px; right:14px; background:#facc15; color:#451a03; font-family:'Lilita One',sans-serif; font-size:0.78rem; padding:2px 10px; border-radius:999px; border:2px solid #fff;">★ TERBAIK</span>` : ''}
+          <div style="font-family:'Lilita One',sans-serif; font-size:1.35rem; color:${accent};">${escapeHtml(player.name)}</div>
+          <div style="font-family:'Lilita One',sans-serif; font-size:3.1rem; color:#1e293b; line-height:1.05; margin:4px 0 10px;">
+            ${player.score} <span style="font-size:1.05rem; color:#64748b;">POIN</span>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:12px;">
+            <div>
+              <div style="font-weight:900; font-size:1.05rem; color:#16a34a;">${player.correctHits}</div>
+              <div style="font-size:0.7rem; font-weight:800; color:#64748b;">Ketukan Benar</div>
+            </div>
+            <div>
+              <div style="font-weight:900; font-size:1.05rem; color:#0284c7;">${accuracy}%</div>
+              <div style="font-size:0.7rem; font-weight:800; color:#64748b;">Akurasi</div>
+            </div>
+            <div>
+              <div style="font-weight:900; font-size:1.05rem; color:#f59e0b;">${player.maxCombo}x</div>
+              <div style="font-size:0.7rem; font-weight:800; color:#64748b;">Kombo Max</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function launchConfetti() {
+      const layer = document.getElementById('confetti-layer');
+      layer.innerHTML = '';
+      const palette = ['#f7630c', '#facc15', '#0284c7', '#16a34a', '#ec4899', '#8b5cf6'];
+      for (let i = 0; i < 95; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        const size = 8 + Math.random() * 9;
+        piece.style.width = `${size}px`;
+        piece.style.height = `${size * 0.55}px`;
+        piece.style.left = `${Math.random() * 100}vw`;
+        piece.style.background = palette[i % palette.length];
+        piece.style.animationDuration = `${2.1 + Math.random() * 2.2}s`;
+        piece.style.animationDelay = `${Math.random() * 0.55}s`;
+        layer.appendChild(piece);
+      }
+    }
+
+    /**
+     * 9. PENGATURAN EVENT LISTENER ANTARMUKA
+     */
+    function initSetupUI() {
+      // Pilihan Mode Pemain
+      document.querySelectorAll('[data-mode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          SoundFX.click();
+          document.querySelectorAll('[data-mode]').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          GameState.config.mode = Number(btn.dataset.mode);
+          document.getElementById('team2-input-wrap').style.display = GameState.config.mode === 2 ? 'block' : 'none';
+        });
+      });
+
+      // Pilihan Paket Materi
+      document.querySelectorAll('[data-topic]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          SoundFX.click();
+          document.querySelectorAll('[data-topic]').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          GameState.config.topic = btn.dataset.topic;
+        });
+      });
+
+      // Pilihan Kecepatan
+      document.querySelectorAll('[data-speed]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          SoundFX.click();
+          document.querySelectorAll('[data-speed]').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          GameState.config.speed = btn.dataset.speed;
+        });
+      });
+
+      // Pilihan Durasi Waktu
+      document.querySelectorAll('[data-duration]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          SoundFX.click();
+          document.querySelectorAll('[data-duration]').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          GameState.config.duration = Number(btn.dataset.duration);
+        });
+      });
+
+      // Modal Editor Soal Kustom Guru
+      const customModal = document.getElementById('custom-modal');
+      document.getElementById('btn-open-custom-editor').addEventListener('click', () => {
+        SoundFX.click();
+        renderCustomQuestionsList();
+        customModal.classList.remove('hidden');
+      });
+
+      document.getElementById('btn-close-custom').addEventListener('click', () => {
+        SoundFX.click();
+        customModal.classList.add('hidden');
+      });
+
+      document.getElementById('btn-add-custom-q').addEventListener('click', () => {
+        const qVal = document.getElementById('cust-inp-q').value.trim();
+        const aVal = document.getElementById('cust-inp-a').value.trim();
+        const dRaw = document.getElementById('cust-inp-d').value.trim();
+
+        if (!qVal || !aVal) return;
+
+        const distractors = dRaw
+          ? dRaw.split(',').map(s => s.trim()).filter(s => s && s !== aVal)
+          : ['Pilihan A', 'Pilihan B', 'Pilihan C'];
+
+        GameState.customQuestions.unshift({
+          q: qVal,
+          correct: aVal,
+          distractors: distractors.length > 0 ? distractors : ['Salah 1', 'Salah 2']
+        });
+
+        saveCustomQuestions();
+        renderCustomQuestionsList();
+
+        document.getElementById('cust-inp-q').value = '';
+        document.getElementById('cust-inp-a').value = '';
+        document.getElementById('cust-inp-d').value = '';
+        SoundFX.hitCorrect();
+      });
+
+      document.getElementById('btn-reset-custom-default').addEventListener('click', () => {
+        SoundFX.click();
+        GameState.customQuestions = JSON.parse(JSON.stringify(DEFAULT_CUSTOM_QUESTIONS));
+        saveCustomQuestions();
+        renderCustomQuestionsList();
+      });
+
+      document.getElementById('btn-save-use-custom').addEventListener('click', () => {
+        SoundFX.click();
+        saveCustomQuestions();
+        document.querySelectorAll('[data-topic]').forEach(b => b.classList.remove('selected'));
+        document.getElementById('choice-topic-custom').classList.add('selected');
+        GameState.config.topic = 'custom';
+        customModal.classList.add('hidden');
+      });
+
+      // Tombol Mulai, Ulangi, Kembali ke Menu, Mute & Fullscreen
+      document.getElementById('btn-start-match').addEventListener('click', startMatch);
+      document.getElementById('btn-play-again').addEventListener('click', startMatch);
+
+      const backToMenu = () => {
+        SoundFX.click();
+        stopAllTimers();
+        GameState.status = 'setup';
+        document.getElementById('countdown-overlay').classList.remove('active');
+        document.getElementById('result-modal').classList.add('hidden');
+        document.getElementById('game-screen').classList.remove('active');
+        document.getElementById('setup-screen').classList.remove('hidden');
+      };
+
+      document.getElementById('btn-back-menu').addEventListener('click', backToMenu);
+      document.getElementById('btn-change-settings').addEventListener('click', backToMenu);
+
+      document.getElementById('btn-toggle-mute').addEventListener('click', () => {
+        const muted = SoundFX.toggleMute();
+        document.getElementById('mute-label').textContent = muted ? '🔇 Bisu' : '🔊 Suara';
+      });
+
+      const toggleFullscreen = () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      };
+      document.getElementById('btn-setup-fullscreen').addEventListener('click', toggleFullscreen);
+      document.getElementById('btn-game-fullscreen').addEventListener('click', toggleFullscreen);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadCustomQuestions();
+      initSetupUI();
+    });
+  </script>
+</body>
+</html>

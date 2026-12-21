@@ -1,0 +1,2246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Studio Warna &amp; Musik Nusantara - Media Pembelajaran Seni Rupa &amp; Seni Musik SD</title>
+  <!-- Google Fonts: Lilita One & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Lilita+One&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-cream: #fffaf5;
+      --surface-white: #ffffff;
+      --surface-soft: #fff7ed;
+      --accent-orange: #f7630c;
+      --accent-blue: #2563eb;
+      --accent-emerald: #10b981;
+      --accent-purple: #9333ea;
+      --accent-yellow: #facc15;
+      --accent-red: #ef4444;
+      --ink-dark: #1e293b;
+      --ink-muted: #64748b;
+      --border-bold: 3px solid #1e293b;
+      --shadow-bold: 4px 4px 0 #1e293b;
+      --shadow-sm: 2.5px 2.5px 0 #1e293b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(#fed7aa 1.6px, transparent 1.6px);
+      background-size: 24px 24px;
+      color: var(--ink-dark);
+      touch-action: manipulation;
+    }
+
+    .font-display {
+      font-family: 'Lilita One', 'Inter', sans-serif;
+      letter-spacing: 0.03em;
+    }
+
+    /* ==================== TOMBOL GAYA ALAT PERAGA KELAS ==================== */
+    .neo-btn {
+      border: 2.5px solid #1e293b;
+      box-shadow: var(--shadow-sm);
+      border-radius: 14px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.14s ease, color 0.14s ease;
+      touch-action: manipulation;
+      white-space: nowrap;
+    }
+
+    .neo-btn:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 #1e293b;
+    }
+
+    .neo-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 #1e293b;
+    }
+
+    .neo-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-orange  { background: var(--accent-orange); color: #ffffff; }
+    .btn-blue    { background: var(--accent-blue); color: #ffffff; }
+    .btn-emerald { background: var(--accent-emerald); color: #ffffff; }
+    .btn-purple  { background: var(--accent-purple); color: #ffffff; }
+    .btn-yellow  { background: var(--accent-yellow); color: var(--ink-dark); }
+    .btn-red     { background: var(--accent-red); color: #ffffff; }
+    .btn-white   { background: #ffffff; color: var(--ink-dark); }
+    .btn-soft    { background: #ffedd5; color: var(--ink-dark); }
+
+    /* ==================== KERANGKA UTAMA 100DVH ==================== */
+    #app-shell {
+      width: 100vw;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding: 8px 14px;
+      gap: 8px;
+      overflow: hidden;
+    }
+
+    /* 1. HEADER & NAVIGASI 3 MODE */
+    .top-header {
+      background: var(--surface-white);
+      border: var(--border-bold);
+      box-shadow: var(--shadow-bold);
+      border-radius: 20px;
+      padding: 6px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+      z-index: 30;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--accent-orange);
+      border: 2.5px solid #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+      box-shadow: 2px 2px 0 #1e293b;
+    }
+
+    .brand-title {
+      font-family: 'Lilita One', sans-serif;
+      font-size: clamp(1.05rem, 1.9vw, 1.52rem);
+      color: var(--ink-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-title span {
+      color: var(--accent-orange);
+    }
+
+    .mode-tabs {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: #ffedd5;
+      padding: 4px;
+      border-radius: 16px;
+      border: 2px solid #1e293b;
+    }
+
+    .mode-tab-btn {
+      border: 2px solid transparent;
+      border-radius: 12px;
+      padding: 6px 12px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: clamp(0.74rem, 1.05vw, 0.86rem);
+      color: var(--ink-dark);
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+
+    .mode-tab-btn:hover {
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    .mode-tab-btn.active {
+      background: var(--accent-orange);
+      color: #ffffff;
+      border-color: #1e293b;
+      box-shadow: 2px 2px 0 #1e293b;
+    }
+
+    .header-utils {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .util-btn {
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      border-radius: 12px;
+    }
+
+    /* ==================== PANEL MODE UTAMA ==================== */
+    .mode-panel {
+      flex: 1;
+      display: none;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .mode-panel.active {
+      display: flex;
+    }
+
+    /* ==================== MODE 1: STUDIO WARNA (SENI RUPA) ==================== */
+    #panel-color {
+      display: none;
+      grid-template-columns: 1.25fr 0.92fr 1.08fr;
+      gap: 10px;
+    }
+
+    #panel-color.active {
+      display: grid;
+    }
+
+    .studio-card {
+      background: var(--surface-white);
+      border: var(--border-bold);
+      box-shadow: var(--shadow-bold);
+      border-radius: 22px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .card-header-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .card-badge-pill {
+      padding: 3px 11px;
+      border-radius: 999px;
+      border: 2px solid #1e293b;
+      font-size: 0.74rem;
+      font-weight: 900;
+      background: #ffedd5;
+      color: var(--ink-dark);
+    }
+
+    /* Kolom 1: Palet Pencampur Warna SVG + Tabung Cat */
+    .palette-bowl-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      min-height: 0;
+      background: radial-gradient(circle at 50% 55%, #fff7ed 0%, #ffffff 74%);
+      border-radius: 16px;
+      border: 2px dashed #fed7aa;
+      padding: 4px;
+    }
+
+    #palette-mixer-svg {
+      width: 100%;
+      height: 100%;
+      max-height: 215px;
+      overflow: visible;
+    }
+
+    .mixed-color-banner {
+      background: #f8fafc;
+      border: 2.5px solid #1e293b;
+      box-shadow: 2px 2px 0 #1e293b;
+      border-radius: 14px;
+      padding: 4px 14px;
+      text-align: center;
+      margin-top: -6px;
+      z-index: 5;
+    }
+
+    .paint-tubes-section {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .paint-tubes-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .tone-tubes-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.15fr;
+      gap: 7px;
+    }
+
+    .paint-tube-btn {
+      padding: 8px 6px;
+      border-radius: 14px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      flex-direction: column;
+      gap: 2px;
+      white-space: normal;
+      line-height: 1.15;
+    }
+
+    .tube-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #1e293b;
+      display: inline-block;
+    }
+
+    /* Kolom 2: Roda Warna 6 Bagian & Kartu Info Warna */
+    .wheel-svg-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+
+    #color-wheel-svg {
+      width: 174px;
+      height: 174px;
+      overflow: visible;
+    }
+
+    .wheel-wedge {
+      cursor: pointer;
+      transition: transform 0.14s ease, filter 0.12s ease;
+      transform-origin: 100px 100px;
+      touch-action: manipulation;
+    }
+
+    .wheel-wedge:hover {
+      filter: brightness(1.08);
+      transform: scale(1.04);
+    }
+
+    .color-info-scroll {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: #f8fafc;
+      border-radius: 14px;
+      padding: 8px;
+      border: 2px solid #cbd5e1;
+    }
+
+    .info-mini-row {
+      background: #ffffff;
+      border: 1.8px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 5px 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .info-mini-lbl {
+      font-size: 0.65rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      display: block;
+    }
+
+    /* Kolom 3: Kanvas Lukis Mini (Mini Sketchpad) */
+    .sketchpad-canvas-wrap {
+      flex: 1;
+      position: relative;
+      border: 2.5px solid #1e293b;
+      border-radius: 16px;
+      background: #ffffff;
+      overflow: hidden;
+      min-height: 0;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    #mini-sketchpad-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+    }
+
+    .brush-toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .brush-size-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      padding: 0;
+    }
+
+    .brush-size-btn.active-brush {
+      background: var(--ink-dark);
+      color: #ffffff;
+    }
+
+    /* ==================== MODE 2: MUSIK NUSANTARA (SENI MUSIK) ==================== */
+    #panel-music {
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .music-topbar {
+      background: var(--surface-white);
+      border: var(--border-bold);
+      box-shadow: var(--shadow-sm);
+      border-radius: 18px;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .inst-tabs-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .inst-btn {
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      border-radius: 12px;
+    }
+
+    .inst-btn.active-inst {
+      background: var(--accent-orange);
+      color: #ffffff;
+    }
+
+    .music-main-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.85fr 1fr;
+      gap: 10px;
+      min-height: 0;
+    }
+
+    /* Kiri: Panggung Alat Musik Multi-Touch + Panduan Lagu Daerah */
+    .instrument-stage-card {
+      background: var(--surface-white);
+      border: var(--border-bold);
+      box-shadow: var(--shadow-bold);
+      border-radius: 22px;
+      padding: 9px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 7px;
+      min-width: 0;
+      min-height: 0;
+      background-image: radial-gradient(circle at 50% 50%, #fff7ed 0%, #ffffff 78%);
+    }
+
+    /* Bar Panduan Lagu Daerah (Play-Along & Demo Otomatis) */
+    .song-guide-bar {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 6px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .song-controls-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .song-select {
+      border: 2px solid #1e293b;
+      border-radius: 10px;
+      padding: 4px 9px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 0.78rem;
+      background: #ffffff;
+      color: var(--ink-dark);
+      cursor: pointer;
+    }
+
+    .song-notes-strip {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      padding: 2px 0;
+    }
+
+    .song-note-pill {
+      min-width: 34px;
+      height: 30px;
+      padding: 0 7px;
+      border-radius: 9px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      font-weight: 900;
+      font-size: 0.78rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.12s ease;
+    }
+
+    .song-note-pill.done {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #15803d;
+    }
+
+    .song-note-pill.target {
+      background: var(--accent-yellow);
+      border-color: #1e293b;
+      color: #1e293b;
+      transform: scale(1.12);
+      box-shadow: 2px 2px 0 #1e293b;
+    }
+
+    /* Area SVG Alat Musik Multi-Touch */
+    .instrument-svg-wrap {
+      flex: 1;
+      width: 100%;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+    }
+
+    #instrument-stage-svg {
+      width: 100%;
+      height: 100%;
+      max-height: 270px;
+      overflow: visible;
+      touch-action: none;
+    }
+
+    .inst-playable {
+      cursor: pointer;
+      touch-action: none;
+      transition: filter 0.08s ease;
+    }
+
+    .inst-playable:hover {
+      filter: brightness(1.07);
+    }
+
+    /* Kanan: Kartu Fakta Budaya Nusantara */
+    .culture-card-column {
+      background: var(--surface-white);
+      border: var(--border-bold);
+      box-shadow: var(--shadow-bold);
+      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .culture-hero {
+      padding: 11px 14px;
+      background: linear-gradient(135deg, #f7630c 0%, #9a3412 155%);
+      color: #ffffff;
+      border-bottom: var(--border-bold);
+      flex-shrink: 0;
+    }
+
+    .culture-scroll {
+      flex: 1;
+      padding: 10px 12px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: #f8fafc;
+    }
+
+    .culture-fact-box {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 13px;
+      padding: 7px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.38;
+    }
+
+    /* ==================== MODE 3: KUIS KILAT (10 SOAL) ==================== */
+    #panel-quiz {
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+
+    .quiz-shell-box {
+      width: 100%;
+      max-width: 860px;
+      background: var(--surface-white);
+      border: var(--border-bold);
+      box-shadow: 6px 6px 0 #1e293b;
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      max-height: 100%;
+    }
+
+    .quiz-top-bar {
+      background: var(--accent-orange);
+      color: #ffffff;
+      padding: 11px 20px;
+      border-bottom: var(--border-bold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 900;
+      font-size: 0.95rem;
+    }
+
+    .quiz-body-scroll {
+      padding: 16px 22px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+    }
+
+    .quiz-q-layout {
+      background: #ffffff;
+      border: 2.5px solid #1e293b;
+      border-radius: 18px;
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .quiz-q-svg {
+      width: 126px;
+      height: 126px;
+      flex-shrink: 0;
+    }
+
+    .quiz-q-text {
+      flex: 1;
+      min-width: 220px;
+      font-size: clamp(1.02rem, 1.7vw, 1.25rem);
+      font-weight: 800;
+      color: var(--ink-dark);
+      line-height: 1.4;
+    }
+
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .quiz-options-grid { grid-template-columns: 1fr; }
+    }
+
+    .quiz-opt-btn {
+      background: #ffffff;
+      border: 2.5px solid #1e293b;
+      box-shadow: 3px 3px 0 #1e293b;
+      border-radius: 15px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-align: left;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--ink-dark);
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.08s ease, background 0.12s ease;
+    }
+
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: #fef9c3;
+      transform: translate(-1px, -1px);
+    }
+
+    .quiz-opt-btn.correct {
+      background: #bbf7d0 !important;
+      border-color: #15803d !important;
+      color: #14532d !important;
+    }
+
+    .quiz-opt-btn.wrong {
+      background: #fecaca !important;
+      border-color: #b91c1c !important;
+      color: #7f1d1d !important;
+    }
+
+    .quiz-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-orange);
+      color: #ffffff;
+      border: 2px solid #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Lilita One', sans-serif;
+      flex-shrink: 0;
+    }
+
+    .quiz-fb-box {
+      display: none;
+      border: 2.5px solid #1e293b;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.42;
+    }
+
+    .quiz-fb-box.ok { display: block; background: #dcfce7; color: #14532d; }
+    .quiz-fb-box.no { display: block; background: #fee2e2; color: #7f1d1d; }
+
+    /* Animasi Getar Angklung & Dawai */
+    @keyframes shakeNote {
+      0%, 100% { transform: translateX(0); }
+      20%      { transform: translateX(-4px) rotate(-1.5deg); }
+      40%      { transform: translateX(4px) rotate(1.5deg); }
+      60%      { transform: translateX(-3px) rotate(-1deg); }
+      80%      { transform: translateX(3px) rotate(1deg); }
+    }
+
+    .vibrating-piece {
+      animation: shakeNote 0.28s ease-in-out 2;
+      transform-box: fill-box;
+      transform-origin: center bottom;
+    }
+
+    @media (max-width: 960px) {
+      html, body { overflow-y: auto; height: auto; }
+      #app-shell { height: auto; min-height: 100dvh; overflow: visible; }
+      #panel-color.active { grid-template-columns: 1fr; }
+      .music-main-grid { grid-template-columns: 1fr; }
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      pointer-events: none;
+      z-index: 95;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="app-shell">
+    <!-- ==================== 1. HEADER & NAVIGASI 3 MODE ==================== -->
+    <header class="top-header">
+      <div class="brand-group">
+        <div class="brand-icon" aria-hidden="true">🎨</div>
+        <h1 class="brand-title">🎨🎵 Studio <span>Warna &amp; Musik Nusantara</span></h1>
+      </div>
+
+      <nav class="mode-tabs" aria-label="Pilih Mode Pembelajaran">
+        <button type="button" class="mode-tab-btn active" data-mode="color">🎨 Studio Warna</button>
+        <button type="button" class="mode-tab-btn" data-mode="music">🎵 Musik Nusantara</button>
+        <button type="button" class="mode-tab-btn" data-mode="quiz">🎯 Kuis Kilat</button>
+      </nav>
+
+      <div class="header-utils">
+        <button type="button" id="btn-sound" class="neo-btn btn-white util-btn" title="Aktif atau Bisukan Audio">🔊 Suara</button>
+        <button type="button" id="btn-fullscreen" class="neo-btn btn-yellow util-btn" title="Layar Penuh Proyektor">⛶ Layar Penuh</button>
+      </div>
+    </header>
+
+    <!-- ==================== 2. MODE 1: STUDIO WARNA (SENI RUPA) ==================== -->
+    <main id="panel-color" class="mode-panel active">
+      <!-- KOLOM 1: WADAH PENCAMPUR WARNA SVG + TABUNG CAT -->
+      <section class="studio-card" aria-label="Wadah Pencampur Warna">
+        <div class="card-header-strip">
+          <span class="card-badge-pill">🧪 Mangkuk Pencampur Cat</span>
+          <span style="font-size:0.74rem; font-weight:800; color:var(--ink-muted);" id="drops-count-label">Tetesan: 1</span>
+        </div>
+
+        <div class="palette-bowl-wrap">
+          <svg id="palette-mixer-svg" viewBox="0 0 280 210" aria-label="Palet Cairan Warna"></svg>
+          <div class="mixed-color-banner">
+            <div class="font-display" style="font-size:1.35rem; color:var(--ink-dark);" id="mixed-color-name">Merah</div>
+            <div style="font-size:0.72rem; font-weight:800; color:var(--ink-muted);" id="mixed-color-formula">1 Merah (Warna Primer)</div>
+          </div>
+        </div>
+
+        <div class="paint-tubes-section">
+          <div style="font-size:0.7rem; font-weight:900; color:var(--ink-muted); text-transform:uppercase;">
+            1. Teteskan Warna Primer:
+          </div>
+          <div class="paint-tubes-row">
+            <button type="button" class="neo-btn btn-white paint-tube-btn" data-paint="red">
+              <span class="tube-dot" style="background:#ef4444;"></span>
+              <span>🔴 Merah</span>
+            </button>
+            <button type="button" class="neo-btn btn-white paint-tube-btn" data-paint="yellow">
+              <span class="tube-dot" style="background:#facc15;"></span>
+              <span>🟡 Kuning</span>
+            </button>
+            <button type="button" class="neo-btn btn-white paint-tube-btn" data-paint="blue">
+              <span class="tube-dot" style="background:#2563eb;"></span>
+              <span>🔵 Biru</span>
+            </button>
+          </div>
+
+          <div style="font-size:0.7rem; font-weight:900; color:var(--ink-muted); text-transform:uppercase;">
+            2. Pengubah Nada (Terang / Gelap):
+          </div>
+          <div class="tone-tubes-row">
+            <button type="button" class="neo-btn btn-white paint-tube-btn" data-paint="white">
+              <span class="tube-dot" style="background:#ffffff;"></span>
+              <span>⚪ Putih (Muda)</span>
+            </button>
+            <button type="button" class="neo-btn btn-white paint-tube-btn" data-paint="black">
+              <span class="tube-dot" style="background:#1e293b;"></span>
+              <span>⚫ Hitam (Tua)</span>
+            </button>
+            <button type="button" id="btn-clear-palette" class="neo-btn btn-soft paint-tube-btn">
+              <span style="font-size:1.1rem;">🔄</span>
+              <span>Bersihkan Palet</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- KOLOM 2: RODA WARNA 6 BAGIAN & KARTU INFO WARNA -->
+      <section class="studio-card" aria-label="Roda Warna dan Informasi Teori Warna">
+        <div class="card-header-strip">
+          <span class="card-badge-pill" style="background:#dbeafe;">🎡 Roda Warna (Ketuk!)</span>
+          <span style="font-size:0.7rem; font-weight:800; color:var(--accent-blue);">Primer &amp; Sekunder</span>
+        </div>
+
+        <div class="wheel-svg-box">
+          <svg id="color-wheel-svg" viewBox="0 0 200 200" aria-label="Roda Warna Interaktif 6 Bagian"></svg>
+        </div>
+
+        <div class="color-info-scroll">
+          <div class="info-mini-row">
+            <span class="info-mini-lbl">🧪 Rumus Campuran</span>
+            <span id="info-formula-text">Warna dasar murni (tidak dibuat dari campuran warna lain).</span>
+          </div>
+          <div class="info-mini-row">
+            <span class="info-mini-lbl">🏷️ Kategori Warna</span>
+            <span id="info-category-text">Warna Primer (Warna Dasar Utama)</span>
+          </div>
+          <div class="info-mini-row">
+            <span class="info-mini-lbl">🌡️ Suhu Warna</span>
+            <span id="info-temp-text">🔥 Warna Hangat (Bersemangat &amp; Ceria)</span>
+          </div>
+          <div class="info-mini-row">
+            <span class="info-mini-lbl">🌿 Contoh di Alam</span>
+            <span id="info-nature-text">Buah apel merah, stroberi, bunga mawar, dan kepik.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- KOLOM 3: KANVAS LUKIS MINI (MINI SKETCHPAD) -->
+      <section class="studio-card" aria-label="Kanvas Lukis Mini Siswa">
+        <div class="card-header-strip">
+          <span class="card-badge-pill" style="background:#dcfce7;">🖌️ Kanvas Lukis Mini</span>
+          <span style="font-size:0.72rem; font-weight:800; color:var(--ink-muted);">Goreskan warnamu!</span>
+        </div>
+
+        <div class="sketchpad-canvas-wrap">
+          <canvas id="mini-sketchpad-canvas"></canvas>
+        </div>
+
+        <div class="brush-toolbar-row">
+          <div style="display:flex; align-items:center; gap:5px;">
+            <span style="font-size:0.72rem; font-weight:900; color:var(--ink-muted);">Kuas:</span>
+            <button type="button" class="neo-btn btn-white brush-size-btn" data-brush="6" title="Kuas Kecil">•</button>
+            <button type="button" class="neo-btn btn-white brush-size-btn active-brush" data-brush="14" title="Kuas Sedang">●</button>
+            <button type="button" class="neo-btn btn-white brush-size-btn" data-brush="26" title="Kuas Besar">⬤</button>
+          </div>
+
+          <button type="button" id="btn-clear-sketchpad" class="neo-btn btn-red util-btn">
+            🗑️ Hapus Kanvas
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== 3. MODE 2: MUSIK NUSANTARA (SENI MUSIK) ==================== -->
+    <section id="panel-music" class="mode-panel" aria-label="Studio Alat Musik Tradisional Nusantara">
+      <!-- Toolbar Pilih 4 Instrumen & Toggle Notasi -->
+      <div class="music-topbar">
+        <div class="inst-tabs-row">
+          <button type="button" class="neo-btn btn-white inst-btn active-inst" data-inst="angklung">🎋 Angklung (Jawa Barat)</button>
+          <button type="button" class="neo-btn btn-white inst-btn" data-inst="gamelan">🥁 Gamelan Saron &amp; Gong</button>
+          <button type="button" class="neo-btn btn-white inst-btn" data-inst="kolintang">🎹 Kolintang (Sulawesi Utara)</button>
+          <button type="button" class="neo-btn btn-white inst-btn" data-inst="sasando">🪕 Sasando (NTT)</button>
+        </div>
+
+        <button type="button" id="btn-toggle-notation" class="neo-btn btn-blue util-btn">
+          🎼 Notasi: Angka (1 2 3) ⇄ Solmisasi (Do Re Mi)
+        </button>
+      </div>
+
+      <div class="music-main-grid">
+        <!-- Kiri: Panduan Lagu Daerah + Panggung SVG Alat Musik Multi-Touch -->
+        <div class="instrument-stage-card">
+          <div class="song-guide-bar">
+            <div class="song-controls-line">
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                <span style="font-size:0.76rem; font-weight:900;">🎶 Lagu Daerah:</span>
+                <select id="song-selector" class="song-select" aria-label="Pilih Lagu Daerah">
+                  <option value="none">-- Bebas Bermain (Multi-Touch) --</option>
+                  <option value="manuk">Manuk Dadali (Jawa Barat)</option>
+                  <option value="ampar">Ampar-Ampar Pisang (Kalimantan Selatan)</option>
+                  <option value="gundul">Gundul-Gundul Pacul (Jawa Tengah)</option>
+                  <option value="cicak">Cicak-Cicak di Dinding (Lagu Anak)</option>
+                </select>
+              </div>
+
+              <div style="display:flex; align-items:center; gap:5px;">
+                <button type="button" id="btn-play-demo-song" class="neo-btn btn-emerald" style="padding:4px 10px; font-size:0.75rem; border-radius:10px;">
+                  ▶️ Putar Contoh Melodi
+                </button>
+                <button type="button" id="btn-reset-song" class="neo-btn btn-white" style="padding:4px 8px; font-size:0.75rem; border-radius:10px;">
+                  ↺
+                </button>
+              </div>
+            </div>
+
+            <div class="song-notes-strip" id="song-notes-strip">
+              <span style="font-size:0.75rem; font-weight:700; color:var(--ink-muted);">
+                👆 Ketuk beberapa tabung/bilah alat musik secara bersamaan di papan tulis interaktif (Multi-Touch)!
+              </span>
+            </div>
+          </div>
+
+          <div class="instrument-svg-wrap" id="instrument-svg-wrap">
+            <svg id="instrument-stage-svg" viewBox="0 0 760 280" aria-label="Alat Musik Tradisional Interaktif"></svg>
+          </div>
+        </div>
+
+        <!-- Kanan: Kartu Fakta Budaya Nusantara -->
+        <aside class="culture-card-column" aria-live="polite">
+          <div class="culture-hero" id="culture-hero-box">
+            <div style="font-size:0.68rem; font-weight:900; text-transform:uppercase; color:#fde047;" id="culture-origin-tag">
+              Provinsi Jawa Barat • Warisan Budaya UNESCO
+            </div>
+            <h2 class="font-display" style="font-size:1.55rem; line-height:1.1;" id="culture-inst-name">Angklung</h2>
+          </div>
+
+          <div class="culture-scroll">
+            <div class="culture-fact-box">
+              <span class="info-mini-lbl">🪵 Bahan Pembuat</span>
+              <span id="culture-material-text">Bambu hitam (awi wulung) dan bambu tali yang dikeringkan secara alami.</span>
+            </div>
+
+            <div class="culture-fact-box">
+              <span class="info-mini-lbl">🙌 Cara Memainkan</span>
+              <span id="culture-play-text">Digoyangkan (dikurulung) dengan tangan sehingga tabung bambu beradu menghasilkan getaran nada harmonis.</span>
+            </div>
+
+            <div class="culture-fact-box">
+              <span class="info-mini-lbl">🎼 Tangga Nada</span>
+              <span id="culture-scale-text">Tangga Nada Diatonis (Do – Re – Mi – Fa – Sol – La – Si – Do').</span>
+            </div>
+
+            <div class="culture-fact-box" style="background:#fff7ed; border:2.5px solid #f7630c;">
+              <span class="info-mini-lbl" style="color:#f7630c;">💡 Tahukah Kamu?</span>
+              <span id="culture-funfact-text">Setiap satu buah angklung hanya membunyikan satu nada saja! Karena itu, bermain angklung melatih kerja sama dan kekompakan satu kelas.</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== 4. MODE 3: KUIS KILAT (10 SOAL) ==================== -->
+    <section id="panel-quiz" class="mode-panel" aria-label="Kuis Kilat Seni Rupa dan Seni Musik">
+      <div class="quiz-shell-box">
+        <div class="quiz-top-bar">
+          <span id="quiz-prog-label">🎯 Soal 1 dari 10</span>
+          <span id="quiz-score-label">⭐ Skor Kelas: 0 / 100</span>
+        </div>
+        <div class="quiz-body-scroll" id="quiz-body-scroll"></div>
+      </div>
+    </section>
+  </div>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <script>
+    /**
+     * 1. MESIN SINTESIS AUDIO WEB AUDIO API MANDIRI (CIPRATAN CAT & 4 ALAT MUSIK NUSANTARA)
+     */
+    const StudioAudio = (() => {
+      let ctx = null;
+      let muted = false;
+
+      function getCtx() {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) ctx = new AC();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume();
+        return ctx;
+      }
+
+      function tone(f1, f2, type, dur, delay = 0, vol = 0.16) {
+        if (muted) return;
+        const c = getCtx();
+        if (!c) return;
+        const t0 = c.currentTime + delay;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(f1, t0);
+        if (f2 && f2 !== f1) {
+          osc.frequency.exponentialRampToValueAtTime(f2, t0 + dur);
+        }
+        gain.gain.setValueAtTime(vol, t0);
+        gain.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(t0);
+        osc.stop(t0 + dur);
+      }
+
+      return {
+        toggleMute() {
+          muted = !muted;
+          return muted;
+        },
+        click() {
+          tone(560, 720, 'sine', 0.06, 0, 0.14);
+        },
+        paintSplash() {
+          tone(320, 680, 'sine', 0.11, 0, 0.16);
+          tone(520, 880, 'triangle', 0.08, 0.04, 0.1);
+        },
+        // 1. Angklung: Getaran bambu berongga (tremolo cepat 3 ketukan kayu)
+        playAngklung(freq) {
+          if (muted) return;
+          const shakes = [0, 0.075, 0.15, 0.225];
+          shakes.forEach((d, idx) => {
+            const v = idx === 0 ? 0.22 : 0.16 - idx * 0.02;
+            tone(freq, freq * 1.004, 'triangle', 0.13, d, v);
+            tone(freq * 2, freq * 2, 'sine', 0.09, d, v * 0.35);
+          });
+        },
+        // 2. Gamelan Saron & Gong: Denting perunggu metalik cerah & dengung gong dalam
+        playSaron(freq) {
+          if (muted) return;
+          tone(freq, freq, 'sine', 0.65, 0, 0.24);
+          tone(freq * 2.01, freq * 2.0, 'triangle', 0.38, 0, 0.12);
+          tone(freq * 3.98, freq * 3.95, 'sine', 0.14, 0, 0.07);
+        },
+        playGong() {
+          if (muted) return;
+          tone(82.4, 79.5, 'sine', 1.45, 0, 0.34);
+          tone(164.8, 161.0, 'triangle', 1.15, 0.02, 0.18);
+          tone(247.0, 243.0, 'sine', 0.85, 0.03, 0.1);
+        },
+        // 3. Kolintang: Bilah kayu resonansi hangat dengan serangan perkusi jernih
+        playKolintang(freq) {
+          if (muted) return;
+          tone(freq, freq, 'sine', 0.42, 0, 0.25);
+          tone(freq * 3.0, freq * 2.98, 'sine', 0.09, 0, 0.11);
+        },
+        // 4. Sasando: Petikan dawai harpa lontar lembut
+        playSasando(freq) {
+          if (muted) return;
+          tone(freq, freq * 0.998, 'triangle', 0.75, 0, 0.22);
+          tone(freq * 2, freq * 2, 'sine', 0.45, 0.01, 0.1);
+        },
+        chime() {
+          tone(523.25, 659.25, 'sine', 0.13, 0, 0.2);
+          tone(783.99, 1046.5, 'triangle', 0.24, 0.07, 0.2);
+        },
+        wrong() {
+          tone(210, 125, 'sawtooth', 0.22, 0, 0.15);
+        }
+      };
+    })();
+
+    /**
+     * 2. MODE 1: LOGIKA TEORI PENCAMPURAN WARNA SENI RUPA SD
+     */
+    const ColorMixState = {
+      red: 1,
+      yellow: 0,
+      blue: 0,
+      white: 0,
+      black: 0,
+      wavePhase: 0,
+      splashScale: 0,
+      brushSize: 14,
+      currentHex: '#ef4444'
+    };
+
+    function evaluateColorRecipe() {
+      const { red: r, yellow: y, blue: b, white: w, black: k } = ColorMixState;
+      const total = r + y + b + w + k;
+
+      if (total === 0) {
+        return {
+          name: 'Palet Bersih (Air Jernih)',
+          hex: '#e2e8f0',
+          formula: 'Belum ada tetesan cat di palet',
+          category: 'Netral (Kosong)',
+          temp: '❄️ Netral — Ketuk tabung warna di bawah untuk mulai mencampur!',
+          nature: 'Air jernih di gelas lukis atau kertas gambar putih bersih.'
+        };
+      }
+
+      // Hitung Rona Dasar (Hue) berdasarkan kombinasi Merah, Kuning, Biru
+      let baseName = 'Netral';
+      let baseRGB = [241, 245, 249];
+      let baseCat = 'Warna Netral';
+      let baseTemp = '❄️ Netral';
+      let baseNature = 'Awan putih, kapas, atau arang hitam.';
+      let formulaParts = [];
+      if (r > 0) formulaParts.push(`${r} Merah`);
+      if (y > 0) formulaParts.push(`${y} Kuning`);
+      if (b > 0) formulaParts.push(`${b} Biru`);
+      if (w > 0) formulaParts.push(`${w} Putih`);
+      if (k > 0) formulaParts.push(`${k} Hitam`);
+
+      if (r > 0 && y === 0 && b === 0) {
+        baseName = 'Merah';
+        baseRGB = [239, 68, 68];
+        baseCat = 'Warna Primer (Warna Dasar Utama)';
+        baseTemp = '🔥 Warna Hangat (Bersemangat & Berani)';
+        baseNature = 'Buah apel merah, stroberi, bunga mawar, dan kepik.';
+      } else if (y > 0 && r === 0 && b === 0) {
+        baseName = 'Kuning';
+        baseRGB = [250, 204, 21];
+        baseCat = 'Warna Primer (Warna Dasar Utama)';
+        baseTemp = '🔥 Warna Hangat (Cerah & Riang)';
+        baseNature = 'Sinar matahari, buah pisang, bunga matahari, dan anak ayam.';
+      } else if (b > 0 && r === 0 && y === 0) {
+        baseName = 'Biru';
+        baseRGB = [37, 99, 235];
+        baseCat = 'Warna Primer (Warna Dasar Utama)';
+        baseTemp = '❄️ Warna Sejuk (Tenang & Damai)';
+        baseNature = 'Langit cerah, air laut, ikan paus, dan bunga telang.';
+      } else if (r > 0 && y > 0 && b === 0) {
+        baseName = r > y ? 'Merah Jingga' : (y > r ? 'Kuning Jingga' : 'Oranye / Jingga');
+        baseRGB = r > y ? [249, 115, 22] : (y > r ? [251, 191, 36] : [247, 99, 12]);
+        baseCat = 'Warna Sekunder (Campuran Merah + Kuning)';
+        baseTemp = '🔥 Warna Hangat (Penuh Energi)';
+        baseNature = 'Buah jeruk, wortel, labu, dan cahaya matahari terbenam.';
+      } else if (y > 0 && b > 0 && r === 0) {
+        baseName = y > b ? 'Hijau Pupus / Limau' : (b > y ? 'Hijau Toska' : 'Hijau');
+        baseRGB = y > b ? [132, 204, 22] : (b > y ? [13, 148, 136] : [22, 163, 74]);
+        baseCat = 'Warna Sekunder (Campuran Kuning + Biru)';
+        baseTemp = '❄️ Warna Sejuk (Segar & Alami)';
+        baseNature = 'Dedaunan pohon, rumput lapangan, katak sawah, dan semangka.';
+      } else if (r > 0 && b > 0 && y === 0) {
+        baseName = r > b ? 'Ungu Kemerahan (Magenta)' : (b > r ? 'Ungu Kebiruan (Nila)' : 'Ungu');
+        baseRGB = r > b ? [192, 38, 211] : (b > r ? [99, 102, 241] : [147, 51, 234]);
+        baseCat = 'Warna Sekunder (Campuran Merah + Biru)';
+        baseTemp = '❄️ Warna Sejuk (Kreatif & Anggun)';
+        baseNature = 'Buah anggur ungu, terung, bunga lavender, dan kupu-kupu.';
+      } else if (r > 0 && y > 0 && b > 0) {
+        baseName = 'Cokelat';
+        baseRGB = [133, 77, 14];
+        baseCat = 'Warna Tersier / Campuran 3 Primer';
+        baseTemp = '🔥 Warna Hangat Alami (Membumi)';
+        baseNature = 'Batang pohon kayu, tanah subur, biji kakao, dan tupai.';
+      } else if (w > 0 && k === 0) {
+        baseName = 'Putih Bersih';
+        baseRGB = [255, 255, 255];
+        baseCat = 'Warna Netral Terang';
+        baseTemp = '❄️ Netral';
+        baseNature = 'Awan kapas, salju, dan kelopak bunga melati.';
+      } else if (k > 0 && w === 0) {
+        baseName = 'Hitam Pekat';
+        baseRGB = [30, 41, 59];
+        baseCat = 'Warna Netral Gelap';
+        baseTemp = '❄️ Netral';
+        baseNature = 'Langit malam berbintang, arang kayu, dan bulu gagak.';
+      } else {
+        baseName = 'Abu-Abu';
+        baseRGB = [148, 163, 184];
+        baseCat = 'Warna Netral (Campuran Putih + Hitam)';
+        baseTemp = '❄️ Netral';
+        baseNature = 'Batu kali, awan mendung, dan kulit gajah.';
+      }
+
+      // Terapkan pengubah nada Putih (Tint -> Muda) dan Hitam (Shade -> Tua)
+      let [cr, cg, cb] = baseRGB;
+      const hasHue = (r + y + b) > 0;
+
+      if (hasHue && w > k) {
+        const tintFactor = Math.min(0.68, (w - k) * 0.22);
+        cr = Math.round(cr + (255 - cr) * tintFactor);
+        cg = Math.round(cg + (255 - cg) * tintFactor);
+        cb = Math.round(cb + (255 - cb) * tintFactor);
+
+        if (baseName === 'Merah') baseName = 'Merah Muda (Pink)';
+        else if (baseName === 'Biru') baseName = 'Biru Langit (Biru Muda)';
+        else if (baseName === 'Hijau') baseName = 'Hijau Muda (Mint)';
+        else if (baseName === 'Ungu') baseName = 'Ungu Muda (Lilac)';
+        else baseName = `${baseName} Muda`;
+        baseCat += ' + Nada Terang (Tint)';
+      } else if (hasHue && k > w) {
+        const shadeFactor = Math.min(0.66, (k - w) * 0.22);
+        cr = Math.round(cr * (1 - shadeFactor));
+        cg = Math.round(cg * (1 - shadeFactor));
+        cb = Math.round(cb * (1 - shadeFactor));
+
+        if (baseName === 'Merah') baseName = 'Merah Marun (Merah Tua)';
+        else if (baseName === 'Biru') baseName = 'Biru Dongker (Biru Tua)';
+        else if (baseName === 'Hijau') baseName = 'Hijau Tua (Hutan)';
+        else if (baseName === 'Kuning') baseName = 'Kuning Zaitun Tua';
+        else baseName = `${baseName} Tua`;
+        baseCat += ' + Nada Gelap (Shade)';
+      }
+
+      const hex = `#${[cr, cg, cb].map(x => x.toString(16).padStart(2, '0')).join('')}`;
+      return {
+        name: baseName,
+        hex,
+        formula: `${formulaParts.join(' + ')}`,
+        category: baseCat,
+        temp: baseTemp,
+        nature: baseNature
+      };
+    }
+
+    function updateColorStudioUI() {
+      const info = evaluateColorRecipe();
+      ColorMixState.currentHex = info.hex;
+
+      const totalDrops = ColorMixState.red + ColorMixState.yellow + ColorMixState.blue + ColorMixState.white + ColorMixState.black;
+      document.getElementById('drops-count-label').textContent = `Tetesan: ${totalDrops}`;
+      document.getElementById('mixed-color-name').textContent = info.name;
+      document.getElementById('mixed-color-formula').textContent = info.formula;
+
+      document.getElementById('info-formula-text').textContent = info.formula;
+      document.getElementById('info-category-text').textContent = info.category;
+      document.getElementById('info-temp-text').textContent = info.temp;
+      document.getElementById('info-nature-text').textContent = info.nature;
+    }
+
+    function renderPaletteBowlSVG() {
+      const svg = document.getElementById('palette-mixer-svg');
+      const hex = ColorMixState.currentHex;
+      const wp = ColorMixState.wavePhase;
+      const sp = ColorMixState.splashScale;
+
+      const yWave = 96 + Math.sin(wp) * 4;
+      const c1y = yWave - 10 * Math.cos(wp * 1.2);
+      const c2y = yWave + 10 * Math.sin(wp * 1.2);
+
+      let splashMarkup = '';
+      if (sp > 0.04) {
+        const lift = sp * 28;
+        const rDot = sp * 7;
+        splashMarkup = `
+          <g fill="${hex}" stroke="#1e293b" stroke-width="2" opacity="${Math.min(1, sp * 1.4)}">
+            <circle cx="105" cy="${86 - lift}" r="${rDot}" />
+            <circle cx="140" cy="${76 - lift * 1.25}" r="${rDot * 1.15}" />
+            <circle cx="176" cy="${86 - lift}" r="${rDot}" />
+          </g>
+        `;
+      }
+
+      svg.innerHTML = `
+        <defs>
+          <clipPath id="bowl-liquid-clip">
+            <path d="M 48 82 L 232 82 Q 232 178 140 178 Q 48 178 48 82 Z" />
+          </clipPath>
+        </defs>
+
+        <!-- Bayangan Bawah Mangkuk -->
+        <ellipse cx="140" cy="192" rx="76" ry="10" fill="#fed7aa" />
+
+        <!-- Cipratan Tetesan Cat -->
+        ${splashMarkup}
+
+        <!-- Bagian Dalam Mangkuk -->
+        <path d="M 44 78 L 236 78 Q 236 182 140 182 Q 44 182 44 78 Z"
+              fill="#f1f5f9" stroke="#1e293b" stroke-width="4" />
+
+        <!-- Cairan Cat Bergelombang di Dalam Mangkuk -->
+        <g clip-path="url(#bowl-liquid-clip)">
+          <path d="M 40 ${yWave.toFixed(1)} C 95 ${c1y.toFixed(1)}, 185 ${c2y.toFixed(1)}, 240 ${yWave.toFixed(1)} L 240 190 L 40 190 Z"
+                fill="${hex}" />
+          <!-- Kilau Cahaya Permukaan Cairan -->
+          <ellipse cx="108" cy="116" rx="26" ry="7" fill="rgba(255,255,255,0.34)" transform="rotate(-10 108 116)" />
+        </g>
+
+        <!-- Bibir & Kaki Mangkuk -->
+        <rect x="38" y="72" width="204" height="13" rx="6.5" fill="#ffffff" stroke="#1e293b" stroke-width="3.5" />
+        <path d="M 102 180 L 178 180 L 186 190 L 94 190 Z" fill="#cbd5e1" stroke="#1e293b" stroke-width="3" />
+      `;
+    }
+
+    function buildColorWheelSVG() {
+      const svg = document.getElementById('color-wheel-svg');
+      const slices = [
+        { label: 'Merah',  hex: '#ef4444', recipe: { red: 1, yellow: 0, blue: 0, white: 0, black: 0 } },
+        { label: 'Oranye', hex: '#f7630c', recipe: { red: 1, yellow: 1, blue: 0, white: 0, black: 0 } },
+        { label: 'Kuning', hex: '#facc15', recipe: { red: 0, yellow: 1, blue: 0, white: 0, black: 0 } },
+        { label: 'Hijau',  hex: '#16a34a', recipe: { red: 0, yellow: 1, blue: 1, white: 0, black: 0 } },
+        { label: 'Biru',   hex: '#2563eb', recipe: { red: 0, yellow: 0, blue: 1, white: 0, black: 0 } },
+        { label: 'Ungu',   hex: '#9333ea', recipe: { red: 1, yellow: 0, blue: 1, white: 0, black: 0 } }
+      ];
+
+      const cx = 100, cy = 100, rOuter = 88, rInner = 28;
+      let html = '';
+
+      slices.forEach((sl, idx) => {
+        const a1 = (-90 - 30 + idx * 60) * (Math.PI / 180);
+        const a2 = a1 + (60 * Math.PI) / 180;
+        const midA = (a1 + a2) / 2;
+
+        const x1o = cx + rOuter * Math.cos(a1);
+        const y1o = cy + rOuter * Math.sin(a1);
+        const x2o = cx + rOuter * Math.cos(a2);
+        const y2o = cy + rOuter * Math.sin(a2);
+
+        const x2i = cx + rInner * Math.cos(a2);
+        const y2i = cy + rInner * Math.sin(a2);
+        const x1i = cx + rInner * Math.cos(a1);
+        const y1i = cy + rInner * Math.sin(a1);
+
+        const tx = cx + 59 * Math.cos(midA);
+        const ty = cy + 59 * Math.sin(midA);
+
+        const d = `M ${x1i.toFixed(1)} ${y1i.toFixed(1)} L ${x1o.toFixed(1)} ${y1o.toFixed(1)} A ${rOuter} ${rOuter} 0 0 1 ${x2o.toFixed(1)} ${y2o.toFixed(1)} L ${x2i.toFixed(1)} ${y2i.toFixed(1)} A ${rInner} ${rInner} 0 0 0 ${x1i.toFixed(1)} ${y1i.toFixed(1)} Z`;
+
+        html += `
+          <g class="wheel-wedge" data-wheel-idx="${idx}">
+            <path d="${d}" fill="${sl.hex}" stroke="#1e293b" stroke-width="2.6" />
+            <text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" dominant-baseline="middle"
+                  font-family="Inter" font-weight="900" font-size="10.5"
+                  fill="${sl.label === 'Kuning' ? '#1e293b' : '#ffffff'}">
+              ${sl.label}
+            </text>
+          </g>
+        `;
+      });
+
+      html += `<circle cx="${cx}" cy="${cy}" r="${rInner}" fill="#ffffff" stroke="#1e293b" stroke-width="3" />`;
+      html += `<text x="${cx}" y="${cy}" text-anchor="middle" dominant-baseline="middle" font-family="Lilita One" font-size="11" fill="#1e293b">6 WARNA</text>`;
+      svg.innerHTML = html;
+
+      svg.querySelectorAll('.wheel-wedge').forEach(el => {
+        el.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          const idx = Number(el.dataset.wheelIdx);
+          const rec = slices[idx].recipe;
+          Object.assign(ColorMixState, rec);
+          ColorMixState.splashScale = 1.0;
+          StudioAudio.paintSplash();
+          updateColorStudioUI();
+        });
+      });
+    }
+
+    /**
+     * Kanvas Lukis Mini (Mini Sketchpad) dengan dukungan Pointer Multi-Touch
+     */
+    function initMiniSketchpad() {
+      const canvas = document.getElementById('mini-sketchpad-canvas');
+      const ctx = canvas.getContext('2d');
+      let drawing = false;
+      let lastPt = null;
+
+      function resizePad() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) return;
+        const temp = document.createElement('canvas');
+        temp.width = canvas.width;
+        temp.height = canvas.height;
+        if (canvas.width > 0 && canvas.height > 0) {
+          temp.getContext('2d').drawImage(canvas, 0, 0);
+        }
+        canvas.width = Math.floor(rect.width);
+        canvas.height = Math.floor(rect.height);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        if (temp.width > 0 && temp.height > 0) {
+          ctx.drawImage(temp, 0, 0);
+        }
+      }
+
+      window.addEventListener('resize', resizePad);
+      setTimeout(resizePad, 40);
+
+      function getLocalXY(e) {
+        const r = canvas.getBoundingClientRect();
+        return { x: e.clientX - r.left, y: e.clientY - r.top };
+      }
+
+      canvas.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        drawing = true;
+        lastPt = getLocalXY(e);
+        canvas.setPointerCapture(e.pointerId);
+
+        ctx.fillStyle = ColorMixState.currentHex;
+        ctx.beginPath();
+        ctx.arc(lastPt.x, lastPt.y, ColorMixState.brushSize / 2, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (!drawing || !lastPt) return;
+        e.preventDefault();
+        const pt = getLocalXY(e);
+        ctx.strokeStyle = ColorMixState.currentHex;
+        ctx.lineWidth = ColorMixState.brushSize;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(lastPt.x, lastPt.y);
+        ctx.lineTo(pt.x, pt.y);
+        ctx.stroke();
+        lastPt = pt;
+      });
+
+      const stopDraw = (e) => {
+        drawing = false;
+        lastPt = null;
+        try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+      };
+      canvas.addEventListener('pointerup', stopDraw);
+      canvas.addEventListener('pointercancel', stopDraw);
+
+      document.getElementById('btn-clear-sketchpad').addEventListener('click', () => {
+        StudioAudio.click();
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      });
+    }
+
+    /**
+     * 3. MODE 2: MUSIK NUSANTARA (4 ALAT MUSIK MULTI-TOUCH + PANDUAN LAGU DAERAH)
+     */
+    const INSTRUMENTS_DATA = {
+      angklung: {
+        name: 'Angklung',
+        origin: 'Provinsi Jawa Barat • Warisan Budaya Dunia UNESCO',
+        heroGrad: 'linear-gradient(135deg, #d97706 0%, #78350f 155%)',
+        material: 'Bambu hitam (awi wulung) dan bambu tali pilihan yang dikeringkan secara alami.',
+        howToPlay: 'Digoyangkan (dikurulung) dengan tangan sehingga tabung bambu beradu menghasilkan getaran nada harmonis.',
+        scale: 'Tangga Nada Diatonis (1 Do – 2 Re – 3 Mi – 4 Fa – 5 Sol – 6 La – 7 Si – 1\' Do\').',
+        funFact: 'Satu unit angklung hanya membunyikan satu nada saja! Karena itu, bermain angklung melatih kerja sama dan kekompakan satu kelas.',
+        notes: [
+          { id: '1', num: '1', sol: 'Do',  freq: 261.63, color: '#ef4444' },
+          { id: '2', num: '2', sol: 'Re',  freq: 293.66, color: '#f97316' },
+          { id: '3', num: '3', sol: 'Mi',  freq: 329.63, color: '#facc15' },
+          { id: '4', num: '4', sol: 'Fa',  freq: 349.23, color: '#22c55e' },
+          { id: '5', num: '5', sol: 'Sol', freq: 392.00, color: '#06b6d4' },
+          { id: '6', num: '6', sol: 'La',  freq: 440.00, color: '#3b82f6' },
+          { id: '7', num: '7', sol: 'Si',  freq: 493.88, color: '#8b5cf6' },
+          { id: '8', num: "1'", sol: "Do'", freq: 523.25, color: '#ec4899' }
+        ]
+      },
+      gamelan: {
+        name: 'Gamelan Saron & Gong',
+        origin: 'Jawa Tengah, Yogyakarta, Jawa Timur & Bali',
+        heroGrad: 'linear-gradient(135deg, #b45309 0%, #451a03 155%)',
+        material: 'Logam perunggu (campuran tembaga dan timah putih) dengan rancakan kayu berukir.',
+        howToPlay: 'Bilah saron dipukul dengan tabuh kayu dan diredam (dipathet) dengan jari tangan kiri; Gong Ageng dipukul sebagai penutup kalimat lagu.',
+        scale: 'Tangga Nada Pentatonis Slendro / Pelog (1 Ji, 2 Ro, 3 Lu, 5 Ma, 6 Nem, 1\' Ji\').',
+        funFact: 'Gong Ageng dalam gamelan dianggap sebagai jiwa irama karena suara dengungnya yang megah menandai awal dan akhir siklus gending.',
+        notes: [
+          { id: '1', num: '1',  sol: 'Ji',  freq: 261.63, color: '#f59e0b' },
+          { id: '2', num: '2',  sol: 'Ro',  freq: 293.66, color: '#d97706' },
+          { id: '3', num: '3',  sol: 'Lu',  freq: 329.63, color: '#f59e0b' },
+          { id: '5', num: '5',  sol: 'Ma',  freq: 392.00, color: '#d97706' },
+          { id: '6', num: '6',  sol: 'Nem', freq: 440.00, color: '#f59e0b' },
+          { id: '8', num: "1'", sol: "Ji'", freq: 523.25, color: '#d97706' },
+          { id: 'G', num: 'GONG', sol: 'GONG', freq: 82.40, color: '#eab308', isGong: true }
+        ]
+      },
+      kolintang: {
+        name: 'Kolintang',
+        origin: 'Minahasa, Provinsi Sulawesi Utara',
+        heroGrad: 'linear-gradient(135deg, #0284c7 0%, #1e3a8a 155%)',
+        material: 'Kayu lokal ringan namun padat serat seperti kayu telur, bandaran, wenang, atau cempaka.',
+        howToPlay: 'Dipukul menggunakan dua hingga tiga stik pemukul khusus berujung kain/karet lembut.',
+        scale: 'Tangga Nada Diatonis (1 Do – 2 Re – 3 Mi – 4 Fa – 5 Sol – 6 La – 7 Si – 1\' Do\').',
+        funFact: 'Nama "Kolintang" berasal dari bunyi suaranya dalam bahasa Minahasa: "Tong" (nada rendah), "Ting" (nada tinggi), dan "Tang" (nada tengah).',
+        notes: [
+          { id: '1', num: '1', sol: 'Do',  freq: 261.63, color: '#9a3412' },
+          { id: '2', num: '2', sol: 'Re',  freq: 293.66, color: '#b45309' },
+          { id: '3', num: '3', sol: 'Mi',  freq: 329.63, color: '#c2410c' },
+          { id: '4', num: '4', sol: 'Fa',  freq: 349.23, color: '#d97706' },
+          { id: '5', num: '5', sol: 'Sol', freq: 392.00, color: '#ea580c' },
+          { id: '6', num: '6', sol: 'La',  freq: 440.00, color: '#f59e0b' },
+          { id: '7', num: '7', sol: 'Si',  freq: 493.88, color: '#f97316' },
+          { id: '8', num: "1'", sol: "Do'", freq: 523.25, color: '#fb923c' }
+        ]
+      },
+      sasando: {
+        name: 'Sasando',
+        origin: 'Pulau Rote, Provinsi Nusa Tenggara Timur (NTT)',
+        heroGrad: 'linear-gradient(135deg, #059669 0%, #064e3b 155%)',
+        material: 'Tabung bambu utama dengan wadah resonansi berbentuk setengah lingkaran dari anyaman daun lontar.',
+        howToPlay: 'Dipetik menggunakan kedua tangan dari arah berlawanan (tangan kiri memainkan melodi, tangan kanan memainkan bas/iringan).',
+        scale: 'Tangga Nada Diatonis / Pentatonis Rote (1 Do – 2 Re – 3 Mi – 4 Fa – 5 Sol – 6 La – 7 Si – 1\' Do\').',
+        funFact: 'Wadah daun lontar pada Sasando berfungsi sebagai resonator alami yang memantulkan suara petikan dawai agar terdengar nyaring dan merdu!',
+        notes: [
+          { id: '1', num: '1', sol: 'Do',  freq: 261.63, color: '#ef4444' },
+          { id: '2', num: '2', sol: 'Re',  freq: 293.66, color: '#f97316' },
+          { id: '3', num: '3', sol: 'Mi',  freq: 329.63, color: '#eab308' },
+          { id: '4', num: '4', sol: 'Fa',  freq: 349.23, color: '#22c55e' },
+          { id: '5', num: '5', sol: 'Sol', freq: 392.00, color: '#06b6d4' },
+          { id: '6', num: '6', sol: 'La',  freq: 440.00, color: '#3b82f6' },
+          { id: '7', num: '7', sol: 'Si',  freq: 493.88, color: '#8b5cf6' },
+          { id: '8', num: "1'", sol: "Do'", freq: 523.25, color: '#ec4899' }
+        ]
+      }
+    };
+
+    const FOLK_SONGS = {
+      manuk: {
+        title: 'Manuk Dadali',
+        seq: ['3', '5', '6', '5', '3', '5', '6', '8', '6', '5', '3', '5', '3', '2', '1']
+      },
+      ampar: {
+        title: 'Ampar-Ampar Pisang',
+        seq: ['5', '6', '5', '3', '5', '6', '5', '3', '1', '3', '5', '5', '6', '5', '4', '3', '2', '1']
+      },
+      gundul: {
+        title: 'Gundul-Gundul Pacul',
+        seq: ['1', '3', '1', '3', '4', '5', '5', '7', '8', '7', '8', '7', '5', '1', '3', '1', '3', '4', '5', '5']
+      },
+      cicak: {
+        title: 'Cicak-Cicak di Dinding',
+        seq: ['5', '3', '5', '3', '5', '6', '5', '4', '2', '4', '6', '5', '4', '3']
+      }
+    };
+
+    const MusicState = {
+      instKey: 'angklung',
+      notation: 'num', // 'num' | 'sol'
+      songKey: 'none',
+      songStep: 0,
+      demoTimer: null
+    };
+
+    function getNoteDisplayLabel(noteObj) {
+      if (noteObj.isGong) return 'GONG';
+      return MusicState.notation === 'num' ? noteObj.num : noteObj.sol;
+    }
+
+    function updateCultureSidebar() {
+      const inst = INSTRUMENTS_DATA[MusicState.instKey];
+      document.getElementById('culture-hero-box').style.background = inst.heroGrad;
+      document.getElementById('culture-origin-tag').textContent = inst.origin;
+      document.getElementById('culture-inst-name').textContent = inst.name;
+      document.getElementById('culture-material-text').textContent = inst.material;
+      document.getElementById('culture-play-text').textContent = inst.howToPlay;
+      document.getElementById('culture-scale-text').textContent = inst.scale;
+      document.getElementById('culture-funfact-text').textContent = inst.funFact;
+
+      document.querySelectorAll('.inst-btn').forEach(b => {
+        b.classList.toggle('active-inst', b.dataset.inst === MusicState.instKey);
+      });
+    }
+
+    function renderSongGuideStrip() {
+      const strip = document.getElementById('song-notes-strip');
+      if (MusicState.songKey === 'none') {
+        strip.innerHTML = `<span style="font-size:0.75rem; font-weight:700; color:var(--ink-muted);">👆 Ketuk beberapa tabung/bilah alat musik secara bersamaan di papan tulis interaktif (Multi-Touch)!</span>`;
+        return;
+      }
+
+      const song = FOLK_SONGS[MusicState.songKey];
+      const inst = INSTRUMENTS_DATA[MusicState.instKey];
+      const noteMap = {};
+      inst.notes.forEach(n => (noteMap[n.id] = n));
+
+      strip.innerHTML = song.seq
+        .map((nId, idx) => {
+          const nObj = noteMap[nId] || { num: nId, sol: nId };
+          const cls = idx < MusicState.songStep ? 'done' : (idx === MusicState.songStep ? 'target' : '');
+          return `<span class="song-note-pill ${cls}">${getNoteDisplayLabel(nObj)}</span>`;
+        })
+        .join('');
+    }
+
+    function renderInstrumentStageSVG() {
+      const svg = document.getElementById('instrument-stage-svg');
+      const inst = INSTRUMENTS_DATA[MusicState.instKey];
+      const song = MusicState.songKey !== 'none' ? FOLK_SONGS[MusicState.songKey] : null;
+      const targetNoteId = song && MusicState.songStep < song.seq.length ? song.seq[MusicState.songStep] : null;
+
+      let inner = '';
+
+      if (MusicState.instKey === 'angklung') {
+        // Rangka bambu angklung 8 tabung vertikal bertingkat tinggi-rendah
+        inner += `
+          <rect x="34" y="218" width="692" height="18" rx="9" fill="#92400e" stroke="#1e293b" stroke-width="3.5" />
+          <rect x="48" y="42" width="14" height="196" rx="7" fill="#78350f" stroke="#1e293b" stroke-width="3" />
+          <rect x="698" y="42" width="14" height="196" rx="7" fill="#78350f" stroke="#1e293b" stroke-width="3" />
+          <line x1="55" y1="68" x2="705" y2="96" stroke="#78350f" stroke-width="6" stroke-linecap="round" />
+        `;
+
+        inst.notes.forEach((n, idx) => {
+          const x = 84 + idx * 76;
+          const tubeH = 166 - idx * 10;
+          const yTop = 218 - tubeH;
+          const isTarget = targetNoteId === n.id;
+
+          inner += `
+            <g class="inst-playable" data-note-id="${n.id}" id="inst-node-${n.id}">
+              ${isTarget ? `<rect x="${x - 6}" y="${yTop - 8}" width="64" height="${tubeH + 12}" rx="14" fill="rgba(250,204,21,0.45)" stroke="#facc15" stroke-width="3" />` : ''}
+              <!-- Tabung Bambu Belakang (Oktaf) -->
+              <rect x="${x + 24}" y="${yTop + 18}" width="24" height="${tubeH - 18}" rx="8" fill="#fde68a" stroke="#1e293b" stroke-width="2.5" />
+              <!-- Tabung Bambu Utama -->
+              <rect x="${x}" y="${yTop}" width="32" height="${tubeH}" rx="9" fill="#fef3c7" stroke="#1e293b" stroke-width="3" />
+              <!-- Pita Nada Berwarna -->
+              <rect x="${x}" y="${yTop + tubeH * 0.48}" width="32" height="36" fill="${n.color}" stroke="#1e293b" stroke-width="2.2" />
+              <text x="${x + 16}" y="${yTop + tubeH * 0.48 + 19}" text-anchor="middle" dominant-baseline="middle"
+                    font-family="Lilita One" font-size="16" fill="#ffffff" stroke="#1e293b" stroke-width="1">
+                ${getNoteDisplayLabel(n)}
+              </text>
+            </g>
+          `;
+        });
+      } else if (MusicState.instKey === 'gamelan') {
+        // Rancakan kayu berukir Saron + Gong Ageng megah di kanan
+        inner += `
+          <path d="M 36 164 L 535 164 L 515 232 L 56 232 Z" fill="#7f1d1d" stroke="#1e293b" stroke-width="3.5" stroke-linejoin="round" />
+          <rect x="28" y="152" width="514" height="16" rx="8" fill="#b45309" stroke="#1e293b" stroke-width="3" />
+        `;
+
+        inst.notes.forEach((n, idx) => {
+          if (n.isGong) {
+            // Gong Ageng Gantung di sisi kanan
+            inner += `
+              <g class="inst-playable" data-note-id="G" id="inst-node-G">
+                <!-- Tiang Gantungan Gong -->
+                <rect x="572" y="34" width="12" height="202" rx="6" fill="#78350f" stroke="#1e293b" stroke-width="3" />
+                <rect x="724" y="34" width="12" height="202" rx="6" fill="#78350f" stroke="#1e293b" stroke-width="3" />
+                <rect x="562" y="28" width="184" height="14" rx="7" fill="#92400e" stroke="#1e293b" stroke-width="3" />
+                <line x1="622" y1="42" x2="622" y2="78" stroke="#1e293b" stroke-width="3" />
+                <line x1="686" y1="42" x2="686" y2="78" stroke="#1e293b" stroke-width="3" />
+                <!-- Piringan Gong Ageng -->
+                <circle cx="654" cy="144" r="74" fill="#d97706" stroke="#1e293b" stroke-width="4" />
+                <circle cx="654" cy="144" r="56" fill="#f59e0b" stroke="#1e293b" stroke-width="2.5" />
+                <circle cx="654" cy="144" r="24" fill="#fde047" stroke="#1e293b" stroke-width="3" />
+                <text x="654" y="146" text-anchor="middle" dominant-baseline="middle" font-family="Lilita One" font-size="14" fill="#1e293b">GONG</text>
+              </g>
+            `;
+            return;
+          }
+
+          const x = 52 + idx * 78;
+          const barH = 112 - idx * 4;
+          const y = 148 - barH;
+          const isTarget = targetNoteId === n.id;
+
+          inner += `
+            <g class="inst-playable" data-note-id="${n.id}" id="inst-node-${n.id}">
+              ${isTarget ? `<rect x="${x - 5}" y="${y - 6}" width="72" height="${barH + 10}" rx="12" fill="rgba(250,204,21,0.5)" stroke="#facc15" stroke-width="3" />` : ''}
+              <rect x="${x}" y="${y}" width="62" height="${barH}" rx="10" fill="${n.color}" stroke="#1e293b" stroke-width="3" />
+              <circle cx="${x + 31}" cy="${y + 14}" r="4.5" fill="#1e293b" />
+              <circle cx="${x + 31}" cy="${y + barH - 14}" r="4.5" fill="#1e293b" />
+              <text x="${x + 31}" y="${y + barH / 2 + 2}" text-anchor="middle" dominant-baseline="middle"
+                    font-family="Lilita One" font-size="20" fill="#1e293b">
+                ${getNoteDisplayLabel(n)}
+              </text>
+            </g>
+          `;
+        });
+      } else if (MusicState.instKey === 'kolintang') {
+        // Rangka kayu Kolintang dengan 8 bilah kayu resonansi
+        inner += `
+          <polygon points="44,174 716,154 700,234 60,234" fill="#451a03" stroke="#1e293b" stroke-width="3.5" stroke-linejoin="round" />
+        `;
+        inst.notes.forEach((n, idx) => {
+          const x = 66 + idx * 80;
+          const barH = 142 - idx * 6;
+          const y = 188 - barH;
+          const isTarget = targetNoteId === n.id;
+
+          inner += `
+            <g class="inst-playable" data-note-id="${n.id}" id="inst-node-${n.id}">
+              ${isTarget ? `<rect x="${x - 5}" y="${y - 6}" width="74" height="${barH + 10}" rx="12" fill="rgba(250,204,21,0.55)" stroke="#facc15" stroke-width="3" />` : ''}
+              <rect x="${x}" y="${y}" width="64" height="${barH}" rx="10" fill="${n.color}" stroke="#1e293b" stroke-width="3" />
+              <text x="${x + 32}" y="${y + barH / 2 + 2}" text-anchor="middle" dominant-baseline="middle"
+                    font-family="Lilita One" font-size="20" fill="#ffffff" stroke="#1e293b" stroke-width="1">
+                ${getNoteDisplayLabel(n)}
+              </text>
+            </g>
+          `;
+        });
+      } else if (MusicState.instKey === 'sasando') {
+        // Wadah daun lontar Sasando setengah lingkaran + 8 dawai petik
+        inner += `
+          <!-- Wadah Resonansi Daun Lontar -->
+          <path d="M 150 225 C 120 75, 290 22, 380 22 C 470 22, 640 75, 610 225 Z"
+                fill="#fef3c7" stroke="#1e293b" stroke-width="3.5" />
+          <path d="M 178 220 C 155 95, 300 45, 380 45 C 460 45, 605 95, 582 220 Z"
+                fill="#fde68a" stroke="#d97706" stroke-width="2" />
+          <!-- Batang Bambu Tengah -->
+          <rect x="366" y="16" width="28" height="236" rx="10" fill="#92400e" stroke="#1e293b" stroke-width="3" />
+        `;
+
+        inst.notes.forEach((n, idx) => {
+          const x = 216 + idx * 46;
+          const isTarget = targetNoteId === n.id;
+          inner += `
+            <g class="inst-playable" data-note-id="${n.id}" id="inst-node-${n.id}">
+              <!-- Area sentuh lebar ramah layar sentuh -->
+              <rect x="${x - 16}" y="46" width="32" height="176" rx="10"
+                    fill="${isTarget ? 'rgba(250,204,21,0.45)' : 'rgba(255,255,255,0.01)'}" />
+              <line x1="${x}" y1="48" x2="${x}" y2="218" stroke="#1e293b" stroke-width="3.2" />
+              <circle cx="${x}" cy="134" r="16" fill="${isTarget ? '#facc15' : n.color}" stroke="#1e293b" stroke-width="2.5" />
+              <text x="${x}" y="135" text-anchor="middle" dominant-baseline="middle"
+                    font-family="Lilita One" font-size="13" fill="${isTarget ? '#1e293b' : '#ffffff'}">
+                ${getNoteDisplayLabel(n)}
+              </text>
+            </g>
+          `;
+        });
+      }
+
+      svg.innerHTML = inner;
+    }
+
+    function triggerInstrumentNote(noteId) {
+      const inst = INSTRUMENTS_DATA[MusicState.instKey];
+      const noteObj = inst.notes.find(n => n.id === noteId);
+      if (!noteObj) return;
+
+      // Bunyikan sintesis audio khas instrumen
+      if (MusicState.instKey === 'angklung') StudioAudio.playAngklung(noteObj.freq);
+      else if (MusicState.instKey === 'gamelan') {
+        if (noteObj.isGong) StudioAudio.playGong();
+        else StudioAudio.playSaron(noteObj.freq);
+      } else if (MusicState.instKey === 'kolintang') StudioAudio.playKolintang(noteObj.freq);
+      else if (MusicState.instKey === 'sasando') StudioAudio.playSasando(noteObj.freq);
+
+      // Efek getar visual pada tabung/bilah/senar
+      const nodeEl = document.getElementById(`inst-node-${noteId}`);
+      if (nodeEl) {
+        nodeEl.classList.remove('vibrating-piece');
+        void nodeEl.offsetWidth;
+        nodeEl.classList.add('vibrating-piece');
+      }
+
+      // Periksa panduan lagu daerah jika aktif
+      if (MusicState.songKey !== 'none') {
+        const song = FOLK_SONGS[MusicState.songKey];
+        if (MusicState.songStep < song.seq.length && song.seq[MusicState.songStep] === noteId) {
+          MusicState.songStep++;
+          if (MusicState.songStep >= song.seq.length) {
+            setTimeout(() => StudioAudio.chime(), 280);
+          }
+          renderSongGuideStrip();
+          renderInstrumentStageSVG();
+        }
+      }
+    }
+
+    function stopDemoSong() {
+      if (MusicState.demoTimer) {
+        clearInterval(MusicState.demoTimer);
+        MusicState.demoTimer = null;
+      }
+      document.getElementById('btn-play-demo-song').textContent = '▶️ Putar Contoh Melodi';
+    }
+
+    function startDemoSong() {
+      stopDemoSong();
+      if (MusicState.songKey === 'none') {
+        MusicState.songKey = 'manuk';
+        document.getElementById('song-selector').value = 'manuk';
+      }
+      MusicState.songStep = 0;
+      renderSongGuideStrip();
+      renderInstrumentStageSVG();
+
+      const btn = document.getElementById('btn-play-demo-song');
+      btn.textContent = '⏹️ Hentikan Demo';
+
+      const song = FOLK_SONGS[MusicState.songKey];
+      let stepIdx = 0;
+      MusicState.demoTimer = setInterval(() => {
+        if (stepIdx >= song.seq.length) {
+          stopDemoSong();
+          return;
+        }
+        triggerInstrumentNote(song.seq[stepIdx]);
+        stepIdx++;
+      }, 460);
+    }
+
+    /**
+     * 4. MODE 3: KUIS KILAT SENI RUPA & SENI MUSIK (10 SOAL)
+     */
+    const STUDIO_QUIZ_BANK = [
+      {
+        q: 'Jika cat warna MERAH dicampur dengan cat warna KUNING dalam jumlah seimbang, warna sekunder apakah yang akan terbentuk?',
+        svg: `<svg viewBox="0 0 120 120"><circle cx="44" cy="56" r="24" fill="#ef4444" stroke="#1e293b" stroke-width="2.5"/><circle cx="76" cy="56" r="24" fill="#facc15" fill-opacity="0.85" stroke="#1e293b" stroke-width="2.5"/><text x="60" y="102" text-anchor="middle" font-family="Lilita One" font-size="15" fill="#1e293b">Merah + Kuning</text></svg>`,
+        opts: ['Hijau', 'Oranye / Jingga', 'Ungu', 'Biru Langit'],
+        ans: 1,
+        exp: 'Merah + Kuning menghasilkan warna sekunder Oranye / Jingga, seperti warna buah jeruk dan wortel.'
+      },
+      {
+        q: 'Manakah kelompok warna di bawah ini yang semuanya merupakan WARNA PRIMER (warna dasar utama dalam seni rupa)?',
+        svg: `<svg viewBox="0 0 120 120"><circle cx="60" cy="34" r="18" fill="#ef4444" stroke="#1e293b" stroke-width="2.5"/><circle cx="36" cy="76" r="18" fill="#facc15" stroke="#1e293b" stroke-width="2.5"/><circle cx="84" cy="76" r="18" fill="#2563eb" stroke="#1e293b" stroke-width="2.5"/></svg>`,
+        opts: [
+          'Merah, Kuning, dan Biru',
+          'Oranye, Hijau, dan Ungu',
+          'Hitam, Putih, dan Abu-abu',
+          'Merah Muda, Cokelat, dan Emas'
+        ],
+        ans: 0,
+        exp: 'Tiga warna primer adalah Merah, Kuning, dan Biru. Ketiganya tidak dapat dibuat dari campuran warna lain.'
+      },
+      {
+        q: 'Untuk membuat warna HIJAU pada palet lukis, dua warna primer manakah yang harus dicampurkan?',
+        svg: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="34" fill="#16a34a" stroke="#1e293b" stroke-width="3"/><text x="60" y="64" text-anchor="middle" font-family="Lilita One" font-size="17" fill="#ffffff">HIJAU</text></svg>`,
+        opts: ['Merah + Biru', 'Kuning + Biru', 'Merah + Putih', 'Kuning + Hitam'],
+        ans: 1,
+        exp: 'Campuran warna primer Kuning dan Biru akan menghasilkan warna sekunder Hijau.'
+      },
+      {
+        q: 'Jika cat warna MERAH dicampur dengan warna PUTIH, nada warna (tint) apakah yang tercipta?',
+        svg: `<svg viewBox="0 0 120 120"><circle cx="44" cy="58" r="22" fill="#ef4444" stroke="#1e293b" stroke-width="2.5"/><circle cx="76" cy="58" r="22" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/></svg>`,
+        opts: ['Merah Marun', 'Merah Muda (Pink)', 'Cokelat Tua', 'Ungu Tua'],
+        ans: 1,
+        exp: 'Menambahkan cat Putih pada warna merah akan mencerahkan nadanya menjadi Merah Muda (Pink).'
+      },
+      {
+        q: 'Dalam teori suhu warna, kelompok warna Merah, Oranye, dan Kuning termasuk ke dalam kelompok...',
+        svg: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="34" fill="#f7630c" stroke="#1e293b" stroke-width="3"/><text x="60" y="65" text-anchor="middle" font-size="28">🔥</text></svg>`,
+        opts: ['Warna Sejuk / Dingin', 'Warna Netral', 'Warna Hangat', 'Warna Gelap'],
+        ans: 2,
+        exp: 'Merah, Oranye, dan Kuning mengingatkan pada api dan sinar matahari sehingga digolongkan sebagai Warna Hangat.'
+      },
+      {
+        q: 'Alat musik tradisional dari Jawa Barat yang terbuat dari tabung bambu dan dimainkan dengan cara digoyangkan adalah...',
+        svg: `<svg viewBox="0 0 120 120"><rect x="34" y="24" width="14" height="72" rx="5" fill="#fef3c7" stroke="#1e293b" stroke-width="2.5"/><rect x="54" y="34" width="14" height="62" rx="5" fill="#fef3c7" stroke="#1e293b" stroke-width="2.5"/><rect x="74" y="44" width="14" height="52" rx="5" fill="#fef3c7" stroke="#1e293b" stroke-width="2.5"/><rect x="24" y="92" width="72" height="8" rx="4" fill="#92400e" stroke="#1e293b" stroke-width="2"/></svg>`,
+        opts: ['Sasando', 'Angklung', 'Kolintang', 'Tifa'],
+        ans: 1,
+        exp: 'Angklung berasal dari Jawa Barat, terbuat dari bambu, dan berbunyi ketika digoyangkan.'
+      },
+      {
+        q: 'Alat musik tradisional KOLINTANG berasal dari provinsi Sulawesi Utara. Terbuat dari bahan apakah bilah-bilah Kolintang?',
+        svg: `<svg viewBox="0 0 120 120"><rect x="24" y="34" width="14" height="54" rx="4" fill="#b45309" stroke="#1e293b" stroke-width="2"/><rect x="44" y="38" width="14" height="50" rx="4" fill="#d97706" stroke="#1e293b" stroke-width="2"/><rect x="64" y="42" width="14" height="46" rx="4" fill="#ea580c" stroke="#1e293b" stroke-width="2"/><rect x="84" y="46" width="14" height="42" rx="4" fill="#f59e0b" stroke="#1e293b" stroke-width="2"/></svg>`,
+        opts: ['Logam perunggu', 'Kayu ringan berserat padat', 'Tanah liat', 'Kulit kerbau'],
+        ans: 1,
+        exp: 'Kolintang terbuat dari bilah-bilah kayu khusus yang dipukul menggunakan stik berujung lunak.'
+      },
+      {
+        q: 'Perhatikan ilustrasi wadah anyaman daun lontar dengan dawai petik di samping. Alat musik dari Pulau Rote (NTT) ini bernama...',
+        svg: `<svg viewBox="0 0 120 120"><path d="M26 94 C20 38, 100 38, 94 94 Z" fill="#fde68a" stroke="#1e293b" stroke-width="2.5"/><rect x="56" y="24" width="8" height="76" rx="3" fill="#92400e" stroke="#1e293b" stroke-width="2"/><line x1="42" y1="45" x2="42" y2="90" stroke="#1e293b" stroke-width="2"/><line x1="78" y1="45" x2="78" y2="90" stroke="#1e293b" stroke-width="2"/></svg>`,
+        opts: ['Sasando', 'Kecapi', 'Saron', 'Gambus'],
+        ans: 0,
+        exp: 'Sasando adalah alat musik petik khas Pulau Rote, Nusa Tenggara Timur, dengan resonator anyaman daun lontar.'
+      },
+      {
+        q: 'Dalam ansambel GAMELAN, instrumen gong besar yang digantung dan dipukul untuk menandai akhir kalimat lagu disebut...',
+        svg: `<svg viewBox="0 0 120 120"><circle cx="60" cy="62" r="34" fill="#f59e0b" stroke="#1e293b" stroke-width="3"/><circle cx="60" cy="62" r="12" fill="#fde047" stroke="#1e293b" stroke-width="2.5"/></svg>`,
+        opts: ['Suling', 'Kendang', 'Gong Ageng', 'Rebab'],
+        ans: 2,
+        exp: 'Gong Ageng memiliki ukuran paling besar dan menghasilkan suara dengung rendah yang menandai akhir siklus irama gamelan.'
+      },
+      {
+        q: 'Dalam tangga nada diatonis pada notasi angka dan solmisasi, nada ke-5 (angka 5) dibaca sebagai...',
+        svg: `<svg viewBox="0 0 120 120"><rect x="30" y="30" width="60" height="60" rx="14" fill="#2563eb" stroke="#1e293b" stroke-width="3"/><text x="60" y="66" text-anchor="middle" font-family="Lilita One" font-size="28" fill="#ffffff">5 = ?</text></svg>`,
+        opts: ['Mi', 'Fa', 'Sol', 'La'],
+        ans: 2,
+        exp: 'Urutan tangga nada diatonis adalah 1 (Do), 2 (Re), 3 (Mi), 4 (Fa), 5 (Sol), 6 (La), 7 (Si).'
+      }
+    ];
+
+    const QuizState = { idx: 0, score: 0, answered: false };
+
+    function renderQuizMode() {
+      const q = QuizState;
+      const body = document.getElementById('quiz-body-scroll');
+      const prog = document.getElementById('quiz-prog-label');
+      const score = document.getElementById('quiz-score-label');
+
+      score.textContent = `⭐ Skor Kelas: ${q.score * 10} / 100`;
+
+      if (q.idx >= STUDIO_QUIZ_BANK.length) {
+        prog.textContent = '🏆 Kuis Seni Rupa & Musik Selesai!';
+        StudioAudio.chime();
+        startConfetti();
+
+        body.innerHTML = `
+          <div style="text-align:center; padding:14px 8px;">
+            <div class="font-display" style="font-size:2.2rem; color:#f7630c;">🎉 HEBAT! SENIMAN CILIK NUSANTARA!</div>
+            <p style="font-size:1.05rem; font-weight:700; color:#1e293b; margin-top:6px;">
+              Kelas berhasil menjawab benar <strong>${q.score} dari ${STUDIO_QUIZ_BANK.length}</strong> soal Studio Warna &amp; Musik Nusantara!
+            </p>
+            <div class="font-display" style="font-size:2.9rem; color:#2563eb; margin:12px 0;">
+              Skor Akhir: ${q.score * 10}
+            </div>
+            <button type="button" id="btn-quiz-restart" class="neo-btn btn-emerald font-display" style="font-size:1.25rem; padding:11px 28px;">
+              🔄 ULANGI KUIS
+            </button>
+          </div>
+        `;
+
+        document.getElementById('btn-quiz-restart').addEventListener('click', () => {
+          StudioAudio.click();
+          stopConfetti();
+          QuizState.idx = 0;
+          QuizState.score = 0;
+          QuizState.answered = false;
+          renderQuizMode();
+        });
+        return;
+      }
+
+      prog.textContent = `🎯 Soal ${q.idx + 1} dari ${STUDIO_QUIZ_BANK.length}`;
+      const item = STUDIO_QUIZ_BANK[q.idx];
+      const letters = ['A', 'B', 'C', 'D'];
+
+      body.innerHTML = `
+        <div class="quiz-q-layout">
+          <div class="quiz-q-svg">${item.svg}</div>
+          <div class="quiz-q-text">${item.q}</div>
+        </div>
+        <div class="quiz-options-grid" id="quiz-opts-grid"></div>
+        <div class="quiz-fb-box" id="quiz-fb-box"></div>
+        <div style="display:flex; justify-content:flex-end;">
+          <button type="button" id="btn-quiz-next" class="neo-btn btn-orange" style="display:none; padding:10px 22px; font-size:0.94rem;">
+            ${q.idx + 1 === STUDIO_QUIZ_BANK.length ? 'Lihat Hasil Akhir 🏆' : 'Soal Berikutnya ➔'}
+          </button>
+        </div>
+      `;
+
+      const optsGrid = document.getElementById('quiz-opts-grid');
+      item.opts.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'quiz-opt-btn';
+        btn.innerHTML = `
+          <span class="quiz-letter">${letters[idx]}</span>
+          <span>${optText}</span>
+        `;
+        btn.addEventListener('click', () => {
+          if (q.answered) return;
+          q.answered = true;
+          const isOk = idx === item.ans;
+          if (isOk) {
+            q.score++;
+            StudioAudio.chime();
+          } else {
+            StudioAudio.wrong();
+          }
+
+          score.textContent = `⭐ Skor Kelas: ${q.score * 10} / 100`;
+
+          document.querySelectorAll('.quiz-opt-btn').forEach((b, bIdx) => {
+            b.disabled = true;
+            if (bIdx === item.ans) b.classList.add('correct');
+            if (bIdx === idx && !isOk) b.classList.add('wrong');
+          });
+
+          const fb = document.getElementById('quiz-fb-box');
+          fb.className = 'quiz-fb-box ' + (isOk ? 'ok' : 'no');
+          fb.innerHTML = isOk
+            ? `✅ <strong>BENAR!</strong> 💡 <em>Pembahasan:</em> ${item.exp}`
+            : `❌ <strong>KURANG TEPAT!</strong> Jawaban yang benar adalah <strong>${letters[item.ans]}. ${item.opts[item.ans]}</strong>. 💡 <em>Pembahasan:</em> ${item.exp}`;
+
+          document.getElementById('btn-quiz-next').style.display = 'inline-flex';
+        });
+        optsGrid.appendChild(btn);
+      });
+
+      document.getElementById('btn-quiz-next').addEventListener('click', () => {
+        StudioAudio.click();
+        q.idx++;
+        q.answered = false;
+        renderQuizMode();
+      });
+    }
+
+    /**
+     * 5. KONFETI & ANIMASI GELOMBANG CAIRAN PALET
+     */
+    let confettiAnimId = null;
+    function startConfetti() {
+      const c = document.getElementById('confetti-canvas');
+      const cx = c.getContext('2d');
+      c.width = window.innerWidth;
+      c.height = window.innerHeight;
+
+      const palette = ['#f7630c', '#2563eb', '#10b981', '#9333ea', '#facc15', '#ef4444'];
+      const bits = Array.from({ length: 95 }, () => ({
+        x: Math.random() * c.width,
+        y: Math.random() * -c.height,
+        w: 8 + Math.random() * 8,
+        h: 5 + Math.random() * 6,
+        color: palette[Math.floor(Math.random() * palette.length)],
+        vy: 2.3 + Math.random() * 3,
+        vx: -1.4 + Math.random() * 2.8,
+        rot: Math.random() * Math.PI * 2,
+        vrot: -0.08 + Math.random() * 0.16
+      }));
+
+      function step() {
+        cx.clearRect(0, 0, c.width, c.height);
+        bits.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          if (p.y > c.height + 20) {
+            p.y = -15;
+            p.x = Math.random() * c.width;
+          }
+          cx.save();
+          cx.translate(p.x, p.y);
+          cx.rotate(p.rot);
+          cx.fillStyle = p.color;
+          cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          cx.restore();
+        });
+        confettiAnimId = requestAnimationFrame(step);
+      }
+      cancelAnimationFrame(confettiAnimId);
+      step();
+    }
+
+    function stopConfetti() {
+      cancelAnimationFrame(confettiAnimId);
+      const c = document.getElementById('confetti-canvas');
+      if (c) {
+        const cx = c.getContext('2d');
+        cx.clearRect(0, 0, c.width, c.height);
+      }
+    }
+
+    function paletteAnimationLoop() {
+      ColorMixState.wavePhase += 0.05;
+      if (ColorMixState.splashScale > 0) {
+        ColorMixState.splashScale = Math.max(0, ColorMixState.splashScale - 0.045);
+      }
+      if (document.getElementById('panel-color').classList.contains('active')) {
+        renderPaletteBowlSVG();
+      }
+      requestAnimationFrame(paletteAnimationLoop);
+    }
+
+    /**
+     * 6. PENGIKATAN EVENT MULTI-TOUCH & KONTROL PROYEKTOR KELAS
+     */
+    function bindAllEvents() {
+      document.addEventListener('contextmenu', e => e.preventDefault());
+
+      // Navigasi 3 Tab Mode Utama
+      document.querySelectorAll('.mode-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          StudioAudio.click();
+          stopDemoSong();
+          stopConfetti();
+          document.querySelectorAll('.mode-tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          const target = btn.dataset.mode;
+          document.getElementById('panel-color').classList.toggle('active', target === 'color');
+          document.getElementById('panel-music').classList.toggle('active', target === 'music');
+          document.getElementById('panel-quiz').classList.toggle('active', target === 'quiz');
+
+          if (target === 'music') {
+            updateCultureSidebar();
+            renderSongGuideStrip();
+            renderInstrumentStageSVG();
+          } else if (target === 'quiz') {
+            renderQuizMode();
+          }
+        });
+      });
+
+      // Mode 1: Tabung Cat Primer & Pengubah Nada
+      document.querySelectorAll('[data-paint]').forEach(btn => {
+        btn.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          const key = btn.dataset.paint;
+          if (ColorMixState[key] < 5) {
+            ColorMixState[key] += 1;
+          }
+          ColorMixState.splashScale = 1.0;
+          StudioAudio.paintSplash();
+          updateColorStudioUI();
+        });
+      });
+
+      document.getElementById('btn-clear-palette').addEventListener('click', () => {
+        StudioAudio.click();
+        ColorMixState.red = 0;
+        ColorMixState.yellow = 0;
+        ColorMixState.blue = 0;
+        ColorMixState.white = 0;
+        ColorMixState.black = 0;
+        ColorMixState.splashScale = 0.6;
+        updateColorStudioUI();
+      });
+
+      // Ukuran Kuas Kanvas Mini
+      document.querySelectorAll('.brush-size-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          StudioAudio.click();
+          document.querySelectorAll('.brush-size-btn').forEach(b => b.classList.remove('active-brush'));
+          btn.classList.add('active-brush');
+          ColorMixState.brushSize = Number(btn.dataset.brush);
+        });
+      });
+
+      // Mode 2: Pilih 4 Instrumen Nusantara
+      document.querySelectorAll('.inst-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          StudioAudio.click();
+          stopDemoSong();
+          MusicState.instKey = btn.dataset.inst;
+          updateCultureSidebar();
+          renderSongGuideStrip();
+          renderInstrumentStageSVG();
+        });
+      });
+
+      // Toggle Notasi Angka vs Solmisasi
+      document.getElementById('btn-toggle-notation').addEventListener('click', () => {
+        StudioAudio.click();
+        MusicState.notation = MusicState.notation === 'num' ? 'sol' : 'num';
+        renderSongGuideStrip();
+        renderInstrumentStageSVG();
+      });
+
+      // Panduan Lagu Daerah & Demo Otomatis
+      document.getElementById('song-selector').addEventListener('change', (e) => {
+        StudioAudio.click();
+        stopDemoSong();
+        MusicState.songKey = e.target.value;
+        MusicState.songStep = 0;
+        renderSongGuideStrip();
+        renderInstrumentStageSVG();
+      });
+
+      document.getElementById('btn-play-demo-song').addEventListener('click', () => {
+        if (MusicState.demoTimer) stopDemoSong();
+        else startDemoSong();
+      });
+
+      document.getElementById('btn-reset-song').addEventListener('click', () => {
+        StudioAudio.click();
+        stopDemoSong();
+        MusicState.songStep = 0;
+        renderSongGuideStrip();
+        renderInstrumentStageSVG();
+      });
+
+      // Sentuhan Multi-Touch pada Alat Musik SVG (beberapa jari bersamaan!)
+      const instWrap = document.getElementById('instrument-svg-wrap');
+      instWrap.addEventListener('pointerdown', (e) => {
+        const piece = e.target.closest('.inst-playable');
+        if (!piece) return;
+        e.preventDefault();
+        const noteId = piece.dataset.noteId;
+        if (noteId) triggerInstrumentNote(noteId);
+      });
+
+      // Suara & Layar Penuh
+      const soundBtn = document.getElementById('btn-sound');
+      soundBtn.addEventListener('click', () => {
+        const isMuted = StudioAudio.toggleMute();
+        soundBtn.textContent = isMuted ? '🔇 Bisu' : '🔊 Suara';
+      });
+
+      document.getElementById('btn-fullscreen').addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateColorStudioUI();
+      buildColorWheelSVG();
+      initMiniSketchpad();
+      updateCultureSidebar();
+      renderInstrumentStageSVG();
+      bindAllEvents();
+      requestAnimationFrame(paletteAnimationLoop);
+    });
+  </script>
+</body>
+</html>

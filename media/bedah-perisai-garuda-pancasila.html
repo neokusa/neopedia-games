@@ -1,0 +1,2385 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Bedah Perisai Garuda Pancasila - Media Presentasi Interaktif Kelas SD</title>
+  <!-- Google Fonts: Lilita One & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Lilita+One&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-cream: #fffaf5;
+      --surface-white: #ffffff;
+      --surface-soft: #fff7ed;
+      --accent-orange: #f7630c;
+      --accent-gold: #f59e0b;
+      --accent-gold-light: #fbbf24;
+      --accent-red: #dc2626;
+      --accent-blue: #2563eb;
+      --accent-emerald: #10b981;
+      --ink-dark: #1e293b;
+      --ink-muted: #64748b;
+      --border-bold: 3px solid #1e293b;
+      --shadow-bold: 4px 4px 0 #1e293b;
+      --shadow-sm: 2.5px 2.5px 0 #1e293b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(#fde68a 1.6px, transparent 1.6px);
+      background-size: 24px 24px;
+      color: var(--ink-dark);
+      touch-action: manipulation;
+    }
+
+    .font-display {
+      font-family: 'Lilita One', 'Inter', sans-serif;
+      letter-spacing: 0.03em;
+    }
+
+    /* ==================== TOMBOL GAYA ALAT PERAGA KELAS ==================== */
+    .neo-btn {
+      border: 2.5px solid #1e293b;
+      box-shadow: var(--shadow-sm);
+      border-radius: 14px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.14s ease, color 0.14s ease;
+      touch-action: manipulation;
+      white-space: nowrap;
+    }
+
+    .neo-btn:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 #1e293b;
+    }
+
+    .neo-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 #1e293b;
+    }
+
+    .neo-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-orange  { background: var(--accent-orange); color: #ffffff; }
+    .btn-gold    { background: var(--accent-gold-light); color: var(--ink-dark); }
+    .btn-red     { background: var(--accent-red); color: #ffffff; }
+    .btn-blue    { background: var(--accent-blue); color: #ffffff; }
+    .btn-emerald { background: var(--accent-emerald); color: #ffffff; }
+    .btn-white   { background: #ffffff; color: var(--ink-dark); }
+    .btn-soft    { background: #ffedd5; color: var(--ink-dark); }
+
+    /* ==================== KERANGKA UTAMA 100DVH ==================== */
+    #app-shell {
+      width: 100vw;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding: 8px 14px;
+      gap: 8px;
+      overflow: hidden;
+    }
+
+    /* 1. HEADER & NAVIGASI 3 MODE */
+    .top-header {
+      background: var(--surface-white);
+      border: var(--border-bold);
+      box-shadow: var(--shadow-bold);
+      border-radius: 20px;
+      padding: 6px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+      z-index: 30;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #dc2626 50%, #ffffff 50%);
+      border: 2.5px solid #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+      box-shadow: 2px 2px 0 #1e293b;
+    }
+
+    .brand-title {
+      font-family: 'Lilita One', sans-serif;
+      font-size: clamp(1.05rem, 1.9vw, 1.54rem);
+      color: var(--ink-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-title span {
+      color: var(--accent-red);
+    }
+
+    .mode-tabs {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: #fef3c7;
+      padding: 4px;
+      border-radius: 16px;
+      border: 2px solid #1e293b;
+    }
+
+    .mode-tab-btn {
+      border: 2px solid transparent;
+      border-radius: 12px;
+      padding: 6px 12px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: clamp(0.74rem, 1.05vw, 0.86rem);
+      color: var(--ink-dark);
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+
+    .mode-tab-btn:hover {
+      background: rgba(255, 255, 255, 0.78);
+    }
+
+    .mode-tab-btn.active {
+      background: var(--accent-orange);
+      color: #ffffff;
+      border-color: #1e293b;
+      box-shadow: 2px 2px 0 #1e293b;
+    }
+
+    .header-utils {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .util-btn {
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      border-radius: 12px;
+    }
+
+    /* ==================== PANEL MODE UTAMA ==================== */
+    .mode-panel {
+      flex: 1;
+      display: none;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .mode-panel.active {
+      display: flex;
+    }
+
+    /* ==================== MODE 1: BEDAH PERISAI & GARUDA (60% / 40%) ==================== */
+    #panel-present {
+      gap: 12px;
+    }
+
+    /* Kiri 60%: Panggung Visual Garuda Pancasila */
+    .stage-column {
+      flex: 0 0 60%;
+      max-width: 60%;
+      height: 100%;
+      background: var(--surface-white);
+      border: var(--border-bold);
+      box-shadow: var(--shadow-bold);
+      border-radius: 22px;
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      min-width: 0;
+      position: relative;
+      background-image: radial-gradient(circle at 50% 48%, #fef3c7 0%, #ffffff 72%);
+    }
+
+    .stage-top-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+      z-index: 10;
+    }
+
+    .stage-hint-pill {
+      background: #fff7ed;
+      border: 2px solid #fdba74;
+      border-radius: 999px;
+      padding: 3px 11px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #9a3412;
+    }
+
+    .stage-btn-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stage-ctrl-btn {
+      padding: 5px 10px;
+      font-size: 0.75rem;
+      border-radius: 11px;
+    }
+
+    .stage-ctrl-btn.is-on {
+      background: var(--accent-gold-light);
+      color: var(--ink-dark);
+    }
+
+    .garuda-svg-wrap {
+      flex: 1;
+      width: 100%;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    #garuda-main-svg {
+      width: 100%;
+      height: 100%;
+      max-height: 430px;
+      overflow: visible;
+    }
+
+    .garuda-hotspot {
+      cursor: pointer;
+      transition: opacity 0.2s ease, filter 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    .garuda-hotspot:hover {
+      filter: brightness(1.08);
+    }
+
+    /* Mode Sorot Simbol Aktif */
+    .spotlight-active .garuda-hotspot.dimmed {
+      opacity: 0.28;
+    }
+
+    .garuda-hotspot.selected-glow {
+      filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.95)) drop-shadow(0 0 4px rgba(247, 99, 12, 0.9));
+    }
+
+    /* Bilah 8 Tombol Cepat di Bawah Panggung Garuda */
+    .part-pills-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+      z-index: 10;
+    }
+
+    .part-pill-btn {
+      padding: 5px 9px;
+      font-size: 0.72rem;
+      border-radius: 11px;
+    }
+
+    .part-pill-btn.active-part {
+      background: var(--accent-red);
+      color: #ffffff;
+    }
+
+    /* Kanan 40%: Kartu Presentasi Slide */
+    .slide-card-column {
+      flex: 1;
+      height: 100%;
+      background: var(--surface-white);
+      border: var(--border-bold);
+      box-shadow: var(--shadow-bold);
+      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .slide-card-hero {
+      padding: 12px 15px;
+      background: linear-gradient(135deg, #dc2626 0%, #991b1b 160%);
+      color: #ffffff;
+      border-bottom: var(--border-bold);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .slide-hero-icon-box {
+      width: 62px;
+      height: 62px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 2.5px solid #1e293b;
+      box-shadow: 2.5px 2.5px 0 #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px;
+      flex-shrink: 0;
+    }
+
+    .slide-hero-icon-box svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .slide-card-scroll {
+      flex: 1;
+      padding: 10px 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      background: #f8fafc;
+    }
+
+    .sila-quote-banner {
+      background: #fef3c7;
+      border: 2.5px solid #1e293b;
+      border-radius: 14px;
+      padding: 8px 12px;
+      font-weight: 900;
+      font-size: 0.92rem;
+      color: #78350f;
+      line-height: 1.35;
+    }
+
+    .slide-info-block {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 8px 11px;
+    }
+
+    .slide-block-title {
+      font-size: 0.7rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 4px;
+      letter-spacing: 0.03em;
+    }
+
+    .behavior-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+    }
+
+    .behavior-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      line-height: 1.35;
+    }
+
+    .funfact-box {
+      background: #fff7ed;
+      border: 2.5px solid var(--accent-orange);
+      border-radius: 14px;
+      padding: 8px 11px;
+    }
+
+    /* Footer Navigasi Slide (Sebelumnya / Indikator Titik 1-8 / Selanjutnya) */
+    .slide-nav-footer {
+      padding: 8px 12px;
+      background: #ffffff;
+      border-top: var(--border-bold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .slide-dots-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .slide-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      border: 1.5px solid #1e293b;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .slide-dot.active {
+      width: 22px;
+      background: var(--accent-orange);
+    }
+
+    /* ==================== MODE 2: PRAKTIK & TERAPKAN ==================== */
+    #panel-practice {
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .practice-subbar {
+      background: var(--surface-white);
+      border: var(--border-bold);
+      box-shadow: var(--shadow-sm);
+      border-radius: 18px;
+      padding: 6px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .subtab-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .subtab-btn {
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      border-radius: 12px;
+    }
+
+    .subtab-btn.active-sub {
+      background: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .practice-view {
+      flex: 1;
+      display: none;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .practice-view.active {
+      display: grid;
+    }
+
+    /* Sub-tab A: Rakit Perisai Garuda */
+    #view-assemble {
+      grid-template-columns: 1.15fr 1fr;
+      gap: 12px;
+    }
+
+    .assemble-shield-card, .assemble-tray-card {
+      background: var(--surface-white);
+      border: var(--border-bold);
+      box-shadow: var(--shadow-bold);
+      border-radius: 22px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .assemble-shield-card {
+      background-image: radial-gradient(circle at 50% 50%, #fef3c7 0%, #ffffff 72%);
+    }
+
+    #assemble-shield-svg {
+      width: 100%;
+      height: 100%;
+      max-height: 330px;
+      overflow: visible;
+    }
+
+    .shield-slot-target {
+      cursor: pointer;
+      transition: filter 0.14s ease;
+      touch-action: manipulation;
+    }
+
+    .shield-slot-target:hover {
+      filter: brightness(1.06);
+    }
+
+    .symbol-bank-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+
+    .symbol-pick-card {
+      background: #ffffff;
+      border: 2.5px solid #1e293b;
+      box-shadow: 3px 3px 0 #1e293b;
+      border-radius: 16px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.1s ease, background 0.14s ease;
+      touch-action: manipulation;
+    }
+
+    .symbol-pick-card:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: #fffbeb;
+    }
+
+    .symbol-pick-card.picked {
+      background: #fde047;
+      border-color: #1e293b;
+      transform: scale(1.02);
+    }
+
+    .symbol-pick-card.placed {
+      opacity: 0.42;
+      background: #dcfce7;
+      cursor: default;
+    }
+
+    /* Sub-tab B: Pilah Sikap Pancasila (12 Kartu Acak) */
+    #view-sort {
+      grid-template-columns: 1.05fr 1.25fr;
+      gap: 12px;
+    }
+
+    .situation-card-panel, .sila-bins-panel {
+      background: var(--surface-white);
+      border: var(--border-bold);
+      box-shadow: var(--shadow-bold);
+      border-radius: 22px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      overflow-y: auto;
+    }
+
+    .situation-box {
+      background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
+      border: 3px solid #1e293b;
+      box-shadow: 4px 4px 0 #1e293b;
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .sila-match-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sila-match-btn {
+      background: #ffffff;
+      border: 2.5px solid #1e293b;
+      box-shadow: 3px 3px 0 #1e293b;
+      border-radius: 15px;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-align: left;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      color: var(--ink-dark);
+      transition: transform 0.08s ease, background 0.12s ease;
+      touch-action: manipulation;
+    }
+
+    .sila-match-btn:hover:not(:disabled) {
+      background: #fef9c3;
+      transform: translate(-1px, -1px);
+    }
+
+    .sila-match-btn.correct {
+      background: #bbf7d0 !important;
+      border-color: #15803d !important;
+      color: #14532d !important;
+    }
+
+    .sila-match-btn.wrong {
+      background: #fecaca !important;
+      border-color: #b91c1c !important;
+      color: #7f1d1d !important;
+    }
+
+    .practice-fb-box {
+      display: none;
+      border: 2.5px solid #1e293b;
+      border-radius: 14px;
+      padding: 9px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .practice-fb-box.ok { display: block; background: #dcfce7; color: #14532d; }
+    .practice-fb-box.no { display: block; background: #fee2e2; color: #7f1d1d; }
+
+    /* ==================== MODE 3: KUIS KILAT PANCASILA (10 SOAL) ==================== */
+    #panel-quiz {
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+
+    .quiz-shell-box {
+      width: 100%;
+      max-width: 860px;
+      background: var(--surface-white);
+      border: var(--border-bold);
+      box-shadow: 6px 6px 0 #1e293b;
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      max-height: 100%;
+    }
+
+    .quiz-top-bar {
+      background: var(--accent-red);
+      color: #ffffff;
+      padding: 11px 20px;
+      border-bottom: var(--border-bold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 900;
+      font-size: 0.95rem;
+    }
+
+    .quiz-body-scroll {
+      padding: 16px 22px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+    }
+
+    .quiz-q-layout {
+      background: #ffffff;
+      border: 2.5px solid #1e293b;
+      border-radius: 18px;
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .quiz-q-svg {
+      width: 120px;
+      height: 120px;
+      flex-shrink: 0;
+    }
+
+    .quiz-q-text {
+      flex: 1;
+      min-width: 220px;
+      font-size: clamp(1.02rem, 1.7vw, 1.24rem);
+      font-weight: 800;
+      color: var(--ink-dark);
+      line-height: 1.4;
+    }
+
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .quiz-options-grid { grid-template-columns: 1fr; }
+    }
+
+    .quiz-opt-btn {
+      background: #ffffff;
+      border: 2.5px solid #1e293b;
+      box-shadow: 3px 3px 0 #1e293b;
+      border-radius: 15px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-align: left;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--ink-dark);
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.08s ease, background 0.12s ease;
+    }
+
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: #fef9c3;
+      transform: translate(-1px, -1px);
+    }
+
+    .quiz-opt-btn.correct {
+      background: #bbf7d0 !important;
+      border-color: #15803d !important;
+      color: #14532d !important;
+    }
+
+    .quiz-opt-btn.wrong {
+      background: #fecaca !important;
+      border-color: #b91c1c !important;
+      color: #7f1d1d !important;
+    }
+
+    .quiz-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-orange);
+      color: #ffffff;
+      border: 2px solid #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Lilita One', sans-serif;
+      flex-shrink: 0;
+    }
+
+    .quiz-fb-box {
+      display: none;
+      border: 2.5px solid #1e293b;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.42;
+    }
+
+    .quiz-fb-box.ok { display: block; background: #dcfce7; color: #14532d; }
+    .quiz-fb-box.no { display: block; background: #fee2e2; color: #7f1d1d; }
+
+    @media (max-width: 960px) {
+      html, body { overflow-y: auto; height: auto; }
+      #app-shell { height: auto; min-height: 100dvh; overflow: visible; }
+      #panel-present { flex-direction: column; overflow: visible; }
+      .stage-column { flex: none; max-width: 100%; height: auto; }
+      .slide-card-column { height: auto; }
+      #view-assemble, #view-sort { grid-template-columns: 1fr; }
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      pointer-events: none;
+      z-index: 95;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="app-shell">
+    <!-- ==================== 1. HEADER & NAVIGASI 3 MODE ==================== -->
+    <header class="top-header">
+      <div class="brand-group">
+        <div class="brand-icon" aria-hidden="true">🦅</div>
+        <h1 class="brand-title">Bedah Perisai <span>Garuda Pancasila</span></h1>
+      </div>
+
+      <nav class="mode-tabs" aria-label="Pilih Mode Pembelajaran">
+        <button type="button" class="mode-tab-btn active" data-mode="present">🛡️ Bedah Perisai &amp; Garuda</button>
+        <button type="button" class="mode-tab-btn" data-mode="practice">🧩 Praktik &amp; Terapkan</button>
+        <button type="button" class="mode-tab-btn" data-mode="quiz">🎯 Kuis Kilat Pancasila</button>
+      </nav>
+
+      <div class="header-utils">
+        <button type="button" id="btn-sound" class="neo-btn btn-white util-btn" title="Aktif atau Bisukan Suara">🔊 Suara</button>
+        <button type="button" id="btn-fullscreen" class="neo-btn btn-gold util-btn" title="Layar Penuh Proyektor">⛶ Fullscreen</button>
+      </div>
+    </header>
+
+    <!-- ==================== 2. MODE 1: BEDAH PERISAI & GARUDA (60% / 40%) ==================== -->
+    <main id="panel-present" class="mode-panel active">
+      <!-- KOLOM KIRI (60%): PANGGUNG VISUAL INTERAKTIF GARUDA PANCASILA -->
+      <section class="stage-column" aria-label="Panggung Visual Garuda Pancasila">
+        <div class="stage-top-controls">
+          <span class="stage-hint-pill">👆 Ketuk bagian perisai, pita, atau sayap Garuda!</span>
+          <div class="stage-btn-group">
+            <button type="button" id="btn-toggle-zoom" class="neo-btn btn-white stage-ctrl-btn">
+              🔍 Zoom Perisai
+            </button>
+            <button type="button" id="btn-toggle-spotlight" class="neo-btn btn-white stage-ctrl-btn">
+              ✨ Sorot Simbol Aktif
+            </button>
+          </div>
+        </div>
+
+        <div class="garuda-svg-wrap">
+          <svg id="garuda-main-svg" viewBox="0 0 600 440" aria-label="Lambang Negara Garuda Pancasila"></svg>
+        </div>
+
+        <!-- Bilah 8 Tombol Cepat di Bawah Panggung -->
+        <div class="part-pills-bar" id="part-pills-bar"></div>
+      </section>
+
+      <!-- KOLOM KANAN (40%): KARTU PRESENTASI SLIDE -->
+      <aside class="slide-card-column" aria-live="polite">
+        <div class="slide-card-hero" id="slide-hero-banner">
+          <div class="slide-hero-icon-box" id="slide-hero-icon"></div>
+          <div style="min-width:0;">
+            <div style="font-size:0.7rem; font-weight:900; text-transform:uppercase; color:#fde047;" id="slide-step-tag">
+              Bagian 1 dari 8 • Tengah Perisai
+            </div>
+            <h2 class="font-display" style="font-size:clamp(1.22rem, 1.85vw, 1.62rem); line-height:1.12;" id="slide-main-title">
+              Sila ke-1: Bintang Emas
+            </h2>
+          </div>
+        </div>
+
+        <div class="slide-card-scroll">
+          <div class="sila-quote-banner" id="slide-sila-quote">
+            “Ketuhanan Yang Maha Esa”
+          </div>
+
+          <div class="slide-info-block">
+            <div class="slide-block-title">🛡️ Makna Simbol &amp; Warna Latar</div>
+            <p style="font-size:0.81rem; font-weight:700; color:var(--ink-dark); line-height:1.42;" id="slide-meaning-text"></p>
+          </div>
+
+          <div class="slide-info-block">
+            <div class="slide-block-title">🏫 3 Contoh Perilaku Nyata di Sekolah &amp; Rumah</div>
+            <ul class="behavior-list" id="slide-behavior-list"></ul>
+          </div>
+
+          <div class="funfact-box">
+            <div class="slide-block-title" style="color:var(--accent-orange);">💡 Tahukah Kamu?</div>
+            <p style="font-size:0.8rem; font-weight:700; color:var(--ink-dark); line-height:1.4;" id="slide-funfact-text"></p>
+          </div>
+        </div>
+
+        <div class="slide-nav-footer">
+          <button type="button" id="btn-prev-slide" class="neo-btn btn-white util-btn">⬅️ Sebelumnya</button>
+          <div class="slide-dots-row" id="slide-dots-row"></div>
+          <button type="button" id="btn-next-slide" class="neo-btn btn-orange util-btn">Selanjutnya ➡️</button>
+        </div>
+      </aside>
+    </main>
+
+    <!-- ==================== 3. MODE 2: PRAKTIK & TERAPKAN ==================== -->
+    <section id="panel-practice" class="mode-panel" aria-label="Aktivitas Kelas Interaktif Pancasila">
+      <div class="practice-subbar">
+        <div class="subtab-group">
+          <button type="button" class="neo-btn btn-white subtab-btn active-sub" data-subview="assemble">
+            🛡️ A. Rakit Perisai Garuda
+          </button>
+          <button type="button" class="neo-btn btn-white subtab-btn" data-subview="sort">
+            🃏 B. Pilah Sikap Pancasila (12 Situasi)
+          </button>
+        </div>
+
+        <div class="font-display" style="font-size:1.05rem; color:var(--accent-orange);" id="practice-score-badge">
+          ⭐ Bintang Aktivitas Kelas: 0
+        </div>
+      </div>
+
+      <!-- SUB-TAB A: RAKIT PERISAI GARUDA -->
+      <div id="view-assemble" class="practice-view active">
+        <div class="assemble-shield-card">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <span style="font-size:0.78rem; font-weight:900; color:var(--accent-red);" id="assemble-progress-text">
+              Terpasang: 0 / 5 Ruang Perisai
+            </span>
+            <button type="button" id="btn-reset-assemble" class="neo-btn btn-white" style="padding:4px 10px; font-size:0.74rem; border-radius:10px;">
+              🔄 Ulangi Rakit
+            </button>
+          </div>
+
+          <div style="flex:1; display:flex; align-items:center; justify-content:center; min-height:0;">
+            <svg id="assemble-shield-svg" viewBox="0 0 360 360" aria-label="Perisai Kosong 5 Ruang"></svg>
+          </div>
+        </div>
+
+        <div class="assemble-tray-card">
+          <div>
+            <div style="font-size:0.72rem; font-weight:900; text-transform:uppercase; color:var(--accent-blue);">
+              Langkah Bermain Kelas
+            </div>
+            <h3 class="font-display" style="font-size:1.35rem; color:var(--ink-dark);">
+              1. Ketuk Simbol → 2. Ketuk Petaknya di Perisai!
+            </h3>
+            <p style="font-size:0.78rem; font-weight:700; color:var(--ink-muted); margin-top:2px;">
+              Perhatikan warna latar tiap petak perisai (Merah, Putih, dan Hitam di tengah) sebagai petunjuk!
+            </p>
+          </div>
+
+          <div class="symbol-bank-grid" id="assemble-symbol-bank"></div>
+
+          <div class="practice-fb-box" id="assemble-feedback"></div>
+        </div>
+      </div>
+
+      <!-- SUB-TAB B: PILAH SIKAP PANCASILA -->
+      <div id="view-sort" class="practice-view">
+        <div class="situation-card-panel">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <span style="font-size:0.78rem; font-weight:900; color:var(--accent-blue);" id="sort-progress-text">
+              Kartu Situasi 1 dari 12
+            </span>
+            <button type="button" id="btn-shuffle-sort" class="neo-btn btn-soft" style="padding:4px 10px; font-size:0.74rem; border-radius:10px;">
+              🎲 Acak Kartu
+            </button>
+          </div>
+
+          <div class="situation-box" id="situation-card-box">
+            <div style="font-size:3.2rem;" id="situation-emoji">🙏</div>
+            <div style="font-size:0.72rem; font-weight:900; text-transform:uppercase; color:var(--accent-orange);" id="situation-place">
+              Situasi di Ruang Kelas
+            </div>
+            <p style="font-size:clamp(1rem, 1.45vw, 1.2rem); font-weight:800; color:var(--ink-dark); line-height:1.4;" id="situation-text">
+              Sebelum pelajaran dimulai, ketua kelas memimpin teman-teman berdoa sesuai agama dan kepercayaan masing-masing.
+            </p>
+          </div>
+
+          <div class="practice-fb-box" id="sort-feedback"></div>
+
+          <button type="button" id="btn-next-situation" class="neo-btn btn-orange" style="display:none; padding:10px; font-size:0.92rem;">
+            Kartu Situasi Berikutnya ➔
+          </button>
+        </div>
+
+        <div class="sila-bins-panel">
+          <div>
+            <div style="font-size:0.72rem; font-weight:900; text-transform:uppercase; color:var(--accent-red);">
+              Pilih Pengamalan Sila
+            </div>
+            <h3 class="font-display" style="font-size:1.3rem; color:var(--ink-dark);">
+              Perilaku di samping mencerminkan Sila ke berapa?
+            </h3>
+          </div>
+
+          <div class="sila-match-list" id="sila-match-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. MODE 3: KUIS KILAT PANCASILA (10 SOAL) ==================== -->
+    <section id="panel-quiz" class="mode-panel" aria-label="Kuis Kilat Garuda Pancasila">
+      <div class="quiz-shell-box">
+        <div class="quiz-top-bar">
+          <span id="quiz-prog-label">🎯 Soal 1 dari 10</span>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span id="quiz-score-label">⭐ Skor Kelas: 0 / 100</span>
+            <button type="button" id="btn-quiz-shuffle" class="neo-btn btn-gold" style="padding:3px 9px; font-size:0.74rem; border-radius:9px;">
+              🎲 Acak Soal
+            </button>
+          </div>
+        </div>
+        <div class="quiz-body-scroll" id="quiz-body-scroll"></div>
+      </div>
+    </section>
+  </div>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <script>
+    /**
+     * 1. AUDIO SINTETIS WEB AUDIO API MANDIRI (KLIK, NADA BENAR HARMONIS, SALAH LEMBUT, FANFARE)
+     */
+    const GarudaAudio = (() => {
+      let ctx = null;
+      let muted = false;
+
+      function getCtx() {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) ctx = new AC();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume();
+        return ctx;
+      }
+
+      function tone(f1, f2, type, dur, delay = 0, vol = 0.16) {
+        if (muted) return;
+        const c = getCtx();
+        if (!c) return;
+        const t0 = c.currentTime + delay;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(f1, t0);
+        if (f2 && f2 !== f1) {
+          osc.frequency.exponentialRampToValueAtTime(f2, t0 + dur);
+        }
+        gain.gain.setValueAtTime(vol, t0);
+        gain.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(t0);
+        osc.stop(t0 + dur);
+      }
+
+      return {
+        toggleMute() {
+          muted = !muted;
+          return muted;
+        },
+        click() {
+          tone(580, 760, 'sine', 0.06, 0, 0.14);
+        },
+        correct() {
+          tone(523.25, 659.25, 'sine', 0.13, 0, 0.19);
+          tone(783.99, 1046.5, 'triangle', 0.24, 0.07, 0.19);
+        },
+        wrong() {
+          tone(210, 130, 'sawtooth', 0.2, 0, 0.14);
+        },
+        fanfare() {
+          const seq = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+          const times = [0, 0.11, 0.22, 0.34, 0.5, 0.64];
+          seq.forEach((f, i) => tone(f, f, 'triangle', 0.26, times[i], 0.2));
+        }
+      };
+    })();
+
+    /**
+     * 2. IKON VEKTOR SVG HERALDIK SIMBOL PANCASILA (AKURAT UU NO. 24 TAHUN 2009)
+     */
+    function getSymbolSVG(id, size = 56) {
+      if (id === 'sila1') {
+        // Bintang Bersudut Lima Emas di Latar Hitam
+        return `
+          <svg viewBox="0 0 100 100" width="${size}" height="${size}">
+            <rect x="6" y="6" width="88" height="88" rx="18" fill="#1e293b" stroke="#fbbf24" stroke-width="4"/>
+            <polygon points="50,14 60,38 86,38 65,54 73,80 50,64 27,80 35,54 14,38 40,38"
+                     fill="#fbbf24" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/>
+            <polygon points="50,24 56,41 74,41 59,51 64,68 50,58 36,68 41,51 26,41 44,41"
+                     fill="#fef08a" opacity="0.65"/>
+          </svg>
+        `;
+      }
+      if (id === 'sila2') {
+        // Rantai Baja Emas (Mata Rantai Persegi & Bulat) di Latar Merah
+        return `
+          <svg viewBox="0 0 100 100" width="${size}" height="${size}">
+            <rect x="6" y="6" width="88" height="88" rx="18" fill="#dc2626" stroke="#1e293b" stroke-width="3"/>
+            <g fill="none" stroke="#fbbf24" stroke-width="7.5">
+              <circle cx="50" cy="24" r="11"/>
+              <rect x="64" y="34" width="20" height="20" rx="4"/>
+              <circle cx="72" cy="70" r="11"/>
+              <rect x="40" y="68" width="20" height="20" rx="4"/>
+              <circle cx="28" cy="70" r="11"/>
+              <rect x="16" y="34" width="20" height="20" rx="4"/>
+            </g>
+            <g fill="none" stroke="#92400e" stroke-width="1.5">
+              <circle cx="50" cy="24" r="14.5"/>
+              <circle cx="50" cy="24" r="7.5"/>
+            </g>
+          </svg>
+        `;
+      }
+      if (id === 'sila3') {
+        // Pohon Beringin Rindang dengan Akar Gantung di Latar Putih
+        return `
+          <svg viewBox="0 0 100 100" width="${size}" height="${size}">
+            <rect x="6" y="6" width="88" height="88" rx="18" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+            <!-- Batang & Akar Tunjang -->
+            <path d="M 43 52 L 57 52 L 64 86 L 36 86 Z" fill="#78350f" stroke="#1e293b" stroke-width="2"/>
+            <!-- Akar Gantung -->
+            <line x1="34" y1="48" x2="31" y2="78" stroke="#78350f" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="66" y1="48" x2="69" y2="78" stroke="#78350f" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Tajuk Daun Beringin Rindang -->
+            <path d="M 20 52 C 12 34, 30 16, 50 16 C 70 16, 88 34, 80 52 C 74 58, 26 58, 20 52 Z"
+                  fill="#15803d" stroke="#1e293b" stroke-width="2.5"/>
+            <ellipse cx="50" cy="34" rx="22" ry="11" fill="#22c55e" opacity="0.6"/>
+          </svg>
+        `;
+      }
+      if (id === 'sila4') {
+        // Kepala Banteng Hitam Gagah di Latar Merah
+        return `
+          <svg viewBox="0 0 100 100" width="${size}" height="${size}">
+            <rect x="6" y="6" width="88" height="88" rx="18" fill="#dc2626" stroke="#1e293b" stroke-width="3"/>
+            <!-- Tanduk Melengkung -->
+            <path d="M 32 38 C 14 34, 14 14, 28 16 C 24 24, 28 30, 38 33 Z" fill="#f8fafc" stroke="#1e293b" stroke-width="2.2"/>
+            <path d="M 68 38 C 86 34, 86 14, 72 16 C 76 24, 72 30, 62 33 Z" fill="#f8fafc" stroke="#1e293b" stroke-width="2.2"/>
+            <!-- Kepala Banteng -->
+            <path d="M 33 32 L 67 32 L 62 74 Q 50 84 38 74 Z" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+            <!-- Mata & Moncong -->
+            <circle cx="41" cy="48" r="3" fill="#ffffff"/>
+            <circle cx="59" cy="48" r="3" fill="#ffffff"/>
+            <ellipse cx="50" cy="68" rx="11" ry="7" fill="#475569"/>
+            <circle cx="46" cy="68" r="2" fill="#0f172a"/>
+            <circle cx="54" cy="68" r="2" fill="#0f172a"/>
+          </svg>
+        `;
+      }
+      if (id === 'sila5') {
+        // Padi (Kuning Emas) & Kapas (Putih-Hijau) di Latar Putih
+        return `
+          <svg viewBox="0 0 100 100" width="${size}" height="${size}">
+            <rect x="6" y="6" width="88" height="88" rx="18" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+            <!-- Tangkai Padi Kiri (Kuning Emas) -->
+            <path d="M 46 84 Q 24 56 34 20" fill="none" stroke="#ca8a04" stroke-width="3.5" stroke-linecap="round"/>
+            <g fill="#facc15" stroke="#a16207" stroke-width="1.4">
+              <ellipse cx="29" cy="26" rx="5" ry="3" transform="rotate(-35 29 26)"/>
+              <ellipse cx="38" cy="31" rx="5" ry="3" transform="rotate(35 38 31)"/>
+              <ellipse cx="26" cy="40" rx="5" ry="3" transform="rotate(-35 26 40)"/>
+              <ellipse cx="36" cy="45" rx="5" ry="3" transform="rotate(35 36 45)"/>
+              <ellipse cx="28" cy="54" rx="5" ry="3" transform="rotate(-35 28 54)"/>
+              <ellipse cx="38" cy="59" rx="5" ry="3" transform="rotate(35 38 59)"/>
+            </g>
+            <!-- Tangkai Kapas Kanan (Putih-Hijau) -->
+            <path d="M 54 84 Q 76 56 66 20" fill="none" stroke="#15803d" stroke-width="3.5" stroke-linecap="round"/>
+            <g>
+              <circle cx="66" cy="24" r="7" fill="#f8fafc" stroke="#15803d" stroke-width="2.2"/>
+              <circle cx="72" cy="40" r="7.5" fill="#f8fafc" stroke="#15803d" stroke-width="2.2"/>
+              <circle cx="67" cy="57" r="7.5" fill="#f8fafc" stroke="#15803d" stroke-width="2.2"/>
+            </g>
+          </svg>
+        `;
+      }
+      if (id === 'khatulistiwa') {
+        return `
+          <svg viewBox="0 0 100 100" width="${size}" height="${size}">
+            <circle cx="50" cy="50" r="38" fill="#38bdf8" stroke="#1e293b" stroke-width="3"/>
+            <path d="M 32 34 Q 44 28 52 40 Q 42 54 30 46 Z" fill="#22c55e"/>
+            <path d="M 58 44 Q 72 40 76 56 Q 64 66 56 56 Z" fill="#22c55e"/>
+            <line x1="8" y1="50" x2="92" y2="50" stroke="#1e293b" stroke-width="6"/>
+          </svg>
+        `;
+      }
+      if (id === 'bulu') {
+        return `
+          <svg viewBox="0 0 100 100" width="${size}" height="${size}">
+            <rect x="6" y="6" width="88" height="88" rx="18" fill="#fef3c7" stroke="#1e293b" stroke-width="3"/>
+            <text x="50" y="42" text-anchor="middle" font-family="Lilita One" font-size="23" fill="#dc2626">17-8</text>
+            <text x="50" y="72" text-anchor="middle" font-family="Lilita One" font-size="25" fill="#1e293b">1945</text>
+          </svg>
+        `;
+      }
+      // pita
+      return `
+        <svg viewBox="0 0 100 100" width="${size}" height="${size}">
+          <rect x="6" y="6" width="88" height="88" rx="18" fill="#fff7ed" stroke="#1e293b" stroke-width="3"/>
+          <path d="M 12 42 Q 50 56 88 42 L 84 64 Q 50 76 16 64 Z" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+          <text x="50" y="57" text-anchor="middle" font-family="Lilita One" font-size="11" fill="#1e293b">BHINNEKA</text>
+        </svg>
+      `;
+    }
+
+    /**
+     * 3. KONTEN SLIDE PRESENTASI RESMI (8 BAGIAN UTAMA GARUDA PANCASILA)
+     */
+    const GARUDA_SLIDES = [
+      {
+        id: 'sila1',
+        shortLabel: '⭐ Sila 1',
+        positionTag: 'Bagian 1 dari 8 • Ruang Tengah Perisai',
+        title: 'Sila ke-1: Bintang Emas',
+        quote: '“Ketuhanan Yang Maha Esa”',
+        meaning: 'Bintang bersudut lima berwarna emas melambangkan cahaya kerohanian yang dipancarkan Tuhan Yang Maha Esa kepada setiap manusia. Latar belakang warna hitam melambangkan warna alam semesta yang asli dan abadi.',
+        behaviors: [
+          'Berdoa dengan khusyuk sebelum dan sesudah belajar di kelas.',
+          'Menghormati teman yang berbeda agama saat sedang beribadah.',
+          'Bersyukur atas nikmat kesehatan dan tidak mengejek keyakinan orang lain.'
+        ],
+        funFact: 'Ruang perisai di tengah-tengah berbentuk perisai kecil bersudut lima yang menonjol di pusat dada Garuda.'
+      },
+      {
+        id: 'sila2',
+        shortLabel: '⛓️ Sila 2',
+        positionTag: 'Bagian 2 dari 8 • Ruang Kanan Bawah Perisai',
+        title: 'Sila ke-2: Rantai Baja Emas',
+        quote: '“Kemanusiaan yang Adil dan Beradab”',
+        meaning: 'Rantai emas terdiri atas 17 mata rantai yang saling menyambung tanpa putus: mata rantai berbentuk persegi melambangkan laki-laki, sedangkan mata rantai bulat melambangkan perempuan. Latar merah melambangkan keberanian.',
+        behaviors: [
+          'Menolong teman yang terjatuh di halaman sekolah atau kesulitan belajar.',
+          'Berbicara sopan dan santun kepada guru, orang tua, dan teman.',
+          'Tidak membeda-bedakan teman berdasarkan suku, warna kulit, atau asal daerah.'
+        ],
+        funFact: 'Mata rantai persegi dan bulat yang saling berkait melambangkan bahwa manusia saling membutuhkan dan harus bersatu membantu sesama.'
+      },
+      {
+        id: 'sila3',
+        shortLabel: '🌳 Sila 3',
+        positionTag: 'Bagian 3 dari 8 • Ruang Kanan Atas Perisai',
+        title: 'Sila ke-3: Pohon Beringin',
+        quote: '“Persatuan Indonesia”',
+        meaning: 'Pohon beringin yang besar dan berdaun rindang melambangkan negara Indonesia sebagai tempat berteduh seluruh rakyat. Akar tunjang dan akar gantungnya yang menjalar ke segala arah melambangkan keragaman suku bangsa yang menyatu.',
+        behaviors: [
+          'Mengikuti upacara bendera hari Senin dengan tertib dan penuh semangat.',
+          'Bekerja sama dalam kelompok piket membersihkan ruang kelas.',
+          'Bangga memakai produk buatan Indonesia dan mencintai budaya daerah.'
+        ],
+        funFact: 'Latar belakang Pohon Beringin berwarna putih yang melambangkan kesucian, kemurnian, dan ketulusan persatuan bangsa.'
+      },
+      {
+        id: 'sila4',
+        shortLabel: '🐂 Sila 4',
+        positionTag: 'Bagian 4 dari 8 • Ruang Kiri Atas Perisai',
+        title: 'Sila ke-4: Kepala Banteng',
+        quote: '“Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan”',
+        meaning: 'Banteng adalah hewan sosial yang suka berkumpul dan memiliki jiwa kebersamaan yang kuat. Hal ini melambangkan rakyat Indonesia yang senang bermusyawarah untuk mengambil keputusan bersama secara mufakat.',
+        behaviors: [
+          'Bermusyawarah bersama teman sekelas saat memilih ketua kelas atau jadwal piket.',
+          'Menghargai pendapat teman saat diskusi kelompok dan tidak memaksakan kehendak.',
+          'Menerima hasil keputusan bersama dengan lapang dada.'
+        ],
+        funFact: 'Dalam aturan heraldik lambang negara (UU No. 24 Tahun 2009), posisi Kiri Atas adalah dari sudut pandang penonton yang melihat Garuda.'
+      },
+      {
+        id: 'sila5',
+        shortLabel: '🌾 Sila 5',
+        positionTag: 'Bagian 5 dari 8 • Ruang Kiri Bawah Perisai',
+        title: 'Sila ke-5: Padi dan Kapas',
+        quote: '“Keadilan Sosial bagi seluruh Rakyat Indonesia”',
+        meaning: 'Padi (kuning emas) melambangkan pangan atau makanan pokok, sedangkan kapas (putih-hijau) melambangkan sandang atau pakaian. Keduanya merupakan kebutuhan dasar seluruh rakyat Indonesia tanpa membeda-bedakan status.',
+        behaviors: [
+          'Bersikap adil saat membagi tugas kelompok atau giliran bermain bersama teman.',
+          'Rajin menabung, hidup hemat, dan tidak boros jajan di kantin.',
+          'Menghargai hasil karya gambar atau kerajinan tangan milik teman.'
+        ],
+        funFact: 'Pada lambang resmi, tangkai padi berada di sisi kiri (17 butir padi) dan tangkai kapas di sisi kanan (8 kuntum kapas).'
+      },
+      {
+        id: 'khatulistiwa',
+        shortLabel: '➖ Khatulistiwa',
+        positionTag: 'Bagian 6 dari 8 • Garis Hitam Tebal Melintang',
+        title: 'Garis Hitam Khatulistiwa',
+        quote: '“Indonesia Dilalui Garis Khatulistiwa (Ekuator)”',
+        meaning: 'Garis hitam tebal yang melintang tepat di tengah perisai melambangkan garis khatulistiwa (0° lintang) yang melintasi wilayah Negara Kesatuan Republik Indonesia dari barat hingga timur.',
+        behaviors: [
+          'Menjaga kelestarian hutan tropis dan lingkungan alam Indonesia.',
+          'Bersyukur atas iklim tropis Indonesia yang kaya flora dan fauna.',
+          'Mengenal letak geografis pulau-pulau Indonesia di peta dunia.'
+        ],
+        funFact: 'Kota Pontianak di Kalimantan Barat dilalui langsung oleh garis khatulistiwa sehingga memiliki Tugu Khatulistiwa yang terkenal!'
+      },
+      {
+        id: 'bulu',
+        shortLabel: '🪶 Jumlah Bulu',
+        positionTag: 'Bagian 7 dari 8 • Tubuh & Sayap Garuda',
+        title: 'Makna Jumlah Bulu: 17-8-1945',
+        quote: '“Hari Proklamasi Kemerdekaan RI: 17 Agustus 1945”',
+        meaning: 'Jumlah helai bulu pada burung Garuda melambangkan tanggal bersejarah Proklamasi Kemerdekaan Indonesia: 17 helai pada masing-masing sayap, 8 helai pada ekor, 19 helai di bawah perisai (pangkal ekor), dan 45 helai di leher.',
+        behaviors: [
+          'Mengenang jasa para pahlawan kemerdekaan dengan belajar sungguh-sungguh.',
+          'Merayakan Hari Kemerdekaan 17 Agustus dengan penuh semangat persatuan.',
+          'Menghafal empat angka keramat bulu Garuda: 17, 8, 19, dan 45.'
+        ],
+        funFact: 'Jika digabungkan secara berurutan: 17 (sayap) – 8 (ekor) – 19 (pangkal ekor) – 45 (leher) = 17 Agustus 1945!'
+      },
+      {
+        id: 'pita',
+        shortLabel: '📜 Pita Semboyan',
+        positionTag: 'Bagian 8 dari 8 • Cengkeraman Cakar Garuda',
+        title: 'Pita Bhinneka Tunggal Ika',
+        quote: '“Berbeda-beda tetapi Tetap Satu Jua”',
+        meaning: 'Kedua cakar kaki Garuda Pancasila mencengkeram erat sehelai pita putih bertuliskan “BHINNEKA TUNGGAL IKA” dengan huruf kapital hitam. Semboyan ini menegaskan bahwa bangsa Indonesia tetap satu kesatuan meski beragam suku, bahasa, dan budaya.',
+        behaviors: [
+          'Berteman akrab dengan semua siswa tanpa memandang asal suku maupun bahasa daerah.',
+          'Mempelajari tarian, lagu daerah, dan pakaian adat dari berbagai provinsi Nusantara.',
+          'Menjaga kerukunan di lingkungan sekolah dan tempat tinggal.'
+        ],
+        funFact: 'Kalimat “Bhinneka Tunggal Ika” dikutip dari Kitab Sutasoma karya Mpu Tantular pada masa Kerajaan Majapahit abad ke-14.'
+      }
+    ];
+
+    /**
+     * 4. STATE APLIKASI & RENDER SVG VEKTOR GARUDA PANCASILA RESMI
+     */
+    const PresentState = {
+      slideIdx: 0,
+      zoomed: false,
+      spotlight: false
+    };
+
+    function renderGarudaMainSVG() {
+      const svg = document.getElementById('garuda-main-svg');
+      const activeId = GARUDA_SLIDES[PresentState.slideIdx].id;
+      const spot = PresentState.spotlight;
+
+      // ViewBox dinamis untuk efek Zoom Perisai vs Tampilan Penuh Garuda
+      svg.setAttribute('viewBox', PresentState.zoomed ? '145 108 310 245' : '0 0 600 440');
+
+      const cls = (partId) => {
+        const isSel = activeId === partId;
+        let c = 'garuda-hotspot';
+        if (spot && !isSel) c += ' dimmed';
+        if (isSel) c += ' selected-glow';
+        return c;
+      };
+
+      const showFeatherBadges = activeId === 'bulu';
+
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fde047"/>
+            <stop offset="50%" stop-color="#f59e0b"/>
+            <stop offset="100%" stop-color="#b45309"/>
+          </linearGradient>
+          <linearGradient id="gold-dark" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#d97706"/>
+            <stop offset="100%" stop-color="#92400e"/>
+          </linearGradient>
+          <clipPath id="shield-outer-clip">
+            <path d="M 205 130 L 395 130 L 395 232 Q 395 304 300 338 Q 205 304 205 232 Z"/>
+          </clipPath>
+        </defs>
+
+        <!-- LINGKARAN AURA EMAS BELAKANG -->
+        <circle cx="300" cy="222" r="185" fill="rgba(251,191,36,0.14)" stroke="#fde68a" stroke-width="2" stroke-dasharray="6 6"/>
+
+        <!-- GRUP TUBUH, SAYAP (17), LEHER (45), PANGKAL EKOR (19), & EKOR (8) GARUDA -->
+        <g class="${cls('bulu')}" data-part="bulu">
+          <!-- Sayap Kiri (17 helai bulu) -->
+          <path d="M 218 148 C 122 86, 48 92, 24 128 C 36 138, 48 142, 34 154 C 48 164, 58 168, 46 180 C 62 188, 74 192, 62 204 C 80 212, 96 214, 86 226 C 112 232, 148 228, 212 212 Z"
+                fill="url(#gold-grad)" stroke="#1e293b" stroke-width="3.2" stroke-linejoin="round"/>
+          <!-- Garis Helai Bulu Sayap Kiri -->
+          <g stroke="#92400e" stroke-width="2" stroke-linecap="round">
+            <line x1="196" y1="154" x2="54" y2="124"/>
+            <line x1="194" y1="168" x2="62" y2="148"/>
+            <line x1="194" y1="182" x2="74" y2="174"/>
+            <line x1="196" y1="196" x2="94" y2="198"/>
+          </g>
+
+          <!-- Sayap Kanan (17 helai bulu) -->
+          <path d="M 382 148 C 478 86, 552 92, 576 128 C 564 138, 552 142, 566 154 C 552 164, 542 168, 554 180 C 538 188, 526 192, 538 204 C 520 212, 504 214, 514 226 C 488 232, 452 228, 388 212 Z"
+                fill="url(#gold-grad)" stroke="#1e293b" stroke-width="3.2" stroke-linejoin="round"/>
+          <!-- Garis Helai Bulu Sayap Kanan -->
+          <g stroke="#92400e" stroke-width="2" stroke-linecap="round">
+            <line x1="404" y1="154" x2="546" y2="124"/>
+            <line x1="406" y1="168" x2="538" y2="148"/>
+            <line x1="406" y1="182" x2="526" y2="174"/>
+            <line x1="404" y1="196" x2="506" y2="198"/>
+          </g>
+
+          <!-- Leher & Kepala Garuda Menghadap Kanan (45 helai bulu leher) -->
+          <path d="M 264 132 L 270 76 Q 272 42 304 42 Q 332 42 332 66 L 348 74 L 328 84 L 336 132 Z"
+                fill="url(#gold-grad)" stroke="#1e293b" stroke-width="3.2" stroke-linejoin="round"/>
+          <!-- Jambul Kepala -->
+          <path d="M 284 46 Q 274 28 296 34 Q 304 24 314 38" fill="url(#gold-grad)" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round"/>
+          <!-- Paruh & Mata Garuda -->
+          <path d="M 330 62 L 354 73 L 330 80 Z" fill="#f97316" stroke="#1e293b" stroke-width="2.4" stroke-linejoin="round"/>
+          <circle cx="315" cy="63" r="4.5" fill="#1e293b"/>
+          <circle cx="316.5" cy="61.5" r="1.6" fill="#ffffff"/>
+          <!-- Tekstur Bulu Leher (45) -->
+          <path d="M 278 96 Q 300 104 322 96 M 274 112 Q 300 120 326 112" fill="none" stroke="#92400e" stroke-width="2"/>
+
+          <!-- Pangkal Ekor di Bawah Perisai (19 helai bulu) -->
+          <path d="M 258 318 L 342 318 L 352 346 L 248 346 Z" fill="url(#gold-dark)" stroke="#1e293b" stroke-width="3"/>
+
+          <!-- Ekor Garuda (8 helai bulu) -->
+          <path d="M 252 346 L 238 408 L 260 400 L 272 414 L 288 402 L 300 416 L 312 402 L 328 414 L 340 400 L 362 408 L 348 346 Z"
+                fill="url(#gold-grad)" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
+        </g>
+
+        <!-- KAKI & CAKAR GARUDA -->
+        <g fill="#f59e0b" stroke="#1e293b" stroke-width="2.8">
+          <path d="M 246 312 L 226 352 L 242 356 L 262 320 Z"/>
+          <path d="M 354 312 L 374 352 L 358 356 L 338 320 Z"/>
+        </g>
+
+        <!-- ==================== PERISAI PANCASILA 5 RUANG (UU NO. 24 TAHUN 2009) ==================== -->
+        <g>
+          <!-- Bingkai Luar Perisai -->
+          <path d="M 205 130 L 395 130 L 395 232 Q 395 304 300 338 Q 205 304 205 232 Z"
+                fill="#ffffff" stroke="#1e293b" stroke-width="4.5"/>
+
+          <g clip-path="url(#shield-outer-clip)">
+            <!-- 1. KIRI ATAS (Sudut Pandang Penonton): KEPALA BANTENG (Sila 4 - Latar Merah) -->
+            <g class="${cls('sila4')}" data-part="sila4">
+              <rect x="200" y="128" width="100" height="96" fill="#dc2626"/>
+              <!-- Tanduk Banteng -->
+              <path d="M 233 162 C 216 158, 216 138, 229 140 C 225 148, 229 154, 239 157 Z" fill="#f8fafc" stroke="#1e293b" stroke-width="1.8"/>
+              <path d="M 267 162 C 284 158, 284 138, 271 140 C 275 148, 271 154, 261 157 Z" fill="#f8fafc" stroke="#1e293b" stroke-width="1.8"/>
+              <!-- Kepala Banteng -->
+              <path d="M 235 156 L 265 156 L 260 192 Q 250 200 240 192 Z" fill="#1e293b"/>
+              <circle cx="242" cy="170" r="2.5" fill="#ffffff"/>
+              <circle cx="258" cy="170" r="2.5" fill="#ffffff"/>
+              <ellipse cx="250" cy="187" rx="9" ry="5.5" fill="#475569"/>
+            </g>
+
+            <!-- 2. KANAN ATAS (Sudut Pandang Penonton): POHON BERINGIN (Sila 3 - Latar Putih) -->
+            <g class="${cls('sila3')}" data-part="sila3">
+              <rect x="300" y="128" width="100" height="96" fill="#ffffff"/>
+              <path d="M 343 176 L 357 176 L 363 206 L 337 206 Z" fill="#78350f" stroke="#1e293b" stroke-width="1.6"/>
+              <line x1="335" y1="172" x2="333" y2="198" stroke="#78350f" stroke-width="2" stroke-linecap="round"/>
+              <line x1="365" y1="172" x2="367" y2="198" stroke="#78350f" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 322 175 C 315 158, 332 142, 350 142 C 368 142, 385 158, 378 175 C 372 181, 328 181, 322 175 Z"
+                    fill="#15803d" stroke="#1e293b" stroke-width="2"/>
+            </g>
+
+            <!-- 3. KIRI BAWAH (Sudut Pandang Penonton): PADI & KAPAS (Sila 5 - Latar Putih) -->
+            <g class="${cls('sila5')}" data-part="sila5">
+              <rect x="200" y="224" width="100" height="118" fill="#ffffff"/>
+              <!-- Padi Kiri -->
+              <path d="M 248 302 Q 228 276 238 242" fill="none" stroke="#ca8a04" stroke-width="3" stroke-linecap="round"/>
+              <g fill="#facc15" stroke="#a16207" stroke-width="1.2">
+                <ellipse cx="233" cy="248" rx="4.5" ry="2.6" transform="rotate(-35 233 248)"/>
+                <ellipse cx="242" cy="253" rx="4.5" ry="2.6" transform="rotate(35 242 253)"/>
+                <ellipse cx="231" cy="262" rx="4.5" ry="2.6" transform="rotate(-35 231 262)"/>
+                <ellipse cx="240" cy="267" rx="4.5" ry="2.6" transform="rotate(35 240 267)"/>
+                <ellipse cx="234" cy="276" rx="4.5" ry="2.6" transform="rotate(-35 234 276)"/>
+              </g>
+              <!-- Kapas Kanan -->
+              <path d="M 254 302 Q 274 276 264 242" fill="none" stroke="#15803d" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="264" cy="246" r="6" fill="#f8fafc" stroke="#15803d" stroke-width="2"/>
+              <circle cx="269" cy="262" r="6.5" fill="#f8fafc" stroke="#15803d" stroke-width="2"/>
+              <circle cx="264" cy="278" r="6.5" fill="#f8fafc" stroke="#15803d" stroke-width="2"/>
+            </g>
+
+            <!-- 4. KANAN BAWAH (Sudut Pandang Penonton): RANTAI BAJA EMAS (Sila 2 - Latar Merah) -->
+            <g class="${cls('sila2')}" data-part="sila2">
+              <rect x="300" y="224" width="100" height="118" fill="#dc2626"/>
+              <g fill="none" stroke="#fbbf24" stroke-width="5.5">
+                <circle cx="350" cy="246" r="9"/>
+                <rect x="362" y="255" width="16" height="16" rx="3"/>
+                <circle cx="368" cy="285" r="9"/>
+                <rect x="342" y="284" width="16" height="16" rx="3"/>
+                <circle cx="332" cy="285" r="9"/>
+                <rect x="322" y="255" width="16" height="16" rx="3"/>
+              </g>
+            </g>
+
+            <!-- GARIS PEMBAGI VERTIKAL & GARIS KHATULISTIWA HITAM TEBAL -->
+            <line x1="300" y1="128" x2="300" y2="340" stroke="#1e293b" stroke-width="4.5"/>
+            <g class="${cls('khatulistiwa')}" data-part="khatulistiwa">
+              <rect x="200" y="218" width="200" height="12" fill="transparent"/>
+              <line x1="202" y1="224" x2="398" y2="224" stroke="#1e293b" stroke-width="7"/>
+            </g>
+
+            <!-- 5. TENGAH PERISAI: BINTANG BERSUDUT LIMA EMAS (Sila 1 - Latar Hitam) -->
+            <g class="${cls('sila1')}" data-part="sila1">
+              <path d="M 266 196 L 334 196 L 334 234 Q 334 258 300 270 Q 266 258 266 234 Z"
+                    fill="#1e293b" stroke="#ffffff" stroke-width="3"/>
+              <polygon points="300,204 307,221 325,221 311,232 316,249 300,239 284,249 289,232 275,221 293,221"
+                       fill="#fbbf24" stroke="#b45309" stroke-width="1.5" stroke-linejoin="round"/>
+            </g>
+          </g>
+        </g>
+
+        <!-- PITA PUTIH BHINNEKA TUNGGAL IKA -->
+        <g class="${cls('pita')}" data-part="pita">
+          <!-- Lipatan Ujung Pita Kiri & Kanan -->
+          <polygon points="154,352 184,344 184,376 150,382 162,366" fill="#e2e8f0" stroke="#1e293b" stroke-width="2.8" stroke-linejoin="round"/>
+          <polygon points="446,352 416,344 416,376 450,382 438,366" fill="#e2e8f0" stroke="#1e293b" stroke-width="2.8" stroke-linejoin="round"/>
+          <!-- Badan Utama Pita -->
+          <path d="M 176 344 Q 300 374 424 344 L 420 376 Q 300 406 180 376 Z"
+                fill="#ffffff" stroke="#1e293b" stroke-width="3.2" stroke-linejoin="round"/>
+          <text x="300" y="376" text-anchor="middle" font-family="Lilita One, sans-serif" font-size="18.5" fill="#1e293b" letter-spacing="1.2">
+            BHINNEKA TUNGGAL IKA
+          </text>
+        </g>
+
+        <!-- LENCANA ANGKA MENYALA 17 - 8 - 19 - 45 SAAT BAGIAN BULU DIPILIH -->
+        ${showFeatherBadges ? `
+          <g>
+            <!-- 17 Sayap Kiri & Kanan -->
+            <circle cx="96" cy="148" r="22" fill="#dc2626" stroke="#ffffff" stroke-width="3"/>
+            <text x="96" y="150" text-anchor="middle" dominant-baseline="middle" font-family="Lilita One" font-size="19" fill="#ffffff">17</text>
+
+            <circle cx="504" cy="148" r="22" fill="#dc2626" stroke="#ffffff" stroke-width="3"/>
+            <text x="504" y="150" text-anchor="middle" dominant-baseline="middle" font-family="Lilita One" font-size="19" fill="#ffffff">17</text>
+
+            <!-- 45 Leher -->
+            <circle cx="300" cy="100" r="21" fill="#f59e0b" stroke="#1e293b" stroke-width="3"/>
+            <text x="300" y="102" text-anchor="middle" dominant-baseline="middle" font-family="Lilita One" font-size="19" fill="#1e293b">45</text>
+
+            <!-- 19 Pangkal Ekor -->
+            <circle cx="300" cy="332" r="19" fill="#2563eb" stroke="#ffffff" stroke-width="3"/>
+            <text x="300" y="334" text-anchor="middle" dominant-baseline="middle" font-family="Lilita One" font-size="17" fill="#ffffff">19</text>
+
+            <!-- 8 Ekor -->
+            <circle cx="300" cy="396" r="20" fill="#10b981" stroke="#1e293b" stroke-width="3"/>
+            <text x="300" y="398" text-anchor="middle" dominant-baseline="middle" font-family="Lilita One" font-size="19" fill="#ffffff">8</text>
+          </g>
+        ` : ''}
+      `;
+    }
+
+    function updatePresentationSlide() {
+      const idx = PresentState.slideIdx;
+      const slide = GARUDA_SLIDES[idx];
+
+      // Update Kartu Presentasi Kanan
+      document.getElementById('slide-hero-icon').innerHTML = getSymbolSVG(slide.id, 50);
+      document.getElementById('slide-step-tag').textContent = slide.positionTag;
+      document.getElementById('slide-main-title').textContent = slide.title;
+      document.getElementById('slide-sila-quote').textContent = slide.quote;
+      document.getElementById('slide-meaning-text').textContent = slide.meaning;
+      document.getElementById('slide-funfact-text').textContent = slide.funFact;
+
+      const listEl = document.getElementById('slide-behavior-list');
+      listEl.innerHTML = slide.behaviors
+        .map(b => `<li><span>✅</span><span>${b}</span></li>`)
+        .join('');
+
+      // Update Tombol Navigasi & Titik Langkah (1-8)
+      document.getElementById('btn-prev-slide').disabled = idx === 0;
+      document.getElementById('btn-next-slide').disabled = idx === GARUDA_SLIDES.length - 1;
+
+      const dotsRow = document.getElementById('slide-dots-row');
+      dotsRow.innerHTML = GARUDA_SLIDES.map((_, i) =>
+        `<span class="slide-dot ${i === idx ? 'active' : ''}" data-dot-idx="${i}" title="Bagian ${i + 1}"></span>`
+      ).join('');
+
+      // Update Bilah 8 Tombol Cepat
+      const pillsBar = document.getElementById('part-pills-bar');
+      pillsBar.innerHTML = GARUDA_SLIDES.map((s, i) =>
+        `<button type="button" class="neo-btn btn-white part-pill-btn ${i === idx ? 'active-part' : ''}" data-pill-idx="${i}">${s.shortLabel}</button>`
+      ).join('');
+
+      // Update Tombol Kontrol Zoom & Spotlight
+      const zoomBtn = document.getElementById('btn-toggle-zoom');
+      zoomBtn.classList.toggle('is-on', PresentState.zoomed);
+      zoomBtn.textContent = PresentState.zoomed ? '🦅 Tampilan Penuh Garuda' : '🔍 Zoom Perisai';
+
+      const spotBtn = document.getElementById('btn-toggle-spotlight');
+      spotBtn.classList.toggle('is-on', PresentState.spotlight);
+      document.getElementById('garuda-main-svg').classList.toggle('spotlight-active', PresentState.spotlight);
+
+      renderGarudaMainSVG();
+    }
+
+    /**
+     * 5. MODE 2: PRAKTIK & TERAPKAN (A. RAKIT PERISAI GARUDA & B. PILAH SIKAP PANCASILA)
+     */
+    const PracticeState = {
+      subview: 'assemble',
+      stars: 0,
+      // Sub-tab A: Rakit Perisai
+      selectedChip: null,
+      placedMap: { sila1: false, sila2: false, sila3: false, sila4: false, sila5: false },
+      // Sub-tab B: Pilah Sikap (12 kartu acak)
+      situations: [],
+      sitIdx: 0,
+      sitAnswered: false
+    };
+
+    const ASSEMBLE_ITEMS = [
+      { id: 'sila1', name: 'Bintang Emas', posHint: 'Tengah (Latar Hitam)' },
+      { id: 'sila2', name: 'Rantai Baja', posHint: 'Kanan Bawah (Latar Merah)' },
+      { id: 'sila3', name: 'Pohon Beringin', posHint: 'Kanan Atas (Latar Putih)' },
+      { id: 'sila4', name: 'Kepala Banteng', posHint: 'Kiri Atas (Latar Merah)' },
+      { id: 'sila5', name: 'Padi & Kapas', posHint: 'Kiri Bawah (Latar Putih)' }
+    ];
+
+    function renderAssembleShieldActivity() {
+      const placedCount = Object.values(PracticeState.placedMap).filter(Boolean).length;
+      document.getElementById('assemble-progress-text').textContent = `Terpasang: ${placedCount} / 5 Ruang Perisai`;
+
+      // Render Baki 5 Simbol di Kanan
+      const bank = document.getElementById('assemble-symbol-bank');
+      bank.innerHTML = ASSEMBLE_ITEMS.map(item => {
+        const isPlaced = PracticeState.placedMap[item.id];
+        const isPicked = PracticeState.selectedChip === item.id;
+        return `
+          <button type="button" class="symbol-pick-card ${isPlaced ? 'placed' : ''} ${isPicked ? 'picked' : ''}"
+                  data-pick-id="${item.id}" ${isPlaced ? 'disabled' : ''}>
+            <div style="width:44px; height:44px; flex-shrink:0;">${getSymbolSVG(item.id, 44)}</div>
+            <div style="min-width:0;">
+              <div style="font-size:0.84rem; font-weight:900; color:#1e293b;">${item.name}</div>
+              <div style="font-size:0.68rem; font-weight:800; color:#64748b;">
+                ${isPlaced ? '✅ Terpasang!' : 'Ketuk untuk pilih'}
+              </div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      // Render Perisai 5 Ruang di Kiri
+      const svg = document.getElementById('assemble-shield-svg');
+      const p = PracticeState.placedMap;
+
+      svg.innerHTML = `
+        <defs>
+          <clipPath id="asm-shield-clip">
+            <path d="M 65 30 L 295 30 L 295 185 Q 295 280 180 330 Q 65 280 65 185 Z"/>
+          </clipPath>
+        </defs>
+
+        <path d="M 65 30 L 295 30 L 295 185 Q 295 280 180 330 Q 65 280 65 185 Z"
+              fill="#ffffff" stroke="#1e293b" stroke-width="5"/>
+
+        <g clip-path="url(#asm-shield-clip)">
+          <!-- Petak Kiri Atas: Sila 4 (Merah) -->
+          <g class="shield-slot-target" data-slot-id="sila4">
+            <rect x="60" y="25" width="120" height="145" fill="#dc2626"/>
+            ${p.sila4
+              ? `<g transform="translate(88, 52)">${getSymbolSVG('sila4', 76)}</g>`
+              : `<circle cx="122" cy="96" r="26" fill="rgba(255,255,255,0.22)" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="5 4"/>
+                 <text x="122" y="100" text-anchor="middle" font-family="Lilita One" font-size="14" fill="#ffffff">KIRI ATAS</text>`}
+          </g>
+
+          <!-- Petak Kanan Atas: Sila 3 (Putih) -->
+          <g class="shield-slot-target" data-slot-id="sila3">
+            <rect x="180" y="25" width="120" height="145" fill="#ffffff"/>
+            ${p.sila3
+              ? `<g transform="translate(196, 52)">${getSymbolSVG('sila3', 76)}</g>`
+              : `<circle cx="238" cy="96" r="26" fill="#f1f5f9" stroke="#64748b" stroke-width="2.5" stroke-dasharray="5 4"/>
+                 <text x="238" y="100" text-anchor="middle" font-family="Lilita One" font-size="13" fill="#475569">KANAN ATAS</text>`}
+          </g>
+
+          <!-- Petak Kiri Bawah: Sila 5 (Putih) -->
+          <g class="shield-slot-target" data-slot-id="sila5">
+            <rect x="60" y="170" width="120" height="165" fill="#ffffff"/>
+            ${p.sila5
+              ? `<g transform="translate(88, 206)">${getSymbolSVG('sila5', 76)}</g>`
+              : `<circle cx="124" cy="244" r="26" fill="#f1f5f9" stroke="#64748b" stroke-width="2.5" stroke-dasharray="5 4"/>
+                 <text x="124" y="248" text-anchor="middle" font-family="Lilita One" font-size="12" fill="#475569">KIRI BAWAH</text>`}
+          </g>
+
+          <!-- Petak Kanan Bawah: Sila 2 (Merah) -->
+          <g class="shield-slot-target" data-slot-id="sila2">
+            <rect x="180" y="170" width="120" height="165" fill="#dc2626"/>
+            ${p.sila2
+              ? `<g transform="translate(196, 206)">${getSymbolSVG('sila2', 76)}</g>`
+              : `<circle cx="236" cy="244" r="26" fill="rgba(255,255,255,0.22)" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="5 4"/>
+                 <text x="236" y="248" text-anchor="middle" font-family="Lilita One" font-size="11.5" fill="#ffffff">KANAN BAWAH</text>`}
+          </g>
+
+          <!-- Garis Pembagi & Garis Khatulistiwa -->
+          <line x1="180" y1="25" x2="180" y2="335" stroke="#1e293b" stroke-width="5"/>
+          <line x1="60" y1="170" x2="300" y2="170" stroke="#1e293b" stroke-width="8"/>
+
+          <!-- Petak Tengah: Sila 1 (Hitam) -->
+          <g class="shield-slot-target" data-slot-id="sila1">
+            <path d="M 134 132 L 226 132 L 226 184 Q 226 218 180 234 Q 134 218 134 184 Z"
+                  fill="#1e293b" stroke="#ffffff" stroke-width="3.5"/>
+            ${p.sila1
+              ? `<g transform="translate(146, 144)">${getSymbolSVG('sila1', 68)}</g>`
+              : `<text x="180" y="182" text-anchor="middle" font-family="Lilita One" font-size="14" fill="#fbbf24">TENGAH</text>`}
+          </g>
+        </g>
+      `;
+    }
+
+    function handleAssembleSlotClick(slotId) {
+      const fb = document.getElementById('assemble-feedback');
+      if (PracticeState.placedMap[slotId]) return;
+
+      if (!PracticeState.selectedChip) {
+        GarudaAudio.wrong();
+        fb.className = 'practice-fb-box no';
+        fb.innerHTML = '👆 Pilih dulu salah satu <strong>simbol di baki sebelah kanan</strong>, lalu ketuk petaknya di perisai!';
+        return;
+      }
+
+      if (PracticeState.selectedChip === slotId) {
+        PracticeState.placedMap[slotId] = true;
+        PracticeState.selectedChip = null;
+        PracticeState.stars += 1;
+        document.getElementById('practice-score-badge').textContent = `⭐ Bintang Aktivitas Kelas: ${PracticeState.stars}`;
+
+        const allDone = Object.values(PracticeState.placedMap).every(Boolean);
+        if (allDone) {
+          GarudaAudio.fanfare();
+          fb.className = 'practice-fb-box ok';
+          fb.innerHTML = '🏆 <strong>LUAR BIASA! PERISAI GARUDA LENGKAP SEMPURNA!</strong> Semua 5 simbol terpasang tepat pada posisi heraldiknya!';
+        } else {
+          GarudaAudio.correct();
+          fb.className = 'practice-fb-box ok';
+          fb.innerHTML = '✅ <strong>TEPAT SEKALI! (+1 Bintang)</strong> Posisi simbol pada ruang perisai sudah akurat. Lanjutkan simbol berikutnya!';
+        }
+        renderAssembleShieldActivity();
+      } else {
+        GarudaAudio.wrong();
+        const targetInfo = ASSEMBLE_ITEMS.find(x => x.id === PracticeState.selectedChip);
+        fb.className = 'practice-fb-box no';
+        fb.innerHTML = `❌ <strong>BELUM TEPAT!</strong> Simbol <strong>${targetInfo.name}</strong> seharusnya ditempatkan di petak <strong>${targetInfo.posHint}</strong>.`;
+      }
+    }
+
+    // Sub-tab B: 12 Kartu Situasi Sehari-hari Anak SD
+    const SITUATION_BANK = [
+      {
+        emoji: '🙏',
+        place: 'Situasi di Ruang Kelas',
+        text: 'Sebelum pelajaran dimulai, ketua kelas memimpin teman-teman berdoa sesuai agama dan kepercayaan masing-masing.',
+        sila: 1,
+        exp: 'Berdoa sebelum belajar merupakan wujud ketakwaan kepada Tuhan Yang Maha Esa (Sila ke-1).'
+      },
+      {
+        emoji: '🕌⛪',
+        place: 'Situasi di Lingkungan Rumah',
+        text: 'Dayu tidak membuat kegaduhan di depan rumah tetangganya yang sedang menjalankan ibadah keagamaan.',
+        sila: 1,
+        exp: 'Menghormati kebebasan beribadah umat beragama lain adalah pengamalan Sila ke-1.'
+      },
+      {
+        emoji: '🩹',
+        place: 'Situasi di Lapangan Sekolah',
+        text: 'Edo segera membantu temannya yang terjatuh saat berlari dan mengantarkannya ke ruang UKS.',
+        sila: 2,
+        exp: 'Menolong teman yang kesusahan dengan penuh kasih sayang mencerminkan Sila ke-2: Kemanusiaan yang Adil dan Beradab.'
+      },
+      {
+        emoji: '🤝',
+        place: 'Situasi di Kelas',
+        text: 'Siti meminjamkan pensil warna kepada teman barunya dengan ramah tanpa membeda-bedakan asal daerah.',
+        sila: 2,
+        exp: 'Bersikap ramah, peduli, dan tidak membeda-bedakan sesama manusia sesuai dengan Sila ke-2.'
+      },
+      {
+        emoji: '🧹',
+        place: 'Situasi Piket Kelas',
+        text: 'Seluruh anggota regu piket bekerja sama menyapu lantai, menghapus papan tulis, dan merapikan meja agar kelas bersih.',
+        sila: 3,
+        exp: 'Gotong royong dan bekerja sama demi kepentingan bersama memperkuat Persatuan Indonesia (Sila ke-3).'
+      },
+      {
+        emoji: '🇮🇩',
+        place: 'Situasi Upacara Bendera',
+        text: 'Para siswa berdiri tegap dan mengikuti upacara bendera hari Senin dengan khidmat sebagai wujud cinta tanah air.',
+        sila: 3,
+        exp: 'Cinta tanah air dan bangga terhadap bangsa Indonesia adalah wujud nyata pengamalan Sila ke-3.'
+      },
+      {
+        emoji: '🗳️',
+        place: 'Situasi Pemilihan Ketua Kelas',
+        text: 'Siswa kelas bermusyawarah dan melakukan pemungutan suara secara tertib untuk memilih ketua kelas yang baru.',
+        sila: 4,
+        exp: 'Mengambil keputusan bersama melalui musyawarah mufakat adalah ciri utama Sila ke-4.'
+      },
+      {
+        emoji: '💬',
+        place: 'Situasi Diskusi Kelompok',
+        text: 'Beni mendengarkan usul teman kelompoknya sampai selesai dan tidak memaksakan pendapatnya sendiri.',
+        sila: 4,
+        exp: 'Menghargai pendapat orang lain dalam musyawarah sesuai dengan Sila ke-4.'
+      },
+      {
+        emoji: '⚖️',
+        place: 'Situasi Bermain Bersama',
+        text: 'Lani membagi giliran bermain lompat tali secara adil sehingga semua teman mendapat kesempatan yang sama.',
+        sila: 5,
+        exp: 'Bersikap adil terhadap sesama teman tanpa pilih kasih merupakan pengamalan Sila ke-5: Keadilan Sosial.'
+      },
+      {
+        emoji: '🐷💰',
+        place: 'Situasi di Rumah & Sekolah',
+        text: 'Udin menyisihkan sebagian uang sakunya untuk ditabung dan tidak bergaya hidup boros.',
+        sila: 5,
+        exp: 'Hidup hemat, rajin menabung, dan menghargai usaha kerja keras mencerminkan Sila ke-5.'
+      },
+      {
+        emoji: '🎨',
+        place: 'Situasi Pameran Karya Kelas',
+        text: 'Para siswa memberikan pujian yang tulus atas hasil gambar teman-temannya di majalah dinding kelas.',
+        sila: 5,
+        exp: 'Menghargai hasil karya orang lain adalah salah satu butir pengamalan Sila ke-5.'
+      },
+      {
+        emoji: '🎭',
+        place: 'Situasi Pentas Seni Sekolah',
+        text: 'Siswa dari berbagai suku bangsa berlatih menari tarian daerah Nusantara bersama-sama dengan rukun.',
+        sila: 3,
+        exp: 'Menjaga kerukunan dalam keberagaman budaya Nusantara mencerminkan Sila ke-3: Persatuan Indonesia.'
+      }
+    ];
+
+    const SILA_BUTTON_META = [
+      { num: 1, id: 'sila1', name: 'Sila ke-1: Ketuhanan Yang Maha Esa' },
+      { num: 2, id: 'sila2', name: 'Sila ke-2: Kemanusiaan yang Adil dan Beradab' },
+      { num: 3, id: 'sila3', name: 'Sila ke-3: Persatuan Indonesia' },
+      { num: 4, id: 'sila4', name: 'Sila ke-4: Kerakyatan / Musyawarah' },
+      { num: 5, id: 'sila5', name: 'Sila ke-5: Keadilan Sosial' }
+    ];
+
+    function initSortActivity(shuffle = true) {
+      const arr = [...SITUATION_BANK];
+      if (shuffle) {
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+      }
+      PracticeState.situations = arr;
+      PracticeState.sitIdx = 0;
+      PracticeState.sitAnswered = false;
+      renderSortActivity();
+    }
+
+    function renderSortActivity() {
+      const idx = PracticeState.sitIdx;
+      const total = PracticeState.situations.length;
+      const item = PracticeState.situations[idx];
+
+      document.getElementById('sort-progress-text').textContent = `Kartu Situasi ${idx + 1} dari ${total}`;
+      document.getElementById('situation-emoji').textContent = item.emoji;
+      document.getElementById('situation-place').textContent = item.place;
+      document.getElementById('situation-text').textContent = item.text;
+
+      const fb = document.getElementById('sort-feedback');
+      fb.className = 'practice-fb-box';
+      fb.innerHTML = '';
+      document.getElementById('btn-next-situation').style.display = 'none';
+
+      const listEl = document.getElementById('sila-match-list');
+      listEl.innerHTML = SILA_BUTTON_META.map(s => `
+        <button type="button" class="sila-match-btn" data-sila-guess="${s.num}">
+          <div style="width:36px; height:36px; flex-shrink:0;">${getSymbolSVG(s.id, 36)}</div>
+          <span style="font-size:0.86rem;">${s.name}</span>
+        </button>
+      `).join('');
+    }
+
+    /**
+     * 6. MODE 3: KUIS KILAT PANCASILA (10 SOAL BERTINGKAT + ACAK SOAL)
+     */
+    const PANCASILA_QUIZ_BANK = [
+      {
+        q: 'Lambang Sila ke-1 Pancasila adalah Bintang Bersudut Lima berwarna emas. Di manakah letak ruang Bintang pada perisai Garuda Pancasila?',
+        svg: getSymbolSVG('sila1', 110),
+        opts: ['Kiri atas perisai', 'Tengah perisai berlatar hitam', 'Kanan bawah perisai', 'Kiri bawah perisai'],
+        ans: 1,
+        exp: 'Bintang Emas terletak tepat di tengah-tengah perisai Garuda Pancasila dengan latar belakang berwarna hitam.'
+      },
+      {
+        q: 'Perhatikan simbol Rantai Baja Emas berikut. Simbol ini melambangkan Sila ke-2 dan terletak di ruang...',
+        svg: getSymbolSVG('sila2', 110),
+        opts: ['Kanan bawah perisai (latar merah)', 'Kiri atas perisai (latar merah)', 'Kanan atas perisai (latar putih)', 'Tengah perisai (latar hitam)'],
+        ans: 0,
+        exp: 'Rantai Baja Emas melambangkan Sila ke-2 dan berada di ruang kanan bawah perisai (dari sudut pandang penonton) berlatar merah.'
+      },
+      {
+        q: 'Pohon Beringin yang rindang dengan akar tunjang serta akar gantungnya melambangkan sila Pancasila yang berbunyi...',
+        svg: getSymbolSVG('sila3', 110),
+        opts: [
+          'Ketuhanan Yang Maha Esa',
+          'Kemanusiaan yang Adil dan Beradab',
+          'Persatuan Indonesia',
+          'Keadilan Sosial bagi seluruh Rakyat Indonesia'
+        ],
+        ans: 2,
+        exp: 'Pohon Beringin terletak di kanan atas perisai berlatar putih dan melambangkan Sila ke-3: Persatuan Indonesia.'
+      },
+      {
+        q: 'Banteng merupakan hewan sosial yang suka berkumpul dan bermusyawarah. Kepala Banteng pada perisai terletak di ruang...',
+        svg: getSymbolSVG('sila4', 110),
+        opts: ['Kiri bawah perisai', 'Kanan atas perisai', 'Kiri atas perisai', 'Kanan bawah perisai'],
+        ans: 2,
+        exp: 'Kepala Banteng berada di ruang kiri atas perisai (sudut pandang penonton) dengan warna latar merah.'
+      },
+      {
+        q: 'Simbol Padi dan Kapas pada perisai Garuda Pancasila melambangkan kebutuhan dasar pangan dan sandang untuk mewujudkan...',
+        svg: getSymbolSVG('sila5', 110),
+        opts: ['Persatuan Indonesia', 'Keadilan Sosial bagi seluruh Rakyat Indonesia', 'Ketuhanan Yang Maha Esa', 'Permusyawaratan dan Perwakilan'],
+        ans: 1,
+        exp: 'Padi dan Kapas di kiri bawah perisai melambangkan Sila ke-5: Keadilan Sosial bagi seluruh Rakyat Indonesia.'
+      },
+      {
+        q: 'Garis hitam tebal yang melintang tepat di tengah-tengah perisai Garuda Pancasila melambangkan bahwa negara Indonesia dilalui oleh...',
+        svg: getSymbolSVG('khatulistiwa', 110),
+        opts: ['Garis Khatulistiwa (Ekuator)', 'Samudra Atlantik', 'Pegunungan Himalaya', 'Kutub Utara'],
+        ans: 0,
+        exp: 'Garis hitam tebal melintang di tengah perisai melambangkan garis khatulistiwa yang melintasi wilayah Indonesia.'
+      },
+      {
+        q: 'Jumlah helai bulu pada burung Garuda melambangkan tanggal Proklamasi Kemerdekaan RI (17-8-1945). Berapakah jumlah helai bulu pada masing-masing SAYAP Garuda?',
+        svg: getSymbolSVG('bulu', 110),
+        opts: ['8 helai', '17 helai', '19 helai', '45 helai'],
+        ans: 1,
+        exp: 'Masing-masing sayap Garuda memiliki 17 helai bulu yang melambangkan tanggal 17 (17 Agustus 1945).'
+      },
+      {
+        q: 'Jika bulu sayap berjumlah 17, ekor berjumlah 8, dan pangkal ekor berjumlah 19, maka bagian tubuh Garuda yang memiliki 45 helai bulu adalah...',
+        svg: getSymbolSVG('bulu', 110),
+        opts: ['Cakar Garuda', 'Paruh Garuda', 'Leher Garuda', 'Mahkota Garuda'],
+        ans: 2,
+        exp: 'Terdapat 45 helai bulu pada leher Garuda yang melambangkan tahun kemerdekaan 1945.'
+      },
+      {
+        q: 'Pita putih yang dicengkeram erat oleh kedua cakar Garuda Pancasila bertuliskan “BHINNEKA TUNGGAL IKA”, yang artinya...',
+        svg: getSymbolSVG('pita', 110),
+        opts: [
+          'Bersatu kita teguh bercerai kita runtuh',
+          'Berbeda-beda tetapi tetap satu jua',
+          'Maju terus pantang mundur',
+          'Rajin pangkal pandai'
+        ],
+        ans: 1,
+        exp: 'Bhinneka Tunggal Ika berasal dari Kitab Sutasoma yang berarti “Berbeda-beda tetapi tetap satu jua”.'
+      },
+      {
+        q: 'Siswa kelas mengadakan musyawarah untuk menentukan tujuan karya wisata dan menghormati keputusan bersama. Sikap tersebut mengamalkan sila berlambang...',
+        svg: getSymbolSVG('sila4', 110),
+        opts: ['Bintang Emas', 'Pohon Beringin', 'Kepala Banteng', 'Padi dan Kapas'],
+        ans: 2,
+        exp: 'Bermusyawarah untuk mufakat adalah pengamalan Sila ke-4 yang dilambangkan dengan Kepala Banteng.'
+      }
+    ];
+
+    const QuizState = {
+      questions: [...PANCASILA_QUIZ_BANK],
+      idx: 0,
+      score: 0,
+      answered: false
+    };
+
+    function resetQuiz(shuffle = false) {
+      const arr = [...PANCASILA_QUIZ_BANK];
+      if (shuffle) {
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+      }
+      QuizState.questions = arr;
+      QuizState.idx = 0;
+      QuizState.score = 0;
+      QuizState.answered = false;
+      stopConfetti();
+      renderQuizMode();
+    }
+
+    function renderQuizMode() {
+      const q = QuizState;
+      const body = document.getElementById('quiz-body-scroll');
+      const prog = document.getElementById('quiz-prog-label');
+      const score = document.getElementById('quiz-score-label');
+
+      score.textContent = `⭐ Skor Kelas: ${q.score * 10} / 100`;
+
+      if (q.idx >= q.questions.length) {
+        prog.textContent = '🏆 Kuis Garuda Pancasila Selesai!';
+        GarudaAudio.fanfare();
+        startConfetti();
+
+        body.innerHTML = `
+          <div style="text-align:center; padding:14px 8px;">
+            <div class="font-display" style="font-size:2.2rem; color:#dc2626;">🎉 HEBAT! DUTA PANCASILA CILIK!</div>
+            <p style="font-size:1.05rem; font-weight:700; color:#1e293b; margin-top:6px;">
+              Kelas berhasil menjawab benar <strong>${q.score} dari ${q.questions.length}</strong> soal Bedah Perisai Garuda Pancasila!
+            </p>
+            <div class="font-display" style="font-size:2.9rem; color:#f7630c; margin:12px 0;">
+              Skor Akhir: ${q.score * 10}
+            </div>
+            <button type="button" id="btn-quiz-restart" class="neo-btn btn-emerald font-display" style="font-size:1.25rem; padding:11px 28px;">
+              🔄 ULANGI KUIS
+            </button>
+          </div>
+        `;
+
+        document.getElementById('btn-quiz-restart').addEventListener('click', () => {
+          GarudaAudio.click();
+          resetQuiz(false);
+        });
+        return;
+      }
+
+      prog.textContent = `🎯 Soal ${q.idx + 1} dari ${q.questions.length}`;
+      const item = q.questions[q.idx];
+      const letters = ['A', 'B', 'C', 'D'];
+
+      body.innerHTML = `
+        <div class="quiz-q-layout">
+          <div class="quiz-q-svg">${item.svg}</div>
+          <div class="quiz-q-text">${item.q}</div>
+        </div>
+        <div class="quiz-options-grid" id="quiz-opts-grid"></div>
+        <div class="quiz-fb-box" id="quiz-fb-box"></div>
+        <div style="display:flex; justify-content:flex-end;">
+          <button type="button" id="btn-quiz-next" class="neo-btn btn-orange" style="display:none; padding:10px 22px; font-size:0.94rem;">
+            ${q.idx + 1 === q.questions.length ? 'Lihat Hasil Akhir 🏆' : 'Soal Berikutnya ➔'}
+          </button>
+        </div>
+      `;
+
+      const optsGrid = document.getElementById('quiz-opts-grid');
+      item.opts.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'quiz-opt-btn';
+        btn.innerHTML = `
+          <span class="quiz-letter">${letters[idx]}</span>
+          <span>${optText}</span>
+        `;
+        btn.addEventListener('click', () => {
+          if (q.answered) return;
+          q.answered = true;
+          const isOk = idx === item.ans;
+          if (isOk) {
+            q.score++;
+            GarudaAudio.correct();
+          } else {
+            GarudaAudio.wrong();
+          }
+
+          score.textContent = `⭐ Skor Kelas: ${q.score * 10} / 100`;
+
+          document.querySelectorAll('.quiz-opt-btn').forEach((b, bIdx) => {
+            b.disabled = true;
+            if (bIdx === item.ans) b.classList.add('correct');
+            if (bIdx === idx && !isOk) b.classList.add('wrong');
+          });
+
+          const fb = document.getElementById('quiz-fb-box');
+          fb.className = 'quiz-fb-box ' + (isOk ? 'ok' : 'no');
+          fb.innerHTML = isOk
+            ? `✅ <strong>BENAR!</strong> 💡 <em>Pembahasan:</em> ${item.exp}`
+            : `❌ <strong>KURANG TEPAT!</strong> Jawaban yang benar adalah <strong>${letters[item.ans]}. ${item.opts[item.ans]}</strong>. 💡 <em>Pembahasan:</em> ${item.exp}`;
+
+          document.getElementById('btn-quiz-next').style.display = 'inline-flex';
+        });
+        optsGrid.appendChild(btn);
+      });
+
+      document.getElementById('btn-quiz-next').addEventListener('click', () => {
+        GarudaAudio.click();
+        q.idx++;
+        q.answered = false;
+        renderQuizMode();
+      });
+    }
+
+    /**
+     * 7. ANIMASI KONFETI MERIAH SAAT KUIS SELESAI
+     */
+    let confettiAnimId = null;
+    function startConfetti() {
+      const c = document.getElementById('confetti-canvas');
+      const cx = c.getContext('2d');
+      c.width = window.innerWidth;
+      c.height = window.innerHeight;
+
+      const palette = ['#dc2626', '#fbbf24', '#f7630c', '#2563eb', '#10b981', '#ffffff'];
+      const bits = Array.from({ length: 100 }, () => ({
+        x: Math.random() * c.width,
+        y: Math.random() * -c.height,
+        w: 8 + Math.random() * 8,
+        h: 5 + Math.random() * 6,
+        color: palette[Math.floor(Math.random() * palette.length)],
+        vy: 2.4 + Math.random() * 3,
+        vx: -1.4 + Math.random() * 2.8,
+        rot: Math.random() * Math.PI * 2,
+        vrot: -0.08 + Math.random() * 0.16
+      }));
+
+      function step() {
+        cx.clearRect(0, 0, c.width, c.height);
+        bits.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          if (p.y > c.height + 20) {
+            p.y = -15;
+            p.x = Math.random() * c.width;
+          }
+          cx.save();
+          cx.translate(p.x, p.y);
+          cx.rotate(p.rot);
+          cx.fillStyle = p.color;
+          cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          cx.restore();
+        });
+        confettiAnimId = requestAnimationFrame(step);
+      }
+      cancelAnimationFrame(confettiAnimId);
+      step();
+    }
+
+    function stopConfetti() {
+      cancelAnimationFrame(confettiAnimId);
+      const c = document.getElementById('confetti-canvas');
+      if (c) {
+        const cx = c.getContext('2d');
+        cx.clearRect(0, 0, c.width, c.height);
+      }
+    }
+
+    /**
+     * 8. PENGIKATAN EVENT SENTUH (POINTERDOWN), PRESENTER CLICKER, & LAYAR PENUH
+     */
+    function bindAllEvents() {
+      document.addEventListener('contextmenu', e => e.preventDefault());
+
+      // Navigasi 3 Tab Mode Utama
+      document.querySelectorAll('.mode-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          GarudaAudio.click();
+          stopConfetti();
+          document.querySelectorAll('.mode-tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          const target = btn.dataset.mode;
+          document.getElementById('panel-present').classList.toggle('active', target === 'present');
+          document.getElementById('panel-practice').classList.toggle('active', target === 'practice');
+          document.getElementById('panel-quiz').classList.toggle('active', target === 'quiz');
+
+          if (target === 'practice') {
+            renderAssembleShieldActivity();
+            if (PracticeState.situations.length === 0) initSortActivity(true);
+          } else if (target === 'quiz') {
+            renderQuizMode();
+          }
+        });
+      });
+
+      // Mode 1: Ketuk langsung bagian Garuda pada SVG
+      document.getElementById('garuda-main-svg').addEventListener('pointerdown', (e) => {
+        const spot = e.target.closest('.garuda-hotspot');
+        if (!spot) return;
+        e.preventDefault();
+        const partId = spot.dataset.part;
+        const foundIdx = GARUDA_SLIDES.findIndex(s => s.id === partId);
+        if (foundIdx !== -1) {
+          GarudaAudio.click();
+          PresentState.slideIdx = foundIdx;
+          updatePresentationSlide();
+        }
+      });
+
+      // Mode 1: Bilah 8 tombol cepat & indikator titik
+      document.getElementById('part-pills-bar').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-pill-idx]');
+        if (!btn) return;
+        GarudaAudio.click();
+        PresentState.slideIdx = Number(btn.dataset.pillIdx);
+        updatePresentationSlide();
+      });
+
+      document.getElementById('slide-dots-row').addEventListener('click', (e) => {
+        const dot = e.target.closest('[data-dot-idx]');
+        if (!dot) return;
+        GarudaAudio.click();
+        PresentState.slideIdx = Number(dot.dataset.dotIdx);
+        updatePresentationSlide();
+      });
+
+      document.getElementById('btn-prev-slide').addEventListener('click', () => {
+        if (PresentState.slideIdx > 0) {
+          GarudaAudio.click();
+          PresentState.slideIdx--;
+          updatePresentationSlide();
+        }
+      });
+
+      document.getElementById('btn-next-slide').addEventListener('click', () => {
+        if (PresentState.slideIdx < GARUDA_SLIDES.length - 1) {
+          GarudaAudio.click();
+          PresentState.slideIdx++;
+          updatePresentationSlide();
+        }
+      });
+
+      // Kontrol Zoom Perisai & Sorot Simbol Aktif
+      document.getElementById('btn-toggle-zoom').addEventListener('click', () => {
+        GarudaAudio.click();
+        PresentState.zoomed = !PresentState.zoomed;
+        updatePresentationSlide();
+      });
+
+      document.getElementById('btn-toggle-spotlight').addEventListener('click', () => {
+        GarudaAudio.click();
+        PresentState.spotlight = !PresentState.spotlight;
+        updatePresentationSlide();
+      });
+
+      // Dukungan Presenter Clicker (Tombol Panah Kiri / Kanan Keyboard)
+      document.addEventListener('keydown', (e) => {
+        if (!document.getElementById('panel-present').classList.contains('active')) return;
+        if (e.key === 'ArrowRight') {
+          if (PresentState.slideIdx < GARUDA_SLIDES.length - 1) {
+            GarudaAudio.click();
+            PresentState.slideIdx++;
+            updatePresentationSlide();
+          }
+        } else if (e.key === 'ArrowLeft') {
+          if (PresentState.slideIdx > 0) {
+            GarudaAudio.click();
+            PresentState.slideIdx--;
+            updatePresentationSlide();
+          }
+        }
+      });
+
+      // Mode 2: Sub-tab Rakit Perisai vs Pilah Sikap
+      document.querySelectorAll('[data-subview]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          GarudaAudio.click();
+          document.querySelectorAll('[data-subview]').forEach(b => b.classList.remove('active-sub'));
+          btn.classList.add('active-sub');
+          const sub = btn.dataset.subview;
+          PracticeState.subview = sub;
+          document.getElementById('view-assemble').classList.toggle('active', sub === 'assemble');
+          document.getElementById('view-sort').classList.toggle('active', sub === 'sort');
+          if (sub === 'sort' && PracticeState.situations.length === 0) {
+            initSortActivity(true);
+          }
+        });
+      });
+
+      // Mode 2A: Pilih Simbol di Baki & Ketuk Petak Perisai
+      document.getElementById('assemble-symbol-bank').addEventListener('pointerdown', (e) => {
+        const card = e.target.closest('[data-pick-id]');
+        if (!card || card.disabled) return;
+        e.preventDefault();
+        GarudaAudio.click();
+        PracticeState.selectedChip = card.dataset.pickId;
+        renderAssembleShieldActivity();
+      });
+
+      document.getElementById('assemble-shield-svg').addEventListener('pointerdown', (e) => {
+        const slot = e.target.closest('[data-slot-id]');
+        if (!slot) return;
+        e.preventDefault();
+        handleAssembleSlotClick(slot.dataset.slotId);
+      });
+
+      document.getElementById('btn-reset-assemble').addEventListener('click', () => {
+        GarudaAudio.click();
+        PracticeState.selectedChip = null;
+        PracticeState.placedMap = { sila1: false, sila2: false, sila3: false, sila4: false, sila5: false };
+        const fb = document.getElementById('assemble-feedback');
+        fb.className = 'practice-fb-box';
+        fb.innerHTML = '';
+        renderAssembleShieldActivity();
+      });
+
+      // Mode 2B: Pilah Sikap Pancasila
+      document.getElementById('sila-match-list').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-sila-guess]');
+        if (!btn || PracticeState.sitAnswered) return;
+        PracticeState.sitAnswered = true;
+
+        const guess = Number(btn.dataset.silaGuess);
+        const item = PracticeState.situations[PracticeState.sitIdx];
+        const isOk = guess === item.sila;
+
+        if (isOk) {
+          PracticeState.stars += 1;
+          document.getElementById('practice-score-badge').textContent = `⭐ Bintang Aktivitas Kelas: ${PracticeState.stars}`;
+          GarudaAudio.correct();
+        } else {
+          GarudaAudio.wrong();
+        }
+
+        document.querySelectorAll('.sila-match-btn').forEach(b => {
+          b.disabled = true;
+          const num = Number(b.dataset.silaGuess);
+          if (num === item.sila) b.classList.add('correct');
+          if (num === guess && !isOk) b.classList.add('wrong');
+        });
+
+        const fb = document.getElementById('sort-feedback');
+        fb.className = 'practice-fb-box ' + (isOk ? 'ok' : 'no');
+        fb.innerHTML = isOk
+          ? `✅ <strong>TEPAT SEKALI! (+1 Bintang)</strong> ${item.exp}`
+          : `❌ <strong>KURANG TEPAT!</strong> Perilaku ini mencerminkan <strong>Sila ke-${item.sila}</strong>. ${item.exp}`;
+
+        document.getElementById('btn-next-situation').style.display = 'inline-flex';
+      });
+
+      document.getElementById('btn-next-situation').addEventListener('click', () => {
+        GarudaAudio.click();
+        PracticeState.sitIdx = (PracticeState.sitIdx + 1) % PracticeState.situations.length;
+        PracticeState.sitAnswered = false;
+        renderSortActivity();
+      });
+
+      document.getElementById('btn-shuffle-sort').addEventListener('click', () => {
+        GarudaAudio.click();
+        initSortActivity(true);
+      });
+
+      // Mode 3: Acak Soal Kuis
+      document.getElementById('btn-quiz-shuffle').addEventListener('click', () => {
+        GarudaAudio.click();
+        resetQuiz(true);
+      });
+
+      // Kontrol Suara & Layar Penuh
+      const soundBtn = document.getElementById('btn-sound');
+      soundBtn.addEventListener('click', () => {
+        const isMuted = GarudaAudio.toggleMute();
+        soundBtn.textContent = isMuted ? '🔇 Bisu' : '🔊 Suara';
+      });
+
+      document.getElementById('btn-fullscreen').addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updatePresentationSlide();
+      renderAssembleShieldActivity();
+      bindAllEvents();
+    });
+  </script>
+</body>
+</html>

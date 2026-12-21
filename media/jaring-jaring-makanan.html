@@ -1,0 +1,2353 @@
+<html lang="id">
+<head>
+  <meta charset="UTF-8"></meta>
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"></meta>
+  <title>Jaring-Jaring Makanan - Media Pembelajaran Interaktif IPAS SD</title>
+  <!-- Google Fonts: Lilita One & Inter -->
+  <link href="https://fonts.googleapis.com" rel="preconnect"></link>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"></link>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&amp;family=Lilita+One&amp;display=swap" rel="stylesheet"></link>
+
+  <style>
+    :root {
+      --bg-cream: #faf8f5;
+      --surface-white: #ffffff;
+      --surface-soft: #fff7ed;
+      --accent-orange: #f7630c;
+      --accent-emerald: #10b981;
+      --accent-sky: #0ea5e9;
+      --accent-gold: #f59e0b;
+      --accent-red: #ef4444;
+      --ink-dark: #2d3138;
+      --ink-muted: #64748b;
+      --border-bold: 3px solid #2d3138;
+      --shadow-bold: 4px 4px 0 #2d3138;
+      --shadow-sm: 2.5px 2.5px 0 #2d3138;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(#fed7aa 1.6px, transparent 1.6px);
+      background-size: 24px 24px;
+      color: var(--ink-dark);
+      touch-action: manipulation;
+    }
+
+    .font-display {
+      font-family: 'Lilita One', 'Inter', sans-serif;
+      letter-spacing: 0.03em;
+    }
+
+    /* ==================== TOMBOL GAYA ALAT PERAGA KELAS (MIN 44PX) ==================== */
+    .neo-btn {
+      min-height: 44px;
+      border: 2.5px solid #2d3138;
+      box-shadow: var(--shadow-sm);
+      border-radius: 14px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.14s ease, color 0.14s ease;
+      touch-action: manipulation;
+      white-space: nowrap;
+    }
+
+    .neo-btn:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 #2d3138;
+    }
+
+    .neo-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 #2d3138;
+    }
+
+    .neo-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-orange  { background: var(--accent-orange); color: #ffffff; }
+    .btn-emerald { background: var(--accent-emerald); color: #ffffff; }
+    .btn-sky     { background: var(--accent-sky); color: #ffffff; }
+    .btn-gold    { background: var(--accent-gold); color: var(--ink-dark); }
+    .btn-red     { background: var(--accent-red); color: #ffffff; }
+    .btn-white   { background: #ffffff; color: var(--ink-dark); }
+    .btn-soft    { background: #ffedd5; color: var(--ink-dark); }
+
+    /* ==================== KERANGKA UTAMA 100DVH ==================== */
+    #app-shell {
+      width: 100vw;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding: 8px 14px;
+      gap: 8px;
+      overflow: hidden;
+    }
+
+    /* 1. HEADER & NAVIGASI 3 MODE */
+    .top-header {
+      background: var(--surface-white);
+      border: var(--border-bold);
+      box-shadow: var(--shadow-bold);
+      border-radius: 20px;
+      padding: 6px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+      z-index: 30;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--accent-emerald);
+      border: 2.5px solid #2d3138;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+      box-shadow: 2px 2px 0 #2d3138;
+    }
+
+    .brand-title {
+      font-family: 'Lilita One', sans-serif;
+      font-size: clamp(1.08rem, 1.95vw, 1.56rem);
+      color: var(--ink-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-title span {
+      color: var(--accent-orange);
+    }
+
+    .mode-tabs {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: #ffedd5;
+      padding: 4px;
+      border-radius: 16px;
+      border: 2.5px solid #2d3138;
+    }
+
+    .mode-tab-btn {
+      min-height: 40px;
+      border: 2px solid transparent;
+      border-radius: 12px;
+      padding: 6px 13px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: clamp(0.75rem, 1.05vw, 0.86rem);
+      color: var(--ink-dark);
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+
+    .mode-tab-btn:hover {
+      background: rgba(255, 255, 255, 0.78);
+    }
+
+    .mode-tab-btn.active {
+      background: var(--accent-orange);
+      color: #ffffff;
+      border-color: #2d3138;
+      box-shadow: 2px 2px 0 #2d3138;
+    }
+
+    .header-utils {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .util-btn {
+      min-height: 40px;
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      border-radius: 12px;
+    }
+
+    /* ==================== PANEL MODE UTAMA ==================== */
+    .mode-panel {
+      flex: 1;
+      display: none;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .mode-panel.active {
+      display: flex;
+    }
+
+    /* ==================== MODE 1: PETA EKOSISTEM (60% / 40%) ==================== */
+    #panel-map {
+      gap: 12px;
+    }
+
+    /* Kiri 60%: Panggung SVG Jaring-Jaring Makanan */
+    .stage-column {
+      flex: 0 0 60%;
+      max-width: 60%;
+      height: 100%;
+      background: var(--surface-white);
+      border: var(--border-bold);
+      box-shadow: var(--shadow-bold);
+      border-radius: 22px;
+      padding: 8px 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .stage-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .eco-switch-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .eco-btn {
+      min-height: 38px;
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      border-radius: 11px;
+    }
+
+    .eco-btn.active-eco {
+      background: var(--accent-emerald);
+      color: #ffffff;
+    }
+
+    .view-filter-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      min-height: 38px;
+      padding: 5px 9px;
+      font-size: 0.73rem;
+      border-radius: 11px;
+    }
+
+    .filter-btn.is-active {
+      background: var(--accent-gold);
+      color: var(--ink-dark);
+    }
+
+    .foodweb-svg-wrap {
+      flex: 1;
+      width: 100%;
+      min-height: 0;
+      border: 2.5px solid #2d3138;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      background: #e0f2fe;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #foodweb-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .org-node-group {
+      cursor: pointer;
+      transition: opacity 0.2s ease, filter 0.16s ease;
+      touch-action: manipulation;
+    }
+
+    .org-node-group:hover {
+      filter: brightness(1.06);
+    }
+
+    .org-node-group.is-selected circle.node-ring {
+      stroke: #f7630c;
+      stroke-width: 5;
+    }
+
+    .org-node-group.is-extinct {
+      opacity: 0.42;
+      filter: grayscale(0.85);
+    }
+
+    .energy-link-path {
+      fill: none;
+      stroke-linecap: round;
+      transition: opacity 0.2s ease, stroke-width 0.2s ease;
+    }
+
+    .legend-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--ink-muted);
+      padding: 0 4px;
+      flex-shrink: 0;
+    }
+
+    .legend-items {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1.5px solid #2d3138;
+      margin-right: 3px;
+      vertical-align: middle;
+    }
+
+    /* Kanan 40%: Kartu Info Slide & Simulasi Dampak Berantai */
+    .inspector-column {
+      flex: 1;
+      height: 100%;
+      background: var(--surface-white);
+      border: var(--border-bold);
+      box-shadow: var(--shadow-bold);
+      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .inspector-hero {
+      padding: 10px 14px;
+      background: linear-gradient(135deg, #0ea5e9 0%, #0369a1 165%);
+      color: #ffffff;
+      border-bottom: var(--border-bold);
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      flex-shrink: 0;
+    }
+
+    .hero-org-avatar {
+      width: 62px;
+      height: 62px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 2.5px solid #2d3138;
+      box-shadow: 2.5px 2.5px 0 #2d3138;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      flex-shrink: 0;
+    }
+
+    .hero-org-avatar svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .badge-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .trophic-pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #fef08a;
+      color: #2d3138;
+      border: 1.8px solid #2d3138;
+      font-size: 0.67rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .diet-pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #14532d;
+      border: 1.8px solid #2d3138;
+      font-size: 0.67rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .inspector-scroll {
+      flex: 1;
+      padding: 9px 12px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: #f8fafc;
+    }
+
+    .info-card-block {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 7px 10px;
+    }
+
+    .block-micro-title {
+      font-size: 0.68rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--accent-sky);
+      margin-bottom: 4px;
+      letter-spacing: 0.03em;
+    }
+
+    .relation-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .rel-chip {
+      min-height: 32px;
+      padding: 4px 9px;
+      border-radius: 10px;
+      border: 2px solid #2d3138;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      touch-action: manipulation;
+      transition: transform 0.08s ease;
+    }
+
+    .rel-chip:hover {
+      transform: translateY(-1px);
+    }
+
+    .rel-chip.eat-chip {
+      background: #dcfce7;
+      color: #14532d;
+    }
+
+    .rel-chip.eaten-chip {
+      background: #ffedd5;
+      color: #7c2d12;
+    }
+
+    .funfact-strip {
+      background: #fff7ed;
+      border: 2px solid var(--accent-orange);
+      border-radius: 13px;
+      padding: 7px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.38;
+    }
+
+    /* Bagian Simulasi Dampak Berantai ("Uji Keseimbangan Ekosistem") */
+    .impact-sim-box {
+      background: #fef2f2;
+      border: 2.5px solid var(--accent-red);
+      border-radius: 15px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .impact-report-card {
+      background: #ffffff;
+      border: 2px solid #fca5a5;
+      border-radius: 11px;
+      padding: 7px 9px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      line-height: 1.38;
+      color: var(--ink-dark);
+    }
+
+    .impact-badge-up {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1.5px solid #f59e0b;
+      border-radius: 7px;
+      padding: 1px 6px;
+      font-weight: 900;
+      font-size: 0.71rem;
+    }
+
+    .impact-badge-down {
+      display: inline-block;
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1.5px solid #ef4444;
+      border-radius: 7px;
+      padding: 1px 6px;
+      font-weight: 900;
+      font-size: 0.71rem;
+    }
+
+    .inspector-footer {
+      padding: 7px 12px;
+      background: #ffffff;
+      border-top: var(--border-bold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* ==================== MODE 2: SUSUN RANTAI MAKANAN (6 TANTANGAN) ==================== */
+    #panel-chain {
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+
+    .chain-game-shell {
+      width: 100%;
+      max-width: 980px;
+      height: 100%;
+      background: var(--surface-white);
+      border: var(--border-bold);
+      box-shadow: 6px 6px 0 #2d3138;
+      border-radius: 24px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chain-header-bar {
+      background: var(--accent-emerald);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-bottom: var(--border-bold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .chain-body {
+      flex: 1;
+      padding: 12px 18px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      overflow-y: auto;
+    }
+
+    .chain-slots-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 780px) {
+      .chain-slots-row { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .chain-slot-box {
+      background: #ffffff;
+      border: 3px dashed #94a3b8;
+      border-radius: 18px;
+      padding: 9px 8px;
+      min-height: 126px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 4px;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.16s ease;
+    }
+
+    .chain-slot-box.filled {
+      border-style: solid;
+      border-color: #2d3138;
+      box-shadow: 3px 3px 0 #2d3138;
+      background: #fffbeb;
+    }
+
+    .chain-slot-box.pulse-win {
+      border-color: #10b981;
+      background: #dcfce7;
+      animation: energyPulseWin 0.55s ease-in-out 2;
+    }
+
+    .slot-step-tag {
+      font-size: 0.66rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #2d3138;
+    }
+
+    .chain-bank-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 780px) {
+      .chain-bank-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .chain-pick-card {
+      background: #ffffff;
+      border: 2.5px solid #2d3138;
+      box-shadow: 3px 3px 0 #2d3138;
+      border-radius: 16px;
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+      touch-action: manipulation;
+    }
+
+    .chain-pick-card:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: #fff7ed;
+    }
+
+    .chain-pick-card:disabled {
+      opacity: 0.35;
+      cursor: default;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .chain-fb-banner {
+      display: none;
+      border: 2.5px solid #2d3138;
+      border-radius: 14px;
+      padding: 9px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .chain-fb-banner.ok { display: block; background: #dcfce7; color: #14532d; }
+    .chain-fb-banner.no { display: block; background: #fee2e2; color: #7f1d1d; }
+
+    /* ==================== MODE 3: KUIS KILAT (10 SOAL) ==================== */
+    #panel-quiz {
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+
+    .quiz-shell-box {
+      width: 100%;
+      max-width: 860px;
+      background: var(--surface-white);
+      border: var(--border-bold);
+      box-shadow: 6px 6px 0 #2d3138;
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      max-height: 100%;
+    }
+
+    .quiz-top-bar {
+      background: var(--accent-orange);
+      color: #ffffff;
+      padding: 11px 20px;
+      border-bottom: var(--border-bold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 900;
+      font-size: 0.95rem;
+    }
+
+    .quiz-body-scroll {
+      padding: 16px 22px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+    }
+
+    .quiz-q-layout {
+      background: #ffffff;
+      border: 2.5px solid #2d3138;
+      border-radius: 18px;
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .quiz-q-svg {
+      width: 116px;
+      height: 116px;
+      flex-shrink: 0;
+    }
+
+    .quiz-q-text {
+      flex: 1;
+      min-width: 220px;
+      font-size: clamp(1.02rem, 1.7vw, 1.24rem);
+      font-weight: 800;
+      color: var(--ink-dark);
+      line-height: 1.4;
+    }
+
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .quiz-options-grid { grid-template-columns: 1fr; }
+    }
+
+    .quiz-opt-btn {
+      min-height: 52px;
+      background: #ffffff;
+      border: 2.5px solid #2d3138;
+      box-shadow: 3px 3px 0 #2d3138;
+      border-radius: 15px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-align: left;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--ink-dark);
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.08s ease, background 0.12s ease;
+    }
+
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: #fef9c3;
+      transform: translate(-1px, -1px);
+    }
+
+    .quiz-opt-btn.correct {
+      background: #bbf7d0 !important;
+      border-color: #15803d !important;
+      color: #14532d !important;
+    }
+
+    .quiz-opt-btn.wrong {
+      background: #fecaca !important;
+      border-color: #b91c1c !important;
+      color: #7f1d1d !important;
+    }
+
+    .quiz-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-sky);
+      color: #ffffff;
+      border: 2px solid #2d3138;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Lilita One', sans-serif;
+      flex-shrink: 0;
+    }
+
+    .quiz-fb-box {
+      display: none;
+      border: 2.5px solid #2d3138;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.42;
+    }
+
+    .quiz-fb-box.ok { display: block; background: #dcfce7; color: #14532d; }
+    .quiz-fb-box.no { display: block; background: #fee2e2; color: #7f1d1d; }
+
+    @keyframes badgeFloat {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-4px); }
+    }
+
+    .impact-badge-svg {
+      animation: badgeFloat 1.5s infinite ease-in-out;
+    }
+
+    @keyframes energyPulseWin {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.06); box-shadow: 0 0 18px rgba(16, 185, 129, 0.7); }
+    }
+
+    @media (max-width: 960px) {
+      html, body { overflow-y: auto; height: auto; }
+      #app-shell { height: auto; min-height: 100dvh; overflow: visible; }
+      #panel-map { flex-direction: column; overflow: visible; }
+      .stage-column { flex: none; max-width: 100%; height: auto; }
+      .foodweb-svg-wrap { height: 360px; }
+      .inspector-column { height: auto; }
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      pointer-events: none;
+      z-index: 95;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="app-shell">
+    <!-- ==================== 1. HEADER & NAVIGASI 3 MODE ==================== -->
+    <header class="top-header">
+      <div class="brand-group">
+        <div aria-hidden="true" class="brand-icon">🕸️</div>
+        <h1 class="brand-title">Jaring-Jaring <span>Makanan</span></h1>
+      </div>
+
+      <nav aria-label="Pilih Mode Pembelajaran IPAS" class="mode-tabs">
+        <button class="mode-tab-btn active" data-mode="map" type="button">🕸️ Peta Ekosistem</button>
+        <button class="mode-tab-btn" data-mode="chain" type="button">🔗 Susun Rantai</button>
+        <button class="mode-tab-btn" data-mode="quiz" type="button">🎯 Kuis Kilat</button>
+      </nav>
+
+      <div class="header-utils">
+        <button class="neo-btn btn-white util-btn" id="btn-sound" title="Aktif atau Bisukan Audio" type="button">🔊 Suara</button>
+        <button class="neo-btn btn-soft util-btn" id="btn-reset-app" title="Atur Ulang Simulasi &amp; Skor" type="button">🔄 Reset</button>
+        <button class="neo-btn btn-gold util-btn" id="btn-fullscreen" title="Layar Penuh Proyektor" type="button">⛶ Layar Penuh</button>
+      </div>
+    </header>
+
+    <!-- ==================== 2. MODE 1: PETA EKOSISTEM (SIMULASI 60% / 40%) ==================== -->
+    <main class="mode-panel active" id="panel-map">
+      <!-- KOLOM KIRI (60%): PANGGUNG SVG JARING-JARING MAKANAN -->
+      <section aria-label="Panggung Jaring-Jaring Makanan" class="stage-column">
+        <div class="stage-toolbar">
+          <!-- Pilihan 3 Ekosistem -->
+          <div class="eco-switch-group">
+            <button class="neo-btn btn-white eco-btn active-eco" data-eco="sawah" type="button">🌾 Ekosistem Sawah</button>
+            <button class="neo-btn btn-white eco-btn" data-eco="hutan" type="button">🌲 Ekosistem Hutan</button>
+            <button class="neo-btn btn-white eco-btn" data-eco="laut" type="button">🌊 Ekosistem Laut</button>
+          </div>
+
+          <!-- Filter Panah & Label Peran -->
+          <div class="view-filter-group">
+            <button class="neo-btn btn-white filter-btn" id="btn-toggle-focus" type="button">
+              ✨ Semua Panah
+            </button>
+            <button class="neo-btn btn-white filter-btn is-active" id="btn-toggle-role-labels" type="button">
+              🏷️ Label Peran
+            </button>
+          </div>
+        </div>
+
+        <div class="foodweb-svg-wrap">
+          <svg aria-label="Diagram Interaktif Jaring-Jaring Makanan" id="foodweb-svg" preserveaspectratio="xMidYMid meet" viewbox="0 0 680 430"></svg>
+        </div>
+
+        <div class="legend-strip">
+          <div class="legend-items">
+            <span><i class="legend-dot" style="background: #10b981;"></i>Energi Masuk (Memakan)</span>
+            <span><i class="legend-dot" style="background: #f7630c;"></i>Energi Keluar (Dimakan Oleh)</span>
+            <span><i class="legend-dot" style="background: #94a3b8;"></i>Aliran Pengurai</span>
+          </div>
+          <span>👆 Ketuk makhluk hidup untuk membedah!</span>
+        </div>
+      </section>
+
+      <!-- KOLOM KANAN (40%): KARTU SLIDE INFO & SIMULASI DAMPAK BERANTAI -->
+      <aside aria-live="polite" class="inspector-column">
+        <div class="inspector-hero" id="insp-hero-header">
+          <div class="hero-org-avatar" id="insp-avatar-box"></div>
+          <div style="min-width: 0;">
+            <div class="badge-row">
+              <span class="trophic-pill" id="insp-role-badge">Produsen</span>
+              <span class="diet-pill" id="insp-diet-badge">Produsen (Autotrof)</span>
+            </div>
+            <h2 class="font-display" id="insp-org-name" style="font-size: clamp(1.25rem, 1.9vw, 1.65rem); line-height: 1.12; margin-top: 4px;">
+              Padi
+            </h2>
+            <div id="insp-diet-summary" style="color: #bae6fd; font-size: 0.74rem; font-weight: 700;">
+              Membuat makanan sendiri lewat fotosintesis
+            </div>
+          </div>
+        </div>
+
+        <div class="inspector-scroll">
+          <!-- Hubungan Memakan & Dimakan Oleh (Chip Interaktif) -->
+          <div class="info-card-block">
+            <div class="block-micro-title" style="color: #10b981;">🍽️ Memakan / Sumber Energi (Ketuk untuk pindah)</div>
+            <div class="relation-chips-wrap" id="insp-eats-chips"></div>
+          </div>
+
+          <div class="info-card-block">
+            <div class="block-micro-title" style="color: #f7630c;">⚠️ Dimakan Oleh Predator (Ketuk untuk pindah)</div>
+            <div class="relation-chips-wrap" id="insp-eatenby-chips"></div>
+          </div>
+
+          <!-- Kotak Fakta Tahukah Kamu -->
+          <div class="funfact-strip">
+            <span style="color: var(--accent-orange); font-weight: 900;">💡 Tahukah Kamu? </span>
+            <span id="insp-funfact-text"></span>
+          </div>
+
+          <!-- Simulasi Dampak Berantai ("Uji Keseimbangan Ekosistem") -->
+          <div class="impact-sim-box">
+            <div style="align-items: center; display: flex; flex-wrap: wrap; gap: 6px; justify-content: space-between;">
+              <span style="color: #b91c1c; font-size: 0.74rem; font-weight: 900; text-transform: uppercase;">
+                🧪 Uji Keseimbangan Ekosistem
+              </span>
+              <button class="neo-btn btn-emerald" id="btn-restore-eco" style="border-radius: 10px; display: none; font-size: 0.72rem; min-height: 32px; padding: 4px 9px;" type="button">
+                🔄 Pulihkan Semua Ekosistem
+              </button>
+            </div>
+
+            <button class="neo-btn btn-red" id="btn-toggle-extinct" style="font-size: 0.82rem; min-height: 42px; width: 100%;" type="button">
+              ❌ Hilangkan Padi dari Ekosistem
+            </button>
+
+            <div class="impact-report-card" id="impact-report-box">
+              <strong>📊 Laporan Dampak Ekosistem:</strong><br />
+              Semua makhluk hidup saat ini seimbang. Coba tekan tombol merah di atas untuk melihat dampak berantai jika suatu populasi menghilang!
+            </div>
+          </div>
+        </div>
+
+        <div class="inspector-footer">
+          <button class="neo-btn btn-white util-btn" id="btn-prev-org" type="button">◀ Sebelumnya</button>
+          <span id="org-step-indicator" style="color: var(--ink-muted); font-size: 0.75rem; font-weight: 900;">2 / 8</span>
+          <button class="neo-btn btn-orange util-btn" id="btn-next-org" type="button">Selanjutnya ▶</button>
+        </div>
+      </aside>
+    </main>
+
+    <!-- ==================== 3. MODE 2: SUSUN RANTAI MAKANAN ==================== -->
+    <section aria-label="Susun Urutan Rantai Makanan" class="mode-panel" id="panel-chain">
+      <div class="chain-game-shell">
+        <div class="chain-header-bar">
+          <div>
+            <div id="chain-challenge-tag" style="color: #fef08a; font-size: 0.72rem; font-weight: 900; text-transform: uppercase;">
+              Tantangan 1 dari 6 • Ekosistem Sawah
+            </div>
+            <h2 class="font-display" id="chain-challenge-title" style="font-size: 1.35rem;">
+              Susun Rantai Makanan Sawah (5 Tingkat Trofik)
+            </h2>
+          </div>
+
+          <div class="font-display" id="chain-score-badge" style="background: rgba(0,0,0,0.2); border-radius: 12px; font-size: 1.15rem; padding: 5px 13px;">
+            ⭐ Skor Kelas: 0 / 60
+          </div>
+        </div>
+
+        <div class="chain-body">
+          <p style="color: var(--ink-dark); font-size: 0.86rem; font-weight: 700; text-align: center;">
+            👆 Ketuk kartu makhluk hidup di bawah secara berurutan dari <strong>Produsen</strong> hingga <strong>Pengurai</strong> (arah panah menunjukkan aliran energi dimakan oleh)!
+          </p>
+
+          <!-- 5 Kotak Berurutan -->
+          <div class="chain-slots-row" id="chain-slots-row"></div>
+
+          <!-- Baki Kartu Organisme Acak -->
+          <div class="chain-bank-grid" id="chain-bank-grid"></div>
+
+          <!-- Umpan Balik & Penjelasan -->
+          <div class="chain-fb-banner" id="chain-fb-banner"></div>
+
+          <!-- Tombol Aksi -->
+          <div style="align-items: center; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between;">
+            <button class="neo-btn btn-white" id="btn-chain-reset" type="button">
+              ↩️ Ulangi Susunan
+            </button>
+
+            <div style="align-items: center; display: flex; gap: 8px;">
+              <button class="neo-btn btn-sky" id="btn-chain-check" type="button">
+                ✅ Periksa Urutan
+              </button>
+              <button class="neo-btn btn-orange" id="btn-chain-next" style="display: none;" type="button">
+                ➡️ Tantangan Berikutnya
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. MODE 3: KUIS KILAT (10 SOAL) ==================== -->
+    <section aria-label="Kuis Kilat Jaring-Jaring Makanan" class="mode-panel" id="panel-quiz">
+      <div class="quiz-shell-box">
+        <div class="quiz-top-bar">
+          <span id="quiz-prog-label">🎯 Soal 1 dari 10</span>
+          <span id="quiz-score-label">⭐ Skor Kelas: 0 / 100</span>
+        </div>
+        <div class="quiz-body-scroll" id="quiz-body-scroll"></div>
+      </div>
+    </section>
+  </div>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <script>
+    /**
+     * 1. GENERATOR EFEK SUARA SINTETIS WEB AUDIO API MANDIRI
+     */
+    const EcoAudio = (() => {
+      let ctx = null;
+      let muted = false;
+
+      function getCtx() {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) ctx = new AC();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume();
+        return ctx;
+      }
+
+      function tone(f1, f2, type, dur, delay = 0, vol = 0.16) {
+        if (muted) return;
+        const c = getCtx();
+        if (!c) return;
+        const t0 = c.currentTime + delay;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(f1, t0);
+        if (f2 && f2 !== f1) {
+          osc.frequency.exponentialRampToValueAtTime(f2, t0 + dur);
+        }
+        gain.gain.setValueAtTime(vol, t0);
+        gain.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(t0);
+        osc.stop(t0 + dur);
+      }
+
+      return {
+        toggleMute() {
+          muted = !muted;
+          return muted;
+        },
+        click() {
+          tone(580, 760, 'sine', 0.06, 0, 0.14);
+        },
+        alertDrop() {
+          tone(330, 165, 'triangle', 0.24, 0, 0.18);
+          tone(220, 130, 'sawtooth', 0.22, 0.08, 0.12);
+        },
+        restoreChime() {
+          tone(440, 554.37, 'sine', 0.12, 0, 0.16);
+          tone(659.25, 880, 'triangle', 0.2, 0.07, 0.16);
+        },
+        correct() {
+          tone(523.25, 659.25, 'sine', 0.13, 0, 0.19);
+          tone(783.99, 1046.5, 'triangle', 0.24, 0.07, 0.19);
+        },
+        wrong() {
+          tone(215, 130, 'sawtooth', 0.21, 0, 0.14);
+        },
+        fanfare() {
+          const seq = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+          const times = [0, 0.11, 0.22, 0.34, 0.5, 0.64];
+          seq.forEach((f, i) => tone(f, f, 'triangle', 0.25, times[i], 0.2));
+        }
+      };
+    })();
+
+    /**
+     * 2. ILUSTRASI VEKTOR SVG LUCU & EKSPRESIF UNTUK SEMUA MAKHLUK HIDUP
+     */
+    function getOrganismSVG(id) {
+      const icons = {
+        matahari: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" fill="#facc15" stroke="#2d3138" stroke-width="3.5"/><g stroke="#f59e0b" stroke-width="4.5" stroke-linecap="round"><line x1="50" y1="8" x2="50" y2="16"/><line x1="50" y1="84" x2="50" y2="92"/><line x1="8" y1="50" x2="16" y2="50"/><line x1="84" y1="50" x2="92" y2="50"/><line x1="20" y1="20" x2="26" y2="26"/><line x1="74" y1="74" x2="80" y2="80"/><line x1="80" y1="20" x2="74" y2="26"/><line x1="26" y1="74" x2="20" y2="80"/></g><circle cx="41" cy="46" r="3.5" fill="#2d3138"/><circle cx="59" cy="46" r="3.5" fill="#2d3138"/><path d="M42 58 Q50 65 58 58" fill="none" stroke="#2d3138" stroke-width="3" stroke-linecap="round"/></svg>`,
+        padi: `<svg viewBox="0 0 100 100"><path d="M36 86 Q28 52 42 22" fill="none" stroke="#16a34a" stroke-width="4.5" stroke-linecap="round"/><path d="M54 86 Q68 50 58 20" fill="none" stroke="#16a34a" stroke-width="4.5" stroke-linecap="round"/><path d="M38 66 Q18 56 16 44" fill="none" stroke="#22c55e" stroke-width="4" stroke-linecap="round"/><path d="M56 62 Q78 52 82 40" fill="none" stroke="#22c55e" stroke-width="4" stroke-linecap="round"/><g fill="#facc15" stroke="#2d3138" stroke-width="1.6"><ellipse cx="38" cy="24" rx="6" ry="3.5" transform="rotate(-30 38 24)"/><ellipse cx="47" cy="30" rx="6" ry="3.5" transform="rotate(30 47 30)"/><ellipse cx="36" cy="38" rx="6" ry="3.5" transform="rotate(-30 36 38)"/><ellipse cx="62" cy="22" rx="6" ry="3.5" transform="rotate(30 62 22)"/><ellipse cx="53" cy="29" rx="6" ry="3.5" transform="rotate(-30 53 29)"/><ellipse cx="64" cy="37" rx="6" ry="3.5" transform="rotate(30 64 37)"/></g></svg>`,
+        belalang: `<svg viewBox="0 0 100 100"><path d="M64 44 L80 28 L86 48" fill="none" stroke="#15803d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="48" cy="54" rx="26" ry="12" fill="#4ade80" stroke="#2d3138" stroke-width="3"/><circle cx="26" cy="48" r="11" fill="#22c55e" stroke="#2d3138" stroke-width="3"/><circle cx="23" cy="45" r="3" fill="#2d3138"/><path d="M22 38 L14 24 M28 37 L24 22" stroke="#2d3138" stroke-width="2.5" stroke-linecap="round"/><path d="M38 64 L32 78 M52 64 L48 78" stroke="#2d3138" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+        tikus: `<svg viewBox="0 0 100 100"><path d="M74 62 Q92 52 88 38" fill="none" stroke="#f472b6" stroke-width="3.5" stroke-linecap="round"/><circle cx="34" cy="36" r="11" fill="#cbd5e1" stroke="#2d3138" stroke-width="3"/><circle cx="54" cy="36" r="11" fill="#cbd5e1" stroke="#2d3138" stroke-width="3"/><ellipse cx="50" cy="58" rx="26" ry="20" fill="#94a3b8" stroke="#2d3138" stroke-width="3"/><circle cx="36" cy="54" r="3" fill="#2d3138"/><circle cx="24" cy="60" r="4" fill="#f472b6" stroke="#2d3138" stroke-width="2"/><path d="M16 56 L26 58 M16 64 L26 62" stroke="#2d3138" stroke-width="2" stroke-linecap="round"/></svg>`,
+        katak: `<svg viewBox="0 0 100 100"><circle cx="36" cy="32" r="10" fill="#22c55e" stroke="#2d3138" stroke-width="3"/><circle cx="64" cy="32" r="10" fill="#22c55e" stroke="#2d3138" stroke-width="3"/><circle cx="36" cy="32" r="4.5" fill="#ffffff"/><circle cx="64" cy="32" r="4.5" fill="#ffffff"/><circle cx="36" cy="32" r="2.5" fill="#2d3138"/><circle cx="64" cy="32" r="2.5" fill="#2d3138"/><ellipse cx="50" cy="58" rx="28" ry="22" fill="#4ade80" stroke="#2d3138" stroke-width="3"/><ellipse cx="50" cy="64" rx="18" ry="12" fill="#fef08a"/><path d="M36 52 Q50 60 64 52" fill="none" stroke="#2d3138" stroke-width="3" stroke-linecap="round"/></svg>`,
+        ular: `<svg viewBox="0 0 100 100"><path d="M24 72 C24 44, 76 62, 76 38 C76 22, 44 22, 44 36" fill="none" stroke="#16a34a" stroke-width="14" stroke-linecap="round"/><path d="M24 72 C24 44, 76 62, 76 38 C76 22, 44 22, 44 36" fill="none" stroke="#2d3138" stroke-width="3" stroke-dasharray="1 0" opacity="0.25"/><circle cx="42" cy="36" r="11" fill="#22c55e" stroke="#2d3138" stroke-width="3"/><circle cx="39" cy="33" r="2.8" fill="#2d3138"/><path d="M31 38 L20 35 M24 36 L20 41" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+        elang: `<svg viewBox="0 0 100 100"><path d="M12 46 Q32 24 50 44 Q68 24 88 46 Q68 58 50 52 Q32 58 12 46 Z" fill="#78350f" stroke="#2d3138" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="36" r="14" fill="#ffffff" stroke="#2d3138" stroke-width="3"/><path d="M46 40 L54 40 L50 50 Z" fill="#facc15" stroke="#2d3138" stroke-width="2"/><circle cx="45" cy="34" r="2.5" fill="#2d3138"/><circle cx="55" cy="34" r="2.5" fill="#2d3138"/><path d="M38 54 L50 78 L62 54 Z" fill="#92400e" stroke="#2d3138" stroke-width="3"/></svg>`,
+        pengurai: `<svg viewBox="0 0 100 100"><rect x="36" y="48" width="12" height="30" rx="4" fill="#fef3c7" stroke="#2d3138" stroke-width="2.5"/><path d="M22 50 C22 26, 62 26, 62 50 Z" fill="#ef4444" stroke="#2d3138" stroke-width="3"/><circle cx="35" cy="38" r="3.5" fill="#ffffff"/><circle cx="49" cy="38" r="3.5" fill="#ffffff"/><rect x="62" y="58" width="9" height="20" rx="3" fill="#fef3c7" stroke="#2d3138" stroke-width="2"/><path d="M52 60 C52 44, 80 44, 80 60 Z" fill="#f59e0b" stroke="#2d3138" stroke-width="2.5"/></svg>`,
+        pohon: `<svg viewBox="0 0 100 100"><rect x="42" y="54" width="16" height="32" rx="4" fill="#92400e" stroke="#2d3138" stroke-width="3"/><circle cx="34" cy="44" r="18" fill="#22c55e" stroke="#2d3138" stroke-width="3"/><circle cx="66" cy="44" r="18" fill="#16a34a" stroke="#2d3138" stroke-width="3"/><circle cx="50" cy="30" r="20" fill="#4ade80" stroke="#2d3138" stroke-width="3"/></svg>`,
+        ulat: `<svg viewBox="0 0 100 100"><circle cx="72" cy="58" r="10" fill="#84cc16" stroke="#2d3138" stroke-width="3"/><circle cx="58" cy="56" r="11" fill="#a3e635" stroke="#2d3138" stroke-width="3"/><circle cx="43" cy="58" r="11" fill="#84cc16" stroke="#2d3138" stroke-width="3"/><circle cx="28" cy="50" r="13" fill="#65a30d" stroke="#2d3138" stroke-width="3"/><circle cx="24" cy="47" r="2.8" fill="#2d3138"/><path d="M24 37 L18 27 M30 37 L34 27" stroke="#2d3138" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+        kelinci: `<svg viewBox="0 0 100 100"><ellipse cx="38" cy="26" rx="7" ry="18" fill="#ffffff" stroke="#2d3138" stroke-width="3"/><ellipse cx="62" cy="26" rx="7" ry="18" fill="#ffffff" stroke="#2d3138" stroke-width="3"/><ellipse cx="38" cy="26" rx="3" ry="11" fill="#fbcfe8"/><ellipse cx="62" cy="26" rx="3" ry="11" fill="#fbcfe8"/><circle cx="50" cy="58" r="24" fill="#ffffff" stroke="#2d3138" stroke-width="3"/><circle cx="42" cy="54" r="3" fill="#2d3138"/><circle cx="58" cy="54" r="3" fill="#2d3138"/><circle cx="50" cy="61" r="3.5" fill="#f472b6"/></svg>`,
+        rusa: `<svg viewBox="0 0 100 100"><path d="M36 32 L28 14 M32 22 L22 20 M64 32 L72 14 M68 22 L78 20" stroke="#78350f" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="50" cy="56" rx="22" ry="24" fill="#d97706" stroke="#2d3138" stroke-width="3"/><ellipse cx="50" cy="64" rx="12" ry="11" fill="#fef3c7"/><circle cx="42" cy="50" r="3" fill="#2d3138"/><circle cx="58" cy="50" r="3" fill="#2d3138"/><circle cx="50" cy="60" r="4" fill="#2d3138"/></svg>`,
+        burung: `<svg viewBox="0 0 100 100"><ellipse cx="50" cy="54" rx="24" ry="20" fill="#38bdf8" stroke="#2d3138" stroke-width="3"/><path d="M24 52 L12 46 L14 58 Z" fill="#facc15" stroke="#2d3138" stroke-width="2.5"/><circle cx="36" cy="48" r="3" fill="#2d3138"/><path d="M48 52 Q64 42 70 58 Q56 64 48 52 Z" fill="#0284c7" stroke="#2d3138" stroke-width="2.5"/></svg>`,
+        rubah: `<svg viewBox="0 0 100 100"><polygon points="24,42 32,18 46,36" fill="#f97316" stroke="#2d3138" stroke-width="3"/><polygon points="76,42 68,18 54,36" fill="#f97316" stroke="#2d3138" stroke-width="3"/><path d="M24 44 Q50 32 76 44 L50 80 Z" fill="#f97316" stroke="#2d3138" stroke-width="3" stroke-linejoin="round"/><path d="M28 52 L50 80 L72 52 Q50 62 28 52 Z" fill="#ffffff"/><circle cx="40" cy="48" r="3" fill="#2d3138"/><circle cx="60" cy="48" r="3" fill="#2d3138"/><circle cx="50" cy="76" r="4" fill="#2d3138"/></svg>`,
+        harimau: `<svg viewBox="0 0 100 100"><circle cx="28" cy="30" r="10" fill="#f59e0b" stroke="#2d3138" stroke-width="3"/><circle cx="72" cy="30" r="10" fill="#f59e0b" stroke="#2d3138" stroke-width="3"/><circle cx="50" cy="54" r="26" fill="#f59e0b" stroke="#2d3138" stroke-width="3.5"/><path d="M26 48 L36 50 M26 56 L36 56 M74 48 L64 50 M74 56 L64 56 M50 28 L50 38" stroke="#2d3138" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="50" cy="64" rx="12" ry="9" fill="#ffffff"/><circle cx="40" cy="48" r="3" fill="#2d3138"/><circle cx="60" cy="48" r="3" fill="#2d3138"/><polygon points="46,60 54,60 50,66" fill="#f472b6"/></svg>`,
+        plankton: `<svg viewBox="0 0 100 100"><path d="M26 84 Q20 56 30 28 Q38 56 32 84 Z" fill="#10b981" stroke="#2d3138" stroke-width="2.5"/><path d="M46 84 Q42 46 52 20 Q60 46 54 84 Z" fill="#34d399" stroke="#2d3138" stroke-width="2.5"/><circle cx="72" cy="34" r="10" fill="#a3e635" stroke="#2d3138" stroke-width="2.5"/><circle cx="76" cy="58" r="8" fill="#4ade80" stroke="#2d3138" stroke-width="2.5"/></svg>`,
+        zooplankton: `<svg viewBox="0 0 100 100"><ellipse cx="50" cy="52" rx="18" ry="22" fill="#f472b6" stroke="#2d3138" stroke-width="3"/><path d="M36 36 L22 22 M64 36 L78 22 M34 54 L20 58 M66 54 L80 58 M44 74 L40 86 M56 74 L60 86" stroke="#2d3138" stroke-width="3" stroke-linecap="round"/><circle cx="44" cy="48" r="3" fill="#2d3138"/><circle cx="56" cy="48" r="3" fill="#2d3138"/></svg>`,
+        udang: `<svg viewBox="0 0 100 100"><path d="M28 58 C28 32, 68 32, 68 56 C68 68, 54 74, 48 68" fill="none" stroke="#fb7185" stroke-width="16" stroke-linecap="round"/><path d="M28 58 C28 32, 68 32, 68 56" fill="none" stroke="#2d3138" stroke-width="3"/><path d="M24 54 L10 44 M24 60 L10 64" stroke="#2d3138" stroke-width="2.5" stroke-linecap="round"/><circle cx="30" cy="50" r="2.8" fill="#2d3138"/></svg>`,
+        ikankecil: `<svg viewBox="0 0 100 100"><polygon points="68,50 88,34 88,66" fill="#38bdf8" stroke="#2d3138" stroke-width="3" stroke-linejoin="round"/><ellipse cx="46" cy="50" rx="26" ry="18" fill="#7dd3fc" stroke="#2d3138" stroke-width="3"/><circle cx="32" cy="46" r="3.2" fill="#2d3138"/><path d="M46 38 Q52 50 46 62" fill="none" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/></svg>`,
+        ikantuna: `<svg viewBox="0 0 100 100"><polygon points="74,50 94,30 90,50 94,70" fill="#1d4ed8" stroke="#2d3138" stroke-width="3" stroke-linejoin="round"/><ellipse cx="46" cy="50" rx="32" ry="18" fill="#3b82f6" stroke="#2d3138" stroke-width="3"/><path d="M22 54 Q46 64 72 54" fill="none" stroke="#dbeafe" stroke-width="5" stroke-linecap="round"/><circle cx="28" cy="46" r="3.2" fill="#2d3138"/></svg>`,
+        hiu: `<svg viewBox="0 0 100 100"><polygon points="46,32 56,14 62,34" fill="#475569" stroke="#2d3138" stroke-width="3" stroke-linejoin="round"/><polygon points="76,52 94,34 88,52 94,70" fill="#475569" stroke="#2d3138" stroke-width="3" stroke-linejoin="round"/><ellipse cx="46" cy="52" rx="34" ry="18" fill="#64748b" stroke="#2d3138" stroke-width="3"/><circle cx="26" cy="48" r="3" fill="#2d3138"/><path d="M18 58 L34 58" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/></svg>`,
+        kepiting: `<svg viewBox="0 0 100 100"><ellipse cx="50" cy="58" rx="24" ry="16" fill="#ef4444" stroke="#2d3138" stroke-width="3"/><circle cx="26" cy="36" r="9" fill="#ef4444" stroke="#2d3138" stroke-width="3"/><circle cx="74" cy="36" r="9" fill="#ef4444" stroke="#2d3138" stroke-width="3"/><line x1="42" y1="44" x2="40" y2="34" stroke="#2d3138" stroke-width="3"/><line x1="58" y1="44" x2="60" y2="34" stroke="#2d3138" stroke-width="3"/><circle cx="40" cy="33" r="3" fill="#2d3138"/><circle cx="60" cy="33" r="3" fill="#2d3138"/><path d="M26 62 L14 70 M28 68 L18 78 M74 62 L86 70 M72 68 L82 78" stroke="#2d3138" stroke-width="3" stroke-linecap="round"/></svg>`
+      };
+      return icons[id] || icons.padi;
+    }
+
+    /**
+     * 3. BASIS DATA 3 EKOSISTEM LENGKAP (SAWAH, HUTAN, LAUT)
+     */
+    const ECOSYSTEMS = {
+      sawah: {
+        name: 'Ekosistem Sawah',
+        bgSVG: `
+          <rect width="680" height="430" fill="#e0f2fe"/>
+          <path d="M0 245 Q170 185 340 235 T680 215 L680 430 L0 430 Z" fill="#bef264"/>
+          <path d="M0 295 Q220 265 440 295 T680 280 L680 430 L0 430 Z" fill="#86efac"/>
+          <path d="M0 355 L680 345 L680 430 L0 430 Z" fill="#fde68a"/>
+        `,
+        organisms: [
+          {
+            id: 'matahari', name: 'Matahari', role: 'Sumber Energi', dietType: 'Energi Cahaya', icon: 'matahari',
+            x: 82, y: 66,
+            dietSummary: 'Memancarkan energi cahaya & panas bagi tumbuhan',
+            funFact: 'Tanpa sinar Matahari, tumbuhan hijau seperti padi tidak dapat melakukan fotosintesis untuk menghasilkan makanan dan oksigen.'
+          },
+          {
+            id: 'padi', name: 'Padi', role: 'Produsen', dietType: 'Produsen (Autotrof)', icon: 'padi',
+            x: 112, y: 245,
+            dietSummary: 'Membuat makanan sendiri lewat fotosintesis (Autotrof)',
+            funFact: 'Satu rumpun tanaman padi mampu menghasilkan ratusan bulir gabah yang menjadi makanan pokok masyarakat Indonesia.'
+          },
+          {
+            id: 'belalang', name: 'Belalang', role: 'Konsumen I', dietType: 'Herbivora', icon: 'belalang',
+            x: 270, y: 138,
+            dietSummary: 'Memakan daun dan batang muda tanaman padi',
+            funFact: 'Belalang memiliki kaki belakang yang sangat kuat sehingga mampu melompat sejauh 20 kali panjang tubuhnya!'
+          },
+          {
+            id: 'tikus', name: 'Tikus Sawah', role: 'Konsumen I', dietType: 'Herbivora / Omnivora', icon: 'tikus',
+            x: 278, y: 315,
+            dietSummary: 'Memakan bulir padi yang sedang menguning di sawah',
+            funFact: 'Gigi seri tikus terus tumbuh sepanjang hidupnya sehingga ia selalu mengerat biji-bijian dan batang tanaman.'
+          },
+          {
+            id: 'katak', name: 'Katak', role: 'Konsumen II', dietType: 'Karnivora', icon: 'katak',
+            x: 422, y: 112,
+            dietSummary: 'Memangsa serangga sawah seperti belalang',
+            funFact: 'Katak menangkap mangsanya menggunakan lidah panjang dan lengket yang dapat menjulur dalam sekejap mata.'
+          },
+          {
+            id: 'ular', name: 'Ular Sawah', role: 'Konsumen II / III', dietType: 'Karnivora', icon: 'ular',
+            x: 438, y: 276,
+            dietSummary: 'Memangsa tikus sawah dan katak',
+            funFact: 'Ular sawah adalah sahabat petani alami karena membantu mengendalikan populasi tikus perusak tanaman padi.'
+          },
+          {
+            id: 'elang', name: 'Burung Elang', role: 'Konsumen Puncak', dietType: 'Karnivora', icon: 'elang',
+            x: 590, y: 155,
+            dietSummary: 'Memangsa ular sawah, katak, dan tikus',
+            funFact: 'Penglihatan burung elang 4 hingga 8 kali lebih tajam daripada mata manusia sehingga ia dapat melihat mangsa dari ketinggian.'
+          },
+          {
+            id: 'pengurai', name: 'Jamur & Bakteri', role: 'Pengurai', dietType: 'Dekomposer', icon: 'pengurai',
+            x: 586, y: 348,
+            dietSummary: 'Menguraikan sisa makhluk hidup mati menjadi zat hara tanah',
+            funFact: 'Pengurai mengembalikan unsur hara ke dalam tanah sehingga tanah sawah kembali subur untuk pertumbuhan padi.'
+          }
+        ],
+        links: [
+          { from: 'matahari', to: 'padi' },
+          { from: 'padi', to: 'belalang' },
+          { from: 'padi', to: 'tikus' },
+          { from: 'belalang', to: 'katak' },
+          { from: 'tikus', to: 'ular' },
+          { from: 'katak', to: 'ular' },
+          { from: 'katak', to: 'elang' },
+          { from: 'ular', to: 'elang' },
+          { from: 'tikus', to: 'elang' },
+          { from: 'padi', to: 'pengurai', isDecomposer: true },
+          { from: 'elang', to: 'pengurai', isDecomposer: true }
+        ]
+      },
+
+      hutan: {
+        name: 'Ekosistem Hutan',
+        bgSVG: `
+          <rect width="680" height="430" fill="#dcfce7"/>
+          <path d="M0 210 Q180 150 360 205 T680 185 L680 430 L0 430 Z" fill="#86efac"/>
+          <path d="M0 315 Q240 280 480 315 T680 300 L680 430 L0 430 Z" fill="#4ade80"/>
+          <path d="M0 370 L680 365 L680 430 L0 430 Z" fill="#d97706" opacity="0.28"/>
+        `,
+        organisms: [
+          {
+            id: 'matahari', name: 'Matahari', role: 'Sumber Energi', dietType: 'Energi Cahaya', icon: 'matahari',
+            x: 76, y: 64,
+            dietSummary: 'Memberikan energi cahaya bagi pepohonan hutan',
+            funFact: 'Sinar matahari menembus tajuk pepohonan hutan tropis dan menggerakkan seluruh rantai makanan di dalamnya.'
+          },
+          {
+            id: 'pohon', name: 'Pohon & Tumbuhan', role: 'Produsen', dietType: 'Produsen (Autotrof)', icon: 'pohon',
+            x: 108, y: 245,
+            dietSummary: 'Menghasilkan daun, buah, dan biji melalui fotosintesis',
+            funFact: 'Hutan disebut paru-paru dunia karena tumbuhan hijaunya menyerap karbon dioksida dan menghasilkan banyak oksigen.'
+          },
+          {
+            id: 'ulat', name: 'Ulat Daun', role: 'Konsumen I', dietType: 'Herbivora', icon: 'ulat',
+            x: 265, y: 106,
+            dietSummary: 'Memakan dedaunan muda di pepohonan hutan',
+            funFact: 'Ulat makan dedaunan dengan sangat lahap untuk menyimpan energi sebelum berubah menjadi kepompong dan kupu-kupu.'
+          },
+          {
+            id: 'kelinci', name: 'Kelinci Hutan', role: 'Konsumen I', dietType: 'Herbivora', icon: 'kelinci',
+            x: 268, y: 235,
+            dietSummary: 'Memakan rumput, dedaunan, dan umbi-umbian',
+            funFact: 'Telinga panjang kelinci berfungsi mendengarkan suara pemangsa dari jarak jauh sekaligus mengatur suhu tubuhnya.'
+          },
+          {
+            id: 'rusa', name: 'Rusa', role: 'Konsumen I', dietType: 'Herbivora', icon: 'rusa',
+            x: 268, y: 356,
+            dietSummary: 'Memakan dedaunan semak, rumput, dan pucuk ranting',
+            funFact: 'Rusa jantan memiliki tanduk bercabang (ranggah) yang tumbuh setiap tahun untuk melindungi diri.'
+          },
+          {
+            id: 'burung', name: 'Burung Serangga', role: 'Konsumen II', dietType: 'Karnivora / Omnivora', icon: 'burung',
+            x: 432, y: 112,
+            dietSummary: 'Memangsa ulat daun dan serangga hutan',
+            funFact: 'Burung pemakan serangga membantu menjaga pepohonan hutan agar tidak gundul dimakan ulat.'
+          },
+          {
+            id: 'rubah', name: 'Rubah', role: 'Konsumen II / III', dietType: 'Karnivora', icon: 'rubah',
+            x: 436, y: 256,
+            dietSummary: 'Memangsa kelinci hutan dan burung kecil',
+            funFact: 'Rubah memiliki pendengaran yang sangat peka dan ekor lebat yang membantunya menjaga keseimbangan saat berlari.'
+          },
+          {
+            id: 'harimau', name: 'Harimau', role: 'Konsumen Puncak', dietType: 'Karnivora', icon: 'harimau',
+            x: 594, y: 196,
+            dietSummary: 'Memangsa rusa dan rubah di ekosistem hutan',
+            funFact: 'Pola loreng pada bulu setiap ekor harimau berbeda-beda, persis seperti sidik jari pada manusia!'
+          },
+          {
+            id: 'pengurai', name: 'Cacing & Jamur', role: 'Pengurai', dietType: 'Dekomposer', icon: 'pengurai',
+            x: 590, y: 355,
+            dietSummary: 'Menguraikan daun gugur dan sisa hewan mati menjadi humus',
+            funFact: 'Cacing tanah menggemburkan tanah hutan sekaligus mengubah serasah daun menjadi pupuk alami yang subur.'
+          }
+        ],
+        links: [
+          { from: 'matahari', to: 'pohon' },
+          { from: 'pohon', to: 'ulat' },
+          { from: 'pohon', to: 'kelinci' },
+          { from: 'pohon', to: 'rusa' },
+          { from: 'ulat', to: 'burung' },
+          { from: 'burung', to: 'rubah' },
+          { from: 'kelinci', to: 'rubah' },
+          { from: 'rubah', to: 'harimau' },
+          { from: 'rusa', to: 'harimau' },
+          { from: 'pohon', to: 'pengurai', isDecomposer: true },
+          { from: 'harimau', to: 'pengurai', isDecomposer: true }
+        ]
+      },
+
+      laut: {
+        name: 'Ekosistem Laut',
+        bgSVG: `
+          <rect width="680" height="430" fill="#bae6fd"/>
+          <path d="M0 95 Q170 75 340 95 T680 85 L680 430 L0 430 Z" fill="#38bdf8"/>
+          <path d="M0 220 Q200 195 400 225 T680 205 L680 430 L0 430 Z" fill="#0284c7" opacity="0.55"/>
+          <path d="M0 365 Q180 350 360 365 T680 355 L680 430 L0 430 Z" fill="#fef08a"/>
+        `,
+        organisms: [
+          {
+            id: 'matahari', name: 'Matahari', role: 'Sumber Energi', dietType: 'Energi Cahaya', icon: 'matahari',
+            x: 80, y: 62,
+            dietSummary: 'Menyinari permukaan laut untuk fotosintesis fitoplankton',
+            funFact: 'Cahaya matahari menembus lapisan atas air laut (zona fotik) dan menghidupkan miliaran fitoplankton.'
+          },
+          {
+            id: 'plankton', name: 'Fitoplankton', role: 'Produsen', dietType: 'Produsen (Autotrof)', icon: 'plankton',
+            x: 112, y: 245,
+            dietSummary: 'Tumbuhan laut mikroskopis & rumput laut yang berfotosintesis',
+            funFact: 'Lebih dari separuh oksigen yang kita hirup di Bumi dihasilkan oleh fitoplankton di lautan!'
+          },
+          {
+            id: 'zooplankton', name: 'Zooplankton', role: 'Konsumen I', dietType: 'Herbivora', icon: 'zooplankton',
+            x: 268, y: 138,
+            dietSummary: 'Hewan laut berukuran sangat kecil pemakan fitoplankton',
+            funFact: 'Zooplankton bergerak mengikuti arus laut dan menjadi makanan utama bagi berbagai anak ikan.'
+          },
+          {
+            id: 'udang', name: 'Udang Kecil', role: 'Konsumen I', dietType: 'Herbivora / Omnivora', icon: 'udang',
+            x: 274, y: 315,
+            dietSummary: 'Memakan fitoplankton, serpihan rumput laut, dan zooplankton',
+            funFact: 'Udang berenang mundur dengan cepat dengan cara melentikkan ekornya saat menghindari pemangsa.'
+          },
+          {
+            id: 'ikankecil', name: 'Ikan Kecil', role: 'Konsumen II', dietType: 'Karnivora', icon: 'ikankecil',
+            x: 432, y: 155,
+            dietSummary: 'Memangsa zooplankton dan udang kecil',
+            funFact: 'Ikan-ikan kecil sering berenang bersama dalam gerombolan besar (schooling) agar tampak besar dan membingungkan predator.'
+          },
+          {
+            id: 'ikantuna', name: 'Ikan Tuna', role: 'Konsumen III', dietType: 'Karnivora', icon: 'ikantuna',
+            x: 444, y: 300,
+            dietSummary: 'Memangsa ikan kecil dan udang di laut lepas',
+            funFact: 'Ikan tuna adalah perenang ulung berkecepatan tinggi yang mampu berenang hingga 70 km per jam!'
+          },
+          {
+            id: 'hiu', name: 'Hiu', role: 'Konsumen Puncak', dietType: 'Karnivora', icon: 'hiu',
+            x: 594, y: 165,
+            dietSummary: 'Predator puncak laut pemangsa ikan tuna dan ikan kecil',
+            funFact: 'Hiu memiliki indra penciuman luar biasa tajam dan kerangka tubuh yang tersusun dari tulang rawan lentur.'
+          },
+          {
+            id: 'kepiting', name: 'Kepiting & Bakteri', role: 'Pengurai', dietType: 'Dekomposer', icon: 'kepiting',
+            x: 588, y: 348,
+            dietSummary: 'Menguraikan sisa organisme laut mati di dasar perairan',
+            funFact: 'Kepiting dan bakteri laut menjaga kebersihan dasar laut dengan mendaur ulang sisa makhluk hidup menjadi nutrisi air laut.'
+          }
+        ],
+        links: [
+          { from: 'matahari', to: 'plankton' },
+          { from: 'plankton', to: 'zooplankton' },
+          { from: 'plankton', to: 'udang' },
+          { from: 'zooplankton', to: 'ikankecil' },
+          { from: 'udang', to: 'ikankecil' },
+          { from: 'udang', to: 'ikantuna' },
+          { from: 'ikankecil', to: 'ikantuna' },
+          { from: 'ikantuna', to: 'hiu' },
+          { from: 'ikankecil', to: 'hiu' },
+          { from: 'plankton', to: 'kepiting', isDecomposer: true },
+          { from: 'hiu', to: 'kepiting', isDecomposer: true }
+        ]
+      }
+    };
+
+    /**
+     * 4. STATE SIMULASI EKOSISTEM & DAMPAK BERANTAI
+     */
+    const MapState = {
+      ecoKey: 'sawah',
+      selectedOrgId: 'padi',
+      focusOnly: false,
+      showRoleLabels: true,
+      extinctSet: new Set()
+    };
+
+    function getCurrentEco() {
+      return ECOSYSTEMS[MapState.ecoKey];
+    }
+
+    function computeEcosystemImpacts() {
+      const eco = getCurrentEco();
+      const extinct = MapState.extinctSet;
+      const impacts = {};
+
+      if (extinct.size === 0) return impacts;
+
+      eco.organisms.forEach(org => {
+        if (extinct.has(org.id) || org.id === 'matahari') return;
+
+        // 1) Sumber makanannya hilang -> Populasi Menurun!
+        const foodSources = eco.links
+          .filter(l => l.to === org.id && !l.isDecomposer)
+          .map(l => l.from);
+
+        const missingFoods = foodSources.filter(fId => extinct.has(fId));
+        if (foodSources.length > 0 && missingFoods.length > 0) {
+          const names = missingFoods.map(id => eco.organisms.find(o => o.id === id)?.name).join(', ');
+          impacts[org.id] = impacts[org.id] || { status: 'down', reasons: [] };
+          impacts[org.id].status = 'down';
+          impacts[org.id].reasons.push(`<strong>${org.name}</strong> kekurangan makanan karena <strong>${names}</strong> hilang.`);
+        }
+
+        // 2) Predatornya hilang -> Populasi Membludak!
+        const predators = eco.links
+          .filter(l => l.from === org.id && !l.isDecomposer)
+          .map(l => l.to);
+
+        const missingPredators = predators.filter(pId => extinct.has(pId));
+        if (predators.length > 0 && missingPredators.length > 0 && !impacts[org.id]) {
+          const names = missingPredators.map(id => eco.organisms.find(o => o.id === id)?.name).join(', ');
+          impacts[org.id] = {
+            status: 'up',
+            reasons: [`<strong>${org.name}</strong> berkembang pesat tak terkendali karena pemangsanya (<strong>${names}</strong>) hilang.`]
+          };
+        }
+      });
+
+      return impacts;
+    }
+
+    function renderFoodWebSVG() {
+      const svg = document.getElementById('foodweb-svg');
+      const eco = getCurrentEco();
+      const selId = MapState.selectedOrgId;
+      const impacts = computeEcosystemImpacts();
+
+      const orgMap = {};
+      eco.organisms.forEach(o => (orgMap[o.id] = o));
+
+      let html = `
+        <defs>
+          <marker id="arrow-green" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+            <polygon points="0 0, 9 3.5, 0 7" fill="#10b981"/>
+          </marker>
+          <marker id="arrow-orange" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+            <polygon points="0 0, 9 3.5, 0 7" fill="#f7630c"/>
+          </marker>
+          <marker id="arrow-sky" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+            <polygon points="0 0, 9 3.5, 0 7" fill="#0ea5e9"/>
+          </marker>
+          <marker id="arrow-gray" markerWidth="9" markerHeight="9" refX="8" refY="3.5" orient="auto">
+            <polygon points="0 0, 8 3.5, 0 7" fill="#94a3b8"/>
+          </marker>
+        </defs>
+      `;
+
+      // 1. Latar Pemandangan Artistik Ekosistem
+      html += `<g>${eco.bgSVG}</g>`;
+
+      // 2. Panah Aliran Energi Melengkung + Titik Energi Bergerak
+      html += `<g>`;
+      eco.links.forEach((lk, idx) => {
+        const a = orgMap[lk.from];
+        const b = orgMap[lk.to];
+        if (!a || !b) return;
+
+        const isBroken = MapState.extinctSet.has(a.id) || MapState.extinctSet.has(b.id);
+        const isIncomingToSelected = lk.to === selId;
+        const isOutgoingFromSelected = lk.from === selId;
+        const isRelated = isIncomingToSelected || isOutgoingFromSelected;
+
+        if (MapState.focusOnly && !isRelated) return;
+
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const dist = Math.hypot(dx, dy) || 1;
+        const ux = dx / dist;
+        const uy = dy / dist;
+
+        const startX = a.x + ux * 36;
+        const startY = a.y + uy * 36;
+        const endX = b.x - ux * 40;
+        const endY = b.y - uy * 40;
+
+        const curveOffset = (idx % 2 === 0 ? 1 : -1) * 18;
+        const midX = (startX + endX) / 2 - uy * curveOffset;
+        const midY = (startY + endY) / 2 + ux * curveOffset;
+        const pathD = `M ${startX.toFixed(1)} ${startY.toFixed(1)} Q ${midX.toFixed(1)} ${midY.toFixed(1)}, ${endX.toFixed(1)} ${endY.toFixed(1)}`;
+        const pathId = `energy-curve-${idx}`;
+
+        let strokeColor = lk.isDecomposer ? '#94a3b8' : '#0ea5e9';
+        let markerEnd = lk.isDecomposer ? 'url(#arrow-gray)' : 'url(#arrow-sky)';
+        let strokeW = lk.isDecomposer ? 2.4 : 3.2;
+        let opacity = isBroken ? 0.16 : 0.85;
+
+        if (!isBroken) {
+          if (isIncomingToSelected) {
+            strokeColor = '#10b981';
+            markerEnd = 'url(#arrow-green)';
+            strokeW = 4.5;
+            opacity = 1;
+          } else if (isOutgoingFromSelected) {
+            strokeColor = '#f7630c';
+            markerEnd = 'url(#arrow-orange)';
+            strokeW = 4.5;
+            opacity = 1;
+          }
+        }
+
+        html += `
+          <path id="${pathId}" d="${pathD}" class="energy-link-path"
+                stroke="${strokeColor}" stroke-width="${strokeW}"
+                stroke-dasharray="${lk.isDecomposer || isBroken ? '6 5' : 'none'}"
+                opacity="${opacity}" marker-end="${markerEnd}" />
+        `;
+
+        if (!isBroken && !lk.isDecomposer) {
+          html += `
+            <circle r="4.5" fill="#fef08a" stroke="#2d3138" stroke-width="1.5">
+              <animateMotion dur="${(2.1 + (idx % 3) * 0.45).toFixed(2)}s" repeatCount="indefinite">
+                <mpath href="#${pathId}"/>
+              </animateMotion>
+            </circle>
+          `;
+        }
+      });
+      html += `</g>`;
+
+      // 3. Node Makhluk Hidup
+      eco.organisms.forEach(org => {
+        const isSel = org.id === selId;
+        const isExtinct = MapState.extinctSet.has(org.id);
+        const impact = impacts[org.id];
+
+        html += `
+          <g class="org-node-group ${isSel ? 'is-selected' : ''} ${isExtinct ? 'is-extinct' : ''}"
+             data-org-id="${org.id}" transform="translate(${org.x}, ${org.y})">
+            <circle class="node-ring" cx="0" cy="0" r="33" fill="#ffffff" stroke="#2d3138" stroke-width="3" />
+            <g transform="translate(-24, -24)">
+              <svg width="48" height="48" viewBox="0 0 100 100">${getOrganismSVG(org.icon)}</svg>
+            </g>
+
+            ${isExtinct ? `
+              <g>
+                <line x1="-22" y1="-22" x2="22" y2="22" stroke="#ef4444" stroke-width="6" stroke-linecap="round"/>
+                <line x1="22" y1="-22" x2="-22" y2="22" stroke="#ef4444" stroke-width="6" stroke-linecap="round"/>
+              </g>
+            ` : ''}
+
+            <rect x="-48" y="34" width="96" height="20" rx="10" fill="${isSel ? '#f7630c' : '#2d3138'}" />
+            <text x="0" y="47" text-anchor="middle" font-family="Inter" font-weight="800" font-size="10.2" fill="#ffffff">
+              ${org.name.length > 14 ? org.name.slice(0, 13) + '…' : org.name}
+            </text>
+
+            ${MapState.showRoleLabels ? `
+              <rect x="-46" y="56" width="92" height="16" rx="8" fill="#fef3c7" stroke="#2d3138" stroke-width="1.4" />
+              <text x="0" y="67" text-anchor="middle" font-family="Inter" font-weight="800" font-size="8.4" fill="#78350f">
+                ${org.role}
+              </text>
+            ` : ''}
+
+            ${impact ? `
+              <g class="impact-badge-svg" transform="translate(0, -44)">
+                <rect x="-64" y="-11" width="128" height="20" rx="10"
+                      fill="${impact.status === 'up' ? '#fef08a' : '#fee2e2'}"
+                      stroke="#2d3138" stroke-width="2" />
+                <text x="0" y="2" text-anchor="middle" font-family="Inter" font-weight="900" font-size="8.6"
+                      fill="${impact.status === 'up' ? '#78350f' : '#991b1b'}">
+                  ${impact.status === 'up' ? '📈 Populasi Membludak!' : '📉 Populasi Menurun!'}
+                </text>
+              </g>
+            ` : ''}
+          </g>
+        `;
+      });
+
+      svg.innerHTML = html;
+    }
+
+    function updateInspectorPanel() {
+      const eco = getCurrentEco();
+      const orgIdx = eco.organisms.findIndex(o => o.id === MapState.selectedOrgId);
+      const org = eco.organisms[orgIdx >= 0 ? orgIdx : 0];
+      MapState.selectedOrgId = org.id;
+
+      // Hero Header
+      document.getElementById('insp-avatar-box').innerHTML = getOrganismSVG(org.icon);
+      document.getElementById('insp-role-badge').textContent = org.role;
+      document.getElementById('insp-diet-badge').textContent = org.dietType;
+      document.getElementById('insp-org-name').textContent = org.name;
+      document.getElementById('insp-diet-summary').textContent = org.dietSummary;
+      document.getElementById('insp-funfact-text').textContent = org.funFact;
+      document.getElementById('org-step-indicator').textContent = `${orgIdx + 1} / ${eco.organisms.length}`;
+
+      // Chip "Memakan / Sumber Energi"
+      const eatsIds = eco.links.filter(l => l.to === org.id).map(l => l.from);
+      const eatsWrap = document.getElementById('insp-eats-chips');
+      if (eatsIds.length === 0) {
+        eatsWrap.innerHTML = `<span style="font-size:0.75rem; color:var(--ink-muted); font-weight:700;">Sumber energi cahaya utama bagi seluruh ekosistem.</span>`;
+      } else {
+        eatsWrap.innerHTML = eatsIds
+          .map(id => {
+            const target = eco.organisms.find(o => o.id === id);
+            return `<button type="button" class="rel-chip eat-chip" data-jump-org="${id}">🌿 ${target.name}</button>`;
+          })
+          .join('');
+      }
+
+      // Chip "Dimakan Oleh Predator"
+      const eatenByIds = eco.links.filter(l => l.from === org.id).map(l => l.to);
+      const eatenWrap = document.getElementById('insp-eatenby-chips');
+      if (eatenByIds.length === 0) {
+        eatenWrap.innerHTML = `<span style="font-size:0.75rem; color:var(--ink-muted); font-weight:700;">Berperan mendaur ulang nutrisi kembali ke tanah/air.</span>`;
+      } else {
+        eatenWrap.innerHTML = eatenByIds
+          .map(id => {
+            const target = eco.organisms.find(o => o.id === id);
+            return `<button type="button" class="rel-chip eaten-chip" data-jump-org="${id}">⚡ ${target.name}</button>`;
+          })
+          .join('');
+      }
+
+      // Tombol Hilangkan / Kembalikan Organisme & Pulihkan Semua
+      const extBtn = document.getElementById('btn-toggle-extinct');
+      const restoreBtn = document.getElementById('btn-restore-eco');
+      const isExt = MapState.extinctSet.has(org.id);
+
+      if (org.id === 'matahari') {
+        extBtn.disabled = true;
+        extBtn.textContent = '☀️ Matahari Sumber Energi Utama';
+      } else {
+        extBtn.disabled = false;
+        extBtn.className = isExt ? 'neo-btn btn-emerald' : 'neo-btn btn-red';
+        extBtn.textContent = isExt
+          ? `✅ Kembalikan ${org.name} ke Ekosistem`
+          : `❌ Hilangkan ${org.name} dari Ekosistem`;
+      }
+
+      restoreBtn.style.display = MapState.extinctSet.size > 0 ? 'inline-flex' : 'none';
+
+      // Laporan Dampak Ekosistem
+      const reportBox = document.getElementById('impact-report-box');
+      if (MapState.extinctSet.size === 0) {
+        reportBox.innerHTML = `<strong>📊 Laporan Dampak Ekosistem:</strong><br/>Semua populasi makhluk hidup di <strong>${eco.name}</strong> seimbang. Tekan tombol merah di atas untuk menguji dampak berantai!`;
+      } else {
+        const extinctNames = [...MapState.extinctSet]
+          .map(id => eco.organisms.find(o => o.id === id)?.name)
+          .filter(Boolean)
+          .join(', ');
+        const impacts = computeEcosystemImpacts();
+        const entries = Object.values(impacts);
+
+        let lines = `<strong>📊 Laporan Dampak (Hilang: ${extinctNames}):</strong><br/>`;
+        if (entries.length === 0) {
+          lines += `• Pengurai berkurang pasokan sisa organiknya, tetapi rantai utama masih bertahan.`;
+        } else {
+          entries.forEach(item => {
+            const tag = item.status === 'up'
+              ? `<span class="impact-badge-up">📈 Membludak</span>`
+              : `<span class="impact-badge-down">📉 Menurun</span>`;
+            lines += `<div style="margin-top:4px;">${tag} ${item.reasons[0]}</div>`;
+          });
+        }
+        reportBox.innerHTML = lines;
+      }
+
+      // Update tombol ekosistem & filter
+      document.querySelectorAll('.eco-btn').forEach(b => {
+        b.classList.toggle('active-eco', b.dataset.eco === MapState.ecoKey);
+      });
+
+      const focusBtn = document.getElementById('btn-toggle-focus');
+      focusBtn.classList.toggle('is-active', MapState.focusOnly);
+      focusBtn.textContent = MapState.focusOnly ? '🔍 Fokus Terpilih' : '✨ Semua Panah';
+
+      const roleBtn = document.getElementById('btn-toggle-role-labels');
+      roleBtn.classList.toggle('is-active', MapState.showRoleLabels);
+
+      renderFoodWebSVG();
+    }
+
+    /**
+     * 5. MODE 2: PERMAINAN SUSUN RANTAI MAKANAN (6 TANTANGAN)
+     */
+    const CHAIN_CHALLENGES = [
+      {
+        eco: 'Ekosistem Sawah',
+        title: 'Rantai Makanan Sawah (Jalur Katak)',
+        order: [
+          { id: 'padi', name: 'Padi' },
+          { id: 'belalang', name: 'Belalang' },
+          { id: 'katak', name: 'Katak' },
+          { id: 'ular', name: 'Ular Sawah' },
+          { id: 'pengurai', name: 'Jamur & Bakteri' }
+        ],
+        exp: 'Padi (Produsen) dimakan Belalang (Konsumen I), Belalang dimakan Katak (Konsumen II), Katak dimakan Ular Sawah (Konsumen III), dan diuraikan Jamur & Bakteri!'
+      },
+      {
+        eco: 'Ekosistem Sawah',
+        title: 'Rantai Makanan Sawah (Jalur Elang)',
+        order: [
+          { id: 'padi', name: 'Padi' },
+          { id: 'tikus', name: 'Tikus Sawah' },
+          { id: 'ular', name: 'Ular Sawah' },
+          { id: 'elang', name: 'Burung Elang' },
+          { id: 'pengurai', name: 'Jamur & Bakteri' }
+        ],
+        exp: 'Bulir Padi dimakan Tikus Sawah, Tikus dimakan Ular Sawah, Ular dimakan Burung Elang sebagai konsumen puncak, lalu diuraikan oleh Pengurai.'
+      },
+      {
+        eco: 'Ekosistem Hutan',
+        title: 'Rantai Makanan Hutan (Jalur Rubah)',
+        order: [
+          { id: 'pohon', name: 'Pohon & Tumbuhan' },
+          { id: 'ulat', name: 'Ulat Daun' },
+          { id: 'burung', name: 'Burung Serangga' },
+          { id: 'rubah', name: 'Rubah' },
+          { id: 'pengurai', name: 'Cacing & Jamur' }
+        ],
+        exp: 'Daun Pohon dimakan Ulat Daun, Ulat dimakan Burung Pemakan Serangga, Burung dimakan Rubah, dan diuraikan oleh Cacing & Jamur.'
+      },
+      {
+        eco: 'Ekosistem Hutan',
+        title: 'Rantai Makanan Hutan (Jalur Harimau)',
+        order: [
+          { id: 'pohon', name: 'Pohon & Tumbuhan' },
+          { id: 'kelinci', name: 'Kelinci Hutan' },
+          { id: 'rubah', name: 'Rubah' },
+          { id: 'harimau', name: 'Harimau' },
+          { id: 'pengurai', name: 'Cacing & Jamur' }
+        ],
+        exp: 'Tumbuhan dimakan Kelinci, Kelinci dimakan Rubah, Rubah dimakan Harimau sebagai konsumen puncak, lalu diuraikan menjadi humus tanah.'
+      },
+      {
+        eco: 'Ekosistem Laut',
+        title: 'Rantai Makanan Laut (Jalur Zooplankton)',
+        order: [
+          { id: 'plankton', name: 'Fitoplankton' },
+          { id: 'zooplankton', name: 'Zooplankton' },
+          { id: 'ikankecil', name: 'Ikan Kecil' },
+          { id: 'ikantuna', name: 'Ikan Tuna' },
+          { id: 'kepiting', name: 'Kepiting & Bakteri' }
+        ],
+        exp: 'Fitoplankton dimakan Zooplankton, Zooplankton dimakan Ikan Kecil, Ikan Kecil dimakan Ikan Tuna, dan diuraikan Kepiting & Bakteri Laut.'
+      },
+      {
+        eco: 'Ekosistem Laut',
+        title: 'Rantai Makanan Laut (Jalur Hiu Puncak)',
+        order: [
+          { id: 'plankton', name: 'Rumput Laut' },
+          { id: 'udang', name: 'Udang Kecil' },
+          { id: 'ikantuna', name: 'Ikan Tuna' },
+          { id: 'hiu', name: 'Hiu' },
+          { id: 'kepiting', name: 'Kepiting & Bakteri' }
+        ],
+        exp: 'Rumput Laut & Fitoplankton dimakan Udang Kecil, Udang dimakan Ikan Tuna, Tuna dimakan Hiu, dan diuraikan di dasar laut.'
+      }
+    ];
+
+    const ChainState = {
+      idx: 0,
+      score: 0,
+      slots: [null, null, null, null, null],
+      shuffledCards: [],
+      solved: false
+    };
+
+    function initChainChallenge(idx) {
+      ChainState.idx = idx;
+      ChainState.slots = [null, null, null, null, null];
+      ChainState.solved = false;
+
+      const ch = CHAIN_CHALLENGES[idx];
+      const copy = ch.order.map((item, origIdx) => ({ ...item, origIdx }));
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      ChainState.shuffledCards = copy;
+      renderChainMode();
+    }
+
+    function renderChainMode() {
+      const ch = CHAIN_CHALLENGES[ChainState.idx];
+      document.getElementById('chain-challenge-tag').textContent = `Tantangan ${ChainState.idx + 1} dari ${CHAIN_CHALLENGES.length} • ${ch.eco}`;
+      document.getElementById('chain-challenge-title').textContent = ch.title;
+      document.getElementById('chain-score-badge').textContent = `⭐ Skor Kelas: ${ChainState.score} / 60`;
+
+      const slotLabels = [
+        '1. Produsen',
+        '2. Konsumen I',
+        '3. Konsumen II',
+        '4. Konsumen III / Puncak',
+        '5. Pengurai'
+      ];
+
+      const slotsRow = document.getElementById('chain-slots-row');
+      slotsRow.innerHTML = ChainState.slots
+        .map((card, sIdx) => {
+          if (!card) {
+            return `
+              <div class="chain-slot-box" data-slot-idx="${sIdx}">
+                <span class="slot-step-tag">${slotLabels[sIdx]}</span>
+                <span style="font-size:1.5rem; color:#94a3b8;">?</span>
+                <span style="font-size:0.72rem; font-weight:700; color:#64748b;">Kosong</span>
+              </div>
+            `;
+          }
+          return `
+            <div class="chain-slot-box filled ${ChainState.solved ? 'pulse-win' : ''}" data-slot-idx="${sIdx}">
+              <span class="slot-step-tag" style="background:#fde047;">${slotLabels[sIdx]}</span>
+              <div style="width:52px; height:52px;">${getOrganismSVG(card.id)}</div>
+              <div style="font-size:0.8rem; font-weight:900; color:#2d3138;">${card.name}</div>
+            </div>
+          `;
+        })
+        .join('');
+
+      const usedOrigIdx = new Set(ChainState.slots.filter(Boolean).map(c => c.origIdx));
+      const bankGrid = document.getElementById('chain-bank-grid');
+      bankGrid.innerHTML = ChainState.shuffledCards
+        .map((card, cIdx) => {
+          const isUsed = usedOrigIdx.has(card.origIdx);
+          return `
+            <button type="button" class="chain-pick-card" data-card-idx="${cIdx}" ${isUsed || ChainState.solved ? 'disabled' : ''}>
+              <div style="width:54px; height:54px;">${getOrganismSVG(card.id)}</div>
+              <div style="font-size:0.82rem; font-weight:900; color:#2d3138;">${card.name}</div>
+            </button>
+          `;
+        })
+        .join('');
+
+      const fb = document.getElementById('chain-fb-banner');
+      if (!ChainState.solved) {
+        fb.className = 'chain-fb-banner';
+        fb.innerHTML = '';
+      }
+      document.getElementById('btn-chain-next').style.display = ChainState.solved ? 'inline-flex' : 'none';
+      document.getElementById('btn-chain-check').disabled = ChainState.solved;
+    }
+
+    /**
+     * 6. MODE 3: KUIS KILAT IPAS SD (10 SOAL)
+     */
+    const FOODWEB_QUIZ_BANK = [
+      {
+        q: 'Makhluk hidup yang dapat membuat makanannya sendiri melalui proses fotosintesis dengan bantuan cahaya matahari disebut...',
+        svg: getOrganismSVG('padi'),
+        opts: ['Konsumen Puncak', 'Produsen', 'Pengurai', 'Karnivora'],
+        ans: 1,
+        exp: 'Tumbuhan hijau seperti padi, rumput, dan fitoplankton disebut Produsen karena dapat menghasilkan makanannya sendiri.'
+      },
+      {
+        q: 'Dalam diagram jaring-jaring makanan, tanda panah dari Padi menuju ke Belalang (Padi ➔ Belalang) memiliki arti...',
+        svg: getOrganismSVG('belalang'),
+        opts: [
+          'Padi memakan belalang',
+          'Energi dari padi berpindah ke belalang karena padi dimakan belalang',
+          'Belalang membantu padi bertumbuh',
+          'Padi dan belalang saling bermusuhan'
+        ],
+        ans: 1,
+        exp: 'Arah panah pada rantai dan jaring-jaring makanan selalu menunjukkan arah perpindahan energi (dari yang dimakan menuju pemakan).'
+      },
+      {
+        q: 'Perhatikan ilustrasi Katak sawah berikut. Jika katak memakan belalang (Konsumen I), maka katak berperan sebagai...',
+        svg: getOrganismSVG('katak'),
+        opts: ['Produsen', 'Konsumen I', 'Konsumen II', 'Pengurai'],
+        ans: 2,
+        exp: 'Belalang adalah Konsumen I (pemakan tumbuhan), sehingga katak yang memakan belalang berperan sebagai Konsumen II.'
+      },
+      {
+        q: 'Apa yang akan terjadi pada populasi TIKUS SAWAH jika populasi ULAR SAWAH banyak diburu manusia hingga berkurang drastis?',
+        svg: getOrganismSVG('tikus'),
+        opts: [
+          'Populasi tikus sawah akan membludak (meningkat pesat)',
+          'Populasi tikus sawah ikut punah',
+          'Tanaman padi tumbuh semakin lebat',
+          'Tidak terjadi perubahan apa pun'
+        ],
+        ans: 0,
+        exp: 'Karena predatornya (ular sawah) berkurang, tikus sawah berkembang biak dengan cepat sehingga populasinya membludak dan merusak padi.'
+      },
+      {
+        q: 'Organisme berikut yang berperan sebagai PENGURAI (dekomposer) untuk menyuburkan tanah kembali adalah...',
+        svg: getOrganismSVG('pengurai'),
+        opts: ['Burung Elang', 'Jamur dan Bakteri', 'Kelinci Hutan', 'Ikan Tuna'],
+        ans: 1,
+        exp: 'Jamur, bakteri, dan cacing tanah menguraikan sisa makhluk hidup yang telah mati menjadi zat hara penyubur tanah.'
+      },
+      {
+        q: 'Dalam ekosistem laut, organisme mikroskopis yang berperan sebagai produsen utama penghasil oksigen adalah...',
+        svg: getOrganismSVG('plankton'),
+        opts: ['Hiu', 'Fitoplankton', 'Udang Kecil', 'Ikan Tuna'],
+        ans: 1,
+        exp: 'Fitoplankton adalah tumbuhan air berukuran mikroskopis yang berfotosintesis dan menjadi dasar jaring-jaring makanan laut.'
+      },
+      {
+        q: 'Pada ekosistem hutan, Harimau memangsa rusa dan rubah serta tidak memiliki predator alami lagi. Harimau menduduki tingkat...',
+        svg: getOrganismSVG('harimau'),
+        opts: ['Konsumen I', 'Produsen', 'Konsumen Puncak', 'Pengurai'],
+        ans: 2,
+        exp: 'Hewan karnivora yang berada di ujung rantai makanan dan tidak dimangsa hewan lain disebut Konsumen Puncak.'
+      },
+      {
+        q: 'Mengapa kumpulan beberapa rantai makanan yang saling berhubungan disebut JARING-JARING MAKANAN?',
+        svg: getOrganismSVG('elang'),
+        opts: [
+          'Karena dibuat oleh laba-laba di hutan',
+          'Karena satu jenis makhluk hidup dapat memakan atau dimakan oleh lebih dari satu jenis makhluk hidup',
+          'Karena semua hewan hanya makan satu jenis tumbuhan',
+          'Karena hanya terjadi di dalam air'
+        ],
+        ans: 1,
+        exp: 'Di alam nyata, satu hewan (misalnya elang atau ular) bisa memangsa beberapa jenis hewan sehingga rantai makanan saling bertaut membentuk jaring.'
+      },
+      {
+        q: 'Jika seluruh tumbuhan hijau (PRODUSEN) di suatu ekosistem musnah akibat kebakaran hutan, dampak yang terjadi adalah...',
+        svg: getOrganismSVG('pohon'),
+        opts: [
+          'Konsumen I berkembang semakin banyak',
+          'Seluruh konsumen akan kekurangan makanan dan ekosistem terancam runtuh',
+          'Konsumen puncak menjadi pemakan batu',
+          'Hanya pengurai yang menghilang'
+        ],
+        ans: 1,
+        exp: 'Produsen adalah sumber energi pertama bagi konsumen I, II, dan puncak. Jika produsen hilang, seluruh rantai makanan ikut terganggu.'
+      },
+      {
+        q: 'Urutan aliran energi yang benar pada rantai makanan ekosistem laut di bawah ini adalah...',
+        svg: getOrganismSVG('hiu'),
+        opts: [
+          'Hiu ➔ Ikan Tuna ➔ Udang ➔ Fitoplankton',
+          'Fitoplankton ➔ Udang Kecil ➔ Ikan Tuna ➔ Hiu',
+          'Udang Kecil ➔ Fitoplankton ➔ Hiu ➔ Ikan Tuna',
+          'Ikan Tuna ➔ Hiu ➔ Fitoplankton ➔ Udang'
+        ],
+        ans: 1,
+        exp: 'Aliran energi dimulai dari produsen (Fitoplankton) ➔ Konsumen I (Udang) ➔ Konsumen II (Ikan Tuna) ➔ Konsumen Puncak (Hiu).'
+      }
+    ];
+
+    const QuizState = { idx: 0, score: 0, answered: false };
+
+    function renderQuizMode() {
+      const q = QuizState;
+      const body = document.getElementById('quiz-body-scroll');
+      const prog = document.getElementById('quiz-prog-label');
+      const score = document.getElementById('quiz-score-label');
+
+      score.textContent = `⭐ Skor Kelas: ${q.score * 10} / 100`;
+
+      if (q.idx >= FOODWEB_QUIZ_BANK.length) {
+        prog.textContent = '🏆 Kuis Jaring-Jaring Makanan Selesai!';
+        EcoAudio.fanfare();
+        startConfetti();
+
+        body.innerHTML = `
+          <div style="text-align:center; padding:14px 8px;">
+            <div class="font-display" style="font-size:2.2rem; color:#10b981;">🎉 HEBAT! PENJAGA EKOSISTEM CILIK!</div>
+            <p style="font-size:1.05rem; font-weight:700; color:#2d3138; margin-top:6px;">
+              Kelas berhasil menjawab benar <strong>${q.score} dari ${FOODWEB_QUIZ_BANK.length}</strong> soal Jaring-Jaring Makanan!
+            </p>
+            <div class="font-display" style="font-size:2.9rem; color:#f7630c; margin:12px 0;">
+              Skor Akhir: ${q.score * 10}
+            </div>
+            <button type="button" id="btn-quiz-restart" class="neo-btn btn-emerald font-display" style="font-size:1.25rem; padding:11px 28px;">
+              🔄 Main Lagi
+            </button>
+          </div>
+        `;
+
+        document.getElementById('btn-quiz-restart').addEventListener('click', () => {
+          EcoAudio.click();
+          stopConfetti();
+          QuizState.idx = 0;
+          QuizState.score = 0;
+          QuizState.answered = false;
+          renderQuizMode();
+        });
+        return;
+      }
+
+      prog.textContent = `🎯 Soal ${q.idx + 1} dari ${FOODWEB_QUIZ_BANK.length}`;
+      const item = FOODWEB_QUIZ_BANK[q.idx];
+      const letters = ['A', 'B', 'C', 'D'];
+
+      body.innerHTML = `
+        <div class="quiz-q-layout">
+          <div class="quiz-q-svg">${item.svg}</div>
+          <div class="quiz-q-text">${item.q}</div>
+        </div>
+        <div class="quiz-options-grid" id="quiz-opts-grid"></div>
+        <div class="quiz-fb-box" id="quiz-fb-box"></div>
+        <div style="display:flex; justify-content:flex-end;">
+          <button type="button" id="btn-quiz-next" class="neo-btn btn-orange" style="display:none; padding:10px 22px; font-size:0.94rem;">
+            ${q.idx + 1 === FOODWEB_QUIZ_BANK.length ? 'Lihat Hasil Akhir 🏆' : 'Soal Berikutnya ➔'}
+          </button>
+        </div>
+      `;
+
+      const optsGrid = document.getElementById('quiz-opts-grid');
+      item.opts.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'quiz-opt-btn';
+        btn.innerHTML = `
+          <span class="quiz-letter">${letters[idx]}</span>
+          <span>${optText}</span>
+        `;
+        btn.addEventListener('click', () => {
+          if (q.answered) return;
+          q.answered = true;
+          const isOk = idx === item.ans;
+          if (isOk) {
+            q.score++;
+            EcoAudio.correct();
+          } else {
+            EcoAudio.wrong();
+          }
+
+          score.textContent = `⭐ Skor Kelas: ${q.score * 10} / 100`;
+
+          document.querySelectorAll('.quiz-opt-btn').forEach((b, bIdx) => {
+            b.disabled = true;
+            if (bIdx === item.ans) b.classList.add('correct');
+            if (bIdx === idx && !isOk) b.classList.add('wrong');
+          });
+
+          const fb = document.getElementById('quiz-fb-box');
+          fb.className = 'quiz-fb-box ' + (isOk ? 'ok' : 'no');
+          fb.innerHTML = isOk
+            ? `✅ <strong>BENAR!</strong> 💡 <em>Pembahasan:</em> ${item.exp}`
+            : `❌ <strong>KURANG TEPAT!</strong> Jawaban yang benar adalah <strong>${letters[item.ans]}. ${item.opts[item.ans]}</strong>. 💡 <em>Pembahasan:</em> ${item.exp}`;
+
+          document.getElementById('btn-quiz-next').style.display = 'inline-flex';
+        });
+        optsGrid.appendChild(btn);
+      });
+
+      document.getElementById('btn-quiz-next').addEventListener('click', () => {
+        EcoAudio.click();
+        q.idx++;
+        q.answered = false;
+        renderQuizMode();
+      });
+    }
+
+    /**
+     * 7. KONFETI PERAYAAN
+     */
+    let confettiAnimId = null;
+    function startConfetti() {
+      const c = document.getElementById('confetti-canvas');
+      const cx = c.getContext('2d');
+      c.width = window.innerWidth;
+      c.height = window.innerHeight;
+
+      const palette = ['#f7630c', '#10b981', '#0ea5e9', '#f59e0b', '#ef4444'];
+      const bits = Array.from({ length: 95 }, () => ({
+        x: Math.random() * c.width,
+        y: Math.random() * -c.height,
+        w: 8 + Math.random() * 8,
+        h: 5 + Math.random() * 6,
+        color: palette[Math.floor(Math.random() * palette.length)],
+        vy: 2.3 + Math.random() * 3,
+        vx: -1.4 + Math.random() * 2.8,
+        rot: Math.random() * Math.PI * 2,
+        vrot: -0.08 + Math.random() * 0.16
+      }));
+
+      function step() {
+        cx.clearRect(0, 0, c.width, c.height);
+        bits.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          if (p.y > c.height + 20) {
+            p.y = -15;
+            p.x = Math.random() * c.width;
+          }
+          cx.save();
+          cx.translate(p.x, p.y);
+          cx.rotate(p.rot);
+          cx.fillStyle = p.color;
+          cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          cx.restore();
+        });
+        confettiAnimId = requestAnimationFrame(step);
+      }
+      cancelAnimationFrame(confettiAnimId);
+      step();
+    }
+
+    function stopConfetti() {
+      cancelAnimationFrame(confettiAnimId);
+      const c = document.getElementById('confetti-canvas');
+      if (c) {
+        const cx = c.getContext('2d');
+        cx.clearRect(0, 0, c.width, c.height);
+      }
+    }
+
+    /**
+     * 8. PENGIKATAN EVENT SENTUH IFP & KEYBOARD NAVIGASI
+     */
+    function bindAllEvents() {
+      document.addEventListener('contextmenu', e => e.preventDefault());
+
+      // Navigasi 3 Mode Utama
+      document.querySelectorAll('.mode-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          EcoAudio.click();
+          stopConfetti();
+          document.querySelectorAll('.mode-tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          const target = btn.dataset.mode;
+          document.getElementById('panel-map').classList.toggle('active', target === 'map');
+          document.getElementById('panel-chain').classList.toggle('active', target === 'chain');
+          document.getElementById('panel-quiz').classList.toggle('active', target === 'quiz');
+
+          if (target === 'chain') {
+            renderChainMode();
+          } else if (target === 'quiz') {
+            renderQuizMode();
+          }
+        });
+      });
+
+      // Mode 1: Pilih Ekosistem (Sawah / Hutan / Laut)
+      document.querySelectorAll('.eco-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          EcoAudio.click();
+          MapState.ecoKey = btn.dataset.eco;
+          MapState.extinctSet.clear();
+          const eco = getCurrentEco();
+          MapState.selectedOrgId = eco.organisms[1].id;
+          updateInspectorPanel();
+        });
+      });
+
+      // Toggle Semua Panah vs Fokus Terpilih
+      document.getElementById('btn-toggle-focus').addEventListener('click', () => {
+        EcoAudio.click();
+        MapState.focusOnly = !MapState.focusOnly;
+        updateInspectorPanel();
+      });
+
+      // Toggle Label Peran
+      document.getElementById('btn-toggle-role-labels').addEventListener('click', () => {
+        EcoAudio.click();
+        MapState.showRoleLabels = !MapState.showRoleLabels;
+        updateInspectorPanel();
+      });
+
+      // Ketuk Organisme pada Peta SVG
+      document.getElementById('foodweb-svg').addEventListener('pointerdown', (e) => {
+        const node = e.target.closest('[data-org-id]');
+        if (!node) return;
+        e.preventDefault();
+        EcoAudio.click();
+        MapState.selectedOrgId = node.dataset.orgId;
+        updateInspectorPanel();
+      });
+
+      // Klik Chip "Memakan" atau "Dimakan Oleh" di Panel Kanan
+      document.querySelector('.inspector-scroll').addEventListener('click', (e) => {
+        const chip = e.target.closest('[data-jump-org]');
+        if (!chip) return;
+        EcoAudio.click();
+        MapState.selectedOrgId = chip.dataset.jumpOrg;
+        updateInspectorPanel();
+      });
+
+      // Tombol Hilangkan / Kembalikan Organisme & Pulihkan Semua
+      document.getElementById('btn-toggle-extinct').addEventListener('click', () => {
+        const id = MapState.selectedOrgId;
+        if (id === 'matahari') return;
+        if (MapState.extinctSet.has(id)) {
+          MapState.extinctSet.delete(id);
+          EcoAudio.restoreChime();
+        } else {
+          MapState.extinctSet.add(id);
+          EcoAudio.alertDrop();
+        }
+        updateInspectorPanel();
+      });
+
+      document.getElementById('btn-restore-eco').addEventListener('click', () => {
+        EcoAudio.restoreChime();
+        MapState.extinctSet.clear();
+        updateInspectorPanel();
+      });
+
+      // Navigasi Slide Sebelumnya / Selanjutnya & Panah Keyboard Kiri/Kanan
+      const stepOrganism = (dir) => {
+        const eco = getCurrentEco();
+        const idx = eco.organisms.findIndex(o => o.id === MapState.selectedOrgId);
+        const next = (idx + dir + eco.organisms.length) % eco.organisms.length;
+        EcoAudio.click();
+        MapState.selectedOrgId = eco.organisms[next].id;
+        updateInspectorPanel();
+      };
+
+      document.getElementById('btn-prev-org').addEventListener('click', () => stepOrganism(-1));
+      document.getElementById('btn-next-org').addEventListener('click', () => stepOrganism(1));
+
+      document.addEventListener('keydown', (e) => {
+        if (!document.getElementById('panel-map').classList.contains('active')) return;
+        if (e.key === 'ArrowRight') stepOrganism(1);
+        else if (e.key === 'ArrowLeft') stepOrganism(-1);
+      });
+
+      // Mode 2: Susun Rantai Makanan
+      document.getElementById('chain-bank-grid').addEventListener('pointerdown', (e) => {
+        const btn = e.target.closest('[data-card-idx]');
+        if (!btn || btn.disabled || ChainState.solved) return;
+        e.preventDefault();
+        const card = ChainState.shuffledCards[Number(btn.dataset.cardIdx)];
+        const emptySlot = ChainState.slots.findIndex(s => s === null);
+        if (emptySlot === -1) return;
+
+        EcoAudio.click();
+        ChainState.slots[emptySlot] = card;
+        renderChainMode();
+      });
+
+      document.getElementById('chain-slots-row').addEventListener('pointerdown', (e) => {
+        const slot = e.target.closest('[data-slot-idx]');
+        if (!slot || ChainState.solved) return;
+        const sIdx = Number(slot.dataset.slotIdx);
+        if (!ChainState.slots[sIdx]) return;
+        e.preventDefault();
+        EcoAudio.click();
+        ChainState.slots[sIdx] = null;
+        renderChainMode();
+      });
+
+      document.getElementById('btn-chain-reset').addEventListener('click', () => {
+        EcoAudio.click();
+        ChainState.slots = [null, null, null, null, null];
+        ChainState.solved = false;
+        renderChainMode();
+      });
+
+      document.getElementById('btn-chain-check').addEventListener('click', () => {
+        const fb = document.getElementById('chain-fb-banner');
+        if (ChainState.slots.some(s => s === null)) {
+          EcoAudio.wrong();
+          fb.className = 'chain-fb-banner no';
+          fb.innerHTML = '⚠️ <strong>Lengkapi dulu kelima kotak rantai makanan</strong> sebelum memeriksa urutan!';
+          return;
+        }
+
+        const ch = CHAIN_CHALLENGES[ChainState.idx];
+        const isCorrect = ChainState.slots.every((card, idx) => card.id === ch.order[idx].id);
+
+        if (isCorrect) {
+          ChainState.solved = true;
+          ChainState.score += 10;
+          EcoAudio.correct();
+          fb.className = 'chain-fb-banner ok';
+          fb.innerHTML = `✅ <strong>URUTAN TEPAT SEKALI! (+10 Poin)</strong> 💡 ${ch.exp}`;
+          renderChainMode();
+        } else {
+          EcoAudio.wrong();
+          fb.className = 'chain-fb-banner no';
+          fb.innerHTML = '❌ <strong>URUTAN BELUM TEPAT!</strong> Ingat aturan aliran energi: mulai dari <strong>1. Produsen</strong> (tumbuhan) ➔ <strong>Konsumen I</strong> (herbivora) ➔ <strong>Konsumen II</strong> ➔ <strong>Konsumen III/Puncak</strong> ➔ <strong>5. Pengurai</strong>. Ketuk kotak untuk mengeluarkannya atau tekan <em>Ulangi Susunan</em>!';
+        }
+      });
+
+      document.getElementById('btn-chain-next').addEventListener('click', () => {
+        EcoAudio.click();
+        const nextIdx = (ChainState.idx + 1) % CHAIN_CHALLENGES.length;
+        initChainChallenge(nextIdx);
+      });
+
+      // Suara, Reset Global, & Layar Penuh
+      const soundBtn = document.getElementById('btn-sound');
+      soundBtn.addEventListener('click', () => {
+        const isMuted = EcoAudio.toggleMute();
+        soundBtn.textContent = isMuted ? '🔇 Bisu' : '🔊 Suara';
+      });
+
+      document.getElementById('btn-reset-app').addEventListener('click', () => {
+        EcoAudio.restoreChime();
+        stopConfetti();
+        MapState.ecoKey = 'sawah';
+        MapState.selectedOrgId = 'padi';
+        MapState.focusOnly = false;
+        MapState.showRoleLabels = true;
+        MapState.extinctSet.clear();
+        updateInspectorPanel();
+
+        ChainState.score = 0;
+        initChainChallenge(0);
+
+        QuizState.idx = 0;
+        QuizState.score = 0;
+        QuizState.answered = false;
+        renderQuizMode();
+      });
+
+      document.getElementById('btn-fullscreen').addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateInspectorPanel();
+      initChainChallenge(0);
+      bindAllEvents();
+    });
+  </script>
+</body>
+</html>

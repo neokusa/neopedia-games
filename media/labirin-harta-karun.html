@@ -1,0 +1,2700 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Labirin Harta Karun - Game Edukasi Interaktif Kelas</title>
+  <!-- Google Fonts: Lilita One & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Lilita+One&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-cream: #fffbf5;
+      --sand-light: #fef3c7;
+      --sand-path: #fde68a;
+      --primary-orange: #f7630c;
+      --jungle-green: #15803d;
+      --jungle-dark: #166534;
+      --gold-treasure: #f59e0b;
+      --team1-color: #f7630c; /* Tim Oranye */
+      --team2-color: #0284c7; /* Tim Biru */
+      --team3-color: #16a34a; /* Tim Hijau */
+      --team4-color: #9333ea; /* Tim Ungu */
+      --ink-dark: #1e293b;
+      --ink-muted: #475569;
+      --white: #ffffff;
+      --card-border: 3px solid #1e293b;
+      --card-shadow: 4px 4px 0 #1e293b;
+      --card-shadow-sm: 3px 3px 0 #1e293b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(#f3e8d2 2.2px, transparent 2.2px);
+      background-size: 26px 26px;
+      color: var(--ink-dark);
+    }
+
+    input, textarea, select {
+      user-select: text;
+      -webkit-user-select: text;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .font-display {
+      font-family: 'Lilita One', 'Inter', sans-serif;
+      letter-spacing: 0.03em;
+    }
+
+    /* ==================== KOMPONEN KARTU & TOMBOL NEOPEDIA ==================== */
+    .neo-card {
+      background: var(--white);
+      border: var(--card-border);
+      box-shadow: var(--card-shadow);
+      border-radius: 22px;
+    }
+
+    .neo-btn {
+      border: var(--card-border);
+      box-shadow: var(--card-shadow);
+      border-radius: 16px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
+      touch-action: manipulation;
+    }
+
+    .neo-btn:hover:not(:disabled) {
+      filter: brightness(1.04);
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0 #1e293b;
+    }
+
+    .neo-btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0 #1e293b;
+    }
+
+    .neo-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-orange { background: var(--primary-orange); color: var(--white); }
+    .btn-blue   { background: var(--team2-color); color: var(--white); }
+    .btn-green  { background: var(--jungle-green); color: var(--white); }
+    .btn-purple { background: var(--team4-color); color: var(--white); }
+    .btn-gold   { background: var(--gold-treasure); color: var(--ink-dark); }
+    .btn-yellow { background: #facc15; color: var(--ink-dark); }
+    .btn-white  { background: var(--white); color: var(--ink-dark); }
+    .btn-red    { background: #ef4444; color: var(--white); }
+
+    .btn-mini {
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      border-radius: 12px;
+    }
+
+    /* ==================== 1. LAYAR PENGATURAN AWAL (SETUP SCREEN) ==================== */
+    #setup-screen {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 40;
+      overflow-y: auto;
+    }
+
+    #setup-screen.hidden {
+      display: none;
+    }
+
+    .setup-wrapper {
+      width: 100%;
+      max-width: 1060px;
+      max-height: 95vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .setup-header {
+      background: linear-gradient(135deg, var(--primary-orange) 0%, #ea580c 100%);
+      color: var(--white);
+      padding: 14px 22px;
+      border-bottom: var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .setup-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: var(--sand-light);
+      border: var(--card-border);
+      box-shadow: var(--card-shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .setup-title {
+      font-family: 'Lilita One', sans-serif;
+      font-size: clamp(1.55rem, 2.8vw, 2.3rem);
+      line-height: 1.05;
+      text-shadow: 2px 2px 0 #1e293b;
+    }
+
+    .setup-sub {
+      font-size: 0.84rem;
+      font-weight: 700;
+      opacity: 0.96;
+      margin-top: 2px;
+    }
+
+    .setup-body {
+      padding: 16px 22px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      background: var(--bg-cream);
+    }
+
+    .setup-section {
+      background: var(--white);
+      border: var(--card-border);
+      box-shadow: var(--card-shadow-sm);
+      border-radius: 18px;
+      padding: 12px 16px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary-orange);
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+
+    @media (max-width: 780px) {
+      .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 540px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    }
+
+    .select-tile {
+      background: var(--bg-cream);
+      border: var(--card-border);
+      border-radius: 15px;
+      padding: 10px 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.1s ease;
+    }
+
+    .select-tile:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 #1e293b;
+    }
+
+    .select-tile.active {
+      background: #fef08a;
+      box-shadow: 3px 3px 0 #1e293b;
+    }
+
+    .tile-title {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--ink-dark);
+    }
+
+    .tile-desc {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .team-count-pill-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .team-input-card {
+      border: var(--card-border);
+      border-radius: 14px;
+      padding: 8px 10px;
+      background: var(--white);
+    }
+
+    .team-input-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .dot-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2px solid #1e293b;
+      display: inline-block;
+    }
+
+    .neo-input, .neo-select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 2.5px solid #1e293b;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+      background: var(--white);
+      outline: none;
+    }
+
+    .neo-input:focus, .neo-select:focus {
+      background: #fffbeb;
+    }
+
+    .setup-footer {
+      padding: 12px 22px;
+      background: var(--white);
+      border-top: var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    /* ==================== 2. ARENA PERMAINAN (100VH FIT-TO-SCREEN) ==================== */
+    #game-screen {
+      display: none;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      flex-direction: column;
+      padding: 10px 14px;
+      gap: 10px;
+    }
+
+    #game-screen.active {
+      display: flex;
+    }
+
+    /* Header Ringkas */
+    .game-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 14px;
+      flex-shrink: 0;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .header-title {
+      font-family: 'Lilita One', sans-serif;
+      font-size: clamp(1.15rem, 2vw, 1.55rem);
+      color: var(--primary-orange);
+      text-shadow: 1.5px 1.5px 0 #1e293b;
+      white-space: nowrap;
+    }
+
+    .topic-badge {
+      font-size: 0.76rem;
+      font-weight: 800;
+      background: var(--sand-light);
+      color: var(--ink-dark);
+      border: 2px solid #1e293b;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    /* Konten Utama: Labirin Kiri + Kontrol Kanan */
+    .game-workspace {
+      flex: 1;
+      display: flex;
+      gap: 14px;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* Kolom Kiri: Labirin Persegi Responsif */
+    #maze-column {
+      flex: 0 0 65%;
+      max-width: 65%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+    }
+
+    #maze-frame {
+      position: relative;
+      background: var(--jungle-dark);
+      border: 4px solid #1e293b;
+      box-shadow: 6px 6px 0 #1e293b;
+      border-radius: 24px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #maze-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 3px solid #1e293b;
+      background: var(--sand-light);
+    }
+
+    #maze-grid {
+      width: 100%;
+      height: 100%;
+      display: grid;
+    }
+
+    .maze-cell {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: background-color 0.15s ease;
+    }
+
+    .maze-cell.wall {
+      background: linear-gradient(145deg, var(--jungle-green) 0%, var(--jungle-dark) 100%);
+      border: 1px solid rgba(20, 83, 45, 0.55);
+    }
+
+    .maze-cell.path {
+      background: var(--sand-light);
+      border: 1px solid rgba(217, 119, 6, 0.22);
+      cursor: pointer;
+    }
+
+    .maze-cell.path:hover {
+      background: #fde68a;
+    }
+
+    .maze-cell.path.reachable-hint {
+      box-shadow: inset 0 0 0 2px rgba(247, 99, 12, 0.28);
+    }
+
+    .maze-cell.start-cell {
+      background: #fed7aa;
+    }
+
+    .maze-cell.treasure-cell {
+      background: radial-gradient(circle, #fef08a 20%, #fde047 100%);
+    }
+
+    .cell-svg-wrap {
+      width: 84%;
+      height: 84%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .gate-badge-num {
+      position: absolute;
+      bottom: 2px;
+      right: 3px;
+      background: #facc15;
+      color: #1e293b;
+      border: 1.5px solid #1e293b;
+      border-radius: 6px;
+      font-family: 'Lilita One', sans-serif;
+      font-size: clamp(0.62rem, 1vw, 0.82rem);
+      line-height: 1;
+      padding: 1px 4px;
+      pointer-events: none;
+    }
+
+    /* Layer Pion Penjelajah */
+    #explorers-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 12;
+    }
+
+    .explorer-token {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      transition: left 0.2s cubic-bezier(0.34, 1.45, 0.64, 1), top 0.2s cubic-bezier(0.34, 1.45, 0.64, 1);
+      filter: drop-shadow(2px 3px 0 #1e293b);
+      z-index: 14;
+      will-change: left, top;
+    }
+
+    .explorer-token.active-explorer {
+      z-index: 20;
+      animation: explorerHop 0.8s infinite alternate ease-in-out;
+    }
+
+    /* Kolom Kanan: Status Tim, Misi & D-Pad IFP */
+    #control-column {
+      flex: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    /* Banner Status / Giliran & Timer */
+    .mission-card {
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .mission-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    #turn-banner-pill {
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 2.5px solid #1e293b;
+      box-shadow: 2px 2px 0 #1e293b;
+      font-weight: 800;
+      font-size: 0.82rem;
+      color: var(--white);
+      background: var(--primary-orange);
+    }
+
+    .stat-chip {
+      font-family: 'Lilita One', sans-serif;
+      font-size: 0.95rem;
+      background: var(--sand-light);
+      border: 2px solid #1e293b;
+      border-radius: 10px;
+      padding: 3px 9px;
+      color: var(--ink-dark);
+      white-space: nowrap;
+    }
+
+    #mission-hint-text {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      line-height: 1.32;
+    }
+
+    /* Daftar Kartu Skor Tim */
+    #teams-scoreboard {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .team-score-row {
+      background: var(--white);
+      border: var(--card-border);
+      border-radius: 14px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+
+    .team-score-row.active-row {
+      background: #fef9c3;
+      transform: translate(-2px, -2px);
+      box-shadow: 3px 3px 0 #1e293b;
+    }
+
+    .team-row-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .team-mini-avatar {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+    }
+
+    .team-row-name {
+      font-weight: 800;
+      font-size: 0.86rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .team-row-meta {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .team-row-points {
+      font-family: 'Lilita One', sans-serif;
+      font-size: 1.15rem;
+      color: var(--ink-dark);
+      white-space: nowrap;
+    }
+
+    /* Panel D-Pad Besar untuk Layar Sentuh IFP */
+    .dpad-card {
+      flex: 1;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 0;
+    }
+
+    .dpad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, clamp(52px, 6.8vh, 68px));
+      grid-template-rows: repeat(3, clamp(52px, 6.8vh, 68px));
+      gap: 6px;
+    }
+
+    .dpad-btn {
+      background: var(--sand-light);
+      border: 3px solid #1e293b;
+      box-shadow: 3px 3px 0 #1e293b;
+      border-radius: 16px;
+      font-size: clamp(1.25rem, 2.2vh, 1.65rem);
+      font-weight: 800;
+      color: var(--ink-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.06s ease, background 0.1s ease;
+    }
+
+    .dpad-btn:hover {
+      background: #fde047;
+    }
+
+    .dpad-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 #1e293b;
+      background: var(--primary-orange);
+      color: var(--white);
+    }
+
+    .dpad-center {
+      background: #fff7ed;
+      border: 2.5px dashed #94a3b8;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .dpad-caption {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    /* Legenda Ikon Labirin */
+    .legend-card {
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      font-size: 0.72rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* ==================== 3. MODAL KARTU TANTANGAN GERBANG ==================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 41, 59, 0.75);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-overlay.hidden {
+      display: none;
+    }
+
+    .quiz-modal-card {
+      width: 100%;
+      max-width: 800px;
+      max-height: 92vh;
+      background: var(--bg-cream);
+      border: 4px solid #1e293b;
+      box-shadow: 8px 8px 0 #1e293b;
+      border-radius: 28px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: popScale 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .quiz-modal-header {
+      padding: 12px 20px;
+      border-bottom: 3px solid #1e293b;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .gate-pill-badge {
+      background: #facc15;
+      color: #1e293b;
+      border: 2.5px solid #1e293b;
+      border-radius: 10px;
+      padding: 3px 10px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .quiz-body {
+      padding: 18px 22px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .quiz-story-box {
+      background: var(--white);
+      border: 3px solid #1e293b;
+      box-shadow: 4px 4px 0 #1e293b;
+      border-radius: 18px;
+      padding: 16px 20px;
+      font-size: clamp(1.05rem, 2vw, 1.4rem);
+      font-weight: 800;
+      line-height: 1.42;
+      color: var(--ink-dark);
+      text-align: left;
+    }
+
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .quiz-options-grid { grid-template-columns: 1fr; }
+    }
+
+    .option-btn {
+      background: var(--white);
+      border: 3px solid #1e293b;
+      box-shadow: 4px 4px 0 #1e293b;
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      cursor: pointer;
+      font-size: clamp(0.95rem, 1.7vw, 1.15rem);
+      font-weight: 800;
+      color: var(--ink-dark);
+      transition: transform 0.08s ease, background 0.12s ease;
+      touch-action: manipulation;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: #fef9c3;
+      transform: translate(-1px, -1px);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.opt-correct {
+      background: #bbf7d0 !important;
+      border-color: #15803d !important;
+      color: #14532d !important;
+    }
+
+    .option-btn.opt-wrong {
+      background: #fecaca !important;
+      border-color: #b91c1c !important;
+      color: #7f1d1d !important;
+    }
+
+    .option-letter {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary-orange);
+      color: var(--white);
+      border: 2.5px solid #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Lilita One', sans-serif;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    #quiz-feedback-box {
+      display: none;
+      border: 3px solid #1e293b;
+      border-radius: 16px;
+      padding: 12px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.42;
+    }
+
+    #quiz-feedback-box.fb-success {
+      display: block;
+      background: #dcfce7;
+      color: #14532d;
+    }
+
+    #quiz-feedback-box.fb-fail {
+      display: block;
+      background: #fee2e2;
+      color: #7f1d1d;
+    }
+
+    .quiz-footer {
+      padding: 12px 22px;
+      background: var(--white);
+      border-top: 3px solid #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* ==================== 4. MODAL EDITOR SOAL KUSTOM & LAYAR KEMENANGAN ==================== */
+    .custom-list-item {
+      background: var(--white);
+      border: 2.5px solid #1e293b;
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .treasure-celebration-wrap {
+      width: 126px;
+      height: 112px;
+      margin: 0 auto 4px auto;
+      animation: chestBounce 1s infinite alternate ease-in-out;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 90;
+    }
+
+    @keyframes popScale {
+      0% { transform: scale(0.72); opacity: 0; }
+      80% { transform: scale(1.03); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes explorerHop {
+      from { transform: translate(-50%, -50%) scale(1); }
+      to   { transform: translate(-50%, -62%) scale(1.08); }
+    }
+
+    @keyframes chestBounce {
+      from { transform: translateY(0) scale(1); }
+      to   { transform: translateY(-8px) scale(1.05); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 1. MODAL PENGATURAN AWAL ==================== -->
+  <section id="setup-screen">
+    <div class="neo-card setup-wrapper">
+      <div class="setup-header">
+        <div class="setup-brand">
+          <div class="brand-badge" aria-hidden="true">
+            <!-- Ikon Peta & Peti Harta Karun Vektor -->
+            <svg width="38" height="38" viewBox="0 0 48 48" fill="none">
+              <rect x="6" y="18" width="36" height="22" rx="4" fill="#f59e0b" stroke="#1e293b" stroke-width="3.5"/>
+              <path d="M6 22C6 13 13 9 24 9C35 9 42 13 42 22H6Z" fill="#d97706" stroke="#1e293b" stroke-width="3.5"/>
+              <rect x="20" y="19" width="8" height="9" rx="2" fill="#fef08a" stroke="#1e293b" stroke-width="3"/>
+              <circle cx="24" cy="23.5" r="1.5" fill="#1e293b"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="setup-title">LABIRIN HARTA KARUN</h1>
+            <p class="setup-sub">Petualangan Logika, Cerita & Pemahaman Kelas untuk Proyektor & Papan Tulis IFP</p>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:8px;">
+          <button type="button" id="setup-sound-btn" class="neo-btn btn-white btn-mini">🔊 Suara</button>
+          <button type="button" id="setup-fs-btn" class="neo-btn btn-yellow btn-mini">⛶ Layar Penuh</button>
+        </div>
+      </div>
+
+      <div class="setup-body">
+        <!-- 1. Mode Pemain -->
+        <div class="setup-section">
+          <div class="section-head">
+            <span class="section-title">1. Mode Pemain & Kelompok Penjelajah</span>
+          </div>
+          <div class="grid-2">
+            <button type="button" class="select-tile active" data-mode="solo">
+              <div class="tile-title">🧭 1 Pemain (Petualang Solo)</div>
+              <div class="tile-desc">Jelajahi labirin, kumpulkan permata, dan buka semua gerbang dengan skor tertinggi & waktu tercepat</div>
+            </button>
+            <button type="button" class="select-tile" data-mode="teams">
+              <div class="tile-title">🚩 Bergantian Kelas (2–4 Tim)</div>
+              <div class="tile-desc">Tim berlomba bergantian membuka gerbang terkunci (+100 poin/gerbang) menuju peti harta karun</div>
+            </button>
+          </div>
+
+          <div id="teams-config-area" style="display:none; margin-top:10px;">
+            <div class="team-count-pill-row" style="margin-bottom:10px;">
+              <span style="font-size:0.78rem; font-weight:800;">Jumlah Tim:</span>
+              <button type="button" class="neo-btn btn-yellow btn-mini team-count-btn" data-tcount="2">2 Tim</button>
+              <button type="button" class="neo-btn btn-white btn-mini team-count-btn" data-tcount="3">3 Tim</button>
+              <button type="button" class="neo-btn btn-white btn-mini team-count-btn" data-tcount="4">4 Tim</button>
+            </div>
+            <div id="team-names-grid" class="grid-4"></div>
+          </div>
+        </div>
+
+        <!-- 2. Ukuran Labirin -->
+        <div class="setup-section">
+          <div class="section-head">
+            <span class="section-title">2. Ukuran Labirin & Tingkat Kesulitan</span>
+          </div>
+          <div class="grid-3">
+            <button type="button" class="select-tile active" data-size="7">
+              <div class="tile-title">🌴 Kecil (7×7 • 4 Gerbang)</div>
+              <div class="tile-desc">Cocok untuk Kelas 1–2 SD</div>
+            </button>
+            <button type="button" class="select-tile" data-size="9">
+              <div class="tile-title">🧭 Sedang (9×9 • 6 Gerbang)</div>
+              <div class="tile-desc">Cocok untuk Kelas 3–4 SD</div>
+            </button>
+            <button type="button" class="select-tile" data-size="11">
+              <div class="tile-title">🌋 Besar (11×11 • 8 Gerbang)</div>
+              <div class="tile-desc">Cocok untuk Kelas 5–6 SD</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. Paket Materi Soal -->
+        <div class="setup-section">
+          <div class="section-head">
+            <span class="section-title">3. Paket Materi Soal Tantangan Gerbang</span>
+            <button type="button" id="btn-open-custom" class="neo-btn btn-yellow btn-mini">
+              ✏️ Kelola Soal Kustom
+            </button>
+          </div>
+          <div class="grid-3">
+            <button type="button" class="select-tile active" data-topic="math_story">
+              <div class="tile-title">🧮 Soal Cerita Matematika</div>
+              <div class="tile-desc">Operasi hitung, waktu & uang dalam cerita</div>
+            </button>
+            <button type="button" class="select-tile" data-topic="sequence">
+              <div class="tile-title">🔄 Urutan Peristiwa & Langkah</div>
+              <div class="tile-desc">Kronologi siklus hidup, prosedur & sejarah</div>
+            </button>
+            <button type="button" class="select-tile" data-topic="logic">
+              <div class="tile-title">🧩 Teka-Teki Logika & Pola</div>
+              <div class="tile-desc">Melanjutkan pola, deduksi & sifat benda</div>
+            </button>
+            <button type="button" class="select-tile" data-topic="reading">
+              <div class="tile-title">📖 Pemahaman Bacaan Pendek</div>
+              <div class="tile-desc">Paragraf singkat 2–3 kalimat + isi bacaan</div>
+            </button>
+            <button type="button" class="select-tile" data-topic="ipas">
+              <div class="tile-title">🌿 Petualangan IPAS</div>
+              <div class="tile-desc">Soal kontekstual sains & sosial SD</div>
+            </button>
+            <button type="button" class="select-tile" data-topic="custom" id="tile-topic-custom">
+              <div class="tile-title">⭐ Soal Kustom Guru</div>
+              <div class="tile-desc" id="custom-count-desc">Tersimpan otomatis di browser</div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="setup-footer">
+        <button type="button" id="btn-start-game" class="neo-btn btn-green font-display" style="font-size:1.5rem; padding:12px 44px;">
+          MULAI PETUALANGAN!
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. ARENA UTAMA LABIRIN (100VH) ==================== -->
+  <main id="game-screen">
+    <!-- Header Ringkas -->
+    <header class="neo-card game-header">
+      <div class="header-left">
+        <span class="header-title">🗺️ LABIRIN HARTA KARUN</span>
+        <span id="header-topic-badge" class="topic-badge">Soal Cerita Matematika</span>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="btn-new-maze" class="neo-btn btn-blue btn-mini" title="Acak Peta Baru">🔄 Acak Labirin</button>
+        <button type="button" id="game-sound-btn" class="neo-btn btn-white btn-mini" title="Suara Efek">🔊</button>
+        <button type="button" id="game-fs-btn" class="neo-btn btn-yellow btn-mini" title="Layar Penuh">⛶</button>
+        <button type="button" id="game-menu-btn" class="neo-btn btn-orange btn-mini" title="Pengaturan">⚙ Pengaturan</button>
+      </div>
+    </header>
+
+    <!-- Area Labirin Kiri & Panel Kontrol Kanan -->
+    <div class="game-workspace">
+      <!-- Kolom Kiri: Labirin Persegi Responsif -->
+      <section id="maze-column">
+        <div id="maze-frame">
+          <div id="maze-inner">
+            <div id="maze-grid"></div>
+            <div id="explorers-layer"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kolom Kanan: Panel Kontrol & Status Tim -->
+      <aside id="control-column">
+        <!-- Kartu Misi & Giliran -->
+        <div class="neo-card mission-card">
+          <div class="mission-top-row">
+            <span id="turn-banner-pill">Petualang Solo</span>
+            <div style="display:flex; gap:6px;">
+              <span class="stat-chip" id="gates-progress-chip">🔒 0/4</span>
+              <span class="stat-chip" id="elapsed-time-chip">⏱️ 00:00</span>
+            </div>
+          </div>
+          <div id="mission-hint-text">
+            Ketuk petak lorong/gerbang di layar atau gunakan tombol arah untuk mencari Peti Harta Karun!
+          </div>
+        </div>
+
+        <!-- Papan Skor Tim / Pemain -->
+        <div id="teams-scoreboard"></div>
+
+        <!-- D-Pad Layar Sentuh Besar untuk IFP -->
+        <div class="neo-card dpad-card">
+          <div class="dpad-grid" role="group" aria-label="Tombol Arah Penjelajah">
+            <div></div>
+            <button type="button" class="dpad-btn" data-dir="up" aria-label="Atas">▲</button>
+            <div></div>
+            <button type="button" class="dpad-btn" data-dir="left" aria-label="Kiri">◄</button>
+            <div class="dpad-center" aria-hidden="true">🧭</div>
+            <button type="button" class="dpad-btn" data-dir="right" aria-label="Kanan">►</button>
+            <div></div>
+            <button type="button" class="dpad-btn" data-dir="down" aria-label="Bawah">▼</button>
+            <div></div>
+          </div>
+          <div class="dpad-caption">Ketuk lorong langsung di peta, tombol ▲▼◄►, atau panah keyboard</div>
+        </div>
+
+        <!-- Legenda Ikon -->
+        <div class="neo-card legend-card">
+          <span>🔒 Gerbang (+100)</span>
+          <span>💎 Permata (+25)</span>
+          <span>👑 Harta Karun</span>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ==================== 3. POP-UP KARTU TANTANGAN GERBANG ==================== -->
+  <div id="quiz-modal" class="modal-overlay hidden">
+    <div class="quiz-modal-card">
+      <div id="quiz-modal-header" class="quiz-modal-header" style="background:#f7630c;">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span id="quiz-team-label" class="font-display" style="font-size:1.25rem;">TIM ORANYE</span>
+          <span id="quiz-gate-badge" class="gate-pill-badge">🔒 GERBANG #1 • +100 POIN</span>
+        </div>
+        <span style="font-size:0.82rem; font-weight:800; background:rgba(0,0,0,0.22); padding:4px 10px; border-radius:10px;">
+          Jawab benar untuk membuka gembok!
+        </span>
+      </div>
+
+      <div class="quiz-body">
+        <div id="quiz-question-text" class="quiz-story-box">
+          Soal cerita atau teka-teki gerbang akan tampil di sini...
+        </div>
+
+        <div id="quiz-options-grid" class="quiz-options-grid">
+          <!-- Tombol A, B, C, D dirender via JS -->
+        </div>
+
+        <div id="quiz-feedback-box"></div>
+      </div>
+
+      <div class="quiz-footer">
+        <span id="quiz-footer-note" style="font-size:0.8rem; font-weight:700; color:#475569;">
+          Diskusikan bersama kelompok sebelum menekan pilihan A, B, C, atau D.
+        </span>
+        <button type="button" id="btn-continue-gate" class="neo-btn btn-green" style="display:none; padding:9px 22px; font-size:0.95rem;">
+          Lanjutkan Petualangan ➔
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 4. MODAL KELOLA SOAL KUSTOM GURU ==================== -->
+  <div id="custom-modal" class="modal-overlay hidden">
+    <div class="quiz-modal-card" style="max-width:860px;">
+      <div class="quiz-modal-header" style="background:#0284c7;">
+        <span class="font-display" style="font-size:1.4rem;">KELOLA SOAL KUSTOM GURU</span>
+        <button type="button" id="btn-close-custom" class="neo-btn btn-white btn-mini">✕ Tutup</button>
+      </div>
+
+      <div class="quiz-body">
+        <div class="setup-section">
+          <div class="section-head">
+            <span class="section-title" id="custom-form-mode-title">Tambah Soal Cerita / Teka-Teki Baru</span>
+            <button type="button" id="btn-cancel-edit" class="neo-btn btn-white btn-mini" style="display:none;">Batal Edit</button>
+          </div>
+
+          <div style="margin-bottom:8px;">
+            <label style="display:block; font-size:0.74rem; font-weight:800; margin-bottom:3px;">Teks Soal Cerita / Pertanyaan</label>
+            <input type="text" id="cust-q" class="neo-input" placeholder="Tulis soal cerita atau teka-teki untuk siswa..." />
+          </div>
+
+          <div class="grid-2" style="margin-bottom:8px;">
+            <div>
+              <label style="display:block; font-size:0.74rem; font-weight:800; margin-bottom:3px;">Pilihan A</label>
+              <input type="text" id="cust-opt-0" class="neo-input" placeholder="Jawaban A" />
+            </div>
+            <div>
+              <label style="display:block; font-size:0.74rem; font-weight:800; margin-bottom:3px;">Pilihan B</label>
+              <input type="text" id="cust-opt-1" class="neo-input" placeholder="Jawaban B" />
+            </div>
+            <div>
+              <label style="display:block; font-size:0.74rem; font-weight:800; margin-bottom:3px;">Pilihan C</label>
+              <input type="text" id="cust-opt-2" class="neo-input" placeholder="Jawaban C" />
+            </div>
+            <div>
+              <label style="display:block; font-size:0.74rem; font-weight:800; margin-bottom:3px;">Pilihan D</label>
+              <input type="text" id="cust-opt-3" class="neo-input" placeholder="Jawaban D" />
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:8px;">
+            <div>
+              <label style="display:block; font-size:0.74rem; font-weight:800; margin-bottom:3px;">Kunci Jawaban Benar</label>
+              <select id="cust-ans" class="neo-select">
+                <option value="0">Pilihan A</option>
+                <option value="1">Pilihan B</option>
+                <option value="2">Pilihan C</option>
+                <option value="3">Pilihan D</option>
+              </select>
+            </div>
+            <div>
+              <label style="display:block; font-size:0.74rem; font-weight:800; margin-bottom:3px;">Pembahasan Singkat (Opsional)</label>
+              <input type="text" id="cust-exp" class="neo-input" placeholder="Penjelasan singkat setelah siswa menjawab..." />
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:flex-end;">
+            <button type="button" id="btn-save-custom-q" class="neo-btn btn-green" style="padding:9px 20px; font-size:0.9rem;">
+              💾 Simpan Soal
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-head">
+            <span class="section-title">Daftar Soal Kustom (<span id="cust-list-count">0</span> Soal)</span>
+            <button type="button" id="btn-reset-custom" class="neo-btn btn-yellow btn-mini">↺ Reset ke Contoh Soal</button>
+          </div>
+          <div id="custom-questions-container" style="display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
+      </div>
+
+      <div class="quiz-footer" style="justify-content:center;">
+        <button type="button" id="btn-use-custom-pack" class="neo-btn btn-orange font-display" style="font-size:1.2rem; padding:10px 28px;">
+          GUNAKAN PAKET SOAL KUSTOM INI
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 5. LAYAR KEMENANGAN (TREASURE UNLOCKED) ==================== -->
+  <div id="victory-modal" class="modal-overlay hidden">
+    <div class="quiz-modal-card" style="max-width:660px; text-align:center;">
+      <div class="quiz-modal-header" style="background:#facc15; color:#1e293b; justify-content:center;">
+        <div>
+          <div style="font-size:0.78rem; font-weight:800; letter-spacing:0.06em;">PETI HARTA KARUN BERHASIL DIBUKA!</div>
+          <h2 id="victory-title" class="font-display" style="font-size:clamp(1.7rem, 3.4vw, 2.45rem);">
+            👑 PETUALANG JUARA!
+          </h2>
+        </div>
+      </div>
+
+      <div class="quiz-body">
+        <!-- Ilustrasi SVG Peti Harta Karun Terbuka Berkilau -->
+        <div class="treasure-celebration-wrap" aria-hidden="true">
+          <svg viewBox="0 0 140 120" width="100%" height="100%">
+            <!-- Sinar Emas -->
+            <polygon points="70,58 22,12 46,8" fill="#fde047" opacity="0.8"/>
+            <polygon points="70,58 62,4 78,4" fill="#fef08a" opacity="0.9"/>
+            <polygon points="70,58 94,8 118,12" fill="#fde047" opacity="0.8"/>
+            <!-- Tutup Peti Terbuka -->
+            <path d="M24 44 C24 24 44 18 70 18 C96 18 116 24 116 44 L112 54 L28 54 Z" fill="#b45309" stroke="#1e293b" stroke-width="4"/>
+            <!-- Tumpukan Koin & Permata -->
+            <circle cx="48" cy="54" r="10" fill="#facc15" stroke="#1e293b" stroke-width="3"/>
+            <circle cx="70" cy="50" r="12" fill="#fde047" stroke="#1e293b" stroke-width="3"/>
+            <circle cx="92" cy="54" r="10" fill="#facc15" stroke="#1e293b" stroke-width="3"/>
+            <polygon points="70,34 80,45 70,56 60,45" fill="#38bdf8" stroke="#1e293b" stroke-width="3"/>
+            <!-- Badan Peti -->
+            <rect x="24" y="54" width="92" height="48" rx="8" fill="#d97706" stroke="#1e293b" stroke-width="4"/>
+            <rect x="34" y="54" width="10" height="48" fill="#f59e0b" stroke="#1e293b" stroke-width="3"/>
+            <rect x="96" y="54" width="10" height="48" fill="#f59e0b" stroke="#1e293b" stroke-width="3"/>
+            <rect x="60" y="64" width="20" height="22" rx="4" fill="#fef08a" stroke="#1e293b" stroke-width="3.5"/>
+            <circle cx="70" cy="75" r="3" fill="#1e293b"/>
+          </svg>
+        </div>
+
+        <div id="victory-summary-stats" style="font-size:0.88rem; font-weight:800; color:#475569;"></div>
+
+        <div id="victory-standings" style="display:flex; flex-direction:column; gap:8px;">
+          <!-- Peringkat skor dirender via JS -->
+        </div>
+      </div>
+
+      <div class="quiz-footer" style="justify-content:center;">
+        <button type="button" id="btn-play-again" class="neo-btn btn-green font-display" style="font-size:1.3rem; padding:11px 28px;">
+          🔄 MAIN LABIRIN BARU
+        </button>
+        <button type="button" id="btn-back-setup" class="neo-btn btn-orange font-display" style="font-size:1.3rem; padding:11px 24px;">
+          ⚙️ PENGATURAN
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- ==================== 6. SCRIPT LOGIKA LABIRIN, AUDIO & BANK SOAL ==================== -->
+  <script>
+    /**
+     * 1. SINTESIS SUARA WEB AUDIO API (MANDIRI TANPA FILE EKSTERNAL)
+     */
+    const SoundManager = (() => {
+      let ctx = null;
+      let muted = false;
+
+      function ensureCtx() {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) ctx = new AC();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume();
+        return ctx;
+      }
+
+      function tone(f1, f2, type, dur, delay = 0, vol = 0.2) {
+        if (muted) return;
+        const c = ensureCtx();
+        if (!c) return;
+
+        const now = c.currentTime + delay;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(f1, now);
+        if (f2 && f2 !== f1) {
+          osc.frequency.exponentialRampToValueAtTime(f2, now + dur);
+        }
+        gain.gain.setValueAtTime(vol, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(now);
+        osc.stop(now + dur);
+      }
+
+      return {
+        toggleMute() {
+          muted = !muted;
+          return muted;
+        },
+        isMuted() {
+          return muted;
+        },
+        click() {
+          tone(520, 620, 'sine', 0.06, 0, 0.14);
+        },
+        step() {
+          tone(280, 390, 'sine', 0.075, 0, 0.14);
+        },
+        gem() {
+          tone(784, 1046.5, 'sine', 0.12, 0, 0.22);
+          tone(1318.5, 1568, 'triangle', 0.16, 0.06, 0.2);
+        },
+        gateLock() {
+          tone(220, 175, 'triangle', 0.14, 0, 0.22);
+          tone(165, 140, 'triangle', 0.16, 0.1, 0.2);
+        },
+        gateUnlock() {
+          tone(523.25, 659.25, 'sine', 0.14, 0, 0.24);
+          tone(783.99, 1046.5, 'triangle', 0.24, 0.08, 0.25);
+        },
+        wrong() {
+          tone(230, 130, 'sawtooth', 0.24, 0, 0.16);
+          tone(185, 110, 'sine', 0.22, 0.05, 0.18);
+        },
+        victory() {
+          const notes = [
+            { f: 523.25, d: 0.14, t: 0.0 },
+            { f: 659.25, d: 0.14, t: 0.14 },
+            { f: 783.99, d: 0.14, t: 0.28 },
+            { f: 1046.5, d: 0.35, t: 0.42 },
+            { f: 783.99, d: 0.15, t: 0.65 },
+            { f: 1046.5, d: 0.55, t: 0.80 }
+          ];
+          notes.forEach(n => tone(n.f, n.f, 'triangle', n.d, n.t, 0.26));
+        }
+      };
+    })();
+
+    /**
+     * 2. BANK SOAL (5 PAKET MATERI × 15 SOAL LENGKAP DENGAN PEMBAHASAN)
+     */
+    const QUESTION_BANK = {
+      math_story: [
+        { q: 'Bima memiliki 28 kelereng. Saat bermain di halaman, ia mendapat tambahan 17 kelereng dari kakaknya. Berapa jumlah kelereng Bima sekarang?', opts: ['35 kelereng', '45 kelereng', '44 kelereng', '55 kelereng'], ans: 1, exp: '28 + 17 = 45 kelereng.' },
+        { q: 'Ibu membeli 4 kantong jeruk. Setiap kantong berisi 8 buah jeruk. Berapa jumlah seluruh jeruk yang dibeli Ibu?', opts: ['24 buah', '28 buah', '32 buah', '36 buah'], ans: 2, exp: '4 kantong × 8 jeruk = 32 buah jeruk.' },
+        { q: 'Sinta membawa uang Rp10.000 ke koperasi sekolah. Ia membeli buku tulis seharga Rp4.500 dan pensil Rp2.000. Berapa sisa uang Sinta?', opts: ['Rp2.500', 'Rp3.500', 'Rp4.000', 'Rp4.500'], ans: 1, exp: 'Total belanja = Rp4.500 + Rp2.000 = Rp6.500. Sisa uang = Rp10.000 - Rp6.500 = Rp3.500.' },
+        { q: 'Pak Guru memiliki 54 pensil warna yang akan dibagikan sama banyak kepada 6 kelompok belajar. Berapa pensil yang diterima setiap kelompok?', opts: ['7 pensil', '8 pensil', '9 pensil', '10 pensil'], ans: 2, exp: '54 ÷ 6 = 9 pensil untuk setiap kelompok.' },
+        { q: 'Kereta api berangkat dari stasiun pukul 08.15 dan tiba di kota tujuan pukul 10.45. Berapa lama perjalanan kereta api tersebut?', opts: ['2 jam 15 menit', '2 jam 30 menit', '3 jam 15 menit', '1 jam 30 menit'], ans: 1, exp: 'Dari pukul 08.15 ke 10.15 adalah 2 jam, ditambah 30 menit menjadi 2 jam 30 menit.' },
+        { q: 'Di perpustakaan ada 135 buku cerita. Sebanyak 48 buku sedang dipinjam siswa. Berapa buku cerita yang masih tersisa di rak?', opts: ['87 buku', '97 buku', '83 buku', '93 buku'], ans: 0, exp: '135 - 48 = 87 buku cerita.' },
+        { q: 'Sebuah kebun berbentuk persegi memiliki panjang sisi 15 meter. Jika akan dipagari kelilingnya, berapa meter panjang pagar yang dibutuhkan?', opts: ['30 meter', '45 meter', '60 meter', '75 meter'], ans: 2, exp: 'Keliling persegi = 4 × 15 meter = 60 meter.' },
+        { q: 'Rani menabung Rp2.500 setiap hari selama 6 hari berturut-turut. Berapa total tabungan Rani setelah 6 hari?', opts: ['Rp12.500', 'Rp15.000', 'Rp17.500', 'Rp20.000'], ans: 1, exp: '6 × Rp2.500 = Rp15.000.' },
+        { q: 'Sebuah melon dipotong menjadi 8 bagian sama besar. Edo memakan 3 potong melon tersebut. Berapa bagian melon yang dimakan Edo dalam bentuk pecahan?', opts: ['3/5', '5/8', '3/8', '8/3'], ans: 2, exp: '3 bagian dari 8 potongan utuh ditulis 3/8.' },
+        { q: 'Bus pariwisata membawa 42 penumpang. Di halte pertama turun 15 orang, lalu naik lagi 9 orang. Berapa jumlah penumpang di dalam bus sekarang?', opts: ['34 orang', '36 orang', '38 orang', '48 orang'], ans: 1, exp: '42 - 15 = 27 orang, lalu 27 + 9 = 36 penumpang.' },
+        { q: 'Lampu taman menyala mulai pukul 18.00 sore hingga pukul 05.00 pagi keesokan harinya. Berapa jam lampu taman itu menyala?', opts: ['9 jam', '10 jam', '11 jam', '12 jam'], ans: 2, exp: 'Dari pukul 18.00 ke 24.00 (6 jam) + dari 00.00 ke 05.00 (5 jam) = 11 jam.' },
+        { q: 'Harga 1 kotak susu adalah Rp6.000. Jika Dito membayar dengan uang Rp20.000 untuk membeli 3 kotak susu, berapa kembaliannya?', opts: ['Rp1.000', 'Rp2.000', 'Rp3.000', 'Rp4.000'], ans: 1, exp: '3 × Rp6.000 = Rp18.000. Kembalian = Rp20.000 - Rp18.000 = Rp2.000.' },
+        { q: 'Kolam ikan Paman berbentuk persegi panjang dengan panjang 8 meter dan lebar 4 meter. Berapa luas permukaan kolam ikan tersebut?', opts: ['12 m²', '24 m²', '32 m²', '36 m²'], ans: 2, exp: 'Luas persegi panjang = panjang × lebar = 8 × 4 = 32 m².' },
+        { q: 'Dalam lomba lari estafet, 4 pelari masing-masing menempuh jarak 250 meter. Berapa kilometer total jarak yang ditempuh tim tersebut?', opts: ['1 kilometer', '2 kilometer', '4 kilometer', '10 kilometer'], ans: 0, exp: '4 × 250 meter = 1.000 meter = 1 kilometer.' },
+        { q: 'Ibu membuat 72 kue bolu. Kue itu dimasukkan ke dalam 9 kotak dengan jumlah sama banyak. Berapa isi kue dalam tiap kotak?', opts: ['6 kue', '7 kue', '8 kue', '9 kue'], ans: 2, exp: '72 ÷ 9 = 8 kue per kotak.' }
+      ],
+      sequence: [
+        { q: 'Urutan tahapan metamorfosis sempurna pada kupu-kupu yang benar adalah...', opts: ['Telur → Kepompong → Ulat → Kupu-kupu', 'Telur → Ulat → Kepompong → Kupu-kupu', 'Ulat → Telur → Kepompong → Kupu-kupu', 'Kepompong → Telur → Ulat → Kupu-kupu'], ans: 1, exp: 'Kupu-kupu bertelur, menetas menjadi ulat (larva), berubah menjadi kepompong (pupa), lalu kupu-kupu dewasa.' },
+        { q: 'Perhatikan langkah mencuci tangan berikut: (1) Bilas dengan air bersih, (2) Basahi tangan dengan air, (3) Gosok seluruh bagian tangan dengan sabun, (4) Keringkan dengan handuk. Urutan yang tepat adalah...', opts: ['2 - 3 - 1 - 4', '3 - 2 - 1 - 4', '2 - 1 - 3 - 4', '1 - 2 - 3 - 4'], ans: 0, exp: 'Basahi tangan dulu (2), gosok dengan sabun (3), bilas air bersih (1), lalu keringkan (4).' },
+        { q: 'Urutan siklus terjadinya hujan di bumi yang benar adalah...', opts: ['Awan → Hujan → Penguapan air laut', 'Penguapan air → Terbentuk awan → Titik air jatuh sebagai hujan', 'Hujan → Pengembunan → Air menguap', 'Awan gelap → Air laut menguap → Sungai mengalir'], ans: 1, exp: 'Air menguap (evaporasi), mengembun menjadi awan (kondensasi), lalu turun menjadi hujan (presipitasi).' },
+        { q: 'Urutan tahapan pertumbuhan tanaman kacang hijau dari biji adalah...', opts: ['Berbunga → Tumbuh daun → Berkecambah → Biji', 'Biji → Berkecambah (tumbuh akar & tunas) → Tumbuh batang & daun → Berbunga', 'Biji → Berbuah → Berkecambah → Berdaun', 'Berkecambah → Biji → Berbunga → Berdaun'], ans: 1, exp: 'Biji menyerap air lalu berkecambah, menumbuhkan batang dan daun, kemudian berbunga.' },
+        { q: 'Urutan peristiwa sejarah bangsa Indonesia dari yang paling awal terjadi adalah...', opts: ['Proklamasi Kemerdekaan → Sumpah Pemuda → Kebangkitan Nasional', 'Kebangkitan Nasional (1908) → Sumpah Pemuda (1928) → Proklamasi Kemerdekaan (1945)', 'Sumpah Pemuda → Proklamasi Kemerdekaan → Kebangkitan Nasional', 'Proklamasi Kemerdekaan → Kebangkitan Nasional → Sumpah Pemuda'], ans: 1, exp: 'Kebangkitan Nasional terjadi tahun 1908, Sumpah Pemuda tahun 1928, dan Proklamasi pada 17 Agustus 1945.' },
+        { q: 'Langkah pertama sebelum menyeberang jalan raya yang ramai adalah...', opts: ['Langsung berlari secepatnya', 'Berhenti di trotoar dan menengok kanan-kiri', 'Menutup mata sambil berjalan', 'Berjalan mundur di zebra cross'], ans: 1, exp: 'Selalu berhenti di tepi jalan dan tengok kanan-kiri memastikan kendaraan berhenti atau aman.' },
+        { q: 'Urutan proses pencernaan makanan pada manusia mulai dari masuknya makanan adalah...', opts: ['Mulut → Kerongkongan → Lambung → Usus halus → Usus besar', 'Mulut → Lambung → Kerongkongan → Usus besar → Usus halus', 'Kerongkongan → Mulut → Usus halus → Lambung', 'Mulut → Usus halus → Lambung → Kerongkongan'], ans: 0, exp: 'Makanan dikunyah di mulut, ditelan lewat kerongkongan, dicerna di lambung, diserap di usus halus, lalu ke usus besar.' },
+        { q: 'Dalam menyeduh teh manis hangat, urutan yang paling tepat dan aman adalah...', opts: ['Tuang air mendidih → Masukkan gula → Celupkan teh → Aduk rata', 'Masukkan kantong teh & gula ke gelas → Tuang air panas → Aduk hingga larut', 'Aduk gelas kosong → Masukkan gula → Tuang air dingin', 'Masukkan es batu → Tuang air mendidih → Masukkan teh'], ans: 1, exp: 'Siapkan teh dan gula di gelas lebih dulu agar air panas tidak memercik saat bahan dimasukkan.' },
+        { q: 'Urutan planet dalam tata surya mulai dari yang terdekat dengan Matahari adalah...', opts: ['Venus - Merkurius - Bumi - Mars', 'Merkurius - Venus - Bumi - Mars', 'Bumi - Mars - Merkurius - Venus', 'Mars - Bumi - Venus - Merkurius'], ans: 1, exp: 'Empat planet dalam berurutan dari Matahari adalah Merkurius, Venus, Bumi, dan Mars.' },
+        { q: 'Urutan metamorfosis tidak sempurna pada katak yang benar adalah...', opts: ['Telur → Berudu (kecebong) → Katak berekor → Katak dewasa', 'Berudu → Telur → Katak dewasa → Katak berekor', 'Telur → Ulat → Katak berekor → Katak dewasa', 'Katak berekor → Telur → Berudu → Katak dewasa'], ans: 0, exp: 'Katak bertelur di air, menetas menjadi berudu, tumbuh kaki menjadi katak berekor, lalu menjadi katak dewasa.' },
+        { q: 'Urutan kegiatan ekonomi dari awal pembuatan barang hingga dipakai masyarakat adalah...', opts: ['Konsumsi → Distribusi → Produksi', 'Produksi → Distribusi → Konsumsi', 'Distribusi → Produksi → Konsumsi', 'Produksi → Konsumsi → Distribusi'], ans: 1, exp: 'Barang dibuat (produksi), disalurkan ke toko/pembeli (distribusi), lalu digunakan (konsumsi).' },
+        { q: 'Urutan tingkatan satuan panjang dari yang terbesar ke yang terkecil adalah...', opts: ['Meter → Kilometer → Sentimeter', 'Kilometer → Meter → Sentimeter', 'Sentimeter → Meter → Kilometer', 'Meter → Sentimeter → Kilometer'], ans: 1, exp: '1 kilometer = 1.000 meter, dan 1 meter = 100 sentimeter.' },
+        { q: 'Sebelum menyalakan komputer di laboratorium sekolah, urutan yang benar adalah...', opts: ['Cabut kabel listrik → Tekan tombol monitor → Tekan tombol CPU', 'Pastikan kabel terhubung → Tekan tombol daya CPU → Tekan tombol monitor', 'Tekan layar monitor → Matikan sakelar utama', 'Langsung menutup aplikasi tanpa menyalakan'], ans: 1, exp: 'Pastikan aliran listrik tersambung aman, lalu nyalakan CPU dan monitor.' },
+        { q: 'Urutan nama bulan dalam kalender Masehi setelah bulan Agustus adalah...', opts: ['Oktober → September → November', 'September → Oktober → November', 'Juli → September → Oktober', 'November → Oktober → Desember'], ans: 1, exp: 'Setelah Agustus (bulan ke-8) adalah September (9), Oktober (10), dan November (11).' },
+        { q: 'Urutan proses membuat karya kolase dari kertas warna adalah...', opts: ['Menempel potongan kertas → Menggambar pola → Memotong kertas', 'Menggambar pola sketsa → Menggunting kertas kecil-kecil → Menempelkan pada pola', 'Mewarnai lem → Menggambar pola → Membuang kertas', 'Menggunting pola → Merobek buku → Menempel'], ans: 1, exp: 'Buat sketsa gambar terlebih dahulu, siapkan potongan kertas, lalu tempelkan rapi mengikuti pola.' }
+      ],
+      logic: [
+        { q: 'Perhatikan barisan bilangan berikut: 3, 6, 9, 12, ... Bilangan berapakah yang tepat untuk mengisi titik-titik tersebut?', opts: ['14', '15', '16', '18'], ans: 1, exp: 'Pola bilangan bertambah +3 setiap langkah: 12 + 3 = 15.' },
+        { q: 'Perhatikan pola simbol berikut: ★, ▲, ●, ★, ▲, ●, ★, ... Simbol apakah yang muncul berikutnya?', opts: ['★', '▲', '●', '■'], ans: 1, exp: 'Pola berulang setiap 3 bentuk (★, ▲, ●). Setelah ★ adalah ▲.' },
+        { q: 'Rina lebih tinggi daripada Dika. Dika lebih tinggi daripada Soni. Siapakah anak yang paling pendek di antara mereka bertiga?', opts: ['Rina', 'Dika', 'Soni', 'Sama tinggi'], ans: 2, exp: 'Urutan dari tertinggi: Rina > Dika > Soni. Jadi Soni paling pendek.' },
+        { q: 'Semua burung memiliki sayap. Ayam adalah jenis burung yang memiliki sayap, namun ayam tidak bisa terbang tinggi. Manakah pernyataan yang benar?', opts: ['Semua hewan bersayap pasti terbang tinggi', 'Ayam memiliki sayap tetapi tidak terbang tinggi', 'Burung tidak memiliki sayap', 'Ayam bukan hewan bersayap'], ans: 1, exp: 'Berdasarkan pernyataan, ayam memiliki sayap meski tidak terbang tinggi.' },
+        { q: 'Perhatikan pola bilangan mundur: 50, 45, 40, 35, ... Angka berikutnya adalah...', opts: ['25', '30', '32', '20'], ans: 1, exp: 'Pola bilangan berkurang 5 setiap langkah: 35 - 5 = 30.' },
+        { q: 'Jika hari ini adalah hari Rabu, maka 3 hari lagi adalah hari...', opts: ['Jumat', 'Sabtu', 'Minggu', 'Kamis'], ans: 1, exp: '1 hari lagi Kamis, 2 hari lagi Jumat, 3 hari lagi hari Sabtu.' },
+        { q: 'Aku adalah sebuah bangun datar. Aku memiliki 4 sisi yang sama panjang dan 4 sudut siku-siku. Siapakah aku?', opts: ['Segitiga', 'Persegi', 'Lingkaran', 'Trapesium'], ans: 1, exp: 'Persegi memiliki 4 sisi sama panjang dan 4 sudut siku-siku (90°).' },
+        { q: 'Dalam sebuah kotak terdapat 3 bola merah dan 1 bola biru. Jika Andi mengambil 1 bola tanpa melihat, bola warna apa yang paling mungkin terambil?', opts: ['Bola biru', 'Bola merah', 'Bola hijau', 'Tidak mungkin terambil'], ans: 1, exp: 'Karena jumlah bola merah lebih banyak (3 dibanding 1), peluang terambil bola merah lebih besar.' },
+        { q: 'Perhatikan pasangan kata berikut: Siang berhubungan dengan Terang, seperti Malam berhubungan dengan...', opts: ['Panas', 'Gelap', 'Matahari', 'Pagi'], ans: 1, exp: 'Siang identik dengan suasana terang, sedangkan malam identik dengan suasana gelap.' },
+        { q: 'Perhatikan pola angka: 2, 4, 8, 16, ... Angka selanjutnya adalah...', opts: ['20', '24', '30', '32'], ans: 3, exp: 'Setiap angka dikalikan 2 dari angka sebelumnya: 16 × 2 = 32.' },
+        { q: 'Ayah Budi memiliki 3 anak: anak pertama bernama Eko, anak kedua bernama Dwi. Siapakah nama anak ketiga Ayah Budi?', opts: ['Tri', 'Budi', 'Adi', 'Siti'], ans: 1, exp: 'Ayah Budi memiliki 3 anak, sehingga anak ketiganya adalah Budi sendiri!' },
+        { q: 'Benda A lebih berat dari Benda B. Benda C lebih berat dari Benda A. Benda manakah yang paling berat?', opts: ['Benda A', 'Benda B', 'Benda C', 'Semua sama berat'], ans: 2, exp: 'Urutan berat: Benda C > Benda A > Benda B. Benda C paling berat.' },
+        { q: 'Jika hujan turun, halaman sekolah menjadi basah. Pagi ini halaman sekolah terlihat kering. Apa kesimpulan yang paling tepat?', opts: ['Pagi ini tidak turun hujan', 'Pagi ini hujan sangat deras', 'Halaman sekolah selalu basah', 'Semua siswa membawa payung'], ans: 0, exp: 'Karena halaman kering, berarti pagi ini tidak turun hujan.' },
+        { q: 'Lanjutkan pola huruf berikut: A, C, E, G, ... Huruf selanjutnya adalah...', opts: ['H', 'I', 'J', 'K'], ans: 1, exp: 'Pola melompati 1 huruf (A, [B], C, [D], E, [F], G, [H], I).' },
+        { q: 'Aku tidak memiliki sudut maupun sisi lurus, bentukku bulat seperti roda sepeda. Bangun datar apakah aku?', opts: ['Persegi panjang', 'Segitiga', 'Lingkaran', 'Belah ketupat'], ans: 2, exp: 'Lingkaran adalah bangun datar yang dibatasi satu garis lengkung tertutup tanpa sudut.' }
+      ],
+      reading: [
+        { q: 'Bacalah teks berikut: "Setiap pagi sebelum berangkat sekolah, Lani selalu menyiram tanaman bunga di halaman rumahnya. Tanaman itu tumbuh subur dan berbunga warna-warni." Mengapa tanaman bunga Lani tumbuh subur?', opts: ['Karena sering dipetik', 'Karena rajin disiram setiap pagi', 'Karena ditanam di dalam kamar', 'Karena tidak pernah terkena matahari'], ans: 1, exp: 'Teks menjelaskan bahwa Lani rajin menyiram tanaman setiap pagi sehingga tumbuh subur.' },
+        { q: 'Bacalah teks berikut: "Hutan bakau di tepi pantai sangat bermanfaat untuk menahan ombak besar dan mencegah pengikisan pantai (abrasi). Selain itu, akar bakau menjadi tempat tinggal kepiting dan ikan kecil." Apa manfaat utama hutan bakau berdasarkan bacaan?', opts: ['Tempat menanam padi', 'Menahan ombak besar dan mencegah abrasi pantai', 'Sumber kayu bakar warga', 'Tempat bermain layang-layang'], ans: 1, exp: 'Hutan bakau menahan ombak besar serta mencegah abrasi pantai.' },
+        { q: 'Bacalah teks berikut: "Doni menemukan dompet terjatuh di dekat kantin sekolah. Ia segera menyerahkan dompet tersebut kepada Ibu Guru di ruang piket." Sifat terpuji yang dimiliki Doni adalah...', opts: ['Pemalu', 'Jujur', 'Ceroboh', 'Sombong'], ans: 1, exp: 'Mengembalikan barang temuan kepada guru menunjukkan sikap jujur.' },
+        { q: 'Bacalah teks berikut: "Lebah madu hidup berkelompok di dalam sarang. Lebah pekerja bertugas mencari nektar bunga untuk diolah menjadi madu yang manis dan menyehatkan." Apa tugas lebah pekerja dalam bacaan tersebut?', opts: ['Menjaga pintu gerbang hutan', 'Mencari nektar bunga untuk dijadikan madu', 'Tidur sepanjang hari di sarang', 'Memakan daun-daun muda'], ans: 1, exp: 'Lebah pekerja mengumpulkan nektar bunga untuk diolah menjadi madu.' },
+        { q: 'Bacalah teks berikut: "Membaca buku di perpustakaan harus dilakukan dengan tenang agar tidak mengganggu pengunjung lain. Setelah selesai membaca, kembalikan buku ke rak semula." Di manakah aturan tersebut berlaku?', opts: ['Di lapangan olahraga', 'Di perpustakaan', 'Di pasar tradisional', 'Di terminal bus'], ans: 1, exp: 'Bacaan membahas tata tertib saat membaca buku di perpustakaan.' },
+        { q: 'Bacalah teks berikut: "Komodo adalah kadal raksasa yang hanya hidup di Pulau Komodo dan beberapa pulau kecil di Nusa Tenggara Timur. Hewan langka ini dilindungi oleh pemerintah Indonesia." Di provinsi manakah habitat asli komodo berada?', opts: ['Jawa Barat', 'Nusa Tenggara Timur', 'Kalimantan Selatan', 'Sumatera Utara'], ans: 1, exp: 'Komodo hidup di Pulau Komodo, Provinsi Nusa Tenggara Timur.' },
+        { q: 'Bacalah teks berikut: "Air sangat penting bagi tubuh manusia. Kita dianjurkan minum air putih sekitar delapan gelas setiap hari agar tubuh tetap segar dan tidak kekurangan cairan." Berapa gelas air putih yang dianjurkan diminum setiap hari?', opts: ['Dua gelas', 'Empat gelas', 'Delapan gelas', 'Dua puluh gelas'], ans: 2, exp: 'Teks menyebutkan anjuran minum sekitar delapan gelas air putih setiap hari.' },
+        { q: 'Bacalah teks berikut: "Desa Sukamaju mengadakan kerja bakti membersihkan selokan menjelang musim hujan. Warga bekerja sama dengan gembira sehingga aliran air kembali lancar." Kapan warga Desa Sukamaju mengadakan kerja bakti?', opts: ['Saat musim kemarau panjang', 'Menjelang musim hujan', 'Pada tengah malam', 'Saat hari libur nasional saja'], ans: 1, exp: 'Kerja bakti dilakukan menjelang musim hujan agar saluran air lancar.' },
+        { q: 'Bacalah teks berikut: "Bunglon memiliki kemampuan unik mengubah warna kulitnya sesuai dengan tempat yang ia hinggapi. Kemampuan ini disebut mimikri dan berguna untuk mengelabui musuhnya." Apa nama kemampuan bunglon mengubah warna kulitnya?', opts: ['Fotosintesis', 'Mimikri', 'Hibernasi', 'Metamorfosis'], ans: 1, exp: 'Kemampuan bunglon menyesuaikan warna kulit dengan lingkungan disebut mimikri.' },
+        { q: 'Bacalah teks berikut: "Sepeda merupakan alat transportasi ramah lingkungan karena tidak mengeluarkan asap kendaraan. Bersepeda juga membuat tubuh menjadi sehat dan bugar." Mengapa sepeda disebut transportasi ramah lingkungan?', opts: ['Karena harganya sangat mahal', 'Karena tidak mengeluarkan asap polusi', 'Karena menggunakan bahan bakar bensin', 'Karena beroda empat'], ans: 1, exp: 'Sepeda digerakkan tenaga kayuhan sehingga tidak menghasilkan asap polusi.' },
+        { q: 'Bacalah teks berikut: "Kancil terkenal sebagai hewan yang cerdik dalam cerita dongeng Nusantara. Ketika menghadapi bahaya, ia selalu berpikir tenang untuk mencari jalan keluar." Bagaimana cara kancil menghadapi bahaya?', opts: ['Menangis keras-keras', 'Berpikir tenang mencari jalan keluar', 'Berlari tanpa arah', 'Marah kepada teman-temannya'], ans: 1, exp: 'Kancil selalu berpikir tenang sehingga mampu menemukan solusi saat bahaya.' },
+        { q: 'Bacalah teks berikut: "Sampah plastik sulit terurai oleh tanah sehingga dapat mencemari lingkungan. Oleh karena itu, kita sebaiknya membawa tas kain sendiri saat berbelanja." Apa saran yang disampaikan dalam bacaan tersebut?', opts: ['Membakar semua sampah plastik', 'Membawa tas kain sendiri saat berbelanja', 'Membuang plastik ke sungai', 'Membeli kantong plastik setiap hari'], ans: 1, exp: 'Membawa tas kain sendiri membantu mengurangi sampah plastik.' },
+        { q: 'Bacalah teks berikut: "Matahari terbit di sebelah timur pada pagi hari dan terbenam di sebelah barat pada sore hari. Cahayanya membantu tumbuhan hijau membuat makanan." Di sebelah manakah matahari terbenam pada sore hari?', opts: ['Sebelah utara', 'Sebelah selatan', 'Sebelah barat', 'Sebelah timur'], ans: 2, exp: 'Matahari terbit di timur dan terbenam di sebelah barat.' },
+        { q: 'Bacalah teks berikut: "Tari Kecak adalah tarian tradisional terkenal dari Bali. Para penari duduk melingkar sambil menyerukan suara ‘cak-cak-cak’ secara serempak." Bagaimana posisi duduk para penari Tari Kecak?', opts: ['Berbaris lurus ke belakang', 'Duduk melingkar', 'Berdiri di atas panggung tinggi', 'Duduk berhadap-hadapan dua orang'], ans: 1, exp: 'Penari Tari Kecak duduk membentuk formasi melingkar.' },
+        { q: 'Bacalah teks berikut: "Edo gemar menabung sebagian uang sakunya di celengan bambu. Setelah enam bulan, uang tabungan itu digunakan untuk membeli tas sekolah baru." Apa yang dibeli Edo dari hasil tabungannya?', opts: ['Mainan mobil-mobilan', 'Tas sekolah baru', 'Sepeda balap', 'Sepatu roda'], ans: 1, exp: 'Edo menggunakan tabungannya untuk membeli tas sekolah baru.' }
+      ],
+      ipas: [
+        { q: 'Saat kita meletakkan es batu di atas meja pada siang hari, lama-kelamaan es batu berubah menjadi air. Peristiwa perubahan wujud ini disebut...', opts: ['Membeku', 'Mencair', 'Menguap', 'Menyublim'], ans: 1, exp: 'Mencair adalah perubahan wujud benda padat (es) menjadi benda cair (air) karena menerima panas.' },
+        { q: 'Nelayan tradisional memanfaatkan angin darat pada malam hari untuk pergi melaut, dan memanfaatkan angin laut pada siang hari untuk...', opts: ['Menjemur ikan di tengah laut', 'Kembali pulang ke daratan', 'Mencari kayu di hutan', 'Membuat perahu baru'], ans: 1, exp: 'Angin laut bertiup dari laut ke darat pada siang hari sehingga membantu perahu nelayan pulang.' },
+        { q: 'Rantai makanan di sawah terdiri dari: Padi → Tikus → Ular → Elang. Jika populasi ular di sawah berkurang drastis karena diburu, apa yang akan terjadi pada populasi tikus?', opts: ['Tikus ikut punah', 'Populasi tikus meningkat pesat dan merusak padi', 'Padi tumbuh semakin subur', 'Elang memakan tanaman padi'], ans: 1, exp: 'Jika pemangsa tikus (ular) berkurang, jumlah tikus akan meningkat dan merugikan petani.' },
+        { q: 'Panel surya yang dipasang di atap rumah warga dapat menghasilkan energi listrik dengan memanfaatkan sumber energi terbarukan berupa...', opts: ['Angin kencang', 'Cahaya matahari', 'Aliran air sungai', 'Uap panas bumi'], ans: 1, exp: 'Panel surya mengubah energi cahaya matahari menjadi energi listrik.' },
+        { q: 'Ketika Budi mengerem sepedanya saat menuruni jalan, roda sepeda melambat dan berhenti. Gaya yang bekerja antara kampas rem dan roda sepeda adalah...', opts: ['Gaya magnet', 'Gaya gesek', 'Gaya pegas', 'Gaya listrik'], ans: 1, exp: 'Gaya gesek terjadi saat dua permukaan bersentuhan dan menghambat gerak benda.' },
+        { q: 'Indonesia dikenal sebagai negara maritim karena...', opts: ['Sebagian besar wilayahnya berupa daratan gurun', 'Memiliki wilayah perairan laut yang sangat luas dan ribuan pulau', 'Tidak memiliki gunung berapi', 'Seluruh penduduknya bekerja di pabrik'], ans: 1, exp: 'Dua pertiga wilayah Indonesia berupa lautan yang menghubungkan ribuan pulau.' },
+        { q: 'Bagian tumbuhan yang berfungsi sebagai tempat berlangsungnya proses fotosintesis karena mengandung klorofil adalah...', opts: ['Akar serabut', 'Daun', 'Kulit batang', 'Biji'], ans: 1, exp: 'Daun memiliki klorofil (zat hijau daun) yang menangkap cahaya matahari untuk fotosintesis.' },
+        { q: 'Terjadinya siang dan malam di bumi disebabkan oleh peristiwa...', opts: ['Bumi mengelilingi Matahari', 'Bumi berputar pada porosnya (rotasi bumi)', 'Bulan mengelilingi Bumi', 'Matahari mengelilingi Bumi'], ans: 1, exp: 'Rotasi bumi pada porosnya selama 24 jam menyebabkan pergantian siang dan malam.' },
+        { q: 'Suku Minangkabau dengan rumah adat Rumah Gadang dan makanan khas Rendang berasal dari provinsi...', opts: ['Sumatera Barat', 'Sumatera Selatan', 'Riau', 'Lampung'], ans: 0, exp: 'Rumah Gadang dan Rendang merupakan warisan budaya dari Sumatera Barat.' },
+        { q: 'Benda-benda berikut yang termasuk konduktor panas (dapat menghantarkan panas dengan baik) untuk membuat wajan adalah...', opts: ['Kayu dan plastik', 'Aluminium dan besi', 'Karet dan kain', 'Kertas dan kaca'], ans: 1, exp: 'Logam seperti aluminium dan besi merupakan penghantar panas yang baik.' },
+        { q: 'Kegiatan menanam kembali hutan yang gundul untuk mencegah banjir dan tanah longsor disebut...', opts: ['Terasering', 'Reboisasi', 'Irigasi', 'Urbanisasi'], ans: 1, exp: 'Reboisasi adalah penghijauan kembali kawasan hutan yang gundul.' },
+        { q: 'Lembaga di lingkungan desa/kelurahan yang bertugas melayani kesehatan ibu hamil, bayi, dan balita adalah...', opts: ['Koperasi Unit Desa', 'Posyandu', 'Karang Taruna', 'Siskamling'], ans: 1, exp: 'Posyandu (Pos Pelayanan Terpadu) memantau tumbuh kembang balita dan imunisasi.' },
+        { q: 'Bungkus makanan ringan dan botol plastik bekas dapat diolah kembali menjadi kerajinan tas atau pot bunga. Tindakan ini menerapkan prinsip...', opts: ['Reduce (mengurangi)', 'Recycle (mendaur ulang)', 'Replace (mengganti)', 'Refuse (menolak)'], ans: 1, exp: 'Recycle adalah mengolah kembali barang bekas menjadi produk baru yang bermanfaat.' },
+        { q: 'Alat indra manusia yang memiliki bagian koklea (rumah siput) untuk menangkap getaran bunyi adalah...', opts: ['Mata', 'Hidung', 'Telinga', 'Lidah'], ans: 2, exp: 'Koklea berada di telinga bagian dalam dan berfungsi mengubah getaran bunyi menjadi sinyal saraf.' },
+        { q: 'Batas wilayah negara Indonesia di sebelah utara berbatasan darat langsung dengan negara...', opts: ['Australia', 'Malaysia', 'Selandia Baru', 'India'], ans: 1, exp: 'Di Pulau Kalimantan bagian utara, Indonesia berbatasan darat dengan Malaysia.' }
+      ]
+    };
+
+    const DEFAULT_CUSTOM_QUESTIONS = [
+      {
+        q: 'Raka memiliki 3 kotak pensil. Setiap kotak berisi 6 pensil. Jika ia memberikan 4 pensil kepada adiknya, berapa sisa pensil Raka?',
+        opts: ['12 pensil', '14 pensil', '16 pensil', '18 pensil'],
+        ans: 1,
+        exp: 'Total pensil = 3 × 6 = 18 pensil. Setelah diberikan 4 pensil, sisanya 18 - 4 = 14 pensil.'
+      },
+      {
+        q: 'Urutan proses membuat jus mangga yang benar adalah...',
+        opts: ['Blender mangga → Kupas mangga → Tuang ke gelas', 'Kupas & potong mangga → Masukkan ke blender bersama air → Tuang ke gelas', 'Tuang ke gelas → Kupas mangga → Blender', 'Cuci gelas → Minum jus → Kupas mangga'],
+        ans: 1,
+        exp: 'Mangga harus dikupas dan dipotong terlebih dahulu sebelum diblender dan disajikan.'
+      },
+      {
+        q: 'Bacalah kalimat berikut: "Kura-kura berjalan sangat lambat, tetapi ia tidak pernah menyerah hingga mencapai garis finis." Pesan moral cerita tersebut adalah...',
+        opts: ['Kita harus selalu terburu-buru', 'Ketekunan dan pantang menyerah membuahkan keberhasilan', 'Berjalan cepat selalu menang', 'Jangan pernah mengikuti lomba'],
+        ans: 1,
+        exp: 'Sifat pantang menyerah kura-kura mengantarkannya pada keberhasilan.'
+      }
+    ];
+
+    const CUSTOM_STORAGE_KEY = 'labirin_harta_karun_custom_v1';
+
+    const TOPIC_LABELS = {
+      math_story: 'Soal Cerita Matematika',
+      sequence: 'Urutan Peristiwa & Langkah',
+      logic: 'Teka-Teki Logika & Pola',
+      reading: 'Pemahaman Bacaan Pendek',
+      ipas: 'Petualangan IPAS',
+      custom: 'Soal Kustom Guru'
+    };
+
+    const TEAM_PROFILES = [
+      { name: 'Tim Oranye', color: '#f7630c', role: 'Penjelajah Rubah' },
+      { name: 'Tim Biru', color: '#0284c7', role: 'Penjelajah Elang' },
+      { name: 'Tim Hijau', color: '#16a34a', role: 'Penjelajah Komodo' },
+      { name: 'Tim Ungu', color: '#9333ea', role: 'Penjelajah Burung Hantu' }
+    ];
+
+    const SIZE_CONFIG = {
+      7:  { grid: 7,  gates: 4, gems: 3 },
+      9:  { grid: 9,  gates: 6, gems: 5 },
+      11: { grid: 11, gates: 8, gems: 7 }
+    };
+
+    /**
+     * 3. ILUSTRASI SVG VEKTOR (KARAKTER PENJELAJAH, GEMBOK, PERMATA, PETI)
+     */
+    function getExplorerSVG(idx) {
+      const color = TEAM_PROFILES[idx].color;
+      const hatColors = ['#facc15', '#bae6fd', '#bbf7d0', '#e9d5ff'];
+      const hat = hatColors[idx];
+      return `<svg viewBox="0 0 64 64" width="100%" height="100%">
+        <!-- Topi Petualang -->
+        <ellipse cx="32" cy="21" rx="25" ry="7" fill="${hat}" stroke="#1e293b" stroke-width="3.5"/>
+        <path d="M18 21 C18 10 46 10 46 21 Z" fill="${color}" stroke="#1e293b" stroke-width="3.5"/>
+        <!-- Wajah -->
+        <circle cx="32" cy="37" r="18" fill="#fed7aa" stroke="#1e293b" stroke-width="3.5"/>
+        <circle cx="25" cy="35" r="2.8" fill="#1e293b"/>
+        <circle cx="39" cy="35" r="2.8" fill="#1e293b"/>
+        <path d="M26 43 Q32 48 38 43" stroke="#1e293b" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <!-- Syal Tim -->
+        <path d="M18 50 Q32 56 46 50" stroke="${color}" stroke-width="6" stroke-linecap="round" fill="none"/>
+      </svg>`;
+    }
+
+    const GATE_LOCKED_SVG = `<svg viewBox="0 0 48 48" width="100%" height="100%">
+      <rect x="6" y="10" width="36" height="32" rx="6" fill="#92400e" stroke="#1e293b" stroke-width="3.5"/>
+      <line x1="16" y1="10" x2="16" y2="42" stroke="#1e293b" stroke-width="3"/>
+      <line x1="32" y1="10" x2="32" y2="42" stroke="#1e293b" stroke-width="3"/>
+      <!-- Gembok Emas -->
+      <path d="M18 22 V16 A6 6 0 0 1 30 16 V22" fill="none" stroke="#facc15" stroke-width="4" stroke-linecap="round"/>
+      <rect x="15" y="21" width="18" height="14" rx="3" fill="#facc15" stroke="#1e293b" stroke-width="3"/>
+      <circle cx="24" cy="28" r="2.2" fill="#1e293b"/>
+    </svg>`;
+
+    const GATE_OPEN_SVG = `<svg viewBox="0 0 48 48" width="100%" height="100%">
+      <rect x="6" y="10" width="9" height="32" rx="3" fill="#b45309" stroke="#1e293b" stroke-width="2.5"/>
+      <rect x="33" y="10" width="9" height="32" rx="3" fill="#b45309" stroke="#1e293b" stroke-width="2.5"/>
+      <circle cx="24" cy="26" r="8" fill="#bbf7d0" stroke="#15803d" stroke-width="2.5"/>
+      <path d="M20 26 L23 29 L29 23" stroke="#15803d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </svg>`;
+
+    const GEM_SVG = `<svg viewBox="0 0 48 48" width="100%" height="100%">
+      <polygon points="15,10 33,10 42,21 24,40 6,21" fill="#38bdf8" stroke="#1e293b" stroke-width="3.5" stroke-linejoin="round"/>
+      <polygon points="15,10 33,10 24,21" fill="#bae6fd"/>
+      <polygon points="24,21 42,21 24,40" fill="#0284c7" opacity="0.45"/>
+    </svg>`;
+
+    const TREASURE_CHEST_SVG = `<svg viewBox="0 0 48 48" width="100%" height="100%">
+      <rect x="6" y="18" width="36" height="22" rx="4" fill="#f59e0b" stroke="#1e293b" stroke-width="3.5"/>
+      <path d="M6 21 C6 12 13 8 24 8 C35 8 42 12 42 21 Z" fill="#d97706" stroke="#1e293b" stroke-width="3.5"/>
+      <rect x="20" y="18" width="8" height="9" rx="2" fill="#fef08a" stroke="#1e293b" stroke-width="3"/>
+      <circle cx="24" cy="22.5" r="1.5" fill="#1e293b"/>
+    </svg>`;
+
+    /**
+     * 4. STATE UTAMA GAME
+     */
+    const State = {
+      config: {
+        mode: 'solo', // 'solo' | 'teams'
+        teamCount: 2,
+        teamNames: ['Tim Oranye', 'Tim Biru', 'Tim Hijau', 'Tim Ungu'],
+        gridSize: 7,
+        topic: 'math_story'
+      },
+      customQuestions: [],
+      editingCustomIndex: -1,
+
+      // Data Labirin
+      maze: [], // 2D array: 1 = dinding, 0 = lorong
+      startPos: { r: 1, c: 1 },
+      treasurePos: { r: 5, c: 5 },
+      gates: [], // [{ id, number, r, c, unlocked, isMainGate }]
+      gems: [],  // [{ id, r, c, collected }]
+
+      // Data Pemain / Tim
+      players: [],
+      currentTurn: 0,
+      phase: 'setup', // 'setup' | 'moving' | 'animating' | 'quiz' | 'ended'
+      autoWalkTimer: null,
+      elapsedSeconds: 0,
+      clockInterval: null,
+
+      // Kuis Gerbang
+      questionDeck: [],
+      activeGateChallenge: null
+    };
+
+    /**
+     * 5. PENGELOLAAN SOAL KUSTOM DI LOCALSTORAGE
+     */
+    function loadCustomQuestions() {
+      try {
+        const raw = localStorage.getItem(CUSTOM_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            State.customQuestions = parsed;
+            updateCustomBadge();
+            return;
+          }
+        }
+      } catch (_) {}
+      State.customQuestions = JSON.parse(JSON.stringify(DEFAULT_CUSTOM_QUESTIONS));
+      updateCustomBadge();
+    }
+
+    function saveCustomQuestions() {
+      try {
+        localStorage.setItem(CUSTOM_STORAGE_KEY, JSON.stringify(State.customQuestions));
+      } catch (_) {}
+      updateCustomBadge();
+    }
+
+    function updateCustomBadge() {
+      const n = State.customQuestions.length;
+      const desc = document.getElementById('custom-count-desc');
+      if (desc) desc.textContent = `${n} soal tersimpan di browser`;
+      const cnt = document.getElementById('cust-list-count');
+      if (cnt) cnt.textContent = n;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderCustomList() {
+      const container = document.getElementById('custom-questions-container');
+      container.innerHTML = '';
+      updateCustomBadge();
+
+      const letters = ['A', 'B', 'C', 'D'];
+      State.customQuestions.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'custom-list-item';
+        div.innerHTML = `
+          <div style="text-align:left; min-width:0;">
+            <div style="font-weight:800; font-size:0.88rem; color:#1e293b;">${idx + 1}. ${escapeHtml(item.q)}</div>
+            <div style="font-size:0.74rem; font-weight:700; color:#475569; margin-top:2px;">
+              Kunci: <strong style="color:#15803d;">${letters[item.ans]}. ${escapeHtml(item.opts[item.ans])}</strong>
+            </div>
+          </div>
+          <div style="display:flex; gap:6px; flex-shrink:0;">
+            <button type="button" class="neo-btn btn-yellow btn-mini" data-edit="${idx}">Edit</button>
+            <button type="button" class="neo-btn btn-red btn-mini" data-del="${idx}">Hapus</button>
+          </div>
+        `;
+
+        div.querySelector('[data-edit]').addEventListener('click', () => {
+          SoundManager.click();
+          State.editingCustomIndex = idx;
+          document.getElementById('custom-form-mode-title').textContent = `Edit Soal #${idx + 1}`;
+          document.getElementById('btn-cancel-edit').style.display = 'inline-flex';
+          document.getElementById('cust-q').value = item.q;
+          document.getElementById('cust-opt-0').value = item.opts[0] || '';
+          document.getElementById('cust-opt-1').value = item.opts[1] || '';
+          document.getElementById('cust-opt-2').value = item.opts[2] || '';
+          document.getElementById('cust-opt-3').value = item.opts[3] || '';
+          document.getElementById('cust-ans').value = String(item.ans);
+          document.getElementById('cust-exp').value = item.exp || '';
+        });
+
+        div.querySelector('[data-del]').addEventListener('click', () => {
+          SoundManager.click();
+          State.customQuestions.splice(idx, 1);
+          saveCustomQuestions();
+          renderCustomList();
+        });
+
+        container.appendChild(div);
+      });
+    }
+
+    function resetCustomForm() {
+      State.editingCustomIndex = -1;
+      document.getElementById('custom-form-mode-title').textContent = 'Tambah Soal Cerita / Teka-Teki Baru';
+      document.getElementById('btn-cancel-edit').style.display = 'none';
+      document.getElementById('cust-q').value = '';
+      document.getElementById('cust-opt-0').value = '';
+      document.getElementById('cust-opt-1').value = '';
+      document.getElementById('cust-opt-2').value = '';
+      document.getElementById('cust-opt-3').value = '';
+      document.getElementById('cust-ans').value = '0';
+      document.getElementById('cust-exp').value = '';
+    }
+
+    /**
+     * 6. GENERATOR LABIRIN PROSEDURAL VALID (RECURSIVE BACKTRACKER + JALUR TERJAMIN)
+     */
+    function generateProceduralMaze(N, gateCount, gemCount) {
+      // Inisialisasi semua sel sebagai dinding (1)
+      const grid = Array.from({ length: N }, () => Array(N).fill(1));
+
+      function carve(r, c) {
+        grid[r][c] = 0;
+        const dirs = [
+          [-2, 0],
+          [2, 0],
+          [0, -2],
+          [0, 2]
+        ];
+        // Acak urutan arah
+        for (let i = dirs.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [dirs[i], dirs[j]] = [dirs[j], dirs[i]];
+        }
+        for (const [dr, dc] of dirs) {
+          const nr = r + dr;
+          const nc = c + dc;
+          if (nr > 0 && nr < N - 1 && nc > 0 && nc < N - 1 && grid[nr][nc] === 1) {
+            grid[r + dr / 2][c + dc / 2] = 0;
+            carve(nr, nc);
+          }
+        }
+      }
+
+      const startPos = { r: 1, c: 1 };
+      const treasurePos = { r: N - 2, c: N - 2 };
+      carve(startPos.r, startPos.c);
+      grid[treasurePos.r][treasurePos.c] = 0;
+
+      // Cari jalur utama terpendek dari Start ke Peti Harta Karun menggunakan BFS
+      const mainPath = findShortestPath(grid, startPos, treasurePos, false);
+
+      // Tempatkan Gerbang Terkunci pada jalur utama, termasuk Gerbang Utama tepat sebelum Peti Harta Karun
+      const gates = [];
+      const occupiedKeys = new Set([`${startPos.r},${startPos.c}`, `${treasurePos.r},${treasurePos.c}`]);
+
+      if (mainPath.length >= 3) {
+        // Gerbang terakhir tepat 1 langkah sebelum Peti Harta Karun
+        const finalGateCell = mainPath[mainPath.length - 2];
+        const otherGateCount = Math.max(1, gateCount - 1);
+        const usableSpan = Math.max(1, mainPath.length - 3);
+
+        const chosenIndices = [];
+        for (let i = 1; i <= otherGateCount; i++) {
+          const idx = Math.min(mainPath.length - 3, Math.max(1, Math.floor((i * usableSpan) / (otherGateCount + 1))));
+          if (!chosenIndices.includes(idx)) {
+            chosenIndices.push(idx);
+          }
+        }
+
+        let gateNum = 1;
+        for (const idx of chosenIndices) {
+          const cell = mainPath[idx];
+          const key = `${cell.r},${cell.c}`;
+          if (!occupiedKeys.has(key)) {
+            occupiedKeys.add(key);
+            gates.push({
+              id: gateNum,
+              number: gateNum,
+              r: cell.r,
+              c: cell.c,
+              unlocked: false,
+              isMainGate: false
+            });
+            gateNum++;
+          }
+        }
+
+        // Tambahkan Gerbang Utama sebelum Peti
+        const fKey = `${finalGateCell.r},${finalGateCell.c}`;
+        if (!occupiedKeys.has(fKey)) {
+          occupiedKeys.add(fKey);
+          gates.push({
+            id: gateNum,
+            number: gateNum,
+            r: finalGateCell.r,
+            c: finalGateCell.c,
+            unlocked: false,
+            isMainGate: true
+          });
+        }
+      }
+
+      // Tempatkan Permata Bonus (+25 poin) di lorong cabang di luar jalur langsung Start/Peti/Gerbang
+      const mainSet = new Set(mainPath.map(p => `${p.r},${p.c}`));
+      const branchCells = [];
+      const fallbackPathCells = [];
+
+      for (let r = 1; r < N - 1; r++) {
+        for (let c = 1; c < N - 1; c++) {
+          const key = `${r},${c}`;
+          if (grid[r][c] === 0 && !occupiedKeys.has(key)) {
+            if (!mainSet.has(key)) {
+              branchCells.push({ r, c });
+            } else {
+              fallbackPathCells.push({ r, c });
+            }
+          }
+        }
+      }
+
+      const shuffleArr = (arr) => {
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+      };
+
+      const candidateGems = [...shuffleArr(branchCells), ...shuffleArr(fallbackPathCells)];
+      const gems = [];
+      for (let i = 0; i < Math.min(gemCount, candidateGems.length); i++) {
+        gems.push({
+          id: i + 1,
+          r: candidateGems[i].r,
+          c: candidateGems[i].c,
+          collected: false
+        });
+      }
+
+      State.maze = grid;
+      State.startPos = startPos;
+      State.treasurePos = treasurePos;
+      State.gates = gates;
+      State.gems = gems;
+    }
+
+    /**
+     * Pencarian jalur BFS di dalam lorong labirin.
+     * Jika `stopAtLockedGate = true`, gerbang terkunci bisa menjadi titik tujuan akhir
+     * tetapi tidak bisa dilewati terus sebelum dibuka.
+     */
+    function findShortestPath(grid, start, goal, respectLockedGates = true) {
+      const N = grid.length;
+      const visited = Array.from({ length: N }, () => Array(N).fill(false));
+      const parent = Array.from({ length: N }, () => Array(N).fill(null));
+      const queue = [start];
+      visited[start.r][start.c] = true;
+
+      const isLockedGateAt = (r, c) =>
+        State.gates && State.gates.some(g => g.r === r && g.c === c && !g.unlocked);
+
+      while (queue.length > 0) {
+        const curr = queue.shift();
+        if (curr.r === goal.r && curr.c === goal.c) {
+          const path = [];
+          let trace = curr;
+          while (trace) {
+            path.unshift(trace);
+            trace = parent[trace.r][trace.c];
+          }
+          return path;
+        }
+
+        // Jika sel ini adalah gerbang terkunci (dan bukan titik start), tidak bisa melangkah melewatinya
+        if (respectLockedGates && !(curr.r === start.r && curr.c === start.c) && isLockedGateAt(curr.r, curr.c)) {
+          continue;
+        }
+
+        const dirs = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+        for (const [dr, dc] of dirs) {
+          const nr = curr.r + dr;
+          const nc = curr.c + dc;
+          if (nr >= 0 && nr < N && nc >= 0 && nc < N && !visited[nr][nc] && grid[nr][nc] === 0) {
+            visited[nr][nc] = true;
+            parent[nr][nc] = curr;
+            queue.push({ r: nr, c: nc });
+          }
+        }
+      }
+      return [];
+    }
+
+    /**
+     * 7. RENDER PAPAN LABIRIN, PION PENJELAJAH & UKURAN RESPONSIF
+     */
+    function resizeMazeSquare() {
+      const col = document.getElementById('maze-column');
+      const frame = document.getElementById('maze-frame');
+      if (!col || !frame) return;
+      const rect = col.getBoundingClientRect();
+      const side = Math.max(240, Math.floor(Math.min(rect.width - 10, rect.height - 10)));
+      frame.style.width = `${side}px`;
+      frame.style.height = `${side}px`;
+    }
+
+    function renderMazeDOM() {
+      const N = State.config.gridSize;
+      const gridEl = document.getElementById('maze-grid');
+      gridEl.style.gridTemplateColumns = `repeat(${N}, 1fr)`;
+      gridEl.style.gridTemplateRows = `repeat(${N}, 1fr)`;
+      gridEl.innerHTML = '';
+
+      for (let r = 0; r < N; r++) {
+        for (let c = 0; c < N; c++) {
+          const cell = document.createElement('div');
+          cell.dataset.r = r;
+          cell.dataset.c = c;
+
+          if (State.maze[r][c] === 1) {
+            cell.className = 'maze-cell wall';
+          } else {
+            cell.className = 'maze-cell path';
+            if (r === State.startPos.r && c === State.startPos.c) {
+              cell.classList.add('start-cell');
+            }
+            if (r === State.treasurePos.r && c === State.treasurePos.c) {
+              cell.classList.add('treasure-cell');
+              cell.innerHTML = `<div class="cell-svg-wrap">${TREASURE_CHEST_SVG}</div>`;
+            }
+
+            // Cek Permata
+            const gem = State.gems.find(g => g.r === r && g.c === c && !g.collected);
+            if (gem) {
+              cell.innerHTML = `<div class="cell-svg-wrap">${GEM_SVG}</div>`;
+            }
+
+            // Cek Gerbang
+            const gate = State.gates.find(g => g.r === r && g.c === c);
+            if (gate) {
+              cell.innerHTML = `
+                <div class="cell-svg-wrap">${gate.unlocked ? GATE_OPEN_SVG : GATE_LOCKED_SVG}</div>
+                ${gate.unlocked ? '' : `<span class="gate-badge-num">#${gate.number}</span>`}
+              `;
+            }
+
+            // Ketuk/klik petak lorong untuk jalan otomatis menyusuri lorong
+            cell.addEventListener('pointerdown', (e) => {
+              e.preventDefault();
+              handleTapCell(r, c);
+            });
+          }
+
+          gridEl.appendChild(cell);
+        }
+      }
+
+      resizeMazeSquare();
+    }
+
+    function buildExplorersDOM() {
+      const layer = document.getElementById('explorers-layer');
+      layer.innerHTML = '';
+      const N = State.config.gridSize;
+      const tokenPct = Math.max(6.8, Math.min(11.5, (100 / N) * 0.78));
+
+      State.players.forEach(p => {
+        const el = document.createElement('div');
+        el.className = 'explorer-token';
+        el.id = `explorer-${p.index}`;
+        el.style.width = `${tokenPct}%`;
+        el.style.height = `${tokenPct}%`;
+        el.innerHTML = getExplorerSVG(p.index);
+        layer.appendChild(el);
+      });
+
+      updateExplorerPositions();
+    }
+
+    const SAME_CELL_OFFSETS = [
+      { dx: -1.6, dy: -1.6 },
+      { dx:  1.6, dy: -1.6 },
+      { dx: -1.6, dy:  1.6 },
+      { dx:  1.6, dy:  1.6 }
+    ];
+
+    function updateExplorerPositions() {
+      const N = State.config.gridSize;
+      const step = 100 / N;
+
+      // Kelompokkan pemain yang berada di petak yang sama
+      const byCell = {};
+      State.players.forEach(p => {
+        const key = `${p.r},${p.c}`;
+        if (!byCell[key]) byCell[key] = [];
+        byCell[key].push(p);
+      });
+
+      State.players.forEach(p => {
+        const el = document.getElementById(`explorer-${p.index}`);
+        if (!el) return;
+
+        el.classList.toggle('active-explorer', p.index === State.currentTurn && State.phase !== 'ended');
+
+        const key = `${p.r},${p.c}`;
+        const peers = byCell[key];
+        let offX = 0;
+        let offY = 0;
+
+        if (peers.length > 1) {
+          const idx = peers.findIndex(item => item.index === p.index);
+          offX = SAME_CELL_OFFSETS[idx % 4].dx;
+          offY = SAME_CELL_OFFSETS[idx % 4].dy;
+        }
+
+        el.style.left = `${(p.c + 0.5) * step + offX}%`;
+        el.style.top = `${(p.r + 0.5) * step + offY}%`;
+      });
+    }
+
+    /**
+     * 8. PERGERAKAN PENJELAJAH (KETUK PETAK OTOMATIS / D-PAD / KEYBOARD)
+     */
+    function stopAutoWalk() {
+      if (State.autoWalkTimer) {
+        clearInterval(State.autoWalkTimer);
+        State.autoWalkTimer = null;
+      }
+      if (State.phase === 'animating') {
+        State.phase = 'moving';
+      }
+    }
+
+    function handleTapCell(targetR, targetC) {
+      if (State.phase !== 'moving' && State.phase !== 'animating') return;
+      stopAutoWalk();
+
+      const player = State.players[State.currentTurn];
+      if (player.r === targetR && player.c === targetC) return;
+
+      const path = findShortestPath(State.maze, { r: player.r, c: player.c }, { r: targetR, c: targetC }, true);
+      if (path.length <= 1) return;
+
+      // Buang titik awal (posisi sekarang)
+      const stepsQueue = path.slice(1);
+      State.phase = 'animating';
+
+      State.autoWalkTimer = setInterval(() => {
+        if (stepsQueue.length === 0) {
+          stopAutoWalk();
+          return;
+        }
+        const nextStep = stepsQueue.shift();
+        const dr = nextStep.r - player.r;
+        const dc = nextStep.c - player.c;
+        const continued = stepSingleTile(dr, dc, true);
+        if (!continued) {
+          stopAutoWalk();
+        }
+      }, 150);
+    }
+
+    function handleDirectionalStep(dir) {
+      if (State.phase !== 'moving' && State.phase !== 'animating') return;
+      stopAutoWalk();
+
+      const map = {
+        up: [-1, 0],
+        down: [1, 0],
+        left: [0, -1],
+        right: [0, 1]
+      };
+      const delta = map[dir];
+      if (!delta) return;
+      stepSingleTile(delta[0], delta[1], false);
+    }
+
+    /**
+     * Menggerakkan pion 1 langkah. Mengembalikan `true` jika gerak bebas berlanjut,
+     * atau `false` jika berhenti karena bertemu gerbang terkunci / peti harta karun.
+     */
+    function stepSingleTile(dr, dc, fromAutoWalk = false) {
+      const player = State.players[State.currentTurn];
+      const N = State.config.gridSize;
+      const nr = player.r + dr;
+      const nc = player.c + dc;
+
+      if (nr < 0 || nr >= N || nc < 0 || nc >= N) return false;
+      if (State.maze[nr][nc] === 1) return false; // Menabrak dinding semak
+
+      // Cek apakah di petak tujuan terdapat Gerbang Terkunci
+      const lockedGate = State.gates.find(g => g.r === nr && g.c === nc && !g.unlocked);
+      if (lockedGate) {
+        SoundManager.gateLock();
+        openGateChallengeModal(player, lockedGate, { r: nr, c: nc });
+        return false;
+      }
+
+      // Melangkah ke lorong terbuka
+      player.r = nr;
+      player.c = nc;
+      SoundManager.step();
+      updateExplorerPositions();
+
+      // Cek apakah ada Permata Bonus di petak ini
+      const gem = State.gems.find(g => g.r === nr && g.c === nc && !g.collected);
+      if (gem) {
+        gem.collected = true;
+        player.score += 25;
+        player.gemsCount += 1;
+        SoundManager.gem();
+        renderMazeDOM();
+        updateExplorerPositions();
+        renderScoreboardAndHUD();
+      }
+
+      // Cek apakah mencapai Peti Harta Karun
+      if (nr === State.treasurePos.r && nc === State.treasurePos.c) {
+        player.score += 150;
+        renderScoreboardAndHUD();
+        triggerVictory(player);
+        return false;
+      }
+
+      if (!fromAutoWalk) {
+        State.phase = 'moving';
+      }
+      return true;
+    }
+
+    /**
+     * 9. KARTU TANTANGAN GERBANG & MEKANIK GILIRAN
+     */
+    function drawQuestionFromDeck() {
+      if (State.questionDeck.length === 0) {
+        const src = State.config.topic === 'custom'
+          ? (State.customQuestions.length > 0 ? State.customQuestions : DEFAULT_CUSTOM_QUESTIONS)
+          : QUESTION_BANK[State.config.topic];
+        State.questionDeck = [...src];
+        for (let i = State.questionDeck.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [State.questionDeck[i], State.questionDeck[j]] = [State.questionDeck[j], State.questionDeck[i]];
+        }
+      }
+      return State.questionDeck.pop();
+    }
+
+    function openGateChallengeModal(player, gate, gateCell) {
+      State.phase = 'quiz';
+      const questionObj = drawQuestionFromDeck();
+
+      State.activeGateChallenge = {
+        player,
+        gate,
+        gateCell,
+        questionObj,
+        answered: false,
+        isCorrect: false
+      };
+
+      const modal = document.getElementById('quiz-modal');
+      const header = document.getElementById('quiz-modal-header');
+      const fbBox = document.getElementById('quiz-feedback-box');
+      const continueBtn = document.getElementById('btn-continue-gate');
+
+      header.style.background = player.color;
+      document.getElementById('quiz-team-label').textContent = player.name.toUpperCase();
+      document.getElementById('quiz-gate-badge').textContent = gate.isMainGate
+        ? `👑 GERBANG UTAMA #${gate.number} • +100 POIN`
+        : `🔒 GERBANG #${gate.number} • +100 POIN`;
+
+      document.getElementById('quiz-question-text').textContent = questionObj.q;
+
+      fbBox.className = '';
+      fbBox.style.display = 'none';
+      continueBtn.style.display = 'none';
+      document.getElementById('quiz-footer-note').textContent =
+        'Pilih jawaban A, B, C, atau D untuk membuka gembok gerbang.';
+
+      const optGrid = document.getElementById('quiz-options-grid');
+      optGrid.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      questionObj.opts.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-btn';
+        btn.innerHTML = `
+          <span class="option-letter">${letters[idx]}</span>
+          <span>${escapeHtml(optText)}</span>
+        `;
+        btn.addEventListener('click', () => evaluateGateAnswer(idx));
+        optGrid.appendChild(btn);
+      });
+
+      modal.classList.remove('hidden');
+    }
+
+    function evaluateGateAnswer(chosenIdx) {
+      const challenge = State.activeGateChallenge;
+      if (!challenge || challenge.answered) return;
+      challenge.answered = true;
+
+      const correctIdx = challenge.questionObj.ans;
+      const isCorrect = chosenIdx === correctIdx;
+      challenge.isCorrect = isCorrect;
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const correctText = `${letters[correctIdx]}. ${challenge.questionObj.opts[correctIdx]}`;
+      const explanation = challenge.questionObj.exp ? ` Pembahasan: ${challenge.questionObj.exp}` : '';
+
+      const buttons = document.querySelectorAll('#quiz-options-grid .option-btn');
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === correctIdx) btn.classList.add('opt-correct');
+        if (idx === chosenIdx && !isCorrect) btn.classList.add('opt-wrong');
+      });
+
+      const fbBox = document.getElementById('quiz-feedback-box');
+      const player = challenge.player;
+
+      if (isCorrect) {
+        SoundManager.gateUnlock();
+        challenge.gate.unlocked = true;
+        player.score += 100;
+        player.gatesOpened += 1;
+
+        fbBox.className = 'fb-success';
+        fbBox.innerHTML = `🔓 <strong>GEMBOK TERBUKA! (+100 POIN)</strong> ${escapeHtml(player.name)} berhasil membuka Gerbang #${challenge.gate.number} dan boleh melanjutkan langkah!${explanation}`;
+      } else {
+        SoundManager.wrong();
+        fbBox.className = 'fb-fail';
+        const turnMsg = State.config.mode === 'teams'
+          ? ' Gerbang tetap terkunci dan giliran berpindah ke tim berikutnya.'
+          : ' Gerbang masih terkunci! Coba lagi atau cari jalur lain.';
+        fbBox.innerHTML = `🔒 <strong>JAWABAN BELUM TEPAT!</strong> Kunci jawaban adalah <strong>${escapeHtml(correctText)}</strong>.${turnMsg}${explanation}`;
+      }
+
+      document.getElementById('quiz-footer-note').textContent = 'Ulas pembahasan bersama siswa, lalu klik tombol lanjut.';
+      document.getElementById('btn-continue-gate').style.display = 'inline-flex';
+      renderScoreboardAndHUD();
+    }
+
+    function continueAfterGateQuiz() {
+      const challenge = State.activeGateChallenge;
+      if (!challenge) return;
+
+      document.getElementById('quiz-modal').classList.add('hidden');
+      const player = challenge.player;
+
+      if (challenge.isCorrect) {
+        // Gerbang terbuka permanen dan pemain langsung melangkah masuk ke petak gerbang tersebut
+        player.r = challenge.gateCell.r;
+        player.c = challenge.gateCell.c;
+        renderMazeDOM();
+        updateExplorerPositions();
+        renderScoreboardAndHUD();
+
+        // Cek jika petak gerbang sekaligus tempat peti (antisipasi)
+        if (player.r === State.treasurePos.r && player.c === State.treasurePos.c) {
+          triggerVictory(player);
+          return;
+        }
+
+        State.activeGateChallenge = null;
+        State.phase = 'moving';
+      } else {
+        // Jika salah pada mode tim bergantian kelas, giliran berpindah ke tim berikutnya
+        State.activeGateChallenge = null;
+        if (State.config.mode === 'teams') {
+          State.currentTurn = (State.currentTurn + 1) % State.players.length;
+        }
+        State.phase = 'moving';
+        updateExplorerPositions();
+        renderScoreboardAndHUD();
+      }
+    }
+
+    /**
+     * 10. HUD, PAPAN SKOR & LAYAR KEMENANGAN + KONFETI
+     */
+    function formatElapsed(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function renderScoreboardAndHUD() {
+      const activePlayer = State.players[State.currentTurn];
+      const banner = document.getElementById('turn-banner-pill');
+      banner.style.background = activePlayer.color;
+      banner.textContent = State.config.mode === 'solo'
+        ? `🧭 ${activePlayer.name}`
+        : `🚩 Giliran: ${activePlayer.name}`;
+
+      const unlockedCount = State.gates.filter(g => g.unlocked).length;
+      document.getElementById('gates-progress-chip').textContent = `🔓 ${unlockedCount}/${State.gates.length}`;
+      document.getElementById('elapsed-time-chip').textContent = `⏱️ ${formatElapsed(State.elapsedSeconds)}`;
+
+      const hintEl = document.getElementById('mission-hint-text');
+      if (State.config.mode === 'teams') {
+        hintEl.innerHTML = `<strong>${escapeHtml(activePlayer.name)}</strong> melangkah mencari gerbang terkunci (+100 poin) menuju Peti Harta Karun!`;
+      } else {
+        hintEl.innerHTML = `Buka seluruh gerbang terkunci, kumpulkan permata (+25), dan capai Peti Harta Karun!`;
+      }
+
+      const board = document.getElementById('teams-scoreboard');
+      board.innerHTML = '';
+
+      State.players.forEach(p => {
+        const isTurn = p.index === State.currentTurn && State.phase !== 'ended';
+        const row = document.createElement('div');
+        row.className = 'team-score-row' + (isTurn ? ' active-row' : '');
+        row.innerHTML = `
+          <div class="team-row-left">
+            <div class="team-mini-avatar">${getExplorerSVG(p.index)}</div>
+            <div style="min-width:0;">
+              <div class="team-row-name" style="color:${p.color};">${escapeHtml(p.name)}</div>
+              <div class="team-row-meta">🔓 ${p.gatesOpened} Gerbang • 💎 ${p.gemsCount} Permata</div>
+            </div>
+          </div>
+          <div class="team-row-points">${p.score} <span style="font-size:0.72rem; font-family:Inter,sans-serif;">pt</span></div>
+        `;
+        board.appendChild(row);
+      });
+    }
+
+    function triggerVictory(winner) {
+      State.phase = 'ended';
+      stopAutoWalk();
+      clearInterval(State.clockInterval);
+      SoundManager.victory();
+      startConfetti();
+
+      document.getElementById('victory-title').textContent = State.config.mode === 'solo'
+        ? `👑 HARTA KARUN DITEMUKAN!`
+        : `👑 ${winner.name.toUpperCase()} MENEMUKAN HARTA KARUN!`;
+
+      const unlockedTotal = State.gates.filter(g => g.unlocked).length;
+      document.getElementById('victory-summary-stats').textContent =
+        `Waktu Petualangan: ${formatElapsed(State.elapsedSeconds)} • Gerbang Terbuka: ${unlockedTotal}/${State.gates.length}`;
+
+      const sorted = [...State.players].sort((a, b) => b.score - a.score);
+      const medals = ['🥇', '🥈', '🥉', '🏅'];
+      const standingsEl = document.getElementById('victory-standings');
+      standingsEl.innerHTML = '';
+
+      sorted.forEach((p, idx) => {
+        const row = document.createElement('div');
+        row.className = 'team-score-row';
+        row.style.background = idx === 0 ? '#fef9c3' : '#ffffff';
+        row.innerHTML = `
+          <div class="team-row-left">
+            <span class="font-display" style="font-size:1.4rem;">${medals[idx] || '🏅'}</span>
+            <div class="team-mini-avatar">${getExplorerSVG(p.index)}</div>
+            <div style="text-align:left;">
+              <div class="team-row-name" style="color:${p.color}; font-size:0.98rem;">${escapeHtml(p.name)}</div>
+              <div class="team-row-meta">🔓 ${p.gatesOpened} Gerbang • 💎 ${p.gemsCount} Permata</div>
+            </div>
+          </div>
+          <div class="font-display" style="font-size:1.35rem; color:#1e293b;">${p.score} POIN</div>
+        `;
+        standingsEl.appendChild(row);
+      });
+
+      document.getElementById('victory-modal').classList.remove('hidden');
+    }
+
+    let confettiAnimId = null;
+    function startConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#f7630c', '#facc15', '#15803d', '#0284c7', '#9333ea', '#ec4899'];
+      const pieces = Array.from({ length: 115 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height,
+        w: 8 + Math.random() * 8,
+        h: 5 + Math.random() * 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vy: 2.3 + Math.random() * 3.5,
+        vx: -1.6 + Math.random() * 3.2,
+        rot: Math.random() * Math.PI * 2,
+        vrot: -0.08 + Math.random() * 0.16
+      }));
+
+      function frame() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          if (p.y > canvas.height + 20) {
+            p.y = -15;
+            p.x = Math.random() * canvas.width;
+          }
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        confettiAnimId = requestAnimationFrame(frame);
+      }
+      cancelAnimationFrame(confettiAnimId);
+      frame();
+    }
+
+    function stopConfetti() {
+      cancelAnimationFrame(confettiAnimId);
+      const canvas = document.getElementById('confetti-canvas');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    /**
+     * 11. PENGATURAN AWAL & MULAI GAME
+     */
+    function renderTeamNameInputs() {
+      const container = document.getElementById('team-names-grid');
+      const count = State.config.teamCount;
+      container.className = count === 2 ? 'grid-2' : (count === 3 ? 'grid-3' : 'grid-4');
+      container.innerHTML = '';
+
+      for (let i = 0; i < count; i++) {
+        const meta = TEAM_PROFILES[i];
+        const card = document.createElement('div');
+        card.className = 'team-input-card';
+        card.innerHTML = `
+          <div class="team-input-label" style="color:${meta.color};">
+            <span class="dot-swatch" style="background:${meta.color};"></span>
+            <span>${meta.name}</span>
+          </div>
+          <input type="text" class="neo-input team-name-field" data-idx="${i}" value="${escapeHtml(State.config.teamNames[i])}" maxlength="18" />
+        `;
+        card.querySelector('input').addEventListener('input', (e) => {
+          State.config.teamNames[i] = e.target.value;
+        });
+        container.appendChild(card);
+      }
+    }
+
+    function startNewAdventure() {
+      stopConfetti();
+      stopAutoWalk();
+      clearInterval(State.clockInterval);
+
+      document.querySelectorAll('.team-name-field').forEach(inp => {
+        const idx = Number(inp.dataset.idx);
+        State.config.teamNames[idx] = inp.value.trim() || TEAM_PROFILES[idx].name;
+      });
+
+      const sz = SIZE_CONFIG[State.config.gridSize];
+      generateProceduralMaze(sz.grid, sz.gates, sz.gems);
+
+      const playerTotal = State.config.mode === 'solo' ? 1 : State.config.teamCount;
+      State.players = Array.from({ length: playerTotal }, (_, i) => ({
+        index: i,
+        name: State.config.mode === 'solo' ? 'Petualang Solo' : (State.config.teamNames[i] || TEAM_PROFILES[i].name),
+        color: TEAM_PROFILES[i].color,
+        r: State.startPos.r,
+        c: State.startPos.c,
+        score: 0,
+        gatesOpened: 0,
+        gemsCount: 0
+      }));
+
+      State.currentTurn = 0;
+      State.phase = 'moving';
+      State.questionDeck = [];
+      State.activeGateChallenge = null;
+      State.elapsedSeconds = 0;
+
+      document.getElementById('header-topic-badge').textContent = TOPIC_LABELS[State.config.topic];
+      document.getElementById('setup-screen').classList.add('hidden');
+      document.getElementById('victory-modal').classList.add('hidden');
+      document.getElementById('quiz-modal').classList.add('hidden');
+      document.getElementById('game-screen').classList.add('active');
+
+      renderMazeDOM();
+      buildExplorersDOM();
+      renderScoreboardAndHUD();
+
+      State.clockInterval = setInterval(() => {
+        if (State.phase === 'moving' || State.phase === 'animating') {
+          State.elapsedSeconds++;
+          document.getElementById('elapsed-time-chip').textContent = `⏱️ ${formatElapsed(State.elapsedSeconds)}`;
+        }
+      }, 1000);
+    }
+
+    /**
+     * 12. EVENT BINDINGS
+     */
+    function initEventBindings() {
+      // Pilih Mode Pemain (Solo vs Tim)
+      document.querySelectorAll('[data-mode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          SoundManager.click();
+          document.querySelectorAll('[data-mode]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          State.config.mode = btn.dataset.mode;
+          const area = document.getElementById('teams-config-area');
+          area.style.display = State.config.mode === 'teams' ? 'block' : 'none';
+          if (State.config.mode === 'teams') renderTeamNameInputs();
+        });
+      });
+
+      // Pilih Jumlah Tim (2-4)
+      document.querySelectorAll('.team-count-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          SoundManager.click();
+          document.querySelectorAll('.team-count-btn').forEach(b => {
+            b.classList.remove('btn-yellow');
+            b.classList.add('btn-white');
+          });
+          btn.classList.remove('btn-white');
+          btn.classList.add('btn-yellow');
+          State.config.teamCount = Number(btn.dataset.tcount);
+          renderTeamNameInputs();
+        });
+      });
+
+      // Pilih Ukuran Labirin
+      document.querySelectorAll('[data-size]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          SoundManager.click();
+          document.querySelectorAll('[data-size]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          State.config.gridSize = Number(btn.dataset.size);
+        });
+      });
+
+      // Pilih Paket Materi
+      document.querySelectorAll('[data-topic]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          SoundManager.click();
+          document.querySelectorAll('[data-topic]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          State.config.topic = btn.dataset.topic;
+        });
+      });
+
+      // Modal Kelola Soal Kustom
+      const customModal = document.getElementById('custom-modal');
+      document.getElementById('btn-open-custom').addEventListener('click', () => {
+        SoundManager.click();
+        resetCustomForm();
+        renderCustomList();
+        customModal.classList.remove('hidden');
+      });
+
+      document.getElementById('btn-close-custom').addEventListener('click', () => {
+        SoundManager.click();
+        customModal.classList.add('hidden');
+      });
+
+      document.getElementById('btn-cancel-edit').addEventListener('click', () => {
+        SoundManager.click();
+        resetCustomForm();
+      });
+
+      document.getElementById('btn-save-custom-q').addEventListener('click', () => {
+        const qText = document.getElementById('cust-q').value.trim();
+        const opts = [
+          document.getElementById('cust-opt-0').value.trim(),
+          document.getElementById('cust-opt-1').value.trim(),
+          document.getElementById('cust-opt-2').value.trim(),
+          document.getElementById('cust-opt-3').value.trim()
+        ];
+        const ans = Number(document.getElementById('cust-ans').value);
+        const expInput = document.getElementById('cust-exp').value.trim();
+
+        if (!qText || opts.some(o => !o)) {
+          SoundManager.wrong();
+          return;
+        }
+
+        const entry = {
+          q: qText,
+          opts,
+          ans,
+          exp: expInput || `Jawaban yang benar adalah ${['A', 'B', 'C', 'D'][ans]}. ${opts[ans]}.`
+        };
+
+        if (State.editingCustomIndex >= 0) {
+          State.customQuestions[State.editingCustomIndex] = entry;
+        } else {
+          State.customQuestions.unshift(entry);
+        }
+
+        saveCustomQuestions();
+        resetCustomForm();
+        renderCustomList();
+        SoundManager.gateUnlock();
+      });
+
+      document.getElementById('btn-reset-custom').addEventListener('click', () => {
+        SoundManager.click();
+        State.customQuestions = JSON.parse(JSON.stringify(DEFAULT_CUSTOM_QUESTIONS));
+        saveCustomQuestions();
+        resetCustomForm();
+        renderCustomList();
+      });
+
+      document.getElementById('btn-use-custom-pack').addEventListener('click', () => {
+        SoundManager.click();
+        document.querySelectorAll('[data-topic]').forEach(b => b.classList.remove('active'));
+        document.getElementById('tile-topic-custom').classList.add('active');
+        State.config.topic = 'custom';
+        customModal.classList.add('hidden');
+      });
+
+      // Mulai Petualangan & Acak Peta
+      document.getElementById('btn-start-game').addEventListener('click', () => {
+        SoundManager.click();
+        startNewAdventure();
+      });
+
+      document.getElementById('btn-new-maze').addEventListener('click', () => {
+        SoundManager.click();
+        startNewAdventure();
+      });
+
+      document.getElementById('btn-play-again').addEventListener('click', () => {
+        SoundManager.click();
+        startNewAdventure();
+      });
+
+      const backToSetup = () => {
+        SoundManager.click();
+        stopConfetti();
+        stopAutoWalk();
+        clearInterval(State.clockInterval);
+        State.phase = 'setup';
+        document.getElementById('victory-modal').classList.add('hidden');
+        document.getElementById('quiz-modal').classList.add('hidden');
+        document.getElementById('game-screen').classList.remove('active');
+        document.getElementById('setup-screen').classList.remove('hidden');
+      };
+
+      document.getElementById('game-menu-btn').addEventListener('click', backToSetup);
+      document.getElementById('btn-back-setup').addEventListener('click', backToSetup);
+
+      // D-Pad Sentuh Besar IFP
+      document.querySelectorAll('.dpad-btn').forEach(btn => {
+        btn.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          handleDirectionalStep(btn.dataset.dir);
+        });
+      });
+
+      // Tombol Lanjut setelah Kuis Gerbang
+      document.getElementById('btn-continue-gate').addEventListener('click', () => {
+        SoundManager.click();
+        continueAfterGateQuiz();
+      });
+
+      // Kontrol Keyboard (Panah & WASD)
+      window.addEventListener('keydown', (e) => {
+        if (State.phase !== 'moving' && State.phase !== 'animating') return;
+        const keyMap = {
+          ArrowUp: 'up', KeyW: 'up',
+          ArrowDown: 'down', KeyS: 'down',
+          ArrowLeft: 'left', KeyA: 'left',
+          ArrowRight: 'right', KeyD: 'right'
+        };
+        const dir = keyMap[e.code];
+        if (dir) {
+          e.preventDefault();
+          handleDirectionalStep(dir);
+        }
+      });
+
+      // Suara & Layar Penuh
+      const syncMuteButtons = () => {
+        const m = SoundManager.isMuted();
+        document.getElementById('setup-sound-btn').textContent = m ? '🔇 Bisu' : '🔊 Suara';
+        document.getElementById('game-sound-btn').textContent = m ? '🔇' : '🔊';
+      };
+
+      document.getElementById('setup-sound-btn').addEventListener('click', () => {
+        SoundManager.toggleMute();
+        syncMuteButtons();
+      });
+
+      document.getElementById('game-sound-btn').addEventListener('click', () => {
+        SoundManager.toggleMute();
+        syncMuteButtons();
+      });
+
+      const toggleFS = () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      };
+
+      document.getElementById('setup-fs-btn').addEventListener('click', toggleFS);
+      document.getElementById('game-fs-btn').addEventListener('click', toggleFS);
+
+      window.addEventListener('resize', () => {
+        if (document.getElementById('game-screen').classList.contains('active')) {
+          resizeMazeSquare();
+        }
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadCustomQuestions();
+      renderTeamNameInputs();
+      initEventBindings();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,2607 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Jaring-Jaring Bangun Ruang - Simulasi Lipat 3D & Media Kelas</title>
+  <!-- Google Fonts: Lilita One & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Lilita+One&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-cream: #fffaf5;
+      --surface-white: #ffffff;
+      --surface-soft: #fff7ed;
+      --accent-orange: #f7630c;
+      --accent-orange-dark: #c2410c;
+      --accent-blue: #0284c7;
+      --accent-emerald: #10b981;
+      --accent-purple: #8b5cf6;
+      --accent-yellow: #facc15;
+      --accent-red: #ef4444;
+      --ink-dark: #1e293b;
+      --ink-muted: #64748b;
+      --border-bold: 3px solid #1e293b;
+      --shadow-bold: 4px 4px 0 #1e293b;
+      --shadow-sm: 2.5px 2.5px 0 #1e293b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(#fed7aa 1.6px, transparent 1.6px);
+      background-size: 24px 24px;
+      color: var(--ink-dark);
+      touch-action: manipulation;
+    }
+
+    .font-display {
+      font-family: 'Lilita One', 'Inter', sans-serif;
+      letter-spacing: 0.03em;
+    }
+
+    /* ==================== TOMBOL & KOMPONEN BERGAYA ALAT PERAGA ==================== */
+    .neo-btn {
+      border: 2.5px solid #1e293b;
+      box-shadow: var(--shadow-sm);
+      border-radius: 14px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.14s ease, color 0.14s ease;
+      touch-action: manipulation;
+      white-space: nowrap;
+    }
+
+    .neo-btn:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 #1e293b;
+    }
+
+    .neo-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 #1e293b;
+    }
+
+    .neo-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-orange  { background: var(--accent-orange); color: #ffffff; }
+    .btn-blue    { background: var(--accent-blue); color: #ffffff; }
+    .btn-emerald { background: var(--accent-emerald); color: #ffffff; }
+    .btn-purple  { background: var(--accent-purple); color: #ffffff; }
+    .btn-yellow  { background: var(--accent-yellow); color: var(--ink-dark); }
+    .btn-red     { background: var(--accent-red); color: #ffffff; }
+    .btn-white   { background: #ffffff; color: var(--ink-dark); }
+    .btn-soft    { background: #ffedd5; color: var(--ink-dark); }
+
+    /* ==================== KERANGKA UTAMA 100DVH ==================== */
+    #app-shell {
+      width: 100vw;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding: 9px 14px;
+      gap: 9px;
+      overflow: hidden;
+    }
+
+    /* 1. TOP HEADER & 3 MODE PEMBELAJARAN */
+    .top-header {
+      background: var(--surface-white);
+      border: var(--border-bold);
+      box-shadow: var(--shadow-bold);
+      border-radius: 20px;
+      padding: 6px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+      z-index: 30;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--accent-orange);
+      border: 2.5px solid #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+      box-shadow: 2px 2px 0 #1e293b;
+    }
+
+    .brand-title {
+      font-family: 'Lilita One', sans-serif;
+      font-size: clamp(1.12rem, 2vw, 1.58rem);
+      color: var(--ink-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-title span {
+      color: var(--accent-orange);
+    }
+
+    .mode-tabs {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: #ffedd5;
+      padding: 4px;
+      border-radius: 16px;
+      border: 2px solid #1e293b;
+    }
+
+    .mode-tab-btn {
+      border: 2px solid transparent;
+      border-radius: 12px;
+      padding: 6px 12px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: clamp(0.74rem, 1.05vw, 0.86rem);
+      color: var(--ink-dark);
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+
+    .mode-tab-btn:hover {
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .mode-tab-btn.active {
+      background: var(--accent-orange);
+      color: #ffffff;
+      border-color: #1e293b;
+      box-shadow: 2px 2px 0 #1e293b;
+    }
+
+    .header-utils {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .util-btn {
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      border-radius: 12px;
+    }
+
+    /* ==================== PANEL MODE UTAMA ==================== */
+    .mode-panel {
+      flex: 1;
+      display: none;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .mode-panel.active {
+      display: flex;
+    }
+
+    /* ==================== MODE 1: SIMULASI LIPAT 3D ==================== */
+    #panel-sim {
+      gap: 12px;
+    }
+
+    /* Kolom Kiri (~66%): Panggung Kanvas 3D + Penggeser Lipatan */
+    .sim-stage-column {
+      flex: 0 0 66%;
+      max-width: 66%;
+      height: 100%;
+      background: var(--surface-white);
+      border: var(--border-bold);
+      box-shadow: var(--shadow-bold);
+      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    /* Bilah Pilih 5 Bangun Ruang & Sub-Pola */
+    .shape-selector-bar {
+      padding: 7px 12px;
+      background: #fff7ed;
+      border-bottom: 2.5px solid #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .solid-pills-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .solid-btn {
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      border-radius: 11px;
+    }
+
+    .solid-btn.active-solid {
+      background: var(--accent-orange);
+      color: #ffffff;
+    }
+
+    .pattern-pills-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .pattern-btn {
+      padding: 4px 9px;
+      font-size: 0.73rem;
+      border-radius: 10px;
+    }
+
+    .pattern-btn.active-pat {
+      background: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    /* Kanvas 3D Interaktif 60fps */
+    .canvas-3d-viewport {
+      flex: 1;
+      position: relative;
+      background: radial-gradient(circle at 50% 45%, #f8fafc 0%, #e2e8f0 100%);
+      min-height: 0;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .canvas-3d-viewport:active {
+      cursor: grabbing;
+    }
+
+    #canvas-3d-main {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Kontrol Kamera & Tampilan Mengambang di Kanvas */
+    .cam-overlay-controls {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 10;
+    }
+
+    .cam-mini-btn {
+      padding: 6px 10px;
+      font-size: 0.74rem;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.94);
+    }
+
+    .view-toggles-overlay {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      z-index: 10;
+      max-width: 72%;
+    }
+
+    .toggle-chip-btn {
+      padding: 5px 10px;
+      font-size: 0.73rem;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.94);
+    }
+
+    .toggle-chip-btn.on {
+      background: var(--accent-purple);
+      color: #ffffff;
+    }
+
+    .drag-3d-hint {
+      position: absolute;
+      bottom: 8px;
+      left: 12px;
+      background: rgba(30, 41, 59, 0.78);
+      color: #ffffff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      pointer-events: none;
+    }
+
+    /* Konsol Penggeser Lipatan (Fold Slider 0% - 100%) di Bawah Kanvas */
+    .fold-console-footer {
+      padding: 9px 14px;
+      background: #ffffff;
+      border-top: 2.5px solid #1e293b;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .slider-master-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .fold-pct-badge {
+      background: var(--accent-orange);
+      color: #ffffff;
+      border: 2px solid #1e293b;
+      border-radius: 11px;
+      padding: 4px 11px;
+      font-family: 'Lilita One', sans-serif;
+      font-size: 1.05rem;
+      min-width: 72px;
+      text-align: center;
+      box-shadow: 2px 2px 0 #1e293b;
+    }
+
+    /* Slider Besar Ramah Layar Sentuh IFP */
+    #fold-range-slider {
+      flex: 1;
+      height: 16px;
+      -webkit-appearance: none;
+      appearance: none;
+      background: linear-gradient(90deg, #bae6fd 0%, #fed7aa 100%);
+      border: 2.5px solid #1e293b;
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    #fold-range-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--accent-orange);
+      border: 3px solid #1e293b;
+      box-shadow: 2px 2px 0 #1e293b;
+      cursor: pointer;
+    }
+
+    #fold-range-slider::-moz-range-thumb {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--accent-orange);
+      border: 3px solid #1e293b;
+      box-shadow: 2px 2px 0 #1e293b;
+      cursor: pointer;
+    }
+
+    .fold-presets-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+
+    .fold-preset-btn {
+      padding: 6px 6px;
+      font-size: 0.76rem;
+      border-radius: 11px;
+    }
+
+    /* KOLOM KANAN (~34%): KARTU INFO GEOMETRI BERGAYA SLIDE PRESENTASI */
+    .geometry-info-column {
+      flex: 1;
+      height: 100%;
+      background: var(--surface-white);
+      border: var(--border-bold);
+      box-shadow: var(--shadow-bold);
+      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .geo-hero-header {
+      padding: 12px 15px;
+      background: linear-gradient(135deg, #0284c7 0%, #1e293b 155%);
+      color: #ffffff;
+      border-bottom: var(--border-bold);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .geo-cat-pill {
+      align-self: flex-start;
+      background: var(--accent-yellow);
+      color: #1e293b;
+      border: 1.8px solid #1e293b;
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 0.68rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .geo-solid-name {
+      font-family: 'Lilita One', sans-serif;
+      font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+      line-height: 1.08;
+      text-shadow: 1.5px 1.5px 0 #1e293b;
+    }
+
+    .geo-pattern-subtitle {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #bae6fd;
+    }
+
+    .geo-scroll-body {
+      flex: 1;
+      padding: 11px 13px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      background: #f8fafc;
+    }
+
+    /* Grid 3 Angka Kunci: Sisi, Rusuk, Titik Sudut */
+    .geo-stats-3grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .stat-tile {
+      background: #ffffff;
+      border: 2.5px solid #1e293b;
+      box-shadow: 2px 2px 0 #1e293b;
+      border-radius: 14px;
+      padding: 7px 4px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'Lilita One', sans-serif;
+      font-size: 1.55rem;
+      line-height: 1;
+      color: var(--accent-orange);
+    }
+
+    .stat-lbl {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--ink-muted);
+      margin-top: 2px;
+      text-transform: uppercase;
+    }
+
+    .geo-detail-card {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 8px 11px;
+    }
+
+    .geo-card-title {
+      font-size: 0.7rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      margin-bottom: 3px;
+    }
+
+    .geo-card-text {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+      line-height: 1.4;
+    }
+
+    .formula-pill-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 3px;
+    }
+
+    .formula-badge {
+      background: #f1f5f9;
+      border: 1.5px solid #94a3b8;
+      border-radius: 9px;
+      padding: 4px 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .funfact-box {
+      background: var(--surface-soft);
+      border: 2.5px solid var(--accent-orange);
+      border-radius: 14px;
+      padding: 8px 11px;
+    }
+
+    .funfact-box .geo-card-title {
+      color: var(--accent-orange);
+    }
+
+    /* ==================== MODE 2: UJI JARING-JARING (VALID VS PALSU) ==================== */
+    #panel-verify {
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .verify-stage-card {
+      flex: 0 0 58%;
+      max-width: 58%;
+      height: 100%;
+      background: var(--surface-white);
+      border: var(--border-bold);
+      box-shadow: var(--shadow-bold);
+      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .verify-top-strip {
+      padding: 10px 16px;
+      background: #f3e8ff;
+      border-bottom: 2.5px solid #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 900;
+      font-size: 0.9rem;
+    }
+
+    .verify-canvas-wrap {
+      flex: 1;
+      position: relative;
+      background: radial-gradient(circle at 50% 50%, #ffffff 0%, #e2e8f0 100%);
+      min-height: 0;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    #canvas-3d-verify {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .verify-decision-panel {
+      flex: 1;
+      height: 100%;
+      background: var(--surface-white);
+      border: var(--border-bold);
+      box-shadow: var(--shadow-bold);
+      border-radius: 22px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      overflow-y: auto;
+    }
+
+    .verify-question-box {
+      background: #fffbeb;
+      border: 2.5px solid #1e293b;
+      border-radius: 16px;
+      padding: 13px 15px;
+    }
+
+    .verify-choices-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .verify-big-btn {
+      padding: 14px 16px;
+      font-size: 1rem;
+      border-radius: 16px;
+      justify-content: flex-start;
+      text-align: left;
+      white-space: normal;
+    }
+
+    .verify-result-banner {
+      display: none;
+      border: 2.5px solid #1e293b;
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .verify-result-banner.valid-ok {
+      display: block;
+      background: #dcfce7;
+      color: #14532d;
+    }
+
+    .verify-result-banner.invalid-warn {
+      display: block;
+      background: #fee2e2;
+      color: #7f1d1d;
+    }
+
+    /* ==================== MODE 3: KUIS KILAT GEOMETRI (10 SOAL) ==================== */
+    #panel-quiz {
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+
+    .quiz-shell-box {
+      width: 100%;
+      max-width: 860px;
+      background: var(--surface-white);
+      border: var(--border-bold);
+      box-shadow: 6px 6px 0 #1e293b;
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      max-height: 100%;
+    }
+
+    .quiz-top-bar {
+      background: var(--accent-orange);
+      color: #ffffff;
+      padding: 11px 20px;
+      border-bottom: var(--border-bold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 900;
+      font-size: 0.95rem;
+    }
+
+    .quiz-body-scroll {
+      padding: 16px 22px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+    }
+
+    .quiz-q-layout {
+      background: #ffffff;
+      border: 2.5px solid #1e293b;
+      border-radius: 18px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .quiz-q-svg {
+      width: 132px;
+      height: 132px;
+      flex-shrink: 0;
+    }
+
+    .quiz-q-text {
+      flex: 1;
+      min-width: 220px;
+      font-size: clamp(1.02rem, 1.7vw, 1.26rem);
+      font-weight: 800;
+      color: var(--ink-dark);
+      line-height: 1.4;
+    }
+
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .quiz-options-grid { grid-template-columns: 1fr; }
+    }
+
+    .quiz-opt-btn {
+      background: #ffffff;
+      border: 2.5px solid #1e293b;
+      box-shadow: 3px 3px 0 #1e293b;
+      border-radius: 15px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-align: left;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 0.94rem;
+      color: var(--ink-dark);
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.08s ease, background 0.12s ease;
+    }
+
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: #fef9c3;
+      transform: translate(-1px, -1px);
+    }
+
+    .quiz-opt-btn.correct {
+      background: #bbf7d0 !important;
+      border-color: #15803d !important;
+      color: #14532d !important;
+    }
+
+    .quiz-opt-btn.wrong {
+      background: #fecaca !important;
+      border-color: #b91c1c !important;
+      color: #7f1d1d !important;
+    }
+
+    .quiz-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-orange);
+      color: #ffffff;
+      border: 2px solid #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Lilita One', sans-serif;
+      flex-shrink: 0;
+    }
+
+    .quiz-fb-box {
+      display: none;
+      border: 2.5px solid #1e293b;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.42;
+    }
+
+    .quiz-fb-box.ok { display: block; background: #dcfce7; color: #14532d; }
+    .quiz-fb-box.no { display: block; background: #fee2e2; color: #7f1d1d; }
+
+    /* Responsif Layar Kecil */
+    @media (max-width: 960px) {
+      html, body { overflow-y: auto; height: auto; }
+      #app-shell { height: auto; min-height: 100dvh; overflow: visible; }
+      #panel-sim, #panel-verify { flex-direction: column; overflow: visible; }
+      .sim-stage-column, .verify-stage-card { flex: none; max-width: 100%; height: 64vh; min-height: 430px; }
+      .geometry-info-column, .verify-decision-panel { height: auto; }
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      pointer-events: none;
+      z-index: 95;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="app-shell">
+    <!-- ==================== 1. HEADER & NAVIGASI 3 MODE ==================== -->
+    <header class="top-header">
+      <div class="brand-group">
+        <div class="brand-icon" aria-hidden="true">📦</div>
+        <h1 class="brand-title">Jaring-Jaring <span>Bangun Ruang</span></h1>
+      </div>
+
+      <nav class="mode-tabs" aria-label="Pilih Mode Pembelajaran">
+        <button type="button" class="mode-tab-btn active" data-mode="sim">📐 Simulasi Lipat 3D</button>
+        <button type="button" class="mode-tab-btn" data-mode="verify">🧩 Uji Jaring-Jaring (Valid vs Palsu)</button>
+        <button type="button" class="mode-tab-btn" data-mode="quiz">🎯 Kuis Kilat Geometri (10 Soal)</button>
+      </nav>
+
+      <div class="header-utils">
+        <button type="button" id="btn-sound" class="neo-btn btn-white util-btn" title="Aktif atau Bisukan Suara">🔊 Suara</button>
+        <button type="button" id="btn-fullscreen" class="neo-btn btn-yellow util-btn" title="Layar Penuh Proyektor">⛶ Layar Penuh</button>
+      </div>
+    </header>
+
+    <!-- ==================== 2. MODE 1: SIMULASI LIPAT 3D ==================== -->
+    <main id="panel-sim" class="mode-panel active">
+      <!-- KOLOM KIRI (~66%): KANVAS 3D & KONSOLE PENGENDALI LIPATAN -->
+      <section class="sim-stage-column" aria-label="Kanvas Simulasi Lipat 3D">
+        <!-- Bilah Pemilihan 5 Bangun Ruang & Variasi Pola -->
+        <div class="shape-selector-bar">
+          <div class="solid-pills-row">
+            <button type="button" class="neo-btn btn-white solid-btn active-solid" data-solid="kubus">🧊 Kubus</button>
+            <button type="button" class="neo-btn btn-white solid-btn" data-solid="balok">🧱 Balok</button>
+            <button type="button" class="neo-btn btn-white solid-btn" data-solid="limas">🔺 Limas Segi 4</button>
+            <button type="button" class="neo-btn btn-white solid-btn" data-solid="tabung">🥫 Tabung</button>
+            <button type="button" class="neo-btn btn-white solid-btn" data-solid="prisma">⛺ Prisma Segitiga</button>
+          </div>
+
+          <div class="pattern-pills-row" id="pattern-pills-row"></div>
+        </div>
+
+        <!-- Area Kanvas 3D 60fps -->
+        <div class="canvas-3d-viewport" id="sim-viewport">
+          <canvas id="canvas-3d-main"></canvas>
+
+          <!-- Toggle Tampilan Kiri Atas -->
+          <div class="view-toggles-overlay">
+            <button type="button" id="btn-toggle-labels" class="neo-btn toggle-chip-btn on">🏷️ Label Sisi</button>
+            <button type="button" id="btn-toggle-highlight" class="neo-btn toggle-chip-btn">✨ Sorot Alas &amp; Tutup</button>
+            <button type="button" id="btn-toggle-xray" class="neo-btn toggle-chip-btn">🦴 Mode Transparan (X-Ray)</button>
+          </div>
+
+          <!-- Kontrol Kamera Kanan Atas -->
+          <div class="cam-overlay-controls">
+            <button type="button" id="btn-cam-reset" class="neo-btn cam-mini-btn">🎯 Reset Kamera</button>
+            <button type="button" id="btn-cam-top" class="neo-btn cam-mini-btn">👁️ Tampak Atas (2D)</button>
+            <div style="display:flex; gap:5px;">
+              <button type="button" id="btn-zoom-out" class="neo-btn cam-mini-btn" style="flex:1;">➖</button>
+              <button type="button" id="btn-zoom-in" class="neo-btn cam-mini-btn" style="flex:1;">➕</button>
+            </div>
+          </div>
+
+          <div class="drag-3d-hint">👆 Geser layar untuk memutar sudut pandang 3D (360°)</div>
+        </div>
+
+        <!-- Penggeser Lipatan (Fold Slider 0% - 100%) -->
+        <div class="fold-console-footer">
+          <div class="slider-master-row">
+            <span style="font-size:0.78rem; font-weight:900; color:var(--ink-dark);">Lipatan:</span>
+            <input type="range" id="fold-range-slider" min="0" max="100" value="35" aria-label="Persentase Lipatan Jaring-Jaring" />
+            <div class="fold-pct-badge" id="fold-pct-text">35%</div>
+          </div>
+
+          <div class="fold-presets-row">
+            <button type="button" class="neo-btn btn-soft fold-preset-btn" data-fold-target="0">📄 Bentangkan (0%)</button>
+            <button type="button" class="neo-btn btn-white fold-preset-btn" data-fold-target="50">🌗 Setengah (50%)</button>
+            <button type="button" class="neo-btn btn-blue fold-preset-btn" data-fold-target="100">📦 Lipat Penuh (100%)</button>
+            <button type="button" id="btn-auto-fold" class="neo-btn btn-emerald fold-preset-btn">▶️ Putar Otomatis</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- KOLOM KANAN (~34%): KARTU INFO GEOMETRI BERGAYA SLIDE PRESENTASI -->
+      <aside class="geometry-info-column" aria-live="polite">
+        <div class="geo-hero-header" id="geo-hero-header">
+          <span class="geo-cat-pill" id="geo-cat-pill">Bangun Ruang Sisi Datar</span>
+          <h2 class="geo-solid-name" id="geo-solid-name">Kubus</h2>
+          <div class="geo-pattern-subtitle" id="geo-pattern-subtitle">Pola Jaring-Jaring: Salib (1-4-1)</div>
+        </div>
+
+        <div class="geo-scroll-body">
+          <!-- 3 Statistik Utama: Sisi, Rusuk, Titik Sudut -->
+          <div class="geo-stats-3grid">
+            <div class="stat-tile">
+              <div class="stat-num" id="stat-faces">6</div>
+              <div class="stat-lbl">Sisi</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-num" id="stat-edges" style="color:var(--accent-blue);">12</div>
+              <div class="stat-lbl">Rusuk</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-num" id="stat-vertices" style="color:var(--accent-purple);">8</div>
+              <div class="stat-lbl">Titik Sudut</div>
+            </div>
+          </div>
+
+          <div class="geo-detail-card">
+            <div class="geo-card-title">🧩 Sisi Penyusun Jaring-Jaring</div>
+            <div class="geo-card-text" id="geo-components-text"></div>
+          </div>
+
+          <div class="geo-detail-card">
+            <div class="geo-card-title">📐 Rumus Luas Permukaan &amp; Volume</div>
+            <div class="formula-pill-row" id="geo-formulas-box"></div>
+          </div>
+
+          <div class="funfact-box">
+            <div class="geo-card-title">💡 Tahukah Kamu?</div>
+            <div class="geo-card-text" id="geo-funfact-text"></div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- ==================== 3. MODE 2: UJI JARING-JARING (VALID VS PALSU) ==================== -->
+    <section id="panel-verify" class="mode-panel" aria-label="Uji Jaring-Jaring Valid atau Palsu">
+      <!-- Kiri: Kanvas 3D Pembuktian -->
+      <div class="verify-stage-card">
+        <div class="verify-top-strip">
+          <span id="verify-prog-label">🧩 Tantangan 1 dari 6</span>
+          <span id="verify-score-label" style="color:var(--accent-purple);">⭐ Skor Uji: 0</span>
+        </div>
+
+        <div class="verify-canvas-wrap" id="verify-viewport">
+          <canvas id="canvas-3d-verify"></canvas>
+          <div class="drag-3d-hint">👆 Geser layar untuk melihat sudut pelipatan 3D</div>
+        </div>
+      </div>
+
+      <!-- Kanan: Panel Keputusan Siswa & Pembahasan -->
+      <div class="verify-decision-panel">
+        <div class="verify-question-box">
+          <div class="font-display" style="font-size:1.32rem; color:var(--ink-dark); margin-bottom:4px;">
+            🔍 Perhatikan Pola 6 Persegi di Samping!
+          </div>
+          <p style="font-size:0.86rem; font-weight:700; color:var(--ink-muted); line-height:1.45;">
+            Menurut pengamatan kelas, jika pola datar 2D ini dilipat ke atas pada setiap garis rusuknya, apakah dapat membentuk <strong>Kubus Sempurna</strong>?
+          </p>
+        </div>
+
+        <div class="verify-choices-col" id="verify-choices-col">
+          <button type="button" id="btn-vote-valid" class="neo-btn btn-emerald verify-big-btn">
+            ✅ Bisa Dilipat (Jaring-Jaring Valid)
+          </button>
+          <button type="button" id="btn-vote-invalid" class="neo-btn btn-red verify-big-btn">
+            ❌ Gagal / Bertumpuk (Jaring-Jaring Palsu)
+          </button>
+        </div>
+
+        <div class="verify-result-banner" id="verify-result-banner"></div>
+
+        <div style="display:flex; gap:8px; justify-content:space-between; flex-wrap:wrap;">
+          <button type="button" id="btn-verify-replay" class="neo-btn btn-soft util-btn" style="display:none;">
+            🔄 Ulangi Lipatan 3D
+          </button>
+          <button type="button" id="btn-verify-next" class="neo-btn btn-orange util-btn" style="display:none; flex:1;">
+            Tantangan Berikutnya ➔
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. MODE 3: KUIS KILAT GEOMETRI (10 SOAL) ==================== -->
+    <section id="panel-quiz" class="mode-panel" aria-label="Kuis Kilat Geometri Bangun Ruang">
+      <div class="quiz-shell-box">
+        <div class="quiz-top-bar">
+          <span id="quiz-prog-label">🎯 Soal 1 dari 10</span>
+          <span id="quiz-score-label">⭐ Skor Kelas: 0 / 100</span>
+        </div>
+        <div class="quiz-body-scroll" id="quiz-body-scroll"></div>
+      </div>
+    </section>
+  </div>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <script>
+    /**
+     * 1. EFEK SUARA SINTETIS WEB AUDIO API MANDIRI (KLIK, LIPATAN KARTON, KUIS)
+     */
+    const GeoAudio = (() => {
+      let ctx = null;
+      let muted = false;
+      let lastFoldTick = 0;
+
+      function getCtx() {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) ctx = new AC();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume();
+        return ctx;
+      }
+
+      function tone(f1, f2, type, dur, delay = 0, vol = 0.15) {
+        if (muted) return;
+        const c = getCtx();
+        if (!c) return;
+        const t0 = c.currentTime + delay;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(f1, t0);
+        if (f2 && f2 !== f1) {
+          osc.frequency.exponentialRampToValueAtTime(f2, t0 + dur);
+        }
+        gain.gain.setValueAtTime(vol, t0);
+        gain.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(t0);
+        osc.stop(t0 + dur);
+      }
+
+      return {
+        toggleMute() {
+          muted = !muted;
+          return muted;
+        },
+        click() {
+          tone(560, 720, 'sine', 0.06, 0, 0.14);
+        },
+        paperFold(pct) {
+          if (muted) return;
+          const now = performance.now();
+          if (now - lastFoldTick < 55) return;
+          lastFoldTick = now;
+          const baseFreq = 190 + (pct / 100) * 210;
+          tone(baseFreq, baseFreq * 1.15, 'triangle', 0.045, 0, 0.06);
+        },
+        chime() {
+          tone(523.25, 659.25, 'sine', 0.13, 0, 0.2);
+          tone(783.99, 1046.5, 'triangle', 0.24, 0.07, 0.2);
+        },
+        wrong() {
+          tone(220, 130, 'sawtooth', 0.22, 0, 0.15);
+        }
+      };
+    })();
+
+    /**
+     * 2. ALJABAR MATRIKS TRANSFORMASI 3D HIERARKIS (TANPA LIBRARY EKSTERNAL)
+     * Menggunakan matriks 4x4 kolom-mayor atau baris-mayor konsisten untuk rantai engsel (hinge tree).
+     */
+    const Mat4 = {
+      identity() {
+        return [
+          1, 0, 0, 0,
+          0, 1, 0, 0,
+          0, 0, 1, 0,
+          0, 0, 0, 1
+        ];
+      },
+      multiply(A, B) {
+        const out = new Array(16);
+        for (let r = 0; r < 4; r++) {
+          for (let c = 0; c < 4; c++) {
+            out[r * 4 + c] =
+              A[r * 4 + 0] * B[0 * 4 + c] +
+              A[r * 4 + 1] * B[1 * 4 + c] +
+              A[r * 4 + 2] * B[2 * 4 + c] +
+              A[r * 4 + 3] * B[3 * 4 + c];
+          }
+        }
+        return out;
+      },
+      translate(tx, ty, tz) {
+        return [
+          1, 0, 0, tx,
+          0, 1, 0, ty,
+          0, 0, 1, tz,
+          0, 0, 0, 1
+        ];
+      },
+      rotateX(rad) {
+        const c = Math.cos(rad);
+        const s = Math.sin(rad);
+        return [
+          1, 0,  0, 0,
+          0, c, -s, 0,
+          0, s,  c, 0,
+          0, 0,  0, 1
+        ];
+      },
+      rotateY(rad) {
+        const c = Math.cos(rad);
+        const s = Math.sin(rad);
+        return [
+           c, 0, s, 0,
+           0, 1, 0, 0,
+          -s, 0, c, 0,
+           0, 0, 0, 1
+        ];
+      },
+      rotateZ(rad) {
+        const c = Math.cos(rad);
+        const s = Math.sin(rad);
+        return [
+          c, -s, 0, 0,
+          s,  c, 0, 0,
+          0,  0, 1, 0,
+          0,  0, 0, 1
+        ];
+      },
+      transformPoint(M, p) {
+        const x = p[0], y = p[1], z = p[2];
+        return [
+          M[0] * x + M[1] * y + M[2] * z + M[3],
+          M[4] * x + M[5] * y + M[6] * z + M[7],
+          M[8] * x + M[9] * y + M[10] * z + M[11]
+        ];
+      }
+    };
+
+    /**
+     * Pembantu Poligon Lokal pada Bidang Datar XZ (y = 0, normal menghadap +Y ke atas)
+     */
+    function rectVertices(xMin, xMax, zMin, zMax) {
+      return [
+        [xMin, 0, zMin],
+        [xMax, 0, zMin],
+        [xMax, 0, zMax],
+        [xMin, 0, zMax]
+      ];
+    }
+
+    /**
+     * Melipat sebuah anak cabang di sekitar garis engsel pada bidang XZ:
+     * edge: 'N' (-Z), 'S' (+Z), 'E' (+X), 'W' (-X)
+     * Melipat ke atas (+Y) sebesar sudut angleRad (0 .. PI/2).
+     */
+    function hingeMatrix(edge, pos, angleRad) {
+      if (edge === 'N') {
+        // Garis engsel z = pos, sisi anak berada di z < pos -> rotasi +angleRad pada sumbu X mengangkat -Z ke +Y
+        return Mat4.multiply(Mat4.translate(0, 0, pos), Mat4.rotateX(angleRad));
+      }
+      if (edge === 'S') {
+        // Garis engsel z = pos, sisi anak berada di z > pos -> rotasi -angleRad pada sumbu X mengangkat +Z ke +Y
+        return Mat4.multiply(Mat4.translate(0, 0, pos), Mat4.rotateX(-angleRad));
+      }
+      if (edge === 'E') {
+        // Garis engsel x = pos, sisi anak berada di x > pos -> rotasi +angleRad pada sumbu Z mengangkat +X ke +Y
+        return Mat4.multiply(Mat4.translate(pos, 0, 0), Mat4.rotateZ(angleRad));
+      }
+      // edge === 'W': Garis engsel x = pos, sisi anak berada di x < pos -> rotasi -angleRad pada sumbu Z mengangkat -X ke +Y
+      return Mat4.multiply(Mat4.translate(pos, 0, 0), Mat4.rotateZ(-angleRad));
+    }
+
+    /**
+     * 3. DEFINISI GEOMETRI 5 BANGUN RUANG & POLA JARING-JARINGNYA
+     */
+    const SOLIDS_DATA = {
+      kubus: {
+        name: 'Kubus',
+        category: 'Bangun Ruang Sisi Datar',
+        heroGrad: 'linear-gradient(135deg, #f7630c 0%, #9a3412 150%)',
+        faces: 6,
+        edges: 12,
+        vertices: 8,
+        components: '6 buah sisi berbentuk Persegi yang sama besar (kongruen).',
+        formulas: [
+          'Luas Permukaan = 6 × s × s',
+          'Volume = s × s × s = s³'
+        ],
+        funFact: 'Kubus memiliki 11 macam pola jaring-jaring yang berbeda! Jika dilipat dengan benar, tidak ada satu pun sisi persegi yang saling bertumpuk.',
+        patterns: [
+          {
+            id: 'kubus_141',
+            label: 'Pola Salib (1-4-1)',
+            buildFaces(t) {
+              const s = 1.05;
+              const h = s / 2;
+              const ang = t * (Math.PI / 2);
+              const out = [];
+
+              // Alas (Pusat)
+              const mBase = Mat4.identity();
+              out.push({ verts: rectVertices(-h, h, -h, h), mat: mBase, color: '#f7630c', label: 'Alas', isBaseOrTop: true });
+
+              // Belakang (-Z)
+              const mBack = hingeMatrix('N', -h, ang);
+              out.push({ verts: rectVertices(-h, h, -s, 0), mat: mBack, color: '#38bdf8', label: 'Belakang' });
+
+              // Tutup (terhubung ke sisi Belakang)
+              const mTop = Mat4.multiply(mBack, hingeMatrix('N', -s, ang));
+              out.push({ verts: rectVertices(-h, h, -s, 0), mat: mTop, color: '#facc15', label: 'Tutup', isBaseOrTop: true });
+
+              // Depan (+Z)
+              const mFront = hingeMatrix('S', h, ang);
+              out.push({ verts: rectVertices(-h, h, 0, s), mat: mFront, color: '#10b981', label: 'Depan' });
+
+              // Kiri (-X)
+              const mLeft = hingeMatrix('W', -h, ang);
+              out.push({ verts: rectVertices(-s, 0, -h, h), mat: mLeft, color: '#a855f7', label: 'Kiri' });
+
+              // Kanan (+X)
+              const mRight = hingeMatrix('E', h, ang);
+              out.push({ verts: rectVertices(0, s, -h, h), mat: mRight, color: '#fb7185', label: 'Kanan' });
+
+              return out;
+            }
+          },
+          {
+            id: 'kubus_231',
+            label: 'Pola 2-3-1',
+            buildFaces(t) {
+              const s = 1.0;
+              const h = s / 2;
+              const ang = t * (Math.PI / 2);
+              const out = [];
+
+              // Alas
+              out.push({ verts: rectVertices(-h, h, -h, h), mat: Mat4.identity(), color: '#f7630c', label: 'Alas', isBaseOrTop: true });
+
+              // Kiri (-X)
+              const mLeft = hingeMatrix('W', -h, ang);
+              out.push({ verts: rectVertices(-s, 0, -h, h), mat: mLeft, color: '#a855f7', label: 'Kiri' });
+
+              // Belakang menempel pada sisi Kiri (arah -Z)
+              const mBack = Mat4.multiply(mLeft, hingeMatrix('N', -h, ang));
+              out.push({ verts: rectVertices(-s, 0, -s, 0), mat: mBack, color: '#38bdf8', label: 'Belakang' });
+
+              // Kanan (+X)
+              const mRight = hingeMatrix('E', h, ang);
+              out.push({ verts: rectVertices(0, s, -h, h), mat: mRight, color: '#fb7185', label: 'Kanan' });
+
+              // Tutup menempel di kanan sisi Kanan
+              const mTop = Mat4.multiply(mRight, hingeMatrix('E', s, ang));
+              out.push({ verts: rectVertices(0, s, -h, h), mat: mTop, color: '#facc15', label: 'Tutup', isBaseOrTop: true });
+
+              // Depan (+Z) menempel pada Kanan
+              const mFront = Mat4.multiply(mRight, hingeMatrix('S', h, ang));
+              out.push({ verts: rectVertices(0, s, 0, s), mat: mFront, color: '#10b981', label: 'Depan' });
+
+              return out;
+            }
+          },
+          {
+            id: 'kubus_222',
+            label: 'Pola Tangga (2-2-2)',
+            buildFaces(t) {
+              const s = 0.96;
+              const h = s / 2;
+              const ang = t * (Math.PI / 2);
+              const out = [];
+
+              // Alas
+              out.push({ verts: rectVertices(-h, h, -h, h), mat: Mat4.identity(), color: '#f7630c', label: 'Alas', isBaseOrTop: true });
+
+              // Kiri (-X)
+              const mLeft = hingeMatrix('W', -h, ang);
+              out.push({ verts: rectVertices(-s, 0, -h, h), mat: mLeft, color: '#a855f7', label: 'Kiri' });
+
+              // Belakang menempel ke Utara Kiri
+              const mBack = Mat4.multiply(mLeft, hingeMatrix('N', -h, ang));
+              out.push({ verts: rectVertices(-s, 0, -s, 0), mat: mBack, color: '#38bdf8', label: 'Belakang' });
+
+              // Depan (+Z) menempel ke Selatan Alas
+              const mFront = hingeMatrix('S', h, ang);
+              out.push({ verts: rectVertices(-h, h, 0, s), mat: mFront, color: '#10b981', label: 'Depan' });
+
+              // Kanan (+X) menempel ke Timur Depan
+              const mRight = Mat4.multiply(mFront, hingeMatrix('E', h, ang));
+              out.push({ verts: rectVertices(0, s, 0, s), mat: mRight, color: '#fb7185', label: 'Kanan' });
+
+              // Tutup menempel ke Selatan Kanan
+              const mTop = Mat4.multiply(mRight, hingeMatrix('S', s, ang));
+              out.push({ verts: rectVertices(0, s, 0, s), mat: mTop, color: '#facc15', label: 'Tutup', isBaseOrTop: true });
+
+              return out;
+            }
+          }
+        ]
+      },
+
+      balok: {
+        name: 'Balok',
+        category: 'Bangun Ruang Sisi Datar',
+        heroGrad: 'linear-gradient(135deg, #0284c7 0%, #1e3a8a 150%)',
+        faces: 6,
+        edges: 12,
+        vertices: 8,
+        components: '3 pasang sisi persegi panjang yang sejajar dan sama luas (Alas-Tutup, Depan-Belakang, Kiri-Kanan).',
+        formulas: [
+          'Luas Permukaan = 2 × (p×l + p×t + l×t)',
+          'Volume = p × l × t'
+        ],
+        funFact: 'Perhatikan warna pada jaring-jaring balok! Setiap pasangan sisi yang berhadapan diberi warna senada karena memiliki ukuran dan luas yang sama persis.',
+        patterns: [
+          {
+            id: 'balok_141',
+            label: 'Pola Balok 1-4-1',
+            buildFaces(t) {
+              const p = 1.45; // panjang X
+              const l = 0.95; // lebar Z
+              const h = 0.72; // tinggi lipatan
+              const ang = t * (Math.PI / 2);
+              const out = [];
+
+              // Alas (Oranye)
+              out.push({ verts: rectVertices(-p / 2, p / 2, -l / 2, l / 2), mat: Mat4.identity(), color: '#f7630c', label: 'Alas', isBaseOrTop: true });
+
+              // Belakang (-Z, Biru)
+              const mBack = hingeMatrix('N', -l / 2, ang);
+              out.push({ verts: rectVertices(-p / 2, p / 2, -h, 0), mat: mBack, color: '#38bdf8', label: 'Belakang' });
+
+              // Tutup (Oranye muda, sejajar Alas)
+              const mTop = Mat4.multiply(mBack, hingeMatrix('N', -h, ang));
+              out.push({ verts: rectVertices(-p / 2, p / 2, -l, 0), mat: mTop, color: '#fb923c', label: 'Tutup', isBaseOrTop: true });
+
+              // Depan (+Z, Biru tua, sejajar Belakang)
+              const mFront = hingeMatrix('S', l / 2, ang);
+              out.push({ verts: rectVertices(-p / 2, p / 2, 0, h), mat: mFront, color: '#0284c7', label: 'Depan' });
+
+              // Kiri (-X, Hijau Zamrud)
+              const mLeft = hingeMatrix('W', -p / 2, ang);
+              out.push({ verts: rectVertices(-h, 0, -l / 2, l / 2), mat: mLeft, color: '#10b981', label: 'Kiri' });
+
+              // Kanan (+X, Hijau Muda, sejajar Kiri)
+              const mRight = hingeMatrix('E', p / 2, ang);
+              out.push({ verts: rectVertices(0, h, -l / 2, l / 2), mat: mRight, color: '#34d399', label: 'Kanan' });
+
+              return out;
+            }
+          },
+          {
+            id: 'balok_t',
+            label: 'Pola Balok T',
+            buildFaces(t) {
+              const p = 1.4;
+              const l = 0.92;
+              const h = 0.72;
+              const ang = t * (Math.PI / 2);
+              const out = [];
+
+              // Alas
+              out.push({ verts: rectVertices(-p / 2, p / 2, -l / 2, l / 2), mat: Mat4.identity(), color: '#f7630c', label: 'Alas', isBaseOrTop: true });
+
+              // Belakang (-Z)
+              const mBack = hingeMatrix('N', -l / 2, ang);
+              out.push({ verts: rectVertices(-p / 2, p / 2, -h, 0), mat: mBack, color: '#38bdf8', label: 'Belakang' });
+
+              // Kiri menempel ke Barat Belakang
+              const mLeft = Mat4.multiply(mBack, hingeMatrix('W', -p / 2, ang));
+              out.push({ verts: rectVertices(-l, 0, -h, 0), mat: mLeft, color: '#10b981', label: 'Kiri' });
+
+              // Kanan menempel ke Timur Belakang
+              const mRight = Mat4.multiply(mBack, hingeMatrix('E', p / 2, ang));
+              out.push({ verts: rectVertices(0, l, -h, 0), mat: mRight, color: '#34d399', label: 'Kanan' });
+
+              // Tutup menempel ke Utara Belakang
+              const mTop = Mat4.multiply(mBack, hingeMatrix('N', -h, ang));
+              out.push({ verts: rectVertices(-p / 2, p / 2, -l, 0), mat: mTop, color: '#fb923c', label: 'Tutup', isBaseOrTop: true });
+
+              // Depan (+Z)
+              const mFront = hingeMatrix('S', l / 2, ang);
+              out.push({ verts: rectVertices(-p / 2, p / 2, 0, h), mat: mFront, color: '#0284c7', label: 'Depan' });
+
+              return out;
+            }
+          }
+        ]
+      },
+
+      limas: {
+        name: 'Limas Segi Empat',
+        category: 'Bangun Ruang Sisi Datar',
+        heroGrad: 'linear-gradient(135deg, #8b5cf6 0%, #4c1d95 150%)',
+        faces: 5,
+        edges: 8,
+        vertices: 5,
+        components: '1 sisi alas berbentuk Persegi dan 4 sisi tegak berbentuk Segitiga sama kaki yang bertemu di puncak.',
+        formulas: [
+          'Luas Permukaan = Luas Alas + 4 × Luas Segitiga',
+          'Volume = 1/3 × Luas Alas × Tinggi Limas'
+        ],
+        funFact: 'Piramida Agung Giza di Mesir adalah contoh nyata bangunan berbentuk Limas Segi Empat raksasa yang telah berdiri ribuan tahun!',
+        patterns: [
+          {
+            id: 'limas_bintang',
+            label: 'Pola Bintang (1 Alas + 4 Segitiga)',
+            buildFaces(t) {
+              const s = 1.25;
+              const h = s / 2;
+              const slantH = 1.15; // Tinggi miring segitiga (harus > h agar bertemu di puncak)
+              // Sudut lipat tepat agar puncak keempat segitiga bertemu: cos(theta) = h / slantH -> foldAngle = PI - acos(h / slantH)
+              const targetAngle = Math.PI - Math.acos(h / slantH);
+              const ang = t * targetAngle;
+              const out = [];
+
+              // Alas Persegi
+              out.push({ verts: rectVertices(-h, h, -h, h), mat: Mat4.identity(), color: '#f7630c', label: 'Alas', isBaseOrTop: true });
+
+              // Segitiga Belakang (-Z)
+              out.push({
+                verts: [[-h, 0, 0], [h, 0, 0], [0, 0, -slantH]],
+                mat: hingeMatrix('N', -h, ang),
+                color: '#38bdf8',
+                label: 'Sisi 1'
+              });
+
+              // Segitiga Depan (+Z)
+              out.push({
+                verts: [[-h, 0, 0], [h, 0, 0], [0, 0, slantH]],
+                mat: hingeMatrix('S', h, ang),
+                color: '#10b981',
+                label: 'Sisi 2'
+              });
+
+              // Segitiga Kiri (-X)
+              out.push({
+                verts: [[0, 0, -h], [0, 0, h], [-slantH, 0, 0]],
+                mat: hingeMatrix('W', -h, ang),
+                color: '#a855f7',
+                label: 'Sisi 3'
+              });
+
+              // Segitiga Kanan (+X)
+              out.push({
+                verts: [[0, 0, -h], [0, 0, h], [slantH, 0, 0]],
+                mat: hingeMatrix('E', h, ang),
+                color: '#facc15',
+                label: 'Sisi 4'
+              });
+
+              return out;
+            }
+          }
+        ]
+      },
+
+      tabung: {
+        name: 'Tabung (Silinder)',
+        category: 'Bangun Ruang Sisi Lengkung',
+        heroGrad: 'linear-gradient(135deg, #10b981 0%, #065f46 150%)',
+        faces: 3,
+        edges: 2,
+        vertices: 0,
+        components: '2 sisi lingkaran (Alas dan Tutup) yang kongruen serta 1 selimut tabung berbentuk Persegi Panjang.',
+        formulas: [
+          'Luas Permukaan = 2 × π × r × (r + t)',
+          'Volume = π × r² × t'
+        ],
+        funFact: 'Tabung tidak memiliki titik sudut sama sekali (0 titik sudut)! Panjang persegi panjang selimut tabung sama persis dengan keliling lingkaran alasnya (2 × π × r).',
+        patterns: [
+          {
+            id: 'tabung_std',
+            label: 'Selimut Persegi Panjang + 2 Lingkaran',
+            buildFaces(t) {
+              const r = 0.56;
+              const cylH = 1.25;
+              const halfH = cylH / 2;
+              const segs = 20; // 20 strip vertikal agar selimut melengkung mulus menjadi silinder
+              const totalArc = t * Math.PI * 2;
+              const flatCircumference = Math.PI * 2 * r;
+              const stripW = flatCircumference / segs;
+
+              const out = [];
+
+              // Bangun strip selimut tabung dari tengah (0) ke kanan (+X) dan ke kiri (-X)
+              const halfSegs = segs / 2;
+              const dTheta = totalArc / segs;
+
+              // Helper melangkah dari tengah ke kanan
+              let matRight = Mat4.identity();
+              for (let i = 0; i < halfSegs; i++) {
+                const isMid = i === 0;
+                out.push({
+                  verts: rectVertices(0, stripW, -halfH, halfH),
+                  mat: matRight,
+                  color: i % 2 === 0 ? '#38bdf8' : '#0ea5e9',
+                  label: isMid ? 'Selimut' : '',
+                  noEdge: true
+                });
+                // Putar ke dalam (+Y) pada engsel kanan strip
+                matRight = Mat4.multiply(matRight, hingeMatrix('E', stripW, dTheta));
+              }
+
+              // Helper melangkah dari tengah ke kiri
+              let matLeft = Mat4.identity();
+              for (let i = 0; i < halfSegs; i++) {
+                out.push({
+                  verts: rectVertices(-stripW, 0, -halfH, halfH),
+                  mat: matLeft,
+                  color: i % 2 === 0 ? '#0ea5e9' : '#38bdf8',
+                  label: '',
+                  noEdge: true
+                });
+                matLeft = Mat4.multiply(matLeft, hingeMatrix('W', -stripW, dTheta));
+              }
+
+              // Tutup Lingkaran Atas (menempel di tepi Utara tengah selimut, z = -halfH)
+              const lidAng = t * (Math.PI / 2);
+              const mTopDisk = hingeMatrix('N', -halfH, lidAng);
+              const topVerts = [];
+              const circlePts = 24;
+              for (let c = 0; c < circlePts; c++) {
+                const a = (c / circlePts) * Math.PI * 2;
+                topVerts.push([r * Math.cos(a), 0, -r + r * Math.sin(a)]);
+              }
+              out.push({
+                verts: topVerts,
+                mat: mTopDisk,
+                color: '#facc15',
+                label: 'Tutup',
+                isBaseOrTop: true
+              });
+
+              // Alas Lingkaran Bawah (menempel di tepi Selatan tengah selimut, z = +halfH)
+              const mBotDisk = hingeMatrix('S', halfH, lidAng);
+              const botVerts = [];
+              for (let c = 0; c < circlePts; c++) {
+                const a = (c / circlePts) * Math.PI * 2;
+                botVerts.push([r * Math.cos(a), 0, r + r * Math.sin(a)]);
+              }
+              out.push({
+                verts: botVerts,
+                mat: mBotDisk,
+                color: '#f7630c',
+                label: 'Alas',
+                isBaseOrTop: true
+              });
+
+              return out;
+            }
+          }
+        ]
+      },
+
+      prisma: {
+        name: 'Prisma Segitiga',
+        category: 'Bangun Ruang Sisi Datar',
+        heroGrad: 'linear-gradient(135deg, #ec4899 0%, #831843 150%)',
+        faces: 5,
+        edges: 9,
+        vertices: 6,
+        components: '2 sisi segitiga sama sisi yang sejajar (Alas & Tutup) dan 3 sisi tegak berbentuk Persegi Panjang.',
+        formulas: [
+          'Luas Permukaan = (2 × Luas Segitiga) + (Keliling Alas × t)',
+          'Volume = Luas Alas Segitiga × Tinggi Prisma'
+        ],
+        funFact: 'Tenda kemah pramuka dan atap rumah tradisional sering berbentuk Prisma Segitiga karena bentuk segitiganya sangat kokoh menahan beban.',
+        patterns: [
+          {
+            id: 'prisma_std',
+            label: '3 Persegi Panjang + 2 Segitiga',
+            buildFaces(t) {
+              const w = 1.05; // lebar sisi segitiga
+              const h = w / 2;
+              const len = 1.45; // tinggi/panjang prisma (sumbu Z)
+              const halfL = len / 2;
+              const triH = (Math.sqrt(3) / 2) * w;
+
+              // Untuk segitiga sama sisi, sudut luar pelipatan dinding samping adalah 120° (2*PI/3)
+              const wallAng = t * ((2 * Math.PI) / 3);
+              // Tutup segitiga dilipat 90° (PI/2) tegak lurus terhadap bidang alas
+              const capAng = t * (Math.PI / 2);
+
+              const out = [];
+
+              // Alas persegi panjang di tengah
+              out.push({
+                verts: rectVertices(-h, h, -halfL, halfL),
+                mat: Mat4.identity(),
+                color: '#38bdf8',
+                label: 'Dinding 1'
+              });
+
+              // Dinding miring kiri (-X)
+              out.push({
+                verts: rectVertices(-w, 0, -halfL, halfL),
+                mat: hingeMatrix('W', -h, wallAng),
+                color: '#a855f7',
+                label: 'Dinding 2'
+              });
+
+              // Dinding miring kanan (+X)
+              out.push({
+                verts: rectVertices(0, w, -halfL, halfL),
+                mat: hingeMatrix('E', h, wallAng),
+                color: '#10b981',
+                label: 'Dinding 3'
+              });
+
+              // Alas Segitiga Belakang (-Z)
+              out.push({
+                verts: [[-h, 0, 0], [h, 0, 0], [0, 0, -triH]],
+                mat: hingeMatrix('N', -halfL, capAng),
+                color: '#f7630c',
+                label: 'Alas',
+                isBaseOrTop: true
+              });
+
+              // Tutup Segitiga Depan (+Z)
+              out.push({
+                verts: [[-h, 0, 0], [h, 0, 0], [0, 0, triH]],
+                mat: hingeMatrix('S', halfL, capAng),
+                color: '#facc15',
+                label: 'Tutup',
+                isBaseOrTop: true
+              });
+
+              return out;
+            }
+          }
+        ]
+      }
+    };
+
+    /**
+     * 4. DATABASE TANTANGAN MODE 2: UJI JARING-JARING KUBUS (VALID VS PALSU)
+     * Setiap pola didefinisikan sebagai pohon sel grid 2D dengan engsel lipatan sejati!
+     */
+    const VERIFY_CHALLENGES = [
+      {
+        title: 'Pola T (6 Persegi)',
+        isValid: true,
+        reason: 'Pola ini adalah salah satu dari 11 jaring-jaring kubus yang VALID! Saat dilipat 90°, semua 6 persegi menutup rapat tanpa ada sisi yang bertumpuk.',
+        cells: [
+          { gx: 0, gz: -1, parent: null, edge: null, color: '#f7630c' },
+          { gx: -1, gz: -1, parent: 0, edge: 'W', color: '#a855f7' },
+          { gx: 1, gz: -1, parent: 0, edge: 'E', color: '#fb7185' },
+          { gx: 0, gz: 0, parent: 0, edge: 'S', color: '#10b981' },
+          { gx: 0, gz: 1, parent: 3, edge: 'S', color: '#38bdf8' },
+          { gx: 0, gz: 2, parent: 4, edge: 'S', color: '#facc15' }
+        ]
+      },
+      {
+        title: 'Pola Huruf U / Cincin Tertutup (6 Persegi)',
+        isValid: false,
+        reason: 'Jaring-jaring PALSU! Empat persegi membentuk loop melingkar sehingga dua sisi saling bertabrakan/bertumpuk di sisi kiri, sementara sisi kanan dibiarkan terbuka berlubang.',
+        cells: [
+          { gx: 0, gz: 0, parent: null, edge: null, color: '#f7630c' },
+          { gx: 0, gz: -1, parent: 0, edge: 'N', color: '#38bdf8' },
+          { gx: -1, gz: -1, parent: 1, edge: 'W', color: '#a855f7' },
+          { gx: -1, gz: 0, parent: 2, edge: 'S', color: '#ef4444' }, // Bertumpuk!
+          { gx: 0, gz: 1, parent: 0, edge: 'S', color: '#10b981' },
+          { gx: 1, gz: 1, parent: 4, edge: 'E', color: '#facc15' }
+        ]
+      },
+      {
+        title: 'Pola Zig-Zag 3-3 (6 Persegi)',
+        isValid: true,
+        reason: 'Jaring-jaring VALID! Pola 3-3 ini dapat dilipat sempurna membentuk kubus utuh dengan keenam sisi menempati posisinya masing-masing.',
+        cells: [
+          { gx: 0, gz: 0, parent: null, edge: null, color: '#f7630c' },
+          { gx: -1, gz: 0, parent: 0, edge: 'W', color: '#a855f7' },
+          { gx: -2, gz: 0, parent: 1, edge: 'W', color: '#38bdf8' },
+          { gx: 0, gz: 1, parent: 0, edge: 'S', color: '#10b981' },
+          { gx: 1, gz: 1, parent: 3, edge: 'E', color: '#fb7185' },
+          { gx: 2, gz: 1, parent: 4, edge: 'E', color: '#facc15' }
+        ]
+      },
+      {
+        title: 'Pola Garis Lurus 6 Persegi (1×6)',
+        isValid: false,
+        reason: 'Jaring-jaring PALSU! Jika 6 persegi disusun lurus memanjang, 4 persegi pertama sudah melingkar penuh dan 2 persegi terakhir akan menumpuk di atas alas serta dinding.',
+        cells: [
+          { gx: 0, gz: -1, parent: null, edge: null, color: '#f7630c' },
+          { gx: 0, gz: -2, parent: 0, edge: 'N', color: '#38bdf8' },
+          { gx: 0, gz: 0, parent: 0, edge: 'S', color: '#10b981' },
+          { gx: 0, gz: 1, parent: 2, edge: 'S', color: '#facc15' },
+          { gx: 0, gz: 2, parent: 3, edge: 'S', color: '#ef4444' }, // Menumpuk alas!
+          { gx: 0, gz: 3, parent: 4, edge: 'S', color: '#a855f7' }  // Menumpuk belakang!
+        ]
+      },
+      {
+        title: 'Pola 1-3-2 (6 Persegi)',
+        isValid: true,
+        reason: 'Jaring-jaring VALID! Meskipun tampak tidak simetris seperti tanda salib, saat dilipat 90° setiap sisi menutup tepat tanpa tumpang-tindih.',
+        cells: [
+          { gx: 0, gz: 0, parent: null, edge: null, color: '#f7630c' },
+          { gx: -1, gz: 0, parent: 0, edge: 'W', color: '#a855f7' },
+          { gx: 1, gz: 0, parent: 0, edge: 'E', color: '#fb7185' },
+          { gx: 0, gz: -1, parent: 0, edge: 'N', color: '#38bdf8' },
+          { gx: 1, gz: 1, parent: 2, edge: 'S', color: '#10b981' },
+          { gx: 2, gz: 1, parent: 4, edge: 'E', color: '#facc15' }
+        ]
+      },
+      {
+        title: 'Pola Garis 5 + 1 Sayap (5-1)',
+        isValid: false,
+        reason: 'Jaring-jaring PALSU! Lima persegi yang berderet lurus menyebabkan persegi ke-5 bertumpuk dengan persegi pertama saat dilipat melingkar.',
+        cells: [
+          { gx: 0, gz: 0, parent: null, edge: null, color: '#f7630c' },
+          { gx: 0, gz: -1, parent: 0, edge: 'N', color: '#38bdf8' },
+          { gx: 0, gz: -2, parent: 1, edge: 'N', color: '#facc15' },
+          { gx: 0, gz: 1, parent: 0, edge: 'S', color: '#10b981' },
+          { gx: 0, gz: 2, parent: 3, edge: 'S', color: '#ef4444' }, // Bertumpuk!
+          { gx: 1, gz: 0, parent: 0, edge: 'E', color: '#a855f7' }
+        ]
+      }
+    ];
+
+    function buildVerifyFaces(challenge, t) {
+      const s = 0.85;
+      const h = s / 2;
+      const ang = t * (Math.PI / 2);
+      const matrices = new Array(challenge.cells.length);
+
+      challenge.cells.forEach((cell, idx) => {
+        if (cell.parent === null) {
+          matrices[idx] = Mat4.translate(cell.gx * s, 0, cell.gz * s);
+        } else {
+          const pCell = challenge.cells[cell.parent];
+          let pos = 0;
+          if (cell.edge === 'N') pos = pCell.gz * s - h;
+          else if (cell.edge === 'S') pos = pCell.gz * s + h;
+          else if (cell.edge === 'E') pos = pCell.gx * s + h;
+          else if (cell.edge === 'W') pos = pCell.gx * s - h;
+
+          matrices[idx] = Mat4.multiply(matrices[cell.parent], hingeMatrix(cell.edge, pos, ang));
+        }
+      });
+
+      return challenge.cells.map((cell, idx) => {
+        const cx = cell.gx * s;
+        const cz = cell.gz * s;
+        return {
+          verts: rectVertices(cx - h, cx + h, cz - h, cz + h),
+          mat: matrices[idx],
+          color: cell.color,
+          label: idx === 0 ? 'Alas' : `${idx + 1}`,
+          isBaseOrTop: idx === 0
+        };
+      });
+    }
+
+    /**
+     * 5. MESIN RENDER KANVAS 3D KUSTOM (60FPS, SHADING NORMAL, DEPTH SORTING, X-RAY)
+     */
+    function hexToRgb(hex) {
+      const clean = hex.replace('#', '');
+      const num = parseInt(clean, 16);
+      return {
+        r: (num >> 16) & 255,
+        g: (num >> 8) & 255,
+        b: num & 255
+      };
+    }
+
+    function render3DScene(canvas, faces, camera, options = {}) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.parentElement.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+
+      if (canvas.width !== Math.floor(rect.width * dpr) || canvas.height !== Math.floor(rect.height * dpr)) {
+        canvas.width = Math.floor(rect.width * dpr);
+        canvas.height = Math.floor(rect.height * dpr);
+      }
+
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const W = rect.width;
+      const H = rect.height;
+
+      ctx.clearRect(0, 0, W, H);
+
+      // Gambar lantai grid perspektif halus untuk orientasi spasial siswa
+      drawFloorGrid(ctx, W, H, camera);
+
+      // Transformasi kamera: rotasi Y (yaw) lalu rotasi X (pitch)
+      const camRot = Mat4.multiply(Mat4.rotateX(camera.pitch), Mat4.rotateY(camera.yaw));
+      const fov = Math.min(W, H) * 0.92 * camera.zoom;
+      const camDist = 6.2;
+
+      // Vektor arah cahaya tetap di ruang kamera
+      const lightDir = [0.35, 0.82, 0.45];
+      const lLen = Math.hypot(lightDir[0], lightDir[1], lightDir[2]);
+      lightDir[0] /= lLen;
+      lightDir[1] /= lLen;
+      lightDir[2] /= lLen;
+
+      const projectedPolys = [];
+
+      faces.forEach(face => {
+        const worldPts = face.verts.map(v => Mat4.transformPoint(face.mat, v));
+        const camPts = worldPts.map(wp => Mat4.transformPoint(camRot, wp));
+
+        // Hitung normal permukaan pada ruang kamera
+        let shade = 0.85;
+        if (camPts.length >= 3) {
+          const ux = camPts[1][0] - camPts[0][0];
+          const uy = camPts[1][1] - camPts[0][1];
+          const uz = camPts[1][2] - camPts[0][2];
+          const vx = camPts[2][0] - camPts[0][0];
+          const vy = camPts[2][1] - camPts[0][1];
+          const vz = camPts[2][2] - camPts[0][2];
+
+          const nx = uy * vz - uz * vy;
+          const ny = uz * vx - ux * vz;
+          const nz = ux * vy - uy * vx;
+          const nLen = Math.hypot(nx, ny, nz) || 1;
+          const dot = Math.abs((nx * lightDir[0] + ny * lightDir[1] + nz * lightDir[2]) / nLen);
+          shade = 0.62 + 0.38 * dot;
+        }
+
+        let avgZ = 0;
+        let cx2d = 0;
+        let cy2d = 0;
+        const pts2d = camPts.map(cp => {
+          const zDepth = cp[2] + camDist;
+          avgZ += zDepth;
+          const scale = fov / Math.max(1.2, zDepth);
+          const sx = W / 2 + cp[0] * scale;
+          const sy = H / 2 - cp[1] * scale + 18;
+          cx2d += sx;
+          cy2d += sy;
+          return [sx, sy];
+        });
+
+        avgZ /= camPts.length;
+        cx2d /= camPts.length;
+        cy2d /= camPts.length;
+
+        projectedPolys.push({
+          pts2d,
+          avgZ,
+          cx2d,
+          cy2d,
+          shade,
+          color: face.color,
+          label: face.label,
+          isBaseOrTop: Boolean(face.isBaseOrTop),
+          noEdge: Boolean(face.noEdge)
+        });
+      });
+
+      // Painter's Algorithm: urutkan dari poligon terjauh (avgZ besar) ke terdekat
+      projectedPolys.sort((a, b) => b.avgZ - a.avgZ);
+
+      projectedPolys.forEach(poly => {
+        const rgb = hexToRgb(poly.color);
+        const r = Math.min(255, Math.round(rgb.r * poly.shade));
+        const g = Math.min(255, Math.round(rgb.g * poly.shade));
+        const b = Math.min(255, Math.round(rgb.b * poly.shade));
+
+        let alpha = options.xray ? 0.44 : 0.94;
+        if (options.highlightBaseTop && !poly.isBaseOrTop && !options.xray) {
+          alpha = 0.48;
+        }
+
+        ctx.save();
+        ctx.beginPath();
+        poly.pts2d.forEach((pt, idx) => {
+          if (idx === 0) ctx.moveTo(pt[0], pt[1]);
+          else ctx.lineTo(pt[0], pt[1]);
+        });
+        ctx.closePath();
+
+        ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha})`;
+        ctx.fill();
+
+        if (!poly.noEdge) {
+          ctx.strokeStyle = options.highlightBaseTop && poly.isBaseOrTop ? '#facc15' : '#1e293b';
+          ctx.lineWidth = options.highlightBaseTop && poly.isBaseOrTop ? 3.5 : 2.4;
+          ctx.lineJoin = 'round';
+          ctx.stroke();
+        } else {
+          ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${alpha})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+
+        // Label Sisi di Tengah Poligon
+        if (options.showLabels && poly.label) {
+          ctx.font = '800 12px Inter, sans-serif';
+          const tw = ctx.measureText(poly.label).width;
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
+          ctx.beginPath();
+          ctx.roundRect(poly.cx2d - tw / 2 - 6, poly.cy2d - 10, tw + 12, 20, 7);
+          ctx.fill();
+          ctx.strokeStyle = '#1e293b';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+
+          ctx.fillStyle = '#0f172a';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(poly.label, poly.cx2d, poly.cy2d);
+        }
+
+        ctx.restore();
+      });
+    }
+
+    function drawFloorGrid(ctx, W, H, camera) {
+      const camRot = Mat4.multiply(Mat4.rotateX(camera.pitch), Mat4.rotateY(camera.yaw));
+      const fov = Math.min(W, H) * 0.92 * camera.zoom;
+      const camDist = 6.2;
+
+      const project = (x, y, z) => {
+        const cp = Mat4.transformPoint(camRot, [x, y, z]);
+        const scale = fov / Math.max(1.2, cp[2] + camDist);
+        return [W / 2 + cp[0] * scale, H / 2 - cp[1] * scale + 18];
+      };
+
+      ctx.save();
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.32)';
+      ctx.lineWidth = 1.2;
+      const span = 2.4;
+      const step = 0.6;
+      for (let g = -span; g <= span + 0.01; g += step) {
+        const p1 = project(g, -0.02, -span);
+        const p2 = project(g, -0.02, span);
+        ctx.beginPath();
+        ctx.moveTo(p1[0], p1[1]);
+        ctx.lineTo(p2[0], p2[1]);
+        ctx.stroke();
+
+        const p3 = project(-span, -0.02, g);
+        const p4 = project(span, -0.02, g);
+        ctx.beginPath();
+        ctx.moveTo(p3[0], p3[1]);
+        ctx.lineTo(p4[0], p4[1]);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    /**
+     * 6. STATE APLIKASI & LOOP ANIMASI 60FPS
+     */
+    const AppState = {
+      mode: 'sim', // 'sim' | 'verify' | 'quiz'
+      solidKey: 'kubus',
+      patternIdx: 0,
+      foldPct: 35,
+      autoFold: false,
+      autoDir: 1,
+      showLabels: true,
+      highlightBaseTop: false,
+      xray: false,
+      camera: {
+        yaw: -0.58,
+        pitch: 0.68,
+        zoom: 1.05
+      },
+
+      // Mode 2: Uji Jaring-Jaring
+      verify: {
+        idx: 0,
+        score: 0,
+        answered: false,
+        foldPct: 0,
+        animating: false,
+        camera: { yaw: -0.35, pitch: 0.95, zoom: 0.95 }
+      },
+
+      // Mode 3: Kuis Kilat Geometri
+      quiz: {
+        idx: 0,
+        score: 0,
+        answered: false
+      }
+    };
+
+    function setFoldPercentage(pct, playSound = false) {
+      AppState.foldPct = Math.max(0, Math.min(100, pct));
+      const rounded = Math.round(AppState.foldPct);
+      document.getElementById('fold-range-slider').value = rounded;
+      document.getElementById('fold-pct-text').textContent = `${rounded}%`;
+      if (playSound) GeoAudio.paperFold(rounded);
+    }
+
+    function updateGeometryInfoPanel() {
+      const solid = SOLIDS_DATA[AppState.solidKey];
+      const pat = solid.patterns[AppState.patternIdx % solid.patterns.length];
+
+      document.getElementById('geo-hero-header').style.background = solid.heroGrad;
+      document.getElementById('geo-cat-pill').textContent = solid.category;
+      document.getElementById('geo-solid-name').textContent = solid.name;
+      document.getElementById('geo-pattern-subtitle').textContent = `Pola Jaring-Jaring: ${pat.label}`;
+
+      document.getElementById('stat-faces').textContent = solid.faces;
+      document.getElementById('stat-edges').textContent = solid.edges;
+      document.getElementById('stat-vertices').textContent = solid.vertices;
+      document.getElementById('geo-components-text').textContent = solid.components;
+      document.getElementById('geo-funfact-text').textContent = solid.funFact;
+
+      const fBox = document.getElementById('geo-formulas-box');
+      fBox.innerHTML = solid.formulas.map(f => `<div class="formula-badge">${f}</div>`).join('');
+
+      // Render tombol sub-pola jaring-jaring
+      const patRow = document.getElementById('pattern-pills-row');
+      patRow.innerHTML = '';
+      if (solid.patterns.length > 1) {
+        solid.patterns.forEach((p, idx) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `neo-btn btn-white pattern-btn ${idx === AppState.patternIdx ? 'active-pat' : ''}`;
+          b.textContent = p.label;
+          b.addEventListener('click', () => {
+            GeoAudio.click();
+            AppState.patternIdx = idx;
+            updateGeometryInfoPanel();
+          });
+          patRow.appendChild(b);
+        });
+      }
+
+      document.querySelectorAll('.solid-btn').forEach(btn => {
+        btn.classList.toggle('active-solid', btn.dataset.solid === AppState.solidKey);
+      });
+    }
+
+    /**
+     * 7. MODE 2: UJI JARING-JARING (VALID VS PALSU)
+     */
+    function loadVerifyChallenge(idx) {
+      const v = AppState.verify;
+      v.idx = idx % VERIFY_CHALLENGES.length;
+      v.answered = false;
+      v.foldPct = 0;
+      v.animating = false;
+      v.camera = { yaw: -0.32, pitch: 0.96, zoom: 0.96 };
+
+      document.getElementById('verify-prog-label').textContent =
+        `🧩 Tantangan ${v.idx + 1} dari ${VERIFY_CHALLENGES.length}`;
+      document.getElementById('verify-score-label').textContent = `⭐ Skor Uji: ${v.score}`;
+
+      const resBanner = document.getElementById('verify-result-banner');
+      resBanner.className = 'verify-result-banner';
+      resBanner.innerHTML = '';
+
+      document.getElementById('btn-vote-valid').disabled = false;
+      document.getElementById('btn-vote-invalid').disabled = false;
+      document.getElementById('btn-verify-replay').style.display = 'none';
+      document.getElementById('btn-verify-next').style.display = 'none';
+    }
+
+    function handleVerifyVote(userSaysValid) {
+      const v = AppState.verify;
+      if (v.answered) return;
+      v.answered = true;
+
+      const ch = VERIFY_CHALLENGES[v.idx];
+      const isCorrect = userSaysValid === ch.isValid;
+      if (isCorrect) {
+        v.score += 10;
+        GeoAudio.chime();
+      } else {
+        GeoAudio.wrong();
+      }
+
+      document.getElementById('verify-score-label').textContent = `⭐ Skor Uji: ${v.score}`;
+      document.getElementById('btn-vote-valid').disabled = true;
+      document.getElementById('btn-vote-invalid').disabled = true;
+
+      // Putar animasi pelipatan 3D langsung di depan kelas!
+      v.foldPct = 0;
+      v.animating = true;
+      v.camera = { yaw: -0.55, pitch: 0.65, zoom: 1.0 };
+
+      const banner = document.getElementById('verify-result-banner');
+      banner.className = 'verify-result-banner ' + (ch.isValid ? 'valid-ok' : 'invalid-warn');
+      banner.innerHTML = `
+        <div style="font-size:0.96rem; margin-bottom:4px;">
+          ${isCorrect ? '🎉 <strong>TEBAKAN KELAS TEPAT!</strong>' : '💡 <strong>KURANG TEPAT!</strong>'}
+          (${ch.title})
+        </div>
+        <div>${ch.reason}</div>
+      `;
+
+      document.getElementById('btn-verify-replay').style.display = 'inline-flex';
+      document.getElementById('btn-verify-next').style.display = 'inline-flex';
+    }
+
+    /**
+     * 8. MODE 3: KUIS KILAT GEOMETRI (10 SOAL + ILUSTRASI SVG DINAMIS)
+     */
+    const GEOMETRY_QUIZ_BANK = [
+      {
+        q: 'Perhatikan jaring-jaring bangun ruang di samping (1 alas persegi + 4 sisi segitiga). Bangun ruang apakah yang akan terbentuk jika dilipat?',
+        svg: `<svg viewBox="0 0 120 120"><rect x="44" y="44" width="32" height="32" fill="#f7630c" stroke="#1e293b" stroke-width="2.5"/><polygon points="44,44 76,44 60,14" fill="#38bdf8" stroke="#1e293b" stroke-width="2.5"/><polygon points="44,76 76,76 60,106" fill="#10b981" stroke="#1e293b" stroke-width="2.5"/><polygon points="44,44 44,76 14,60" fill="#a855f7" stroke="#1e293b" stroke-width="2.5"/><polygon points="76,44 76,76 106,60" fill="#facc15" stroke="#1e293b" stroke-width="2.5"/></svg>`,
+        opts: ['Prisma Segitiga', 'Limas Segi Empat', 'Kubus', 'Tabung'],
+        ans: 1,
+        exp: 'Jaring-jaring yang tersusun dari 1 persegi sebagai alas dan 4 segitiga sebagai sisi tegak akan membentuk Limas Segi Empat.'
+      },
+      {
+        q: 'Berapakah jumlah seluruh SISI, RUSUK, dan TITIK SUDUT yang dimiliki oleh bangun ruang KUBUS?',
+        svg: `<svg viewBox="0 0 120 120"><polygon points="35,42 75,42 75,82 35,82" fill="#fed7aa" stroke="#1e293b" stroke-width="2.5"/><polygon points="52,25 92,25 75,42 35,42" fill="#f7630c" stroke="#1e293b" stroke-width="2.5"/><polygon points="75,42 92,25 92,65 75,82" fill="#fb923c" stroke="#1e293b" stroke-width="2.5"/></svg>`,
+        opts: [
+          '6 sisi, 12 rusuk, 8 titik sudut',
+          '5 sisi, 8 rusuk, 5 titik sudut',
+          '6 sisi, 8 rusuk, 12 titik sudut',
+          '4 sisi, 6 rusuk, 4 titik sudut'
+        ],
+        ans: 0,
+        exp: 'Kubus dan Balok memiliki 6 buah sisi, 12 buah rusuk, dan 8 buah titik sudut.'
+      },
+      {
+        q: 'Jaring-jaring bangun ruang TABUNG tersusun dari 2 buah lingkaran (alas dan tutup) serta sebuah selimut tabung yang berbentuk...',
+        svg: `<svg viewBox="0 0 120 120"><rect x="26" y="42" width="68" height="36" fill="#38bdf8" stroke="#1e293b" stroke-width="2.5"/><circle cx="60" cy="24" r="16" fill="#facc15" stroke="#1e293b" stroke-width="2.5"/><circle cx="60" cy="96" r="16" fill="#f7630c" stroke="#1e293b" stroke-width="2.5"/></svg>`,
+        opts: ['Segitiga sama sisi', 'Persegi panjang', 'Belah ketupat', 'Trapesium'],
+        ans: 1,
+        exp: 'Jika selimut tabung dibuka secara mendatar, bentuknya adalah sebuah Persegi Panjang dengan panjang sama dengan keliling lingkaran.'
+      },
+      {
+        q: 'Perhatikan jaring-jaring kubus Pola Salib di samping. Jika persegi nomor 1 menjadi ALAS kubus, persegi nomor berapakah yang menjadi TUTUP atasnya?',
+        svg: `<svg viewBox="0 0 120 120" font-family="Inter" font-weight="900" font-size="13" text-anchor="middle"><rect x="46" y="10" width="24" height="24" fill="#38bdf8" stroke="#1e293b" stroke-width="2"/><text x="58" y="26">2</text><rect x="46" y="34" width="24" height="24" fill="#f7630c" stroke="#1e293b" stroke-width="2"/><text x="58" y="50">1</text><rect x="46" y="58" width="24" height="24" fill="#10b981" stroke="#1e293b" stroke-width="2"/><text x="58" y="74">3</text><rect x="46" y="82" width="24" height="24" fill="#facc15" stroke="#1e293b" stroke-width="2"/><text x="58" y="98">4</text><rect x="22" y="34" width="24" height="24" fill="#a855f7" stroke="#1e293b" stroke-width="2"/><text x="34" y="50">5</text><rect x="70" y="34" width="24" height="24" fill="#fb7185" stroke="#1e293b" stroke-width="2"/><text x="82" y="50">6</text></svg>`,
+        opts: ['Nomor 2', 'Nomor 3', 'Nomor 4', 'Nomor 6'],
+        ans: 2,
+        exp: 'Nomor 3 terlipat tegak menjadi dinding depan, lalu nomor 4 terlipat lagi sejajar di atas nomor 1 menjadi Tutup kubus.'
+      },
+      {
+        q: 'Bangun ruang PRISMA SEGITIGA memiliki alas dan tutup berbentuk segitiga. Berapakah jumlah seluruh titik sudut dan rusuk pada prisma segitiga?',
+        svg: `<svg viewBox="0 0 120 120"><polygon points="24,84 56,84 40,54" fill="#f7630c" stroke="#1e293b" stroke-width="2.5"/><polygon points="64,66 96,66 80,36" fill="#facc15" stroke="#1e293b" stroke-width="2.5"/><line x1="24" y1="84" x2="64" y2="66" stroke="#1e293b" stroke-width="2.5"/><line x1="56" y1="84" x2="96" y2="66" stroke="#1e293b" stroke-width="2.5"/><line x1="40" y1="54" x2="80" y2="36" stroke="#1e293b" stroke-width="2.5"/></svg>`,
+        opts: [
+          '6 titik sudut dan 9 rusuk',
+          '5 titik sudut dan 8 rusuk',
+          '8 titik sudut dan 12 rusuk',
+          '3 titik sudut dan 6 rusuk'
+        ],
+        ans: 0,
+        exp: 'Prisma segitiga memiliki 3 titik sudut di alas + 3 titik sudut di tutup = 6 titik sudut, serta 9 buah rusuk.'
+      },
+      {
+        q: 'Mengapa pola 6 persegi yang disusun lurus memanjang (1 × 6) TIDAK DAPAT membentuk kubus saat dilipat?',
+        svg: `<svg viewBox="0 0 120 120"><g fill="#fed7aa" stroke="#1e293b" stroke-width="2"><rect x="6" y="48" width="18" height="18"/><rect x="24" y="48" width="18" height="18"/><rect x="42" y="48" width="18" height="18"/><rect x="60" y="48" width="18" height="18"/><rect x="78" y="48" width="18" height="18" fill="#fca5a5"/><rect x="96" y="48" width="18" height="18" fill="#fca5a5"/></g></svg>`,
+        opts: [
+          'Karena jumlah perseginya kurang dari 6',
+          'Karena sisi-sisinya saling bertumpuk dan bagian samping kubus menjadi berlubang',
+          'Karena persegi tidak bisa dilipat 90 derajat',
+          'Karena ukurannya terlalu kecil'
+        ],
+        ans: 1,
+        exp: 'Susunan 6 persegi segaris hanya melingkar pada satu arah saja sehingga saling menumpuk dan tidak menutup sisi kiri dan kanan.'
+      },
+      {
+        q: 'Pada jaring-jaring BALOK, sisi-sisi yang saling berhadapan ketika balok ditutup selalu memiliki ukuran dan luas yang...',
+        svg: `<svg viewBox="0 0 120 120"><rect x="34" y="42" width="52" height="32" fill="#f7630c" stroke="#1e293b" stroke-width="2.2"/><rect x="34" y="22" width="52" height="20" fill="#38bdf8" stroke="#1e293b" stroke-width="2.2"/><rect x="34" y="74" width="52" height="20" fill="#0284c7" stroke="#1e293b" stroke-width="2.2"/><rect x="14" y="42" width="20" height="32" fill="#10b981" stroke="#1e293b" stroke-width="2.2"/><rect x="86" y="42" width="20" height="32" fill="#34d399" stroke="#1e293b" stroke-width="2.2"/></svg>`,
+        opts: ['Berbeda jauh', 'Sama besar (kongruen)', 'Selalu berbentuk segitiga', 'Tidak saling terhubung'],
+        ans: 1,
+        exp: 'Balok memiliki 3 pasang sisi sejajar yang saling berhadapan dengan bentuk dan luas yang sama besar.'
+      },
+      {
+        q: 'Bangun ruang manakah di bawah ini yang TIDAK memiliki titik sudut sama sekali (0 titik sudut)?',
+        svg: `<svg viewBox="0 0 120 120"><ellipse cx="60" cy="30" rx="28" ry="10" fill="#facc15" stroke="#1e293b" stroke-width="2.5"/><path d="M32 30 L32 88 A28 10 0 0 0 88 88 L88 30" fill="#38bdf8" stroke="#1e293b" stroke-width="2.5"/></svg>`,
+        opts: ['Kubus', 'Limas Segi Empat', 'Tabung', 'Prisma Segitiga'],
+        ans: 2,
+        exp: 'Tabung memiliki alas dan tutup berbentuk lingkaran serta selimut lengkung, sehingga memiliki 2 rusuk lengkung dan 0 titik sudut.'
+      },
+      {
+        q: 'Jika panjang rusuk sebuah kubus adalah 5 cm, berapakah LUAS PERMUKAAN seluruh jaring-jaring kubus tersebut?',
+        svg: `<svg viewBox="0 0 120 120"><rect x="36" y="36" width="48" height="48" rx="6" fill="#fed7aa" stroke="#1e293b" stroke-width="2.5"/><text x="60" y="65" text-anchor="middle" font-family="Lilita One" font-size="18" fill="#1e293b">s = 5</text></svg>`,
+        opts: ['25 cm²', '125 cm²', '150 cm²', '30 cm²'],
+        ans: 2,
+        exp: 'Luas 1 sisi persegi = 5 × 5 = 25 cm². Karena kubus memiliki 6 sisi persegi, maka Luas Permukaan = 6 × 25 = 150 cm².'
+      },
+      {
+        q: 'Sebuah bangun ruang memiliki 5 buah sisi, 8 buah rusuk, dan 5 buah titik sudut (termasuk 1 titik puncak). Bangun ruang tersebut adalah...',
+        svg: `<svg viewBox="0 0 120 120"><polygon points="60,20 26,82 74,94" fill="#a855f7" stroke="#1e293b" stroke-width="2.5"/><polygon points="60,20 74,94 96,74" fill="#c084fc" stroke="#1e293b" stroke-width="2.5"/></svg>`,
+        opts: ['Limas Segi Empat', 'Prisma Segitiga', 'Balok', 'Kubus'],
+        ans: 0,
+        exp: 'Limas Segi Empat memiliki 1 alas persegi + 4 sisi tegak segitiga = 5 sisi, 8 rusuk, dan 5 titik sudut.'
+      }
+    ];
+
+    function renderQuizMode() {
+      const q = AppState.quiz;
+      const body = document.getElementById('quiz-body-scroll');
+      const prog = document.getElementById('quiz-prog-label');
+      const score = document.getElementById('quiz-score-label');
+
+      score.textContent = `⭐ Skor Kelas: ${q.score * 10} / 100`;
+
+      if (q.idx >= GEOMETRY_QUIZ_BANK.length) {
+        prog.textContent = '🏆 Kuis Geometri Selesai!';
+        GeoAudio.chime();
+        startConfetti();
+
+        body.innerHTML = `
+          <div style="text-align:center; padding:14px 8px;">
+            <div class="font-display" style="font-size:2.2rem; color:#f7630c;">🎉 HEBAT! ARSITEK GEOMETRI CILIK!</div>
+            <p style="font-size:1.05rem; font-weight:700; color:#1e293b; margin-top:6px;">
+              Kelas berhasil menjawab benar <strong>${q.score} dari ${GEOMETRY_QUIZ_BANK.length}</strong> soal Jaring-Jaring Bangun Ruang!
+            </p>
+            <div class="font-display" style="font-size:2.9rem; color:#0284c7; margin:12px 0;">
+              Nilai Akhir: ${q.score * 10}
+            </div>
+            <button type="button" id="btn-quiz-restart" class="neo-btn btn-emerald font-display" style="font-size:1.25rem; padding:11px 28px;">
+              🔄 ULANGI KUIS GEOMETRI
+            </button>
+          </div>
+        `;
+
+        document.getElementById('btn-quiz-restart').addEventListener('click', () => {
+          GeoAudio.click();
+          stopConfetti();
+          AppState.quiz = { idx: 0, score: 0, answered: false };
+          renderQuizMode();
+        });
+        return;
+      }
+
+      prog.textContent = `🎯 Soal ${q.idx + 1} dari ${GEOMETRY_QUIZ_BANK.length}`;
+      const item = GEOMETRY_QUIZ_BANK[q.idx];
+      const letters = ['A', 'B', 'C', 'D'];
+
+      body.innerHTML = `
+        <div class="quiz-q-layout">
+          <div class="quiz-q-svg">${item.svg}</div>
+          <div class="quiz-q-text">${item.q}</div>
+        </div>
+        <div class="quiz-options-grid" id="quiz-opts-grid"></div>
+        <div class="quiz-fb-box" id="quiz-fb-box"></div>
+        <div style="display:flex; justify-content:flex-end;">
+          <button type="button" id="btn-quiz-next" class="neo-btn btn-orange" style="display:none; padding:10px 22px; font-size:0.94rem;">
+            ${q.idx + 1 === GEOMETRY_QUIZ_BANK.length ? 'Lihat Hasil Akhir 🏆' : 'Soal Berikutnya ➔'}
+          </button>
+        </div>
+      `;
+
+      const optsGrid = document.getElementById('quiz-opts-grid');
+      item.opts.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'quiz-opt-btn';
+        btn.innerHTML = `
+          <span class="quiz-letter">${letters[idx]}</span>
+          <span>${optText}</span>
+        `;
+        btn.addEventListener('click', () => {
+          if (q.answered) return;
+          q.answered = true;
+          const isOk = idx === item.ans;
+          if (isOk) {
+            q.score++;
+            GeoAudio.chime();
+          } else {
+            GeoAudio.wrong();
+          }
+
+          score.textContent = `⭐ Skor Kelas: ${q.score * 10} / 100`;
+
+          document.querySelectorAll('.quiz-opt-btn').forEach((b, bIdx) => {
+            b.disabled = true;
+            if (bIdx === item.ans) b.classList.add('correct');
+            if (bIdx === idx && !isOk) b.classList.add('wrong');
+          });
+
+          const fb = document.getElementById('quiz-fb-box');
+          fb.className = 'quiz-fb-box ' + (isOk ? 'ok' : 'no');
+          fb.innerHTML = isOk
+            ? `✅ <strong>BENAR!</strong> 💡 <em>Pembahasan:</em> ${item.exp}`
+            : `❌ <strong>KURANG TEPAT!</strong> Jawaban yang benar adalah <strong>${letters[item.ans]}. ${item.opts[item.ans]}</strong>. 💡 <em>Pembahasan:</em> ${item.exp}`;
+
+          document.getElementById('btn-quiz-next').style.display = 'inline-flex';
+        });
+        optsGrid.appendChild(btn);
+      });
+
+      document.getElementById('btn-quiz-next').addEventListener('click', () => {
+        GeoAudio.click();
+        q.idx++;
+        q.answered = false;
+        renderQuizMode();
+      });
+    }
+
+    /**
+     * 9. KONFETI PERAYAAN AKHIR KUIS
+     */
+    let confettiAnimId = null;
+    function startConfetti() {
+      const c = document.getElementById('confetti-canvas');
+      const cx = c.getContext('2d');
+      c.width = window.innerWidth;
+      c.height = window.innerHeight;
+
+      const palette = ['#f7630c', '#0284c7', '#10b981', '#8b5cf6', '#facc15'];
+      const bits = Array.from({ length: 95 }, () => ({
+        x: Math.random() * c.width,
+        y: Math.random() * -c.height,
+        w: 8 + Math.random() * 8,
+        h: 5 + Math.random() * 6,
+        color: palette[Math.floor(Math.random() * palette.length)],
+        vy: 2.3 + Math.random() * 3,
+        vx: -1.4 + Math.random() * 2.8,
+        rot: Math.random() * Math.PI * 2,
+        vrot: -0.08 + Math.random() * 0.16
+      }));
+
+      function step() {
+        cx.clearRect(0, 0, c.width, c.height);
+        bits.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          if (p.y > c.height + 20) {
+            p.y = -15;
+            p.x = Math.random() * c.width;
+          }
+          cx.save();
+          cx.translate(p.x, p.y);
+          cx.rotate(p.rot);
+          cx.fillStyle = p.color;
+          cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          cx.restore();
+        });
+        confettiAnimId = requestAnimationFrame(step);
+      }
+      cancelAnimationFrame(confettiAnimId);
+      step();
+    }
+
+    function stopConfetti() {
+      cancelAnimationFrame(confettiAnimId);
+      const c = document.getElementById('confetti-canvas');
+      if (c) {
+        const cx = c.getContext('2d');
+        cx.clearRect(0, 0, c.width, c.height);
+      }
+    }
+
+    /**
+     * 10. LOOP RENDER UTAMA 60FPS & INTERAKSI DRAG KAMERA 3D
+     */
+    const mainCanvas = document.getElementById('canvas-3d-main');
+    const verifyCanvas = document.getElementById('canvas-3d-verify');
+    let lastTs = 0;
+
+    function mainRenderLoop(ts) {
+      if (!lastTs) lastTs = ts;
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+
+      if (AppState.mode === 'sim') {
+        if (AppState.autoFold) {
+          let nextPct = AppState.foldPct + AppState.autoDir * 36 * dt;
+          if (nextPct >= 100) {
+            nextPct = 100;
+            AppState.autoDir = -1;
+          } else if (nextPct <= 0) {
+            nextPct = 0;
+            AppState.autoDir = 1;
+          }
+          setFoldPercentage(nextPct, false);
+        }
+
+        const solid = SOLIDS_DATA[AppState.solidKey];
+        const pat = solid.patterns[AppState.patternIdx % solid.patterns.length];
+        const faces = pat.buildFaces(AppState.foldPct / 100);
+
+        render3DScene(mainCanvas, faces, AppState.camera, {
+          showLabels: AppState.showLabels,
+          highlightBaseTop: AppState.highlightBaseTop,
+          xray: AppState.xray
+        });
+      } else if (AppState.mode === 'verify') {
+        const v = AppState.verify;
+        if (v.animating) {
+          v.foldPct += 58 * dt;
+          if (v.foldPct >= 100) {
+            v.foldPct = 100;
+            v.animating = false;
+          }
+        }
+        const ch = VERIFY_CHALLENGES[v.idx];
+        const faces = buildVerifyFaces(ch, v.foldPct / 100);
+        render3DScene(verifyCanvas, faces, v.camera, {
+          showLabels: true,
+          highlightBaseTop: false,
+          xray: v.answered && !ch.isValid
+        });
+      }
+
+      requestAnimationFrame(mainRenderLoop);
+    }
+
+    function attachOrbitDrag(viewportEl, cameraObj) {
+      let dragging = false;
+      let prevX = 0;
+      let prevY = 0;
+
+      viewportEl.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button')) return;
+        dragging = true;
+        prevX = e.clientX;
+        prevY = e.clientY;
+        viewportEl.setPointerCapture(e.pointerId);
+      });
+
+      viewportEl.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - prevX;
+        const dy = e.clientY - prevY;
+        prevX = e.clientX;
+        prevY = e.clientY;
+
+        cameraObj.yaw += dx * 0.0085;
+        cameraObj.pitch = Math.max(-1.45, Math.min(1.48, cameraObj.pitch + dy * 0.0085));
+      });
+
+      const endDrag = (e) => {
+        dragging = false;
+        try { viewportEl.releasePointerCapture(e.pointerId); } catch (_) {}
+      };
+      viewportEl.addEventListener('pointerup', endDrag);
+      viewportEl.addEventListener('pointercancel', endDrag);
+    }
+
+    function bindAllEvents() {
+      document.addEventListener('contextmenu', e => e.preventDefault());
+
+      // Navigasi 3 Tab Mode Utama
+      document.querySelectorAll('.mode-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          GeoAudio.click();
+          stopConfetti();
+          document.querySelectorAll('.mode-tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          const target = btn.dataset.mode;
+          AppState.mode = target;
+
+          document.getElementById('panel-sim').classList.toggle('active', target === 'sim');
+          document.getElementById('panel-verify').classList.toggle('active', target === 'verify');
+          document.getElementById('panel-quiz').classList.toggle('active', target === 'quiz');
+
+          if (target === 'sim') updateGeometryInfoPanel();
+          if (target === 'verify') loadVerifyChallenge(AppState.verify.idx);
+          if (target === 'quiz') renderQuizMode();
+        });
+      });
+
+      // Pilih 5 Bangun Ruang
+      document.querySelectorAll('.solid-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          GeoAudio.click();
+          AppState.solidKey = btn.dataset.solid;
+          AppState.patternIdx = 0;
+          updateGeometryInfoPanel();
+        });
+      });
+
+      // Penggeser Lipatan (0% - 100%)
+      const foldSlider = document.getElementById('fold-range-slider');
+      foldSlider.addEventListener('input', (e) => {
+        AppState.autoFold = false;
+        updateAutoPlayButton();
+        setFoldPercentage(Number(e.target.value), true);
+      });
+
+      // Tombol Cepat Lipatan (0%, 50%, 100%)
+      document.querySelectorAll('.fold-preset-btn[data-fold-target]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          GeoAudio.click();
+          AppState.autoFold = false;
+          updateAutoPlayButton();
+          setFoldPercentage(Number(btn.dataset.foldTarget), true);
+        });
+      });
+
+      // Tombol Putar Otomatis (Auto-Fold)
+      const autoBtn = document.getElementById('btn-auto-fold');
+      function updateAutoPlayButton() {
+        autoBtn.textContent = AppState.autoFold ? '⏸️ Jeda Otomatis' : '▶️ Putar Otomatis';
+        autoBtn.className = `neo-btn ${AppState.autoFold ? 'btn-yellow' : 'btn-emerald'} fold-preset-btn`;
+      }
+      autoBtn.addEventListener('click', () => {
+        GeoAudio.click();
+        AppState.autoFold = !AppState.autoFold;
+        updateAutoPlayButton();
+      });
+
+      // Toggle Label Sisi, Sorot Alas & Tutup, dan X-Ray
+      const lblBtn = document.getElementById('btn-toggle-labels');
+      lblBtn.addEventListener('click', () => {
+        GeoAudio.click();
+        AppState.showLabels = !AppState.showLabels;
+        lblBtn.classList.toggle('on', AppState.showLabels);
+      });
+
+      const hlBtn = document.getElementById('btn-toggle-highlight');
+      hlBtn.addEventListener('click', () => {
+        GeoAudio.click();
+        AppState.highlightBaseTop = !AppState.highlightBaseTop;
+        hlBtn.classList.toggle('on', AppState.highlightBaseTop);
+      });
+
+      const xrayBtn = document.getElementById('btn-toggle-xray');
+      xrayBtn.addEventListener('click', () => {
+        GeoAudio.click();
+        AppState.xray = !AppState.xray;
+        xrayBtn.classList.toggle('on', AppState.xray);
+      });
+
+      // Kontrol Kamera (Reset, Tampak Atas 2D, Zoom +/-)
+      document.getElementById('btn-cam-reset').addEventListener('click', () => {
+        GeoAudio.click();
+        AppState.camera = { yaw: -0.58, pitch: 0.68, zoom: 1.05 };
+      });
+
+      document.getElementById('btn-cam-top').addEventListener('click', () => {
+        GeoAudio.click();
+        AppState.camera = { yaw: 0, pitch: 1.48, zoom: 1.0 };
+      });
+
+      document.getElementById('btn-zoom-in').addEventListener('click', () => {
+        GeoAudio.click();
+        AppState.camera.zoom = Math.min(1.85, AppState.camera.zoom + 0.14);
+      });
+
+      document.getElementById('btn-zoom-out').addEventListener('click', () => {
+        GeoAudio.click();
+        AppState.camera.zoom = Math.max(0.55, AppState.camera.zoom - 0.14);
+      });
+
+      // Orbit Drag pada kedua kanvas 3D
+      attachOrbitDrag(document.getElementById('sim-viewport'), AppState.camera);
+      attachOrbitDrag(document.getElementById('verify-viewport'), AppState.verify.camera);
+
+      // Mode 2: Tombol Uji Jaring-Jaring Valid vs Palsu
+      document.getElementById('btn-vote-valid').addEventListener('click', () => handleVerifyVote(true));
+      document.getElementById('btn-vote-invalid').addEventListener('click', () => handleVerifyVote(false));
+
+      document.getElementById('btn-verify-replay').addEventListener('click', () => {
+        GeoAudio.click();
+        AppState.verify.foldPct = 0;
+        AppState.verify.animating = true;
+      });
+
+      document.getElementById('btn-verify-next').addEventListener('click', () => {
+        GeoAudio.click();
+        loadVerifyChallenge(AppState.verify.idx + 1);
+      });
+
+      // Suara & Layar Penuh
+      const soundBtn = document.getElementById('btn-sound');
+      soundBtn.addEventListener('click', () => {
+        const isMuted = GeoAudio.toggleMute();
+        soundBtn.textContent = isMuted ? '🔇 Bisu' : '🔊 Suara';
+      });
+
+      document.getElementById('btn-fullscreen').addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateGeometryInfoPanel();
+      setFoldPercentage(35, false);
+      bindAllEvents();
+      requestAnimationFrame(mainRenderLoop);
+    });
+  </script>
+</body>
+</html>

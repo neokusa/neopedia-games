@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Balap Roket - Game Edukasi Interaktif Kelas</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Lilita One & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Lilita+One&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      font-family: 'Inter', sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+    }
+
+    .font-game {
+      font-family: 'Lilita One', cursive;
+      letter-spacing: 0.03em;
+    }
+
+    /* Latar Langit Malam Luar Angkasa */
+    .space-bg {
+      background: radial-gradient(ellipse at top, #1e1b4b 0%, #0f172a 70%, #090d16 100%);
+    }
+
+    /* Bintang Berkelip */
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+    .star-twinkle {
+      animation: twinkle var(--dur, 3s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    /* Planet Melayang Pelan */
+    @keyframes floatPlanet {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(3deg); }
+    }
+    .planet-float {
+      animation: floatPlanet 7s ease-in-out infinite;
+    }
+
+    /* Animasi Api Pendorong Roket */
+    @keyframes flameFlicker {
+      0%, 100% { transform: scaleX(1) scaleY(1); }
+      50% { transform: scaleX(1.25) scaleY(0.88); }
+    }
+    .rocket-flame {
+      transform-origin: right center;
+      animation: flameFlicker 0.16s ease-in-out infinite;
+    }
+
+    /* Efek Lonjakan Dorongan Roket */
+    @keyframes rocketBoostPulse {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.14) translateX(6px); }
+      100% { transform: scale(1); }
+    }
+    .rocket-boost-anim {
+      animation: rocketBoostPulse 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Efek Goyang Salah */
+    @keyframes shakeRocket {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      20% { transform: translateY(-6px) rotate(-8deg); }
+      40% { transform: translateY(6px) rotate(8deg); }
+      60% { transform: translateY(-4px) rotate(-5deg); }
+      80% { transform: translateY(4px) rotate(5deg); }
+    }
+    .rocket-shake {
+      animation: shakeRocket 0.38s ease-in-out;
+    }
+
+    @keyframes shakeBox {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    .box-shake {
+      animation: shakeBox 0.32s ease-in-out;
+    }
+
+    /* Transisi Pergerakan Horizontal Roket */
+    .rocket-carrier {
+      transition: left 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Partikel Asap / Bintang Ekor Roket */
+    @keyframes exhaustParticle {
+      0% { transform: translate(0, 0) scale(1); opacity: 0.95; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(0.1); opacity: 0; }
+    }
+    .exhaust-dot {
+      position: absolute;
+      border-radius: 9999px;
+      pointer-events: none;
+      animation: exhaustParticle 0.55s ease-out forwards;
+    }
+
+    /* Hitung Mundur Pop */
+    @keyframes countPop {
+      0% { transform: scale(0.25); opacity: 0; }
+      55% { transform: scale(1.15); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .count-anim {
+      animation: countPop 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    /* Tombol Sentuh Responsif Instan */
+    .game-btn {
+      transition: transform 0.06s ease, background-color 0.1s ease;
+    }
+    .game-btn:active, .game-btn.pressed {
+      transform: translateY(3px) scale(0.98);
+    }
+
+    /* Garis Finis Kotak-Kotak */
+    .finish-checker {
+      background-image:
+        linear-gradient(45deg, #ffffff 25%, transparent 25%),
+        linear-gradient(-45deg, #ffffff 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #ffffff 75%),
+        linear-gradient(-45deg, transparent 75%, #ffffff 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+      background-color: #1e293b;
+    }
+
+    /* Custom Scrollbar untuk Textarea Kustom Guru */
+    textarea::-webkit-scrollbar {
+      width: 8px;
+    }
+    textarea::-webkit-scrollbar-track {
+      background: #1e293b;
+      border-radius: 8px;
+    }
+    textarea::-webkit-scrollbar-thumb {
+      background: #475569;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body class="w-screen h-screen overflow-hidden flex flex-col space-bg">
+
+  <!-- ==================== 1. BILAH ATAS (TOP HEADER BAR) ==================== -->
+  <header class="w-full h-[8vh] min-h-[50px] max-h-[66px] bg-slate-950/90 border-b-2 border-slate-800 px-3 sm:px-6 flex items-center justify-between z-30 shrink-0">
+    <!-- Logo Roket & Judul -->
+    <div class="flex items-center gap-2.5">
+      <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#f7630c] flex items-center justify-center shadow-lg border-2 border-orange-300/40">
+        <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M13.13 22.19L11.5 18.36C13.07 17.78 14.54 17 15.9 16.09L13.13 22.19M5.64 12.5L1.81 10.87L7.91 8.1C7 9.46 6.22 10.93 5.64 12.5M21.61 2.39C21.61 2.39 16.66 .269 11 5.93C8.81 8.12 7.5 10.53 6.65 12.64C6.37 13.39 6.56 14.21 7.11 14.77L9.24 16.89C9.79 17.45 10.61 17.63 11.36 17.35C13.5 16.53 15.88 15.19 18.07 13C23.73 7.34 21.61 2.39 21.61 2.39M14.54 9.46C13.76 8.68 13.76 7.41 14.54 6.63S16.59 5.85 17.37 6.63C18.14 7.41 18.15 8.68 17.37 9.46C16.59 10.24 15.32 10.24 14.54 9.46Z" />
+        </svg>
+      </div>
+      <div>
+        <h1 class="font-game text-xl sm:text-2xl md:text-3xl text-white tracking-wide leading-none flex items-center gap-2">
+          <span>BALAP</span>
+          <span class="text-[#f7630c]">ROKET</span>
+        </h1>
+        <p id="header-mode-badge" class="text-[10px] sm:text-xs text-slate-400 font-semibold hidden sm:block">
+          Mode Matematika Cepat • Lintasan 12 Langkah
+        </p>
+      </div>
+    </div>
+
+    <!-- Indikator Skor Ringkas Tengah -->
+    <div class="hidden md:flex items-center gap-4 bg-slate-900 px-4 py-1.5 rounded-2xl border border-slate-700/80">
+      <div class="flex items-center gap-2">
+        <span class="w-3 h-3 rounded-full bg-[#f7630c]"></span>
+        <span id="hdr-t1-name" class="font-bold text-sm text-orange-300 max-w-[120px] truncate">Tim Oranye</span>
+        <span id="hdr-t1-pos" class="font-game text-xl text-white">0/12</span>
+      </div>
+      <span class="text-slate-600 font-game text-sm">VS</span>
+      <div class="flex items-center gap-2">
+        <span id="hdr-t2-pos" class="font-game text-xl text-white">0/12</span>
+        <span id="hdr-t2-name" class="font-bold text-sm text-sky-300 max-w-[120px] truncate">Tim Biru</span>
+        <span class="w-3 h-3 rounded-full bg-sky-500"></span>
+      </div>
+    </div>
+
+    <!-- Tombol Kontrol Guru: Ulang, Pengaturan, Suara, Layar Penuh -->
+    <div class="flex items-center gap-1.5 sm:gap-2">
+      <button id="btn-quick-restart" title="Ulangi Balapan" class="game-btn px-2.5 sm:px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm flex items-center gap-1.5 border-b-2 border-emerald-800">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+        </svg>
+        <span class="hidden sm:inline">Ulang</span>
+      </button>
+
+      <button id="btn-open-lobby" title="Pengaturan Soal & Tim" class="game-btn px-2.5 sm:px-3.5 py-2 rounded-xl bg-[#f7630c] hover:bg-orange-500 text-white font-bold text-xs sm:text-sm flex items-center gap-1.5 border-b-2 border-orange-800">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+        <span class="hidden sm:inline">Pengaturan</span>
+      </button>
+
+      <button id="btn-sound-toggle" title="Suara Aktif/Mati" class="game-btn p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border-b-2 border-slate-950">
+        <svg id="snd-on-icon" class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+        </svg>
+        <svg id="snd-off-icon" class="w-5 h-5 text-rose-400 hidden" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+        </svg>
+      </button>
+
+      <button id="btn-fullscreen" title="Layar Penuh (Fullscreen)" class="game-btn p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 border-b-2 border-slate-950">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== 2. ARENA BALAP LUAR ANGKASA (~40% TINGGI LAYAR) ==================== -->
+  <section id="space-arena" class="relative w-full h-[39vh] min-h-[210px] max-h-[340px] overflow-hidden border-b-4 border-slate-800 flex flex-col justify-between p-2 sm:p-4 shrink-0">
+    <!-- Lapisan Bintang Berkelip & Planet Dekoratif Lucu -->
+    <div id="stars-layer" class="absolute inset-0 pointer-events-none overflow-hidden">
+      <!-- Planet Saturnus Oranye Lucu -->
+      <svg class="planet-float absolute top-3 left-[18%] w-12 h-12 sm:w-16 sm:h-16 opacity-65" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="24" fill="#fb923c" />
+        <ellipse cx="50" cy="52" rx="44" ry="11" fill="none" stroke="#fde047" stroke-width="5" transform="rotate(-18 50 52)" />
+        <circle cx="43" cy="45" r="3" fill="#7c2d12" />
+        <circle cx="57" cy="45" r="3" fill="#7c2d12" />
+        <path d="M45,54 Q50,59 55,54" fill="none" stroke="#7c2d12" stroke-width="2.5" stroke-linecap="round" />
+      </svg>
+
+      <!-- Planet Bulan Ungu Lucu -->
+      <svg class="planet-float absolute bottom-4 right-[22%] w-10 h-10 sm:w-14 sm:h-14 opacity-60" style="animation-delay: 2s;" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="30" fill="#a78bfa" />
+        <circle cx="38" cy="38" r="6" fill="#7c3aed" opacity="0.5" />
+        <circle cx="62" cy="58" r="8" fill="#7c3aed" opacity="0.4" />
+        <circle cx="44" cy="64" r="4" fill="#7c3aed" opacity="0.5" />
+      </svg>
+    </div>
+
+    <!-- Layer Partikel Asap/Bintang Roket -->
+    <div id="exhaust-layer" class="absolute inset-0 pointer-events-none z-20"></div>
+
+    <!-- ===== JALUR 1 (ATAS): TIM 1 (ROKET ORANYE #f7630c) ===== -->
+    <div class="relative z-10 flex-1 flex flex-col justify-center mb-1.5 sm:mb-2">
+      <!-- Info Bar Jalur 1 -->
+      <div class="flex items-center justify-between px-2 mb-1">
+        <div class="flex items-center gap-2">
+          <span id="track1-name" class="font-game text-base sm:text-xl text-[#f7630c] tracking-wide drop-shadow">TIM ORANYE</span>
+          <span id="track1-streak" class="px-2 py-0.5 rounded-full bg-slate-800/90 border border-orange-500/40 text-xs font-extrabold text-amber-300 flex items-center gap-1">
+            🔥 Kombo: 0
+          </span>
+          <span id="track1-turbo-badge" class="hidden px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-game text-xs sm:text-sm animate-bounce shadow">
+            ⚡ TURBO 2x!
+          </span>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="w-24 sm:w-36 h-2.5 bg-slate-800 rounded-full overflow-hidden border border-slate-700">
+            <div id="track1-bar" class="h-full bg-[#f7630c] transition-all duration-300" style="width: 0%;"></div>
+          </div>
+          <span id="track1-counter" class="font-game text-sm sm:text-lg text-white">0 / 12</span>
+        </div>
+      </div>
+
+      <!-- Lintasan Terbang Jalur 1 -->
+      <div class="relative w-full h-14 sm:h-16 bg-slate-900/65 rounded-2xl border-2 border-orange-500/40 flex items-center px-3 overflow-visible">
+        <!-- Garis Start Kiri -->
+        <div class="absolute left-12 sm:left-14 top-0 bottom-0 w-1 bg-orange-400/50 border-r border-dashed border-orange-300"></div>
+        <!-- Checkpoint Tengah (50%) -->
+        <div class="absolute left-1/2 top-0 bottom-0 w-0.5 border-l-2 border-dashed border-slate-600 flex items-end justify-center pb-0.5">
+          <span class="text-[9px] font-bold text-slate-400 bg-slate-900 px-1 rounded">50%</span>
+        </div>
+        <!-- Garis Finis Kotak-Kotak Kanan -->
+        <div class="finish-checker absolute right-3 sm:right-4 top-1 bottom-1 w-4 sm:w-5 rounded-md border border-white/60 shadow-md"></div>
+
+        <!-- Wadah Roket Oranye Bergerak -->
+        <div id="rocket1-carrier" class="rocket-carrier absolute top-1/2 -translate-y-1/2 z-20 flex items-center" style="left: 16px;">
+          <div id="rocket1-body" class="relative flex items-center">
+            <!-- Api Pendorong SVG -->
+            <svg id="rocket1-flame" class="rocket-flame w-8 h-6 sm:w-10 sm:h-7 -mr-2" viewBox="0 0 40 30">
+              <path id="rocket1-flame-outer" d="M40,5 Q15,0 0,15 Q15,30 40,25 Z" fill="#facc15" />
+              <path id="rocket1-flame-inner" d="M40,9 Q22,6 10,15 Q22,24 40,21 Z" fill="#ffffff" />
+            </svg>
+            <!-- Badan Roket Oranye Flat Design -->
+            <svg class="w-14 h-10 sm:w-16 sm:h-12 drop-shadow-lg" viewBox="0 0 80 56">
+              <!-- Sirip Atas & Bawah -->
+              <path d="M16,12 L34,12 L24,2 Z" fill="#c2410c" />
+              <path d="M16,44 L34,44 L24,54 Z" fill="#c2410c" />
+              <!-- Nosel Mesin -->
+              <rect x="8" y="20" width="8" height="16" rx="2" fill="#475569" />
+              <!-- Badan Utama -->
+              <path d="M14,14 L52,14 Q70,14 78,28 Q70,42 52,42 L14,42 Z" fill="#f7630c" />
+              <!-- Hidung Roket -->
+              <path d="M58,15 Q70,17 78,28 Q70,39 58,41 Z" fill="#ffffff" />
+              <!-- Jendela Kokpit -->
+              <circle cx="42" cy="28" r="9" fill="#1e293b" />
+              <circle cx="42" cy="28" r="6" fill="#38bdf8" />
+              <circle cx="40" cy="26" r="2" fill="#ffffff" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== JALUR 2 (BAWAH): TIM 2 (ROKET BIRU #0ea5e9) ===== -->
+    <div class="relative z-10 flex-1 flex flex-col justify-center">
+      <!-- Info Bar Jalur 2 -->
+      <div class="flex items-center justify-between px-2 mb-1">
+        <div class="flex items-center gap-2">
+          <span id="track2-name" class="font-game text-base sm:text-xl text-sky-400 tracking-wide drop-shadow">TIM BIRU</span>
+          <span id="track2-streak" class="px-2 py-0.5 rounded-full bg-slate-800/90 border border-sky-500/40 text-xs font-extrabold text-amber-300 flex items-center gap-1">
+            🔥 Kombo: 0
+          </span>
+          <span id="track2-turbo-badge" class="hidden px-2.5 py-0.5 rounded-full bg-gradient-to-r from-cyan-300 to-sky-500 text-slate-950 font-game text-xs sm:text-sm animate-bounce shadow">
+            ⚡ TURBO 2x!
+          </span>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="w-24 sm:w-36 h-2.5 bg-slate-800 rounded-full overflow-hidden border border-slate-700">
+            <div id="track2-bar" class="h-full bg-sky-500 transition-all duration-300" style="width: 0%;"></div>
+          </div>
+          <span id="track2-counter" class="font-game text-sm sm:text-lg text-white">0 / 12</span>
+        </div>
+      </div>
+
+      <!-- Lintasan Terbang Jalur 2 -->
+      <div class="relative w-full h-14 sm:h-16 bg-slate-900/65 rounded-2xl border-2 border-sky-500/40 flex items-center px-3 overflow-visible">
+        <!-- Garis Start Kiri -->
+        <div class="absolute left-12 sm:left-14 top-0 bottom-0 w-1 bg-sky-400/50 border-r border-dashed border-sky-300"></div>
+        <!-- Checkpoint Tengah (50%) -->
+        <div class="absolute left-1/2 top-0 bottom-0 w-0.5 border-l-2 border-dashed border-slate-600 flex items-end justify-center pb-0.5">
+          <span class="text-[9px] font-bold text-slate-400 bg-slate-900 px-1 rounded">50%</span>
+        </div>
+        <!-- Garis Finis Kotak-Kotak Kanan -->
+        <div class="finish-checker absolute right-3 sm:right-4 top-1 bottom-1 w-4 sm:w-5 rounded-md border border-white/60 shadow-md"></div>
+
+        <!-- Wadah Roket Biru Bergerak -->
+        <div id="rocket2-carrier" class="rocket-carrier absolute top-1/2 -translate-y-1/2 z-20 flex items-center" style="left: 16px;">
+          <div id="rocket2-body" class="relative flex items-center">
+            <!-- Api Pendorong SVG -->
+            <svg id="rocket2-flame" class="rocket-flame w-8 h-6 sm:w-10 sm:h-7 -mr-2" viewBox="0 0 40 30">
+              <path id="rocket2-flame-outer" d="M40,5 Q15,0 0,15 Q15,30 40,25 Z" fill="#facc15" />
+              <path id="rocket2-flame-inner" d="M40,9 Q22,6 10,15 Q22,24 40,21 Z" fill="#ffffff" />
+            </svg>
+            <!-- Badan Roket Biru Flat Design -->
+            <svg class="w-14 h-10 sm:w-16 sm:h-12 drop-shadow-lg" viewBox="0 0 80 56">
+              <path d="M16,12 L34,12 L24,2 Z" fill="#0369a1" />
+              <path d="M16,44 L34,44 L24,54 Z" fill="#0369a1" />
+              <rect x="8" y="20" width="8" height="16" rx="2" fill="#475569" />
+              <path d="M14,14 L52,14 Q70,14 78,28 Q70,42 52,42 L14,42 Z" fill="#0ea5e9" />
+              <path d="M58,15 Q70,17 78,28 Q70,39 58,41 Z" fill="#ffffff" />
+              <circle cx="42" cy="28" r="9" fill="#1e293b" />
+              <circle cx="42" cy="28" r="6" fill="#fde047" />
+              <circle cx="40" cy="26" r="2" fill="#ffffff" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. PANEL KONTROL GANDA KIRI & KANAN (SPLIT-SCREEN 50/50) ==================== -->
+  <main class="w-full flex-1 bg-slate-900 p-2 sm:p-3 grid grid-cols-2 gap-2.5 sm:gap-4 overflow-hidden">
+
+    <!-- ===== PANEL TIM 1 (KIRI - ORANYE #f7630c) ===== -->
+    <div id="panel-t1" class="h-full bg-slate-800/95 rounded-3xl p-2.5 sm:p-4 border-4 border-[#f7630c] flex flex-col justify-between overflow-hidden relative">
+      <!-- Header Panel Kiri -->
+      <div class="flex items-center justify-between px-1 mb-1">
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-lg bg-[#f7630c] text-white font-game text-xs sm:text-sm">TIM 1</span>
+          <h2 id="panel-t1-name" class="font-game text-lg sm:text-2xl text-white truncate max-w-[140px] sm:max-w-[230px]">Tim Oranye</h2>
+        </div>
+        <span id="kb-hint-t1" class="hidden xl:inline-block text-[11px] text-orange-300 bg-orange-950/70 px-2.5 py-1 rounded-lg border border-orange-500/30 font-semibold">
+          Keyboard: Angka 0–9 + Enter
+        </span>
+      </div>
+
+      <!-- KONTEN MODE 1A: MATEMATIKA CEPAT (NUMPAD) -->
+      <div id="t1-math-ui" class="flex-1 grid grid-cols-1 md:grid-cols-12 gap-2 sm:gap-3 items-stretch overflow-hidden">
+        <!-- Soal & Kotak Jawaban -->
+        <div class="md:col-span-5 flex flex-col justify-center gap-2">
+          <div id="t1-q-card" class="bg-white rounded-2xl p-2 sm:p-4 flex-1 flex flex-col items-center justify-center border-b-4 border-orange-200 min-h-[60px]">
+            <span class="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-[#f7630c]">HITUNG CEPAT</span>
+            <div id="t1-math-q" class="font-game text-3xl sm:text-4xl lg:text-5xl text-slate-900 text-center leading-tight mt-0.5">
+              7 + 8 = ?
+            </div>
+          </div>
+
+          <div id="t1-ans-box" class="bg-slate-950 rounded-2xl p-2 sm:p-3 border-3 border-[#f7630c] flex flex-col items-center justify-center h-[58px] sm:h-[74px] transition-colors">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-orange-300">JAWABAN</span>
+            <div id="t1-math-input" class="font-game text-3xl sm:text-4xl lg:text-5xl text-amber-300 leading-none min-h-[34px]">
+              _
+            </div>
+          </div>
+        </div>
+
+        <!-- Numpad Sentuh Besar (0-9, Hapus, Kirim) -->
+        <div class="md:col-span-7 grid grid-cols-3 gap-1.5 sm:gap-2 h-full">
+          <button data-team="1" data-key="1" class="numpad-btn game-btn bg-slate-100 hover:bg-white text-slate-900 font-game text-2xl sm:text-3xl rounded-xl sm:rounded-2xl shadow-[0_4px_0_#9a3412] flex items-center justify-center">1</button>
+          <button data-team="1" data-key="2" class="numpad-btn game-btn bg-slate-100 hover:bg-white text-slate-900 font-game text-2xl sm:text-3xl rounded-xl sm:rounded-2xl shadow-[0_4px_0_#9a3412] flex items-center justify-center">2</button>
+          <button data-team="1" data-key="3" class="numpad-btn game-btn bg-slate-100 hover:bg-white text-slate-900 font-game text-2xl sm:text-3xl rounded-xl sm:rounded-2xl shadow-[0_4px_0_#9a3412] flex items-center justify-center">3</button>
+
+          <button data-team="1" data-key="4" class="numpad-btn game-btn bg-slate-100 hover:bg-white text-slate-900 font-game text-2xl sm:text-3xl rounded-xl sm:rounded-2xl shadow-[0_4px_0_#9a3412] flex items-center justify-center">4</button>
+          <button data-team="1" data-key="5" class="numpad-btn game-btn bg-slate-100 hover:bg-white text-slate-900 font-game text-2xl sm:text-3xl rounded-xl sm:rounded-2xl shadow-[0_4px_0_#9a3412] flex items-center justify-center">5</button>
+          <button data-team="1" data-key="6" class="numpad-btn game-btn bg-slate-100 hover:bg-white text-slate-900 font-game text-2xl sm:text-3xl rounded-xl sm:rounded-2xl shadow-[0_4px_0_#9a3412] flex items-center justify-center">6</button>
+
+          <button data-team="1" data-key="7" class="numpad-btn game-btn bg-slate-100 hover:bg-white text-slate-900 font-game text-2xl sm:text-3xl rounded-xl sm:rounded-2xl shadow-[0_4px_0_#9a3412] flex items-center justify-center">7</button>
+          <button data-team="1" data-key="8" class="numpad-btn game-btn bg-slate-100 hover:bg-white text-slate-900 font-game text-2xl sm:text-3xl rounded-xl sm:rounded-2xl shadow-[0_4px_0_#9a3412] flex items-center justify-center">8</button>
+          <button data-team="1" data-key="9" class="numpad-btn game-btn bg-slate-100 hover:bg-white text-slate-900 font-game text-2xl sm:text-3xl rounded-xl sm:rounded-2xl shadow-[0_4px_0_#9a3412] flex items-center justify-center">9</button>
+
+          <button data-team="1" data-key="DEL" class="numpad-btn game-btn bg-rose-600 hover:bg-rose-500 text-white font-game text-xl sm:text-2xl rounded-xl sm:rounded-2xl shadow-[0_4px_0_#881337] flex items-center justify-center">⌫</button>
+          <button data-team="1" data-key="0" class="numpad-btn game-btn bg-slate-100 hover:bg-white text-slate-900 font-game text-2xl sm:text-3xl rounded-xl sm:rounded-2xl shadow-[0_4px_0_#9a3412] flex items-center justify-center">0</button>
+          <button data-team="1" data-key="GO" class="numpad-btn game-btn bg-[#f7630c] hover:bg-orange-500 text-white font-game text-xl sm:text-2xl rounded-xl sm:rounded-2xl shadow-[0_4px_0_#7c2d12] flex items-center justify-center">🚀</button>
+        </div>
+      </div>
+
+      <!-- KONTEN MODE 1B: KUIS PILIHAN GANDA (A, B, C, D) -->
+      <div id="t1-quiz-ui" class="hidden flex-1 flex flex-col justify-between gap-2 overflow-hidden">
+        <div id="t1-quiz-card" class="bg-white rounded-2xl p-3 sm:p-4 flex items-center justify-center text-center min-h-[76px] sm:min-h-[96px] border-b-4 border-orange-200">
+          <p id="t1-quiz-q" class="font-bold text-slate-900 text-base sm:text-xl lg:text-2xl leading-snug">
+            Planet terdekat dari Matahari adalah...
+          </p>
+        </div>
+        <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button data-team="1" data-opt="A" class="quiz-btn game-btn bg-slate-100 hover:bg-orange-50 text-slate-900 rounded-2xl p-2.5 sm:p-3 flex items-center gap-2.5 text-left border-b-4 border-slate-300">
+            <span class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-[#f7630c] text-white font-game text-lg sm:text-xl flex items-center justify-center shrink-0">A</span>
+            <span id="t1-opt-A" class="font-bold text-sm sm:text-base lg:text-lg leading-tight">Merkurius</span>
+          </button>
+          <button data-team="1" data-opt="B" class="quiz-btn game-btn bg-slate-100 hover:bg-orange-50 text-slate-900 rounded-2xl p-2.5 sm:p-3 flex items-center gap-2.5 text-left border-b-4 border-slate-300">
+            <span class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-[#f7630c] text-white font-game text-lg sm:text-xl flex items-center justify-center shrink-0">B</span>
+            <span id="t1-opt-B" class="font-bold text-sm sm:text-base lg:text-lg leading-tight">Venus</span>
+          </button>
+          <button data-team="1" data-opt="C" class="quiz-btn game-btn bg-slate-100 hover:bg-orange-50 text-slate-900 rounded-2xl p-2.5 sm:p-3 flex items-center gap-2.5 text-left border-b-4 border-slate-300">
+            <span class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-[#f7630c] text-white font-game text-lg sm:text-xl flex items-center justify-center shrink-0">C</span>
+            <span id="t1-opt-C" class="font-bold text-sm sm:text-base lg:text-lg leading-tight">Mars</span>
+          </button>
+          <button data-team="1" data-opt="D" class="quiz-btn game-btn bg-slate-100 hover:bg-orange-50 text-slate-900 rounded-2xl p-2.5 sm:p-3 flex items-center gap-2.5 text-left border-b-4 border-slate-300">
+            <span class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-[#f7630c] text-white font-game text-lg sm:text-xl flex items-center justify-center shrink-0">D</span>
+            <span id="t1-opt-D" class="font-bold text-sm sm:text-base lg:text-lg leading-tight">Jupiter</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== PANEL TIM 2 (KANAN - BIRU #0ea5e9) ===== -->
+    <div id="panel-t2" class="h-full bg-slate-800/95 rounded-3xl p-2.5 sm:p-4 border-4 border-sky-500 flex flex-col justify-between overflow-hidden relative">
+      <!-- Header Panel Kanan -->
+      <div class="flex items-center justify-between px-1 mb-1">
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-lg bg-sky-500 text-white font-game text-xs sm:text-sm">TIM 2</span>
+          <h2 id="panel-t2-name" class="font-game text-lg sm:text-2xl text-white truncate max-w-[140px] sm:max-w-[230px]">Tim Biru</h2>
+        </div>
+        <span id="kb-hint-t2" class="hidden xl:inline-block text-[11px] text-sky-300 bg-sky-950/70 px-2.5 py-1 rounded-lg border border-sky-500/30 font-semibold">
+          Keyboard: Numpad 0–9 + Enter
+        </span>
+      </div>
+
+      <!-- KONTEN MODE 2A: MATEMATIKA CEPAT (NUMPAD) -->
+      <div id="t2-math-ui" class="flex-1 grid grid-cols-1 md:grid-cols-12 gap-2 sm:gap-3 items-stretch overflow-hidden">
+        <!-- Soal & Kotak Jawaban -->
+        <div class="md:col-span-5 flex flex-col justify-center gap-2">
+          <div id="t2-q-card" class="bg-white rounded-2xl p-2 sm:p-4 flex-1 flex flex-col items-center justify-center border-b-4 border-sky-200 min-h-[60px]">
+            <span class="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-sky-600">HITUNG CEPAT</span>
+            <div id="t2-math-q" class="font-game text-3xl sm:text-4xl lg:text-5xl text-slate-900 text-center leading-tight mt-0.5">
+              9 + 6 = ?
+            </div>
+          </div>
+
+          <div id="t2-ans-box" class="bg-slate-950 rounded-2xl p-2 sm:p-3 border-3 border-sky-500 flex flex-col items-center justify-center h-[58px] sm:h-[74px] transition-colors">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-sky-300">JAWABAN</span>
+            <div id="t2-math-input" class="font-game text-3xl sm:text-4xl lg:text-5xl text-amber-300 leading-none min-h-[34px]">
+              _
+            </div>
+          </div>
+        </div>
+
+        <!-- Numpad Sentuh Besar (0-9, Hapus, Kirim) -->
+        <div class="md:col-span-7 grid grid-cols-3 gap-1.5 sm:gap-2 h-full">
+          <button data-team="2" data-key="1" class="numpad-btn game-btn bg-slate-100 hover:bg-white text-slate-900 font-game text-2xl sm:text-3xl rounded-xl sm:rounded-2xl shadow-[0_4px_0_#0369a1] flex items-center justify-center">1</button>
+          <button data-team="2" data-key="2" class="numpad-btn game-btn bg-slate-100 hover:bg-white text-slate-900 font-game text-2xl sm:text-3xl rounded-xl sm:rounded-2xl shadow-[0_4px_0_#0369a1] flex items-center justify-center">2</button>
+          <button data-team="2" data-key="3" class="numpad-btn game-btn bg-slate-100 hover:bg-white text-slate-900 font-game text-2xl sm:text-3xl rounded-xl sm:rounded-2xl shadow-[0_4px_0_#0369a1] flex items-center justify-center">3</button>
+
+          <button data-team="2" data-key="4" class="numpad-btn game-btn bg-slate-100 hover:bg-white text-slate-900 font-game text-2xl sm:text-3xl rounded-xl sm:rounded-2xl shadow-[0_4px_0_#0369a1] flex items-center justify-center">4</button>
+          <button data-team="2" data-key="5" class="numpad-btn game-btn bg-slate-100 hover:bg-white text-slate-900 font-game text-2xl sm:text-3xl rounded-xl sm:rounded-2xl shadow-[0_4px_0_#0369a1] flex items-center justify-center">5</button>
+          <button data-team="2" data-key="6" class="numpad-btn game-btn bg-slate-100 hover:bg-white text-slate-900 font-game text-2xl sm:text-3xl rounded-xl sm:rounded-2xl shadow-[0_4px_0_#0369a1] flex items-center justify-center">6</button>
+
+          <button data-team="2" data-key="7" class="numpad-btn game-btn bg-slate-100 hover:bg-white text-slate-900 font-game text-2xl sm:text-3xl rounded-xl sm:rounded-2xl shadow-[0_4px_0_#0369a1] flex items-center justify-center">7</button>
+          <button data-team="2" data-key="8" class="numpad-btn game-btn bg-slate-100 hover:bg-white text-slate-900 font-game text-2xl sm:text-3xl rounded-xl sm:rounded-2xl shadow-[0_4px_0_#0369a1] flex items-center justify-center">8</button>
+          <button data-team="2" data-key="9" class="numpad-btn game-btn bg-slate-100 hover:bg-white text-slate-900 font-game text-2xl sm:text-3xl rounded-xl sm:rounded-2xl shadow-[0_4px_0_#0369a1] flex items-center justify-center">9</button>
+
+          <button data-team="2" data-key="DEL" class="numpad-btn game-btn bg-rose-600 hover:bg-rose-500 text-white font-game text-xl sm:text-2xl rounded-xl sm:rounded-2xl shadow-[0_4px_0_#881337] flex items-center justify-center">⌫</button>
+          <button data-team="2" data-key="0" class="numpad-btn game-btn bg-slate-100 hover:bg-white text-slate-900 font-game text-2xl sm:text-3xl rounded-xl sm:rounded-2xl shadow-[0_4px_0_#0369a1] flex items-center justify-center">0</button>
+          <button data-team="2" data-key="GO" class="numpad-btn game-btn bg-sky-500 hover:bg-sky-400 text-white font-game text-xl sm:text-2xl rounded-xl sm:rounded-2xl shadow-[0_4px_0_#075985] flex items-center justify-center">🚀</button>
+        </div>
+      </div>
+
+      <!-- KONTEN MODE 2B: KUIS PILIHAN GANDA (A, B, C, D) -->
+      <div id="t2-quiz-ui" class="hidden flex-1 flex flex-col justify-between gap-2 overflow-hidden">
+        <div id="t2-quiz-card" class="bg-white rounded-2xl p-3 sm:p-4 flex items-center justify-center text-center min-h-[76px] sm:min-h-[96px] border-b-4 border-sky-200">
+          <p id="t2-quiz-q" class="font-bold text-slate-900 text-base sm:text-xl lg:text-2xl leading-snug">
+            Ibukota negara Indonesia adalah...
+          </p>
+        </div>
+        <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button data-team="2" data-opt="A" class="quiz-btn game-btn bg-slate-100 hover:bg-sky-50 text-slate-900 rounded-2xl p-2.5 sm:p-3 flex items-center gap-2.5 text-left border-b-4 border-slate-300">
+            <span class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-sky-500 text-white font-game text-lg sm:text-xl flex items-center justify-center shrink-0">A</span>
+            <span id="t2-opt-A" class="font-bold text-sm sm:text-base lg:text-lg leading-tight">Bandung</span>
+          </button>
+          <button data-team="2" data-opt="B" class="quiz-btn game-btn bg-slate-100 hover:bg-sky-50 text-slate-900 rounded-2xl p-2.5 sm:p-3 flex items-center gap-2.5 text-left border-b-4 border-slate-300">
+            <span class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-sky-500 text-white font-game text-lg sm:text-xl flex items-center justify-center shrink-0">B</span>
+            <span id="t2-opt-B" class="font-bold text-sm sm:text-base lg:text-lg leading-tight">Jakarta</span>
+          </button>
+          <button data-team="2" data-opt="C" class="quiz-btn game-btn bg-slate-100 hover:bg-sky-50 text-slate-900 rounded-2xl p-2.5 sm:p-3 flex items-center gap-2.5 text-left border-b-4 border-slate-300">
+            <span class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-sky-500 text-white font-game text-lg sm:text-xl flex items-center justify-center shrink-0">C</span>
+            <span id="t2-opt-C" class="font-bold text-sm sm:text-base lg:text-lg leading-tight">Surabaya</span>
+          </button>
+          <button data-team="2" data-opt="D" class="quiz-btn game-btn bg-slate-100 hover:bg-sky-50 text-slate-900 rounded-2xl p-2.5 sm:p-3 flex items-center gap-2.5 text-left border-b-4 border-slate-300">
+            <span class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-sky-500 text-white font-game text-lg sm:text-xl flex items-center justify-center shrink-0">D</span>
+            <span id="t2-opt-D" class="font-bold text-sm sm:text-base lg:text-lg leading-tight">Medan</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ==================== 4. LAYAR PENGATURAN AWAL (LOBBY / SETUP MODAL) ==================== -->
+  <div id="lobby-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-40 flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-slate-900 text-slate-100 w-full max-w-4xl rounded-3xl border-4 border-[#f7630c] shadow-2xl overflow-hidden flex flex-col max-h-[95vh]">
+      <!-- Header Modal -->
+      <div class="bg-gradient-to-r from-[#f7630c] via-orange-600 to-sky-600 p-4 sm:p-5 text-white flex items-center justify-between">
+        <div>
+          <h2 class="font-game text-2xl sm:text-3xl tracking-wide drop-shadow">PENGATURAN BALAP ROKET</h2>
+          <p class="text-xs sm:text-sm text-white/90 font-medium">Atur nama tim, mode soal, dan jarak lintasan sebelum meluncur!</p>
+        </div>
+        <div class="hidden sm:flex items-center gap-2 bg-black/25 px-3 py-1.5 rounded-xl text-xs font-bold">
+          <span>🔥 3x Benar Beruntun = TURBO 2x!</span>
+        </div>
+      </div>
+
+      <!-- Form Pengaturan -->
+      <div class="p-4 sm:p-6 space-y-4 sm:space-y-5 overflow-y-auto">
+        <!-- Baris 1: Nama Kedua Tim -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+          <div class="bg-slate-800/90 p-3 rounded-2xl border-2 border-[#f7630c]/60">
+            <label class="block text-xs font-extrabold uppercase text-orange-400 mb-1">Nama Tim 1 (Roket Oranye)</label>
+            <input id="setup-t1-name" type="text" value="Tim Oranye" maxlength="18" class="w-full px-3 py-2 rounded-xl bg-slate-950 border-2 border-slate-700 focus:border-[#f7630c] focus:outline-none font-bold text-white text-base" />
+          </div>
+          <div class="bg-slate-800/90 p-3 rounded-2xl border-2 border-sky-500/60">
+            <label class="block text-xs font-extrabold uppercase text-sky-400 mb-1">Nama Tim 2 (Roket Biru)</label>
+            <input id="setup-t2-name" type="text" value="Tim Biru" maxlength="18" class="w-full px-3 py-2 rounded-xl bg-slate-950 border-2 border-slate-700 focus:border-sky-500 focus:outline-none font-bold text-white text-base" />
+          </div>
+        </div>
+
+        <!-- Baris 2: Pilihan Mode Permainan -->
+        <div>
+          <label class="block text-xs sm:text-sm font-extrabold uppercase text-slate-300 mb-2">Pilih Mode Permainan</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button type="button" data-mode="math" class="mode-select-btn active p-3.5 rounded-2xl border-2 border-[#f7630c] bg-[#f7630c]/15 text-left flex items-center gap-3 transition">
+              <div class="w-11 h-11 rounded-xl bg-[#f7630c] text-white font-game text-2xl flex items-center justify-center shrink-0">123</div>
+              <div>
+                <div class="font-extrabold text-base text-white">Matematika Cepat (Numpad)</div>
+                <div class="text-xs text-slate-300">Soal otomatis sesuai jenjang & operasi hitung</div>
+              </div>
+            </button>
+
+            <button type="button" data-mode="quiz" class="mode-select-btn p-3.5 rounded-2xl border-2 border-slate-700 bg-slate-800/70 text-left flex items-center gap-3 transition">
+              <div class="w-11 h-11 rounded-xl bg-sky-500 text-white font-game text-2xl flex items-center justify-center shrink-0">A-D</div>
+              <div>
+                <div class="font-extrabold text-base text-white">Kuis Pilihan Ganda (Soal Kustom)</div>
+                <div class="text-xs text-slate-300">Gunakan soal bawaan SD atau tempel soal guru sendiri</div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- SUB-PANEL A: OPSI MATEMATIKA CEPAT -->
+        <div id="setup-math-panel" class="bg-slate-800/70 p-4 rounded-2xl border border-slate-700 space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Jenjang Kelas -->
+            <div>
+              <label class="block text-xs font-extrabold uppercase text-slate-300 mb-1.5">Jenjang Kelas</label>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-grade="1-2" class="grade-btn active py-2.5 px-2 rounded-xl border-2 border-[#f7630c] bg-[#f7630c]/20 text-white font-bold text-center text-sm">
+                  Kelas 1–2
+                </button>
+                <button type="button" data-grade="3-4" class="grade-btn py-2.5 px-2 rounded-xl border-2 border-slate-700 bg-slate-900 text-slate-400 font-bold text-center text-sm">
+                  Kelas 3–4
+                </button>
+                <button type="button" data-grade="5-6" class="grade-btn py-2.5 px-2 rounded-xl border-2 border-slate-700 bg-slate-900 text-slate-400 font-bold text-center text-sm">
+                  Kelas 5–6
+                </button>
+              </div>
+            </div>
+
+            <!-- Kombinasi Operasi Hitung -->
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="text-xs font-extrabold uppercase text-slate-300">Kombinasi Operasi</label>
+                <span id="math-op-warn" class="text-xs font-bold text-rose-400 hidden">Minimal pilih 1!</span>
+              </div>
+              <div class="grid grid-cols-4 gap-2">
+                <label class="cursor-pointer">
+                  <input type="checkbox" value="add" class="math-op-cb hidden" checked />
+                  <div class="op-box py-2 rounded-xl border-2 border-emerald-500 bg-emerald-500/20 text-emerald-300 font-game text-2xl text-center transition">+</div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="checkbox" value="sub" class="math-op-cb hidden" />
+                  <div class="op-box py-2 rounded-xl border-2 border-slate-700 bg-slate-900 text-slate-400 font-game text-2xl text-center transition">−</div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="checkbox" value="mul" class="math-op-cb hidden" />
+                  <div class="op-box py-2 rounded-xl border-2 border-slate-700 bg-slate-900 text-slate-400 font-game text-2xl text-center transition">×</div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="checkbox" value="div" class="math-op-cb hidden" />
+                  <div class="op-box py-2 rounded-xl border-2 border-slate-700 bg-slate-900 text-slate-400 font-game text-2xl text-center transition">÷</div>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-PANEL B: OPSI KUIS PILIHAN GANDA KUSTOM -->
+        <div id="setup-quiz-panel" class="hidden bg-slate-800/70 p-4 rounded-2xl border border-slate-700 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label class="text-xs font-extrabold uppercase text-sky-300">
+              Daftar Soal Kustom (Format: Pertanyaan | Opsi A | Opsi B | Opsi C | Opsi D | Kunci A/B/C/D)
+            </label>
+            <button type="button" id="btn-reset-sample-quiz" class="text-xs bg-slate-700 hover:bg-slate-600 text-slate-200 px-2.5 py-1 rounded-lg font-semibold">
+              Muat Ulang Contoh Soal SD
+            </button>
+          </div>
+          <textarea id="custom-quiz-textarea" rows="5" class="w-full p-3 rounded-xl bg-slate-950 border-2 border-slate-700 focus:border-sky-500 focus:outline-none text-xs sm:text-sm text-slate-200 font-mono leading-relaxed"></textarea>
+          <p id="quiz-parse-status" class="text-xs text-emerald-400 font-semibold">12 soal valid siap dimainkan.</p>
+        </div>
+
+        <!-- Baris 3: Panjang Lintasan -->
+        <div>
+          <label class="block text-xs sm:text-sm font-extrabold uppercase text-slate-300 mb-1.5">Panjang Lintasan Balapan</label>
+          <div class="grid grid-cols-3 gap-2.5">
+            <button type="button" data-length="8" class="length-btn py-2.5 px-3 rounded-xl border-2 border-slate-700 bg-slate-800 text-slate-300 font-bold text-center transition">
+              <div class="text-sm sm:text-base font-extrabold">Pendek</div>
+              <div class="text-xs opacity-75">8 Langkah</div>
+            </button>
+            <button type="button" data-length="12" class="length-btn active py-2.5 px-3 rounded-xl border-2 border-amber-400 bg-amber-400/20 text-amber-300 font-bold text-center transition">
+              <div class="text-sm sm:text-base font-extrabold">Sedang</div>
+              <div class="text-xs opacity-90">12 Langkah</div>
+            </button>
+            <button type="button" data-length="15" class="length-btn py-2.5 px-3 rounded-xl border-2 border-slate-700 bg-slate-800 text-slate-300 font-bold text-center transition">
+              <div class="text-sm sm:text-base font-extrabold">Panjang</div>
+              <div class="text-xs opacity-75">15 Langkah</div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tombol Mulai Balapan -->
+      <div class="p-4 bg-slate-950 border-t border-slate-800 flex justify-center">
+        <button id="btn-start-race" class="game-btn w-full sm:w-auto px-10 py-3.5 sm:py-4 rounded-2xl bg-gradient-to-r from-[#f7630c] to-amber-500 hover:from-orange-500 hover:to-amber-400 text-white font-game text-2xl sm:text-3xl tracking-wider shadow-[0_6px_0_#9a3412] flex items-center justify-center gap-3">
+          <span>🚀 MULAI BALAPAN!</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 5. OVERLAY HITUNG MUNDUR (3 - 2 - 1 - MELUNCUR!) ==================== -->
+  <div id="countdown-screen" class="fixed inset-0 bg-slate-950/75 backdrop-blur-[2px] z-50 hidden items-center justify-center pointer-events-none">
+    <div id="countdown-label" class="font-game text-7xl sm:text-9xl text-[#f7630c] drop-shadow-[0_8px_0_rgba(0,0,0,0.85)] text-center px-4">
+      3
+    </div>
+  </div>
+
+  <!-- ==================== 6. POP-UP KEMENANGAN ANIMASI (VICTORY MODAL) ==================== -->
+  <div id="victory-overlay" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <canvas id="confetti-layer" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <div class="relative z-10 bg-slate-900 text-white w-full max-w-2xl rounded-3xl border-4 border-amber-400 shadow-2xl p-6 sm:p-8 text-center count-anim">
+      <!-- Ilustrasi Piala SVG -->
+      <div class="w-24 h-24 sm:w-28 sm:h-28 mx-auto rounded-full bg-amber-400/15 border-4 border-amber-400 flex items-center justify-center mb-3 shadow-lg">
+        <svg class="w-16 h-16 text-amber-400" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M5 3h14a1 1 0 011 1v3a5 5 0 01-4 4.9V14a3 3 0 01-2 2.82V19h3a1 1 0 011 1v1H6v-1a1 1 0 011-1h3v-2.18A3 3 0 018 14v-2.1A5 5 0 014 7V4a1 1 0 011-1zm1 2v2a3 3 0 002 2.83V5H6zm12 0h-2v4.83A3 3 0 0018 7V5z" />
+        </svg>
+      </div>
+
+      <span class="inline-block px-4 py-1 rounded-full bg-amber-400/20 text-amber-300 font-extrabold text-xs uppercase tracking-widest mb-1">
+        JUARA BALAP ROKET
+      </span>
+      <h2 id="vic-winner-title" class="font-game text-4xl sm:text-5xl text-[#f7630c] tracking-wide drop-shadow mb-5">
+        TIM ORANYE MENANG!
+      </h2>
+
+      <!-- Ringkasan Statistik Kedua Tim -->
+      <div class="grid grid-cols-2 gap-3 sm:gap-4 mb-6">
+        <!-- Statistik Tim 1 -->
+        <div class="bg-slate-800/90 p-3.5 rounded-2xl border-2 border-[#f7630c]/60">
+          <div id="vic-t1-name" class="font-game text-lg sm:text-xl text-[#f7630c] truncate mb-2">Tim Oranye</div>
+          <div class="grid grid-cols-3 gap-1 text-center">
+            <div class="bg-slate-950/70 p-2 rounded-xl">
+              <div id="vic-t1-correct" class="font-game text-xl sm:text-2xl text-white">0</div>
+              <div class="text-[10px] text-slate-400 font-bold">Benar</div>
+            </div>
+            <div class="bg-slate-950/70 p-2 rounded-xl">
+              <div id="vic-t1-acc" class="font-game text-xl sm:text-2xl text-emerald-400">100%</div>
+              <div class="text-[10px] text-slate-400 font-bold">Akurasi</div>
+            </div>
+            <div class="bg-slate-950/70 p-2 rounded-xl">
+              <div id="vic-t1-maxcombo" class="font-game text-xl sm:text-2xl text-amber-400">0x</div>
+              <div class="text-[10px] text-slate-400 font-bold">Max Kombo</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Statistik Tim 2 -->
+        <div class="bg-slate-800/90 p-3.5 rounded-2xl border-2 border-sky-500/60">
+          <div id="vic-t2-name" class="font-game text-lg sm:text-xl text-sky-400 truncate mb-2">Tim Biru</div>
+          <div class="grid grid-cols-3 gap-1 text-center">
+            <div class="bg-slate-950/70 p-2 rounded-xl">
+              <div id="vic-t2-correct" class="font-game text-xl sm:text-2xl text-white">0</div>
+              <div class="text-[10px] text-slate-400 font-bold">Benar</div>
+            </div>
+            <div class="bg-slate-950/70 p-2 rounded-xl">
+              <div id="vic-t2-acc" class="font-game text-xl sm:text-2xl text-emerald-400">100%</div>
+              <div class="text-[10px] text-slate-400 font-bold">Akurasi</div>
+            </div>
+            <div class="bg-slate-950/70 p-2 rounded-xl">
+              <div id="vic-t2-maxcombo" class="font-game text-xl sm:text-2xl text-amber-400">0x</div>
+              <div class="text-[10px] text-slate-400 font-bold">Max Kombo</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tombol Aksi Akhir -->
+      <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <button id="btn-race-again" class="game-btn flex-1 py-3.5 px-6 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-game text-2xl tracking-wide shadow-[0_5px_0_#065f46]">
+          🚀 BALAPAN LAGI
+        </button>
+        <button id="btn-vic-settings" class="game-btn flex-1 py-3.5 px-6 rounded-2xl bg-[#f7630c] hover:bg-orange-500 text-white font-game text-2xl tracking-wide shadow-[0_5px_0_#9a3412]">
+          ⚙️ PENGATURAN
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LOGIKA JAVASCRIPT GAME ==================== -->
+  <script>
+    /**
+     * 1. MODUL EFEK SUARA SINTETIS (WEB AUDIO API)
+     * Tanpa ketergantungan file audio eksternal.
+     */
+    const AudioEngine = (() => {
+      let ctx = null;
+      let muted = false;
+
+      function ensureCtx() {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) ctx = new AC();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume();
+      }
+
+      function tone(freq, type, dur, delay = 0, vol = 0.22, slideTo = null) {
+        if (muted) return;
+        ensureCtx();
+        if (!ctx) return;
+
+        const t0 = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, t0);
+        if (slideTo) {
+          osc.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+        }
+
+        gain.gain.setValueAtTime(vol, t0);
+        gain.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t0);
+        osc.stop(t0 + dur);
+      }
+
+      return {
+        toggleMute() {
+          muted = !muted;
+          return muted;
+        },
+        tap() {
+          tone(580, 'sine', 0.05, 0, 0.1);
+        },
+        countdown(launch = false) {
+          if (launch) {
+            tone(300, 'sawtooth', 0.45, 0, 0.25, 920);
+            tone(660, 'triangle', 0.35, 0.05, 0.28);
+          } else {
+            tone(440, 'triangle', 0.18, 0, 0.24);
+          }
+        },
+        rocketThrust() {
+          // Suara dorongan roket naik
+          tone(220, 'sawtooth', 0.26, 0, 0.18, 640);
+          tone(523.25, 'triangle', 0.14, 0, 0.22);
+          tone(783.99, 'triangle', 0.18, 0.08, 0.24);
+        },
+        turboBoost() {
+          // Suara Turbo Boost 2x lebih bertenaga
+          tone(280, 'sawtooth', 0.42, 0, 0.24, 1180);
+          tone(587.33, 'triangle', 0.12, 0, 0.26);
+          tone(880, 'triangle', 0.14, 0.08, 0.28);
+          tone(1174.66, 'triangle', 0.25, 0.16, 0.3);
+        },
+        softWrong() {
+          // Suara salah lembut
+          tone(210, 'sine', 0.16, 0, 0.2, 145);
+        },
+        victory() {
+          const seq = [
+            { f: 523.25, d: 0.13, t: 0.0 },
+            { f: 659.25, d: 0.13, t: 0.13 },
+            { f: 783.99, d: 0.13, t: 0.26 },
+            { f: 1046.5, d: 0.40, t: 0.39 },
+            { f: 783.99, d: 0.14, t: 0.62 },
+            { f: 1046.5, d: 0.60, t: 0.76 }
+          ];
+          seq.forEach(n => tone(n.f, 'triangle', n.d, n.t, 0.3));
+        }
+      };
+    })();
+
+    /**
+     * 2. CONTOH SOAL BAWAAN KUIS PILIHAN GANDA SD (IPA / IPS / BAHASA INDONESIA)
+     */
+    const DEFAULT_QUIZ_TEXT = `Planet terdekat dari Matahari adalah... | Merkurius | Venus | Mars | Bumi | A
+Proses tumbuhan membuat makanan dengan bantuan cahaya matahari disebut... | Respirasi | Fotosintesis | Evaporasi | Adaptasi | B
+Lambang sila keempat Pancasila adalah... | Bintang | Rantai | Kepala Banteng | Pohon Beringin | C
+Sinonim dari kata "pandai" adalah... | Malas | Cerdas | Lambat | Sedih | B
+Hewan pemakan tumbuhan disebut... | Karnivora | Omnivora | Herbivora | Insektivora | C
+Ibukota provinsi Jawa Barat adalah... | Semarang | Surabaya | Bandung | Serang | C
+Satuan waktu 1 jam sama dengan berapa menit? | 30 menit | 45 menit | 60 menit | 100 menit | C
+Benda gas memiliki sifat... | Bentuk tetap | Mengisi seluruh ruang | Tidak memiliki massa | Selalu terlihat | B
+Alat pernapasan utama pada ikan adalah... | Paru-paru | Trakea | Insang | Kulit | C
+Antonim dari kata "tinggi" adalah... | Besar | Rendah | Panjang | Luas | B
+Planet terbesar dalam tata surya kita adalah... | Saturnus | Uranus | Neptunus | Jupiter | D
+Bagian tumbuhan yang berfungsi menyerap air dari tanah adalah... | Daun | Batang | Akar | Bunga | C`;
+
+    /**
+     * 3. STATE PERMAINAN UTAMA
+     */
+    const State = {
+      config: {
+        t1Name: 'Tim Oranye',
+        t2Name: 'Tim Biru',
+        mode: 'math',          // 'math' atau 'quiz'
+        grade: '1-2',          // '1-2', '3-4', '5-6'
+        operations: ['add'],   // ['add', 'sub', 'mul', 'div']
+        trackLength: 12,       // 8, 12, 15
+        quizBank: []
+      },
+      phase: 'lobby',          // 'lobby', 'countdown', 'racing', 'victory'
+      teams: {
+        1: { step: 0, streak: 0, maxStreak: 0, correct: 0, attempts: 0, input: '', currentQ: null, quizIdx: 0, quizOrder: [] },
+        2: { step: 0, streak: 0, maxStreak: 0, correct: 0, attempts: 0, input: '', currentQ: null, quizIdx: 0, quizOrder: [] }
+      },
+      confettiId: null
+    };
+
+    /**
+     * 4. PARSER & GENERATOR SOAL
+     */
+    function parseCustomQuiz(rawText) {
+      const lines = rawText.split('\n').map(l => l.trim()).filter(Boolean);
+      const parsed = [];
+      for (const line of lines) {
+        const parts = line.split('|').map(p => p.trim());
+        if (parts.length >= 6) {
+          const ansKey = parts[5].toUpperCase();
+          if (['A', 'B', 'C', 'D'].includes(ansKey)) {
+            parsed.push({
+              q: parts[0],
+              options: { A: parts[1], B: parts[2], C: parts[3], D: parts[4] },
+              answer: ansKey
+            });
+          }
+        }
+      }
+      return parsed;
+    }
+
+    function createMathProblem(grade, ops) {
+      const op = ops[Math.floor(Math.random() * ops.length)];
+      const limits = {
+        '1-2': { add: 20, mul: 5, div: 5 },
+        '3-4': { add: 60, mul: 10, div: 10 },
+        '5-6': { add: 150, mul: 12, div: 12 }
+      };
+      const lim = limits[grade] || limits['1-2'];
+      let a = 1, b = 1, ans = 0, sym = '+';
+
+      if (op === 'add') {
+        sym = '+';
+        a = Math.floor(Math.random() * (lim.add - 1)) + 1;
+        b = Math.floor(Math.random() * (lim.add - a)) + 1;
+        ans = a + b;
+      } else if (op === 'sub') {
+        sym = '−';
+        a = Math.floor(Math.random() * (lim.add - 2)) + 3;
+        b = Math.floor(Math.random() * a) + 1;
+        ans = a - b;
+      } else if (op === 'mul') {
+        sym = '×';
+        a = Math.floor(Math.random() * lim.mul) + 1;
+        b = Math.floor(Math.random() * lim.mul) + 1;
+        ans = a * b;
+      } else if (op === 'div') {
+        sym = '÷';
+        b = Math.floor(Math.random() * (lim.div - 1)) + 2;
+        ans = Math.floor(Math.random() * lim.div) + 1;
+        a = b * ans;
+      }
+
+      return { text: `${a} ${sym} ${b} = ?`, answer: ans };
+    }
+
+    function shuffleIndices(len) {
+      const arr = Array.from({ length: len }, (_, i) => i);
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    /**
+     * 5. MEMUAT SOAL BARU UNTUK TIM (1 ATAU 2)
+     */
+    function loadNextQuestion(teamId) {
+      const t = State.teams[teamId];
+      t.input = '';
+
+      if (State.config.mode === 'math') {
+        const prob = createMathProblem(State.config.grade, State.config.operations);
+        t.currentQ = prob;
+        document.getElementById(`t${teamId}-math-q`).textContent = prob.text;
+        document.getElementById(`t${teamId}-math-input`).textContent = '_';
+      } else {
+        const bank = State.config.quizBank;
+        if (t.quizIdx >= t.quizOrder.length) {
+          t.quizOrder = shuffleIndices(bank.length);
+          t.quizIdx = 0;
+        }
+        const item = bank[t.quizOrder[t.quizIdx++]];
+        t.currentQ = item;
+        document.getElementById(`t${teamId}-quiz-q`).textContent = item.q;
+        ['A', 'B', 'C', 'D'].forEach(letter => {
+          document.getElementById(`t${teamId}-opt-${letter}`).textContent = item.options[letter];
+        });
+      }
+    }
+
+    /**
+     * 6. MEMPERBARUI POSISI ROKET, PROGRESS BAR, & EFEK TURBO
+     */
+    function updateTrackVisuals(teamId, boostType = 'normal') {
+      const t = State.teams[teamId];
+      const maxLen = State.config.trackLength;
+      const pct = Math.min(100, (t.step / maxLen) * 100);
+
+      // Update teks penghitung & progress bar
+      document.getElementById(`track${teamId}-counter`).textContent = `${t.step} / ${maxLen}`;
+      document.getElementById(`track${teamId}-bar`).style.width = `${pct}%`;
+      document.getElementById(`hdr-t${teamId}-pos`).textContent = `${t.step}/${maxLen}`;
+
+      // Update indikator kombo & lencana Turbo 2x
+      const streakEl = document.getElementById(`track${teamId}-streak`);
+      const turboBadge = document.getElementById(`track${teamId}-turbo-badge`);
+      const flameOuter = document.getElementById(`rocket${teamId}-flame-outer`);
+      const flameInner = document.getElementById(`rocket${teamId}-flame-inner`);
+
+      streakEl.textContent = `🔥 Kombo: ${t.streak}`;
+      if (t.streak >= 3) {
+        turboBadge.classList.remove('hidden');
+        // Api pendorong berubah biru-emas membesar saat Turbo aktif
+        flameOuter.setAttribute('fill', '#38bdf8');
+        flameInner.setAttribute('fill', '#fef08a');
+      } else {
+        turboBadge.classList.add('hidden');
+        flameOuter.setAttribute('fill', '#facc15');
+        flameInner.setAttribute('fill', '#ffffff');
+      }
+
+      // Hitung posisi horizontal roket di dalam lintasan (dari 16px hingga menyentuh garis finis)
+      const carrier = document.getElementById(`rocket${teamId}-carrier`);
+      const body = document.getElementById(`rocket${teamId}-body`);
+      const trackWidth = carrier.parentElement.clientWidth;
+      const rocketWidth = body.offsetWidth || 86;
+      const startX = 14;
+      const finishX = Math.max(startX + 40, trackWidth - rocketWidth - 22);
+      const targetX = startX + (pct / 100) * (finishX - startX);
+
+      carrier.style.left = `${targetX}px`;
+
+      // Animasi dorongan & partikel asap
+      if (boostType !== 'none') {
+        body.classList.remove('rocket-boost-anim', 'rocket-shake');
+        void body.offsetWidth;
+        body.classList.add('rocket-boost-anim');
+        spawnExhaustParticles(carrier, boostType === 'turbo');
+      }
+    }
+
+    function spawnExhaustParticles(carrierEl, isTurbo) {
+      const arena = document.getElementById('space-arena');
+      const exhaustLayer = document.getElementById('exhaust-layer');
+      const rect = carrierEl.getBoundingClientRect();
+      const arenaRect = arena.getBoundingClientRect();
+
+      const originX = rect.left - arenaRect.left + 12;
+      const originY = rect.top - arenaRect.top + rect.height / 2;
+      const count = isTurbo ? 16 : 8;
+      const palette = isTurbo ? ['#38bdf8', '#fde047', '#ffffff', '#f7630c'] : ['#fb923c', '#facc15', '#e2e8f0'];
+
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'exhaust-dot';
+        const size = Math.random() * (isTurbo ? 11 : 8) + 4;
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${originX}px`;
+        dot.style.top = `${originY + (Math.random() * 14 - 7)}px`;
+        dot.style.backgroundColor = palette[Math.floor(Math.random() * palette.length)];
+
+        const dx = -(Math.random() * (isTurbo ? 75 : 45) + 20);
+        const dy = Math.random() * 34 - 17;
+        dot.style.setProperty('--dx', `${dx}px`);
+        dot.style.setProperty('--dy', `${dy}px`);
+
+        exhaustLayer.appendChild(dot);
+        setTimeout(() => dot.remove(), 560);
+      }
+    }
+
+    /**
+     * 7. PEMROSESAN JAWABAN BENAR / SALAH UNTUK KEDUA MODE
+     */
+    function evaluateAnswer(teamId, isCorrect, feedbackEl) {
+      const t = State.teams[teamId];
+      t.attempts++;
+
+      if (isCorrect) {
+        t.correct++;
+        t.streak++;
+        if (t.streak > t.maxStreak) t.maxStreak = t.streak;
+
+        // Cek Turbo Boost (kombo >= 3 memberi lompatan ekstra 2 langkah!)
+        const isTurbo = t.streak >= 3;
+        const stepGain = isTurbo ? 2 : 1;
+        t.step = Math.min(State.config.trackLength, t.step + stepGain);
+
+        if (isTurbo) {
+          AudioEngine.turboBoost();
+        } else {
+          AudioEngine.rocketThrust();
+        }
+
+        // Umpan balik visual hijau singkat pada kotak soal/jawaban
+        if (feedbackEl) {
+          feedbackEl.classList.add('!bg-emerald-500', '!text-white');
+          setTimeout(() => feedbackEl.classList.remove('!bg-emerald-500', '!text-white'), 220);
+        }
+
+        updateTrackVisuals(teamId, isTurbo ? 'turbo' : 'normal');
+
+        // Cek Garis Finis
+        if (t.step >= State.config.trackLength) {
+          setTimeout(() => finishRace(teamId), 380);
+        } else {
+          loadNextQuestion(teamId);
+        }
+      } else {
+        // Jawaban Salah: reset kombo streak, goyang roket, tidak mundur
+        t.streak = 0;
+        AudioEngine.softWrong();
+        updateTrackVisuals(teamId, 'none');
+
+        const rocketBody = document.getElementById(`rocket${teamId}-body`);
+        rocketBody.classList.remove('rocket-shake', 'rocket-boost-anim');
+        void rocketBody.offsetWidth;
+        rocketBody.classList.add('rocket-shake');
+
+        if (feedbackEl) {
+          feedbackEl.classList.add('!bg-rose-600', '!text-white', 'box-shake');
+          setTimeout(() => feedbackEl.classList.remove('!bg-rose-600', '!text-white', 'box-shake'), 320);
+        }
+      }
+    }
+
+    /**
+     * 8. INPUT HANDLER MODE MATEMATIKA (NUMPAD & KEYBOARD)
+     */
+    function handleMathKey(teamId, key) {
+      if (State.phase !== 'racing' || State.config.mode !== 'math') return;
+      const t = State.teams[teamId];
+      const inputEl = document.getElementById(`t${teamId}-math-input`);
+      const ansBox = document.getElementById(`t${teamId}-ans-box`);
+
+      if (key === 'DEL') {
+        AudioEngine.tap();
+        t.input = '';
+        inputEl.textContent = '_';
+        return;
+      }
+
+      if (key === 'GO') {
+        if (t.input === '') return;
+        const val = parseInt(t.input, 10);
+        const correct = val === t.currentQ.answer;
+        if (!correct) {
+          t.input = '';
+          inputEl.textContent = '✗';
+          setTimeout(() => {
+            if (t.input === '') inputEl.textContent = '_';
+          }, 300);
+        }
+        evaluateAnswer(teamId, correct, ansBox);
+        return;
+      }
+
+      if (/^[0-9]$/.test(key) && t.input.length < 4) {
+        AudioEngine.tap();
+        t.input = t.input === '0' ? key : t.input + key;
+        inputEl.textContent = t.input;
+      }
+    }
+
+    /**
+     * 9. INPUT HANDLER MODE KUIS PILIHAN GANDA (A, B, C, D)
+     */
+    function handleQuizChoice(teamId, optLetter, btnEl) {
+      if (State.phase !== 'racing' || State.config.mode !== 'quiz') return;
+      const t = State.teams[teamId];
+      const isCorrect = optLetter === t.currentQ.answer;
+      evaluateAnswer(teamId, isCorrect, btnEl);
+    }
+
+    /**
+     * 10. HITUNG MUNDUR & MEMULAI BALAPAN
+     */
+    function startRaceSequence() {
+      // Baca konfigurasi dari Lobby
+      const n1 = document.getElementById('setup-t1-name').value.trim();
+      const n2 = document.getElementById('setup-t2-name').value.trim();
+      State.config.t1Name = n1 || 'Tim Oranye';
+      State.config.t2Name = n2 || 'Tim Biru';
+
+      if (State.config.mode === 'quiz') {
+        const parsed = parseCustomQuiz(document.getElementById('custom-quiz-textarea').value);
+        State.config.quizBank = parsed.length > 0 ? parsed : parseCustomQuiz(DEFAULT_QUIZ_TEXT);
+      }
+
+      // Perbarui Label Nama Tim & UI Mode
+      document.getElementById('hdr-t1-name').textContent = State.config.t1Name;
+      document.getElementById('hdr-t2-name').textContent = State.config.t2Name;
+      document.getElementById('track1-name').textContent = State.config.t1Name.toUpperCase();
+      document.getElementById('track2-name').textContent = State.config.t2Name.toUpperCase();
+      document.getElementById('panel-t1-name').textContent = State.config.t1Name;
+      document.getElementById('panel-t2-name').textContent = State.config.t2Name;
+
+      const modeText = State.config.mode === 'math'
+        ? `Mode Matematika (Kelas ${State.config.grade}) • ${State.config.trackLength} Langkah`
+        : `Mode Kuis Pilihan Ganda • ${State.config.trackLength} Langkah`;
+      document.getElementById('header-mode-badge').textContent = modeText;
+
+      // Toggle tampilan panel bawah (Matematika vs Kuis)
+      const isMath = State.config.mode === 'math';
+      document.getElementById('t1-math-ui').classList.toggle('hidden', !isMath);
+      document.getElementById('t2-math-ui').classList.toggle('hidden', !isMath);
+      document.getElementById('kb-hint-t1').classList.toggle('xl:inline-block', isMath);
+      document.getElementById('kb-hint-t2').classList.toggle('xl:inline-block', isMath);
+
+      document.getElementById('t1-quiz-ui').classList.toggle('hidden', isMath);
+      document.getElementById('t2-quiz-ui').classList.toggle('hidden', isMath);
+
+      // Reset Statistik Tim
+      [1, 2].forEach(id => {
+        State.teams[id] = {
+          step: 0,
+          streak: 0,
+          maxStreak: 0,
+          correct: 0,
+          attempts: 0,
+          input: '',
+          currentQ: null,
+          quizIdx: 0,
+          quizOrder: shuffleIndices(State.config.quizBank.length)
+        };
+        updateTrackVisuals(id, 'none');
+        loadNextQuestion(id);
+      });
+
+      // Tutup modal lain & jalankan hitung mundur
+      document.getElementById('lobby-modal').classList.add('hidden');
+      document.getElementById('victory-overlay').classList.add('hidden');
+      stopConfetti();
+
+      State.phase = 'countdown';
+      const cdScreen = document.getElementById('countdown-screen');
+      const cdLabel = document.getElementById('countdown-label');
+      cdScreen.classList.remove('hidden');
+      cdScreen.classList.add('flex');
+
+      const seq = ['3', '2', '1', 'MELUNCUR!'];
+      let i = 0;
+
+      function tick() {
+        if (i >= seq.length) {
+          cdScreen.classList.add('hidden');
+          cdScreen.classList.remove('flex');
+          State.phase = 'racing';
+          return;
+        }
+        const word = seq[i];
+        cdLabel.textContent = word;
+        cdLabel.classList.remove('count-anim', 'text-[#f7630c]', 'text-emerald-400');
+        void cdLabel.offsetWidth;
+        cdLabel.classList.add('count-anim');
+
+        if (word === 'MELUNCUR!') {
+          cdLabel.classList.add('text-emerald-400');
+          AudioEngine.countdown(true);
+        } else {
+          cdLabel.classList.add('text-[#f7630c]');
+          AudioEngine.countdown(false);
+        }
+        i++;
+        setTimeout(tick, 720);
+      }
+      tick();
+    }
+
+    /**
+     * 11. POP-UP KEMENANGAN & KONFETI
+     */
+    function finishRace(winnerId) {
+      if (State.phase === 'victory') return;
+      State.phase = 'victory';
+      AudioEngine.victory();
+
+      const winName = winnerId === 1 ? State.config.t1Name : State.config.t2Name;
+      const titleEl = document.getElementById('vic-winner-title');
+      titleEl.textContent = `${winName.toUpperCase()} MENANG!`;
+      titleEl.className = `font-game text-4xl sm:text-5xl tracking-wide drop-shadow mb-5 ${
+        winnerId === 1 ? 'text-[#f7630c]' : 'text-sky-400'
+      }`;
+
+      [1, 2].forEach(id => {
+        const t = State.teams[id];
+        const acc = t.attempts > 0 ? Math.round((t.correct / t.attempts) * 100) : 0;
+        document.getElementById(`vic-t${id}-name`).textContent = id === 1 ? State.config.t1Name : State.config.t2Name;
+        document.getElementById(`vic-t${id}-correct`).textContent = t.correct;
+        document.getElementById(`vic-t${id}-acc`).textContent = `${acc}%`;
+        document.getElementById(`vic-t${id}-maxcombo`).textContent = `${t.maxStreak}x`;
+      });
+
+      const vicOverlay = document.getElementById('victory-overlay');
+      vicOverlay.classList.remove('hidden');
+      vicOverlay.classList.add('flex');
+      launchConfetti();
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-layer');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#f7630c', '#0ea5e9', '#facc15', '#10b981', '#ec4899', '#a855f7'];
+      const particles = Array.from({ length: 150 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        w: Math.random() * 12 + 6,
+        h: Math.random() * 7 + 4,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        vy: Math.random() * 3.8 + 2,
+        vx: Math.random() * 2.4 - 1.2,
+        rot: Math.random() * 360,
+        vrot: Math.random() * 6 - 3
+      }));
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.y += p.vy;
+          p.x += p.vx;
+          p.rot += p.vrot;
+          if (p.y > canvas.height) {
+            p.y = -15;
+            p.x = Math.random() * canvas.width;
+          }
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        State.confettiId = requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    function stopConfetti() {
+      if (State.confettiId) {
+        cancelAnimationFrame(State.confettiId);
+        State.confettiId = null;
+      }
+    }
+
+    /**
+     * 12. GENERATE BINTANG LATAR & INISIALISASI EVENT SENTUH INSTAN (POINTERDOWN)
+     */
+    function generateStarfield() {
+      const layer = document.getElementById('stars-layer');
+      for (let i = 0; i < 42; i++) {
+        const star = document.createElement('div');
+        star.className = 'star-twinkle absolute rounded-full bg-white';
+        const size = Math.random() * 3 + 1.5;
+        star.style.width = `${size}px`;
+        star.style.height = `${size}px`;
+        star.style.left = `${Math.random() * 100}%`;
+        star.style.top = `${Math.random() * 100}%`;
+        star.style.setProperty('--dur', `${(Math.random() * 2.5 + 1.8).toFixed(1)}s`);
+        star.style.setProperty('--delay', `${(Math.random() * 2).toFixed(1)}s`);
+        layer.appendChild(star);
+      }
+    }
+
+    function bindEvents() {
+      // Sentuhan Instan (pointerdown) tanpa delay 300ms untuk Numpad
+      document.querySelectorAll('.numpad-btn').forEach(btn => {
+        btn.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          const teamId = parseInt(btn.getAttribute('data-team'), 10);
+          const key = btn.getAttribute('data-key');
+          handleMathKey(teamId, key);
+        });
+      });
+
+      // Sentuhan Instan (pointerdown) untuk Tombol Pilihan Ganda (A, B, C, D)
+      document.querySelectorAll('.quiz-btn').forEach(btn => {
+        btn.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          const teamId = parseInt(btn.getAttribute('data-team'), 10);
+          const opt = btn.getAttribute('data-opt');
+          handleQuizChoice(teamId, opt, btn);
+        });
+      });
+
+      // Dukungan Keyboard Fisik Terpisah (Tim 1: Digit 0-9 + Enter; Tim 2: Numpad 0-9 + NumpadEnter)
+      window.addEventListener('keydown', (e) => {
+        if (State.phase !== 'racing' || State.config.mode !== 'math') return;
+
+        if (e.code.startsWith('Numpad')) {
+          e.preventDefault();
+          const k = e.code.replace('Numpad', '');
+          if (/^[0-9]$/.test(k)) handleMathKey(2, k);
+          else if (k === 'Enter') handleMathKey(2, 'GO');
+          else if (k === 'Decimal' || k === 'Subtract') handleMathKey(2, 'DEL');
+          return;
+        }
+
+        if (e.code.startsWith('Digit')) {
+          e.preventDefault();
+          handleMathKey(1, e.code.replace('Digit', ''));
+        } else if (e.code === 'Enter') {
+          e.preventDefault();
+          handleMathKey(1, 'GO');
+        } else if (e.code === 'Backspace') {
+          e.preventDefault();
+          handleMathKey(1, 'DEL');
+        }
+      });
+
+      // Lobby: Pilihan Mode Permainan
+      document.querySelectorAll('.mode-select-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          AudioEngine.tap();
+          document.querySelectorAll('.mode-select-btn').forEach(b => {
+            b.classList.remove('active', 'border-[#f7630c]', 'bg-[#f7630c]/15');
+            b.classList.add('border-slate-700', 'bg-slate-800/70');
+          });
+          btn.classList.add('active', 'border-[#f7630c]', 'bg-[#f7630c]/15');
+          btn.classList.remove('border-slate-700', 'bg-slate-800/70');
+
+          const mode = btn.getAttribute('data-mode');
+          State.config.mode = mode;
+          document.getElementById('setup-math-panel').classList.toggle('hidden', mode !== 'math');
+          document.getElementById('setup-quiz-panel').classList.toggle('hidden', mode !== 'quiz');
+        });
+      });
+
+      // Lobby: Jenjang Kelas Matematika
+      document.querySelectorAll('.grade-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          AudioEngine.tap();
+          document.querySelectorAll('.grade-btn').forEach(b => {
+            b.classList.remove('active', 'border-[#f7630c]', 'bg-[#f7630c]/20', 'text-white');
+            b.classList.add('border-slate-700', 'bg-slate-900', 'text-slate-400');
+          });
+          btn.classList.add('active', 'border-[#f7630c]', 'bg-[#f7630c]/20', 'text-white');
+          btn.classList.remove('border-slate-700', 'bg-slate-900', 'text-slate-400');
+          State.config.grade = btn.getAttribute('data-grade');
+        });
+      });
+
+      // Lobby: Checkbox Operasi Matematika
+      document.querySelectorAll('.math-op-cb').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const checked = Array.from(document.querySelectorAll('.math-op-cb:checked')).map(c => c.value);
+          if (checked.length === 0) {
+            cb.checked = true;
+            const warn = document.getElementById('math-op-warn');
+            warn.classList.remove('hidden');
+            setTimeout(() => warn.classList.add('hidden'), 1500);
+            return;
+          }
+          AudioEngine.tap();
+          State.config.operations = checked;
+          document.querySelectorAll('.math-op-cb').forEach(boxCb => {
+            const box = boxCb.nextElementSibling;
+            if (boxCb.checked) {
+              box.classList.add('border-emerald-500', 'bg-emerald-500/20', 'text-emerald-300');
+              box.classList.remove('border-slate-700', 'bg-slate-900', 'text-slate-400');
+            } else {
+              box.classList.remove('border-emerald-500', 'bg-emerald-500/20', 'text-emerald-300');
+              box.classList.add('border-slate-700', 'bg-slate-900', 'text-slate-400');
+            }
+          });
+        });
+      });
+
+      // Lobby: Validasi Realtime Textarea Kuis Kustom
+      const quizArea = document.getElementById('custom-quiz-textarea');
+      quizArea.value = DEFAULT_QUIZ_TEXT;
+      const updateQuizStatus = () => {
+        const list = parseCustomQuiz(quizArea.value);
+        const st = document.getElementById('quiz-parse-status');
+        if (list.length > 0) {
+          st.textContent = `✓ ${list.length} soal valid siap dimainkan.`;
+          st.className = 'text-xs text-emerald-400 font-semibold';
+        } else {
+          st.textContent = '⚠ Format belum sesuai. Contoh bawaan akan digunakan.';
+          st.className = 'text-xs text-amber-400 font-semibold';
+        }
+      };
+      quizArea.addEventListener('input', updateQuizStatus);
+      document.getElementById('btn-reset-sample-quiz').addEventListener('click', () => {
+        AudioEngine.tap();
+        quizArea.value = DEFAULT_QUIZ_TEXT;
+        updateQuizStatus();
+      });
+
+      // Lobby: Panjang Lintasan
+      document.querySelectorAll('.length-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          AudioEngine.tap();
+          document.querySelectorAll('.length-btn').forEach(b => {
+            b.classList.remove('active', 'border-amber-400', 'bg-amber-400/20', 'text-amber-300');
+            b.classList.add('border-slate-700', 'bg-slate-800', 'text-slate-300');
+          });
+          btn.classList.add('active', 'border-amber-400', 'bg-amber-400/20', 'text-amber-300');
+          btn.classList.remove('border-slate-700', 'bg-slate-800', 'text-slate-300');
+          State.config.trackLength = parseInt(btn.getAttribute('data-length'), 10);
+        });
+      });
+
+      // Tombol Mulai, Ulang, Pengaturan, Suara, & Fullscreen
+      document.getElementById('btn-start-race').addEventListener('click', startRaceSequence);
+      document.getElementById('btn-race-again').addEventListener('click', startRaceSequence);
+      document.getElementById('btn-quick-restart').addEventListener('click', () => {
+        if (State.phase !== 'countdown') startRaceSequence();
+      });
+
+      const showLobby = () => {
+        AudioEngine.tap();
+        State.phase = 'lobby';
+        stopConfetti();
+        document.getElementById('victory-overlay').classList.add('hidden');
+        document.getElementById('lobby-modal').classList.remove('hidden');
+      };
+      document.getElementById('btn-open-lobby').addEventListener('click', showLobby);
+      document.getElementById('btn-vic-settings').addEventListener('click', showLobby);
+
+      document.getElementById('btn-sound-toggle').addEventListener('click', () => {
+        const isMuted = AudioEngine.toggleMute();
+        document.getElementById('snd-on-icon').classList.toggle('hidden', isMuted);
+        document.getElementById('snd-off-icon').classList.toggle('hidden', !isMuted);
+      });
+
+      document.getElementById('btn-fullscreen').addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      });
+
+      // Responsif Posisi Roket & Konfeti saat Resize Layar
+      window.addEventListener('resize', () => {
+        updateTrackVisuals(1, 'none');
+        updateTrackVisuals(2, 'none');
+        if (State.phase === 'victory') {
+          const c = document.getElementById('confetti-layer');
+          c.width = window.innerWidth;
+          c.height = window.innerHeight;
+        }
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      generateStarfield();
+      bindEvents();
+      updateTrackVisuals(1, 'none');
+      updateTrackVisuals(2, 'none');
+    });
+  </script>
+</body>
+</html>

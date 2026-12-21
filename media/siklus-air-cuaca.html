@@ -1,0 +1,2181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Simulator Siklus Air & Cuaca - Media Presentasi Interaktif Kelas</title>
+  <!-- Google Fonts: Lilita One & Nunito / Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Lilita+One&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --accent-orange: #f7630c;
+      --accent-orange-soft: #fff7ed;
+      --sky-blue: #0284c7;
+      --sky-cyan: #38bdf8;
+      --ink-dark: #0f172a;
+      --ink-muted: #475569;
+      --surface-white: #ffffff;
+      --surface-slate: #f8fafc;
+      --yellow-bright: #facc15;
+      --green-nature: #16a34a;
+      --border-bold: 3px solid #0f172a;
+      --shadow-bold: 4px 4px 0 #0f172a;
+      --shadow-sm: 2.5px 2.5px 0 #0f172a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      font-family: 'Nunito', 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #0f172a;
+      color: var(--ink-dark);
+      touch-action: manipulation;
+    }
+
+    .font-display {
+      font-family: 'Lilita One', 'Nunito', sans-serif;
+      letter-spacing: 0.03em;
+    }
+
+    /* ==================== TOMBOL & KOMPONEN UI ==================== */
+    .neo-btn {
+      border: 2.5px solid #0f172a;
+      box-shadow: var(--shadow-sm);
+      border-radius: 14px;
+      font-family: 'Nunito', 'Inter', sans-serif;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.14s ease, color 0.14s ease;
+      touch-action: manipulation;
+      white-space: nowrap;
+    }
+
+    .neo-btn:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 #0f172a;
+    }
+
+    .neo-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 #0f172a;
+    }
+
+    .neo-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-orange { background: var(--accent-orange); color: #ffffff; }
+    .btn-blue   { background: var(--sky-blue); color: #ffffff; }
+    .btn-cyan   { background: var(--sky-cyan); color: #0f172a; }
+    .btn-yellow { background: var(--yellow-bright); color: #0f172a; }
+    .btn-green  { background: var(--green-nature); color: #ffffff; }
+    .btn-white  { background: #ffffff; color: #0f172a; }
+    .btn-slate  { background: #e2e8f0; color: #0f172a; }
+
+    /* ==================== KERANGKA UTAMA 100VH ==================== */
+    #app-shell {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 10px 14px;
+      gap: 10px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #0c4a6e 0%, #0f172a 100%);
+    }
+
+    /* 1. HEADER NAVIGASI ATAS */
+    .top-header {
+      background: rgba(15, 23, 42, 0.92);
+      border: 2.5px solid rgba(56, 189, 248, 0.35);
+      border-radius: 18px;
+      padding: 7px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+      z-index: 30;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+      border: 2px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: 'Lilita One', sans-serif;
+      font-size: clamp(1.1rem, 2vw, 1.55rem);
+      color: #ffffff;
+      text-shadow: 2px 2px 0 var(--accent-orange);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mode-tabs {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 4px;
+      border-radius: 15px;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .mode-tab-btn {
+      border: none;
+      border-radius: 11px;
+      padding: 7px 13px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: clamp(0.76rem, 1.1vw, 0.9rem);
+      color: #cbd5e1;
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+
+    .mode-tab-btn:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .mode-tab-btn.active {
+      background: var(--accent-orange);
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(247, 99, 12, 0.55);
+    }
+
+    .header-utils {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .util-btn {
+      padding: 7px 11px;
+      font-size: 0.78rem;
+      border-radius: 12px;
+    }
+
+    /* 2. WORKSPACE UTAMA */
+    .workspace-row {
+      flex: 1;
+      display: flex;
+      gap: 12px;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* Kolom Kiri (~69%): Kanvas Pemandangan + Panel Kontrol Bawah */
+    .sim-column {
+      flex: 0 0 69%;
+      max-width: 69%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .canvas-stage-wrap {
+      flex: 1;
+      position: relative;
+      border-radius: 22px;
+      border: 3px solid #0f172a;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      background: #38bdf8;
+      min-height: 0;
+    }
+
+    #world-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Badge Cuaca & Suhu Melayang di Kiri Atas Kanvas */
+    .canvas-hud-top {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .hud-pill {
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(6px);
+      color: #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      border-radius: 13px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    /* 5 Pin Hotspot Interaktif di atas Kanvas */
+    #hotspots-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 12;
+    }
+
+    .stage-hotspot {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      pointer-events: auto;
+      background: rgba(255, 255, 255, 0.94);
+      color: #0f172a;
+      border: 2.5px solid #0f172a;
+      box-shadow: 3px 3px 0 #0f172a;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: clamp(0.72rem, 1.05vw, 0.86rem);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.12s ease, background 0.14s ease, color 0.14s ease;
+      animation: hotspotPulse 2.4s infinite ease-in-out;
+    }
+
+    .stage-hotspot:hover {
+      transform: translate(-50%, -50%) scale(1.08);
+      background: #fef08a;
+    }
+
+    .stage-hotspot.active {
+      background: var(--accent-orange);
+      color: #ffffff;
+      transform: translate(-50%, -50%) scale(1.1);
+      animation: none;
+      z-index: 16;
+    }
+
+    .hotspot-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--sky-blue);
+      color: #ffffff;
+      font-size: 0.72rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid #0f172a;
+      flex-shrink: 0;
+    }
+
+    .stage-hotspot.active .hotspot-num {
+      background: var(--yellow-bright);
+      color: #0f172a;
+    }
+
+    /* Banner Terpandu "Alur 4 Tahap" di Bawah Kanvas */
+    .guided-step-banner {
+      display: none;
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(8px);
+      border: 2.5px solid var(--accent-orange);
+      border-radius: 16px;
+      padding: 10px 14px;
+      color: #ffffff;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 15;
+    }
+
+    .guided-step-banner.active {
+      display: flex;
+    }
+
+    /* Overlay Kuis Kilat (Menutupi Area Kanvas saat Tab Kuis Dipilih) */
+    #quiz-stage-overlay {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 35%, #0369a1 0%, #0f172a 90%);
+      z-index: 25;
+      padding: 16px;
+      align-items: center;
+      justify-content: center;
+      overflow-y: auto;
+    }
+
+    #quiz-stage-overlay.active {
+      display: flex;
+    }
+
+    .quiz-card-box {
+      width: 100%;
+      max-width: 760px;
+      background: #ffffff;
+      border: var(--border-bold);
+      box-shadow: 6px 6px 0 #0f172a;
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .quiz-head-bar {
+      background: var(--accent-orange);
+      color: #ffffff;
+      padding: 11px 18px;
+      border-bottom: var(--border-bold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 900;
+      font-size: 0.92rem;
+    }
+
+    .quiz-inner-body {
+      padding: 16px 20px;
+      background: var(--surface-slate);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .quiz-question-panel {
+      background: #ffffff;
+      border: 2.5px solid #0f172a;
+      border-radius: 16px;
+      padding: 14px 18px;
+      font-size: clamp(1.02rem, 1.8vw, 1.3rem);
+      font-weight: 800;
+      color: var(--ink-dark);
+      text-align: center;
+      line-height: 1.38;
+    }
+
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 620px) {
+      .quiz-options-grid { grid-template-columns: 1fr; }
+    }
+
+    .quiz-choice-btn {
+      background: #ffffff;
+      border: 2.5px solid #0f172a;
+      box-shadow: 3px 3px 0 #0f172a;
+      border-radius: 14px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--ink-dark);
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.08s ease, background 0.12s ease;
+    }
+
+    .quiz-choice-btn:hover:not(:disabled) {
+      background: #fef9c3;
+      transform: translate(-1px, -1px);
+    }
+
+    .quiz-choice-btn.correct {
+      background: #bbf7d0 !important;
+      border-color: #15803d !important;
+      color: #14532d !important;
+    }
+
+    .quiz-choice-btn.wrong {
+      background: #fecaca !important;
+      border-color: #b91c1c !important;
+      color: #7f1d1d !important;
+    }
+
+    .choice-letter {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--sky-blue);
+      color: #ffffff;
+      border: 2px solid #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Lilita One', sans-serif;
+      flex-shrink: 0;
+    }
+
+    .quiz-fb-strip {
+      display: none;
+      border: 2.5px solid #0f172a;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .quiz-fb-strip.ok { display: block; background: #dcfce7; color: #14532d; }
+    .quiz-fb-strip.no { display: block; background: #fee2e2; color: #7f1d1d; }
+
+    /* 3. PANEL KONTROL BAWAH (SLIDER, METER AWAN & 4 PRESET CUACA) */
+    .control-deck {
+      background: #ffffff;
+      border: var(--border-bold);
+      box-shadow: var(--shadow-bold);
+      border-radius: 20px;
+      padding: 9px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .sliders-and-meter-row {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 1.15fr;
+      gap: 10px;
+      align-items: center;
+    }
+
+    @media (max-width: 1060px) {
+      .sliders-and-meter-row { grid-template-columns: 1fr 1fr; }
+    }
+
+    .control-unit {
+      background: var(--surface-slate);
+      border: 2px solid #cbd5e1;
+      border-radius: 13px;
+      padding: 6px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .control-label-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--ink-dark);
+    }
+
+    .control-unit input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent-orange);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    .cloud-meter-track {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border: 2px solid #0f172a;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .cloud-meter-fill {
+      height: 100%;
+      width: 35%;
+      background: linear-gradient(90deg, #38bdf8 0%, #0284c7 65%, #f7630c 100%);
+      transition: width 0.15s ease;
+    }
+
+    .presets-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .preset-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .preset-btn {
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      border-radius: 11px;
+    }
+
+    .preset-btn.active-preset {
+      outline: 3px solid var(--accent-orange);
+      outline-offset: 1px;
+    }
+
+    /* 4. PANEL SAMPING KANAN (~31%): KARTU PENJELASAN TAHAPAN */
+    .inspector-column {
+      flex: 1;
+      height: 100%;
+      background: var(--surface-white);
+      border: var(--border-bold);
+      box-shadow: var(--shadow-bold);
+      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .inspector-top-card {
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      color: #ffffff;
+      padding: 13px 16px;
+      border-bottom: var(--border-bold);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .step-chip-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .step-badge {
+      background: var(--yellow-bright);
+      color: #0f172a;
+      border: 2px solid #0f172a;
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .phase-change-tag {
+      background: rgba(15, 23, 42, 0.75);
+      color: #bae6fd;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .stage-heading-title {
+      font-family: 'Lilita One', sans-serif;
+      font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+      line-height: 1.08;
+      text-shadow: 1.5px 1.5px 0 #0f172a;
+    }
+
+    .stage-subtitle {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #e0f2fe;
+    }
+
+    .inspector-scroll {
+      flex: 1;
+      padding: 12px 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--surface-slate);
+    }
+
+    .explain-box {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 15px;
+      padding: 11px 13px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.48;
+      color: var(--ink-dark);
+    }
+
+    .funfact-box {
+      background: var(--accent-orange-soft);
+      border: 2.5px solid var(--accent-orange);
+      border-radius: 15px;
+      padding: 10px 12px;
+    }
+
+    .funfact-title {
+      font-size: 0.76rem;
+      font-weight: 900;
+      color: var(--accent-orange);
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .funfact-body {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+      line-height: 1.4;
+    }
+
+    .key-points-box {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 15px;
+      padding: 10px 13px;
+    }
+
+    .key-points-title {
+      font-size: 0.75rem;
+      font-weight: 900;
+      color: var(--sky-blue);
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .key-points-list {
+      padding-left: 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.81rem;
+      font-weight: 700;
+      color: #334155;
+      line-height: 1.38;
+    }
+
+    .inspector-footer {
+      padding: 9px 12px;
+      background: #ffffff;
+      border-top: var(--border-bold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .nav-stage-btn {
+      flex: 1;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+    }
+
+    @media (max-width: 900px) {
+      html, body { overflow-y: auto; height: auto; }
+      #app-shell { height: auto; min-height: 100vh; overflow: visible; }
+      .workspace-row { flex-direction: column; overflow: visible; }
+      .sim-column { flex: none; max-width: 100%; height: 68vh; min-height: 460px; }
+      .inspector-column { height: auto; }
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 90;
+    }
+
+    @keyframes hotspotPulse {
+      0%, 100% { box-shadow: 3px 3px 0 #0f172a, 0 0 0 0 rgba(247, 99, 12, 0.55); }
+      50%      { box-shadow: 3px 3px 0 #0f172a, 0 0 0 8px rgba(247, 99, 12, 0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="app-shell">
+    <!-- ==================== 1. HEADER NAVIGASI ATAS ==================== -->
+    <header class="top-header">
+      <div class="brand-box">
+        <div class="brand-icon" aria-hidden="true">🌦️</div>
+        <h1 class="brand-title">Simulator Siklus Air & Cuaca</h1>
+      </div>
+
+      <nav class="mode-tabs" aria-label="Mode Pembelajaran">
+        <button type="button" class="mode-tab-btn active" data-mode="sim">🌊 Simulasi Siklus Air</button>
+        <button type="button" class="mode-tab-btn" data-mode="guided">📖 Alur 4 Tahap</button>
+        <button type="button" class="mode-tab-btn" data-mode="quiz">🎯 Kuis Kilat</button>
+      </nav>
+
+      <div class="header-utils">
+        <button type="button" id="btn-toggle-labels" class="neo-btn btn-cyan util-btn" title="Tampilkan atau Sembunyikan Pin Tahapan">🏷️ Label Tahapan: ON</button>
+        <button type="button" id="btn-toggle-sound" class="neo-btn btn-white util-btn" title="Suara Alam Hujan & Petir">🔊 Suara Alam</button>
+        <button type="button" id="btn-fullscreen" class="neo-btn btn-yellow util-btn" title="Layar Penuh Proyektor">⛶ Layar Penuh</button>
+      </div>
+    </header>
+
+    <!-- ==================== 2. WORKSPACE UTAMA ==================== -->
+    <div class="workspace-row">
+      <!-- KOLOM KIRI: KANVAS SIMULASI + KONTROL BAWAH -->
+      <div class="sim-column">
+        <div class="canvas-stage-wrap" id="canvas-stage-wrap">
+          <canvas id="world-canvas"></canvas>
+
+          <!-- HUD Status Cuaca & Suhu -->
+          <div class="canvas-hud-top">
+            <div class="hud-pill" id="hud-weather-badge">⛅ Cuaca: Cerah Berawan</div>
+            <div class="hud-pill" id="hud-temp-badge">🌡️ Suhu Udara: 29°C</div>
+            <div class="hud-pill" id="hud-rainbow-badge" style="display:none; border-color:#facc15; color:#fef08a;">🌈 Pelangi Muncul!</div>
+          </div>
+
+          <!-- 5 Pin Hotspot Interaktif di Atas Kanvas -->
+          <div id="hotspots-overlay">
+            <button type="button" class="stage-hotspot active" data-stage="0" style="left: 81%; top: 61%;">
+              <span class="hotspot-num">1</span> ☀️ Evaporasi
+            </button>
+            <button type="button" class="stage-hotspot" data-stage="1" style="left: 44%; top: 53%;">
+              <span class="hotspot-num">2</span> 🌲 Transpirasi
+            </button>
+            <button type="button" class="stage-hotspot" data-stage="2" style="left: 55%; top: 20%;">
+              <span class="hotspot-num">3</span> ☁️ Kondensasi
+            </button>
+            <button type="button" class="stage-hotspot" data-stage="3" style="left: 24%; top: 32%;">
+              <span class="hotspot-num">4</span> 🌧️ Presipitasi
+            </button>
+            <button type="button" class="stage-hotspot" data-stage="4" style="left: 49%; top: 82%;">
+              <span class="hotspot-num">5</span> 💧 Infiltrasi & Limpasan
+            </button>
+          </div>
+
+          <!-- Banner Panduan Mode "Alur 4 Tahap" -->
+          <div class="guided-step-banner" id="guided-banner">
+            <div style="min-width:0;">
+              <div style="font-size:0.74rem; font-weight:800; color:#facc15; text-transform:uppercase;" id="guided-step-tag">
+                MODE PRESENTASI TERPANDU • LANGKAH 1 DARI 4
+              </div>
+              <div style="font-size:0.95rem; font-weight:800;" id="guided-step-summary">
+                1. Evaporasi & Transpirasi: Panas matahari menguapkan air laut dan tumbuhan.
+              </div>
+            </div>
+            <div style="display:flex; gap:6px; flex-shrink:0;">
+              <button type="button" id="btn-guided-prev" class="neo-btn btn-white util-btn">◄ Mundur</button>
+              <button type="button" id="btn-guided-next" class="neo-btn btn-orange util-btn">Lanjut ►</button>
+            </div>
+          </div>
+
+          <!-- Overlay Kuis Kilat Kelas -->
+          <div id="quiz-stage-overlay">
+            <div class="quiz-card-box">
+              <div class="quiz-head-bar">
+                <span id="quiz-prog-text">🎯 Soal 1 dari 10</span>
+                <span id="quiz-score-text">⭐ Skor Kelas: 0 / 100</span>
+              </div>
+              <div class="quiz-inner-body" id="quiz-inner-body">
+                <!-- Dirender secara dinamis -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. PANEL KONTROL BAWAH -->
+        <div class="control-deck">
+          <div class="sliders-and-meter-row">
+            <!-- Slider Panas Matahari -->
+            <div class="control-unit">
+              <div class="control-label-line">
+                <span>☀️ Intensitas Panas Matahari</span>
+                <span id="sun-val-label" style="color:var(--accent-orange);">60% (30°C)</span>
+              </div>
+              <input type="range" id="slider-sun" min="10" max="100" step="1" value="60" />
+            </div>
+
+            <!-- Slider Kecepatan Angin -->
+            <div class="control-unit">
+              <div class="control-label-line">
+                <span>💨 Kecepatan Angin</span>
+                <span id="wind-val-label" style="color:var(--sky-blue);">Level 2 (Sepoi)</span>
+              </div>
+              <input type="range" id="slider-wind" min="1" max="5" step="1" value="2" />
+            </div>
+
+            <!-- Meter Kejenuhan Awan -->
+            <div class="control-unit">
+              <div class="control-label-line">
+                <span>☁️ Kejenuhan Awan</span>
+                <span id="cloud-sat-label">45%</span>
+              </div>
+              <div class="cloud-meter-track">
+                <div class="cloud-meter-fill" id="cloud-meter-fill" style="width:45%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tombol Preset Cuaca & Aksi Hujan -->
+          <div class="presets-row">
+            <div class="preset-group">
+              <span style="font-size:0.75rem; font-weight:900; color:var(--ink-muted);">Preset Cuaca:</span>
+              <button type="button" class="neo-btn btn-cyan preset-btn active-preset" data-preset="sunny_cloudy">⛅ Cerah Berawan</button>
+              <button type="button" class="neo-btn btn-yellow preset-btn" data-preset="hot_evap">☀️ Terik & Penguapan</button>
+              <button type="button" class="neo-btn btn-blue preset-btn" data-preset="heavy_rain">🌧️ Hujan Deras</button>
+              <button type="button" class="neo-btn btn-slate preset-btn" data-preset="thunderstorm">⛈️ Badai Petir</button>
+            </div>
+
+            <button type="button" id="btn-trigger-rain" class="neo-btn btn-orange preset-btn">
+              🌧️ Turunkan Hujan Sekarang
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- KOLOM KANAN (~31%): KARTU PENJELASAN TAHAPAN -->
+      <aside class="inspector-column" aria-live="polite">
+        <div class="inspector-top-card" id="inspector-header">
+          <div class="step-chip-row">
+            <span class="step-badge" id="insp-step-badge">Tahap 1 • Penguapan</span>
+            <span class="phase-change-tag" id="insp-phase-tag">Cair ➔ Gas</span>
+          </div>
+          <h2 class="stage-heading-title" id="insp-title">1. Evaporasi (Penguapan Air)</h2>
+          <div class="stage-subtitle" id="insp-subtitle">Air laut, sungai, dan danau menguap terkena panas matahari</div>
+        </div>
+
+        <div class="inspector-scroll">
+          <div class="explain-box" id="insp-description"></div>
+
+          <div class="funfact-box">
+            <div class="funfact-title">💡 Tahukah Kamu?</div>
+            <div class="funfact-body" id="insp-funfact"></div>
+          </div>
+
+          <div class="key-points-box">
+            <div class="key-points-title">🔍 Poin Penting untuk Siswa</div>
+            <ul class="key-points-list" id="insp-bullets"></ul>
+          </div>
+        </div>
+
+        <div class="inspector-footer">
+          <button type="button" id="btn-stage-prev" class="neo-btn btn-white nav-stage-btn">◄ Sebelumnya</button>
+          <button type="button" id="btn-stage-next" class="neo-btn btn-orange nav-stage-btn">Selanjutnya ►</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <script>
+    /**
+     * 1. SINTESIS SUARA ALAM & EFEK INTERAKTIF (WEB AUDIO API)
+     * Menghasilkan rintik hujan dinamis (pink noise terfilter), gemuruh petir, dan nada klik tanpa file eksternal.
+     */
+    const NatureAudio = (() => {
+      let ctx = null;
+      let muted = false;
+      let rainGain = null;
+      let rainFilter = null;
+      let initialized = false;
+
+      function initAudio() {
+        if (initialized) {
+          if (ctx && ctx.state === 'suspended') ctx.resume();
+          return;
+        }
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        ctx = new AC();
+
+        // Buat buffer pink noise sepanjang 3 detik untuk suara hujan alami
+        const bufferSize = ctx.sampleRate * 3;
+        const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.99886 * b0 + white * 0.0555179;
+          b1 = 0.99332 * b1 + white * 0.0750759;
+          b2 = 0.96900 * b2 + white * 0.1538520;
+          b3 = 0.86650 * b3 + white * 0.3104856;
+          b4 = 0.55000 * b4 + white * 0.5329522;
+          b5 = -0.7616 * b5 - white * 0.0168980;
+          output[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.045;
+          b6 = white * 0.115926;
+        }
+
+        const whiteNoise = ctx.createBufferSource();
+        whiteNoise.buffer = noiseBuffer;
+        whiteNoise.loop = true;
+
+        rainFilter = ctx.createBiquadFilter();
+        rainFilter.type = 'bandpass';
+        rainFilter.frequency.value = 1100;
+        rainFilter.Q.value = 0.7;
+
+        rainGain = ctx.createGain();
+        rainGain.gain.value = 0.0001;
+
+        whiteNoise.connect(rainFilter);
+        rainFilter.connect(rainGain);
+        rainGain.connect(ctx.destination);
+        whiteNoise.start(0);
+
+        initialized = true;
+      }
+
+      function playTone(f1, f2, type, dur, delay = 0, vol = 0.16) {
+        if (muted) return;
+        initAudio();
+        if (!ctx) return;
+        const t0 = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(f1, t0);
+        if (f2 && f2 !== f1) {
+          osc.frequency.exponentialRampToValueAtTime(f2, t0 + dur);
+        }
+        gain.gain.setValueAtTime(vol, t0);
+        gain.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t0);
+        osc.stop(t0 + dur);
+      }
+
+      return {
+        unlock() {
+          initAudio();
+        },
+        toggleMute() {
+          muted = !muted;
+          if (muted && rainGain && ctx) {
+            rainGain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.1);
+          }
+          return muted;
+        },
+        isMuted() {
+          return muted;
+        },
+        setRainIntensity(intensity) {
+          // intensity: 0.0 .. 1.0
+          if (!initialized || !rainGain || !ctx) return;
+          const targetVol = muted ? 0.0001 : Math.max(0.0001, intensity * 0.28);
+          rainGain.gain.setTargetAtTime(targetVol, ctx.currentTime, 0.25);
+          if (rainFilter) {
+            rainFilter.frequency.setTargetAtTime(850 + intensity * 650, ctx.currentTime, 0.25);
+          }
+        },
+        thunder() {
+          if (muted) return;
+          initAudio();
+          if (!ctx) return;
+          const t0 = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(115, t0);
+          osc.frequency.exponentialRampToValueAtTime(34, t0 + 1.35);
+          gain.gain.setValueAtTime(0.32, t0);
+          gain.gain.exponentialRampToValueAtTime(0.001, t0 + 1.4);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t0);
+          osc.stop(t0 + 1.45);
+        },
+        click() {
+          playTone(540, 680, 'sine', 0.06, 0, 0.14);
+        },
+        chime() {
+          playTone(523.25, 659.25, 'sine', 0.14, 0, 0.2);
+          playTone(783.99, 1046.5, 'triangle', 0.22, 0.07, 0.2);
+        },
+        wrong() {
+          playTone(230, 135, 'sawtooth', 0.22, 0, 0.15);
+        }
+      };
+    })();
+
+    /**
+     * 2. DATA EDUKATIF 5 TAHAP SIKLUS AIR & 4 LANGKAH TERPANDU
+     */
+    const WATER_STAGES = [
+      {
+        id: 'evaporasi',
+        stepBadge: 'Tahap 1 • Penguapan Laut',
+        phaseTag: 'Cair ➔ Gas (Uap Air)',
+        headerColor: '#0284c7',
+        title: '1. Evaporasi (Penguapan Air)',
+        subtitle: 'Panas matahari mengubah air di permukaan bumi menjadi uap air',
+        description:
+          'Ketika sinar matahari menyinari permukaan laut, sungai, dan danau, air menjadi hangat dan berubah wujud dari benda cair menjadi gas yang disebut uap air. Uap air yang ringan ini kemudian naik melayang ke langit.',
+        funFact:
+          'Sekitar 86% uap air di atmosfer bumi berasal dari penguapan air laut! Meski air laut rasanya asin, uap air yang naik ke langit adalah air tawar murni karena garamnya tertinggal di laut.',
+        bullets: [
+          'Semakin terik panas matahari dan kencang angin, semakin cepat proses evaporasi berlangsung.',
+          'Uap air tidak berwarna sehingga tampak seperti titik-titik gas halus yang naik ke atas.',
+          'Evaporasi terjadi setiap hari di seluruh permukaan perairan bumi.'
+        ]
+      },
+      {
+        id: 'transpirasi',
+        stepBadge: 'Tahap 2 • Penguapan Tumbuhan',
+        phaseTag: 'Cair (Tumbuhan) ➔ Gas',
+        headerColor: '#16a34a',
+        title: '2. Transpirasi (Penguapan Tumbuhan)',
+        subtitle: 'Pepohonan dan hutan hijau melepaskan uap air melalui daun',
+        description:
+          'Selain dari laut dan sungai, tumbuhan hijau di hutan dan pegunungan juga ikut menyumbang uap air ke udara! Akar menyerap air dari tanah, lalu daun melepaskan kelebihan air tersebut melalui pori-pori kecil bernama stomata.',
+        funFact:
+          'Satu pohon ek besar dapat melepaskan hingga 400 liter uap air ke udara dalam satu hari! Itulah sebabnya udara di sekitar hutan terasa sejuk dan lembap.',
+        bullets: [
+          'Proses keluarnya uap air dari daun tumbuhan disebut transpirasi.',
+          'Gabungan penguapan dari air permukaan dan tumbuhan sering disebut evapotranspirasi.',
+          'Menjaga kelestarian hutan membantu menjaga ketersediaan awan hujan.'
+        ]
+      },
+      {
+        id: 'kondensasi',
+        stepBadge: 'Tahap 3 • Pembentukan Awan',
+        phaseTag: 'Gas (Uap Air) ➔ Titik Cair',
+        headerColor: '#475569',
+        title: '3. Kondensasi (Pengembunan)',
+        subtitle: 'Uap air mendingin di langit tinggi dan berkumpul membentuk awan',
+        description:
+          'Semakin tinggi uap air naik ke atmosfer, suhu udara menjadi semakin dingin. Uap air yang dingin berubah kembali menjadi titik-titik air sangat kecil (mengembun) dan berkumpul membentuk gumpalan awan yang tertiup angin menuju daratan.',
+        funFact:
+          'Awan putih yang tampak ringan seperti kapas sebenarnya sangat berat! Satu awan kumulus berukuran sedang bisa memiliki berat sekitar 500 ton—setara dengan berat 100 ekor gajah!',
+        bullets: [
+          'Kondensasi adalah kebalikan dari evaporasi (perubahan gas menjadi cair).',
+          'Saat titik-titik air di dalam awan semakin banyak dan padat, warna awan berubah dari putih cerah menjadi kelabu gelap (mendung).'
+        ]
+      },
+      {
+        id: 'presipitasi',
+        stepBadge: 'Tahap 4 • Hujan & Salju',
+        phaseTag: 'Awan Jenuh ➔ Hujan / Salju',
+        headerColor: '#f7630c',
+        title: '4. Presipitasi (Turunnya Hujan)',
+        subtitle: 'Titik-titik air di awan menjadi berat lalu jatuh ke bumi',
+        description:
+          'Ketika butiran air di dalam awan terus bergabung hingga menjadi terlalu berat untuk ditahan oleh udara, air tersebut jatuh kembali ke permukaan bumi sebagai hujan (presipitasi). Di puncak gunung yang sangat dingin, presipitasi dapat turun sebagai butiran salju.',
+        funFact:
+          'Jika matahari kembali bersinar cerah tepat setelah hujan reda, cahaya matahari yang menembus sisa rintik air di udara akan terbias membentuk pelangi warna-warni!',
+        bullets: [
+          'Presipitasi dapat berupa hujan air, hujan es, maupun salju.',
+          'Awan gelap yang tinggi sering menghasilkan hujan deras disertai kilat petir.'
+        ]
+      },
+      {
+        id: 'infiltrasi',
+        stepBadge: 'Tahap 5 • Resapan & Aliran',
+        phaseTag: 'Air Hujan ➔ Air Tanah & Laut',
+        headerColor: '#0369a1',
+        title: '5. Infiltrasi & Limpasan',
+        subtitle: 'Air meresap ke dalam tanah dan mengalir lewat sungai kembali ke laut',
+        description:
+          'Air hujan yang jatuh ke daratan terbagi dua: sebagian meresap ke dalam pori-pori tanah melalui akar pohon menjadi cadangan air tanah bersih (infiltrasi), dan sebagian lagi mengalir di permukaan melalui sungai kembali menuju lautan (limpasan / run-off).',
+        funFact:
+          'Hutan dengan banyak akar pohon bertindak seperti spons raksasa yang menyerap air hujan ke dalam tanah sehingga mencegah banjir dan menjaga mata air tetap mengalir saat musim kemarau.',
+        bullets: [
+          'Infiltrasi menyimpan air bersih di lapisan akuifer bawah tanah (sumur & mata air).',
+          'Limpasan sungai membawa air kembali ke laut untuk memulai siklus air yang baru tanpa henti.'
+        ]
+      }
+    ];
+
+    const GUIDED_4_STEPS = [
+      {
+        stageIdx: 0,
+        tag: 'LANGKAH 1 DARI 4 • EVAPORASI & TRANSPIRASI',
+        summary: 'Panas matahari menguapkan air laut (Evaporasi) dan daun pepohonan (Transpirasi) menjadi uap air.',
+        preset: 'hot_evap'
+      },
+      {
+        stageIdx: 2,
+        tag: 'LANGKAH 2 DARI 4 • KONDENSASI',
+        summary: 'Uap air naik ke langit dingin, mengembun menjadi titik air kecil, dan berkumpul membentuk awan.',
+        preset: 'sunny_cloudy'
+      },
+      {
+        stageIdx: 3,
+        tag: 'LANGKAH 3 DARI 4 • PRESIPITASI',
+        summary: 'Awan yang penuh titik air menjadi mendung berat dan menjatuhkan hujan ke pegunungan serta hutan.',
+        preset: 'heavy_rain'
+      },
+      {
+        stageIdx: 4,
+        tag: 'LANGKAH 4 DARI 4 • INFILTRASI & LIMPASAN',
+        summary: 'Air hujan meresap ke lapisan tanah sebagai air tanah dan mengalir melalui sungai kembali ke laut.',
+        preset: 'sunny_cloudy'
+      }
+    ];
+
+    /**
+     * 3. BANK SOAL KUIS KILAT IPAS SD (10 SOAL)
+     */
+    const QUIZ_BANK = [
+      {
+        q: 'Proses menguapnya air laut, sungai, dan danau akibat terkena panas sinar matahari disebut...',
+        opts: ['Kondensasi', 'Evaporasi', 'Presipitasi', 'Infiltrasi'],
+        ans: 1,
+        exp: 'Evaporasi adalah proses penguapan air dari permukaan bumi menjadi uap air karena panas matahari.'
+      },
+      {
+        q: 'Perubahan wujud benda yang terjadi pada tahap evaporasi (penguapan) adalah...',
+        opts: ['Padat menjadi cair', 'Cair menjadi gas', 'Gas menjadi cair', 'Cair menjadi padat'],
+        ans: 1,
+        exp: 'Air (benda cair) yang dipanaskan matahari berubah wujud menjadi uap air (benda gas).'
+      },
+      {
+        q: 'Proses keluarnya uap air melalui pori-pori daun pada tumbuhan hijau disebut...',
+        opts: ['Transpirasi', 'Infiltrasi', 'Kondensasi', 'Abrasi'],
+        ans: 0,
+        exp: 'Transpirasi adalah penguapan air dari bagian tumbuhan, terutama melalui stomata daun.'
+      },
+      {
+        q: 'Uap air yang naik ke langit tinggi akan mengalami pendinginan dan berubah menjadi titik-titik air membentuk awan. Tahap ini disebut...',
+        opts: ['Presipitasi', 'Evaporasi', 'Kondensasi', 'Limpasan'],
+        ans: 2,
+        exp: 'Kondensasi (pengembunan) mengubah uap air (gas) menjadi titik-titik air pembentuk awan.'
+      },
+      {
+        q: 'Ketika titik-titik air di dalam awan sudah terlalu banyak dan berat, air akan jatuh ke bumi sebagai hujan. Peristiwa ini dinamakan...',
+        opts: ['Evaporasi', 'Presipitasi', 'Transpirasi', 'Infiltrasi'],
+        ans: 1,
+        exp: 'Presipitasi adalah jatuhnya air dari awan ke permukaan bumi dalam bentuk hujan maupun salju.'
+      },
+      {
+        q: 'Proses meresapnya air hujan ke dalam pori-pori tanah untuk menjadi cadangan air tanah bersih disebut...',
+        opts: ['Infiltrasi', 'Evaporasi', 'Kondensasi', 'Sublimasi'],
+        ans: 0,
+        exp: 'Infiltrasi adalah peresapan air ke dalam lapisan tanah yang dibantu oleh akar-akar pepohonan.'
+      },
+      {
+        q: 'Mengapa penebangan hutan secara liar dapat mengganggu siklus air dan memicu banjir?',
+        opts: ['Karena matahari berhenti bersinar', 'Karena berkurangnya akar pohon yang membantu infiltrasi air hujan ke tanah', 'Karena air laut menjadi beku', 'Karena awan tidak bisa tertiup angin'],
+        ans: 1,
+        exp: 'Akar pohon membantu menahan dan meresapkan air hujan ke dalam tanah (infiltrasi).'
+      },
+      {
+        q: 'Fenomena pelangi sering terlihat di langit pada saat...',
+        opts: ['Tengah malam tanpa awan', 'Matahari bersinar cerah tepat setelah hujan reda', 'Badai petir sangat gelap', 'Musim kemarau tanpa hujan'],
+        ans: 1,
+        exp: 'Pelangi terbentuk ketika cahaya matahari dibiaskan oleh butiran-butiran air hujan yang masih melayang di udara.'
+      },
+      {
+        q: 'Sumber energi panas utama yang menggerakkan seluruh siklus air di bumi adalah...',
+        opts: ['Bulan purnama', 'Matahari', 'Angin laut', 'Bintang jatuh'],
+        ans: 1,
+        exp: 'Energi panas matahari memanaskan perairan bumi sehingga memicu penguapan dan pergerakan angin.'
+      },
+      {
+        q: 'Aliran air hujan di permukaan daratan yang mengalir melalui parit dan sungai kembali menuju laut disebut...',
+        opts: ['Limpasan (Run-off)', 'Kondensasi', 'Transpirasi', 'Kristalisasi'],
+        ans: 0,
+        exp: 'Limpasan (run-off) mengalirkan air di permukaan tanah kembali ke sungai dan lautan.'
+      }
+    ];
+
+    /**
+     * 4. STATE SIMULASI & PARTIKEL FISIKA 60FPS
+     */
+    const SimState = {
+      mode: 'sim', // 'sim' | 'guided' | 'quiz'
+      selectedStageIdx: 0,
+      guidedStepIdx: 0,
+      showLabels: true,
+
+      // Parameter Lingkungan
+      sunIntensity: 60,     // 10 .. 100
+      windSpeed: 2,         // 1 .. 5
+      cloudSaturation: 45,  // 0 .. 100
+      stormMode: false,
+
+      // Efek Visual Dinamis
+      lightningAlpha: 0,
+      lightningBolt: [],
+      nextLightningTimer: 3.5,
+      rainbowAlpha: 0,
+      postRainTimer: 0,
+      wasRaining: false,
+
+      // Kumpulan Partikel
+      vapors: [],
+      raindrops: [],
+      groundWaterDots: [],
+      riverFlows: [],
+      clouds: [],
+
+      // State Kuis
+      quiz: {
+        idx: 0,
+        score: 0,
+        answered: false
+      }
+    };
+
+    /**
+     * 5. PEMBARUAN PANEL INSPECTOR KANAN & HOTSPOT
+     */
+    function selectStageCard(idx) {
+      SimState.selectedStageIdx = idx;
+      const st = WATER_STAGES[idx];
+
+      document.querySelectorAll('.stage-hotspot').forEach((btn, i) => {
+        btn.classList.toggle('active', i === idx);
+      });
+
+      const header = document.getElementById('inspector-header');
+      header.style.background = `linear-gradient(135deg, ${st.headerColor} 0%, #0f172a 140%)`;
+
+      document.getElementById('insp-step-badge').textContent = st.stepBadge;
+      document.getElementById('insp-phase-tag').textContent = st.phaseTag;
+      document.getElementById('insp-title').textContent = st.title;
+      document.getElementById('insp-subtitle').textContent = st.subtitle;
+      document.getElementById('insp-description').textContent = st.description;
+      document.getElementById('insp-funfact').textContent = st.funFact;
+
+      const ul = document.getElementById('insp-bullets');
+      ul.innerHTML = '';
+      st.bullets.forEach(b => {
+        const li = document.createElement('li');
+        li.textContent = b;
+        ul.appendChild(li);
+      });
+    }
+
+    function applyWeatherPreset(presetName, updateButtons = true) {
+      if (updateButtons) {
+        document.querySelectorAll('.preset-btn[data-preset]').forEach(b => {
+          b.classList.toggle('active-preset', b.dataset.preset === presetName);
+        });
+      }
+
+      if (presetName === 'sunny_cloudy') {
+        SimState.sunIntensity = 60;
+        SimState.windSpeed = 2;
+        SimState.cloudSaturation = 42;
+        SimState.stormMode = false;
+      } else if (presetName === 'hot_evap') {
+        SimState.sunIntensity = 96;
+        SimState.windSpeed = 3;
+        SimState.cloudSaturation = 30;
+        SimState.stormMode = false;
+      } else if (presetName === 'heavy_rain') {
+        SimState.sunIntensity = 26;
+        SimState.windSpeed = 4;
+        SimState.cloudSaturation = 92;
+        SimState.stormMode = false;
+      } else if (presetName === 'thunderstorm') {
+        SimState.sunIntensity = 14;
+        SimState.windSpeed = 5;
+        SimState.cloudSaturation = 100;
+        SimState.stormMode = true;
+        SimState.nextLightningTimer = 0.4;
+      }
+
+      syncControlsUI();
+    }
+
+    function syncControlsUI() {
+      const sunSlider = document.getElementById('slider-sun');
+      const windSlider = document.getElementById('slider-wind');
+      sunSlider.value = Math.round(SimState.sunIntensity);
+      windSlider.value = SimState.windSpeed;
+
+      const tempC = Math.round(18 + (SimState.sunIntensity / 100) * 24); // 18°C .. 42°C
+      document.getElementById('sun-val-label').textContent = `${Math.round(SimState.sunIntensity)}% (${tempC}°C)`;
+
+      const windNames = ['', 'Sepoi Lembut', 'Sepoi Sedang', 'Bertiuip Kencang', 'Angin Ribut', 'Angin Badai'];
+      document.getElementById('wind-val-label').textContent = `Level ${SimState.windSpeed} (${windNames[SimState.windSpeed]})`;
+
+      const satPct = Math.round(SimState.cloudSaturation);
+      document.getElementById('cloud-sat-label').textContent = `${satPct}%`;
+      document.getElementById('cloud-meter-fill').style.width = `${satPct}%`;
+
+      // Update HUD Badge di pojok kiri atas kanvas
+      let weatherLabel = '⛅ Cuaca: Cerah Berawan';
+      if (SimState.stormMode || (satPct >= 88 && SimState.windSpeed >= 4)) {
+        weatherLabel = '⛈️ Cuaca: Badai Petir';
+      } else if (satPct >= 72) {
+        weatherLabel = '🌧️ Cuaca: Hujan Deras';
+      } else if (satPct >= 58) {
+        weatherLabel = '☁️ Cuaca: Mendung Tebal';
+      } else if (SimState.sunIntensity >= 78) {
+        weatherLabel = '☀️ Cuaca: Panas Terik';
+      }
+
+      document.getElementById('hud-weather-badge').textContent = weatherLabel;
+      document.getElementById('hud-temp-badge').textContent = `🌡️ Suhu Udara: ${tempC}°C`;
+      document.getElementById('hud-rainbow-badge').style.display = SimState.rainbowAlpha > 0.08 ? 'flex' : 'none';
+    }
+
+    /**
+     * 6. MESIN RENDER HTML5 CANVAS PEMANDANGAN GUNUNG HINGGA LAUT (60FPS)
+     */
+    const canvas = document.getElementById('world-canvas');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+      const wrap = document.getElementById('canvas-stage-wrap');
+      if (!wrap) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(wrap.clientWidth * dpr);
+      canvas.height = Math.floor(wrap.clientHeight * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function initParticles() {
+      SimState.clouds = [
+        { x: 0.24, y: 0.19, scale: 1.05, speedFactor: 0.9 },
+        { x: 0.48, y: 0.16, scale: 1.25, speedFactor: 1.1 },
+        { x: 0.68, y: 0.22, scale: 0.92, speedFactor: 0.85 },
+        { x: 0.36, y: 0.25, scale: 0.88, speedFactor: 1.0 }
+      ];
+
+      SimState.groundWaterDots = Array.from({ length: 34 }, () => ({
+        x: 0.14 + Math.random() * 0.56,
+        y: 0.78 + Math.random() * 0.17,
+        r: 2.5 + Math.random() * 2.5,
+        speed: 0.012 + Math.random() * 0.015
+      }));
+
+      SimState.riverFlows = Array.from({ length: 18 }, (_, i) => ({
+        t: i / 18
+      }));
+    }
+
+    // Interpolasi warna RGB untuk transisi langit cerah <-> mendung
+    function lerpColor(c1, c2, t) {
+      const k = Math.max(0, Math.min(1, t));
+      const r = Math.round(c1[0] + (c2[0] - c1[0]) * k);
+      const g = Math.round(c1[1] + (c2[1] - c1[1]) * k);
+      const b = Math.round(c1[2] + (c2[2] - c1[2]) * k);
+      return `rgb(${r}, ${g}, ${b})`;
+    }
+
+    function generateLightningBolt(startX, startY, endY) {
+      const pts = [{ x: startX, y: startY }];
+      let currX = startX;
+      let currY = startY;
+      const segments = 7;
+      const stepY = (endY - startY) / segments;
+      for (let i = 0; i < segments; i++) {
+        currX += (Math.random() - 0.5) * 44;
+        currY += stepY;
+        pts.push({ x: currX, y: currY });
+      }
+      return pts;
+    }
+
+    function drawTree(x, y, scale = 1) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale, scale);
+      // Batang pohon
+      ctx.fillStyle = '#78350f';
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 2;
+      ctx.fillRect(-4, -14, 8, 16);
+      ctx.strokeRect(-4, -14, 8, 16);
+
+      // Tajuk daun berlapis
+      const layers = [
+        { y: -14, w: 22, h: 18, col: '#15803d' },
+        { y: -25, w: 17, h: 16, col: '#16a34a' },
+        { y: -35, w: 12, h: 14, col: '#22c55e' }
+      ];
+      layers.forEach(l => {
+        ctx.beginPath();
+        ctx.moveTo(0, l.y - l.h);
+        ctx.lineTo(-l.w, l.y);
+        ctx.lineTo(l.w, l.y);
+        ctx.closePath();
+        ctx.fillStyle = l.col;
+        ctx.fill();
+        ctx.stroke();
+      });
+      ctx.restore();
+    }
+
+    function drawFluffyCloud(cx, cy, scale, darkness) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(scale, scale);
+
+      // Warna awan berubah dari putih cerah ke abu-abu mendung gelap
+      const topCol = lerpColor([255, 255, 255], [100, 116, 139], darkness);
+      const botCol = lerpColor([226, 232, 240], [51, 65, 85], darkness);
+
+      const grad = ctx.createLinearGradient(0, -35, 0, 24);
+      grad.addColorStop(0, topCol);
+      grad.addColorStop(1, botCol);
+
+      ctx.fillStyle = grad;
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 2.5;
+
+      ctx.beginPath();
+      ctx.arc(-34, 4, 22, Math.PI * 0.5, Math.PI * 1.45);
+      ctx.arc(-12, -14, 27, Math.PI * 1.05, Math.PI * 1.92);
+      ctx.arc(18, -10, 24, Math.PI * 1.15, Math.PI * 1.98);
+      ctx.arc(38, 6, 19, Math.PI * 1.5, Math.PI * 0.5);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    let lastSimTime = 0;
+    function renderSimulationLoop(timestamp) {
+      if (!lastSimTime) lastSimTime = timestamp;
+      const dt = Math.min(0.05, (timestamp - lastSimTime) / 1000);
+      lastSimTime = timestamp;
+
+      const wrap = document.getElementById('canvas-stage-wrap');
+      const W = wrap.clientWidth || 800;
+      const H = wrap.clientHeight || 500;
+
+      const sunNorm = SimState.sunIntensity / 100; // 0.1 .. 1.0
+      const satNorm = SimState.cloudSaturation / 100; // 0 .. 1.0
+      const isRaining = satNorm >= 0.70 || SimState.stormMode;
+      const rainStrength = isRaining ? Math.min(1, (satNorm - 0.65) / 0.35 + (SimState.stormMode ? 0.35 : 0)) : 0;
+
+      // Update siklus dinamis pada mode Simulasi Bebas
+      if (SimState.mode === 'sim') {
+        if (!isRaining && sunNorm > 0.45) {
+          SimState.cloudSaturation = Math.min(100, SimState.cloudSaturation + sunNorm * 1.35 * dt);
+        } else if (isRaining) {
+          SimState.cloudSaturation = Math.max(22, SimState.cloudSaturation - 2.6 * dt);
+          if (SimState.cloudSaturation <= 30) {
+            SimState.stormMode = false;
+          }
+        }
+        // Deteksi transisi hujan berhenti saat matahari cukup cerah -> munculkan Pelangi!
+        if (SimState.wasRaining && !isRaining && sunNorm >= 0.45) {
+          SimState.postRainTimer = 8.0;
+        }
+        if (SimState.postRainTimer > 0) {
+          SimState.postRainTimer = Math.max(0, SimState.postRainTimer - dt);
+          SimState.rainbowAlpha = Math.min(0.78, SimState.postRainTimer / 3);
+        } else {
+          SimState.rainbowAlpha = Math.max(0, SimState.rainbowAlpha - dt * 0.4);
+        }
+        SimState.wasRaining = isRaining;
+        syncControlsUI();
+      } else if (SimState.mode === 'guided' && SimState.guidedStepIdx === 3 && sunNorm >= 0.45) {
+        SimState.rainbowAlpha = 0.65;
+      }
+
+      // Sinkronkan suara hujan Web Audio API
+      NatureAudio.setRainIntensity(rainStrength);
+
+      // 1. LATAR BELAKANG LANGIT (Gradien Cerah <-> Mendung Kelabu)
+      const skyTop = lerpColor([2, 132, 199], [30, 41, 59], satNorm * 0.85);
+      const skyBot = lerpColor([186, 230, 253], [100, 116, 139], satNorm * 0.82);
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, H * 0.72);
+      skyGrad.addColorStop(0, skyTop);
+      skyGrad.addColorStop(1, skyBot);
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // 2. PELANGI SETELAH HUJAN REDA
+      if (SimState.rainbowAlpha > 0.02) {
+        ctx.save();
+        ctx.globalAlpha = SimState.rainbowAlpha;
+        const rbColors = ['#ef4444', '#f97316', '#facc15', '#22c55e', '#38bdf8', '#6366f1', '#a855f7'];
+        const rbCx = W * 0.44;
+        const rbCy = H * 0.66;
+        const baseR = Math.min(W, H) * 0.42;
+        rbColors.forEach((col, i) => {
+          ctx.beginPath();
+          ctx.arc(rbCx, rbCy, baseR - i * 7, Math.PI, Math.PI * 2);
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 7;
+          ctx.stroke();
+        });
+        ctx.restore();
+      }
+
+      // 3. MATAHARI ANIMASI DI SUDUT KANAN ATAS
+      const sunX = W * 0.89;
+      const sunY = H * 0.15;
+      const sunR = 24 + sunNorm * 22;
+      const sunOpacity = Math.max(0.25, 1 - satNorm * 0.65);
+
+      ctx.save();
+      ctx.globalAlpha = sunOpacity;
+      // Halo sinar matahari
+      const haloGrad = ctx.createRadialGradient(sunX, sunY, sunR * 0.4, sunX, sunY, sunR * 2.5);
+      haloGrad.addColorStop(0, 'rgba(254, 240, 138, 0.75)');
+      haloGrad.addColorStop(1, 'rgba(250, 204, 21, 0)');
+      ctx.fillStyle = haloGrad;
+      ctx.beginPath();
+      ctx.arc(sunX, sunY, sunR * 2.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Sinar berputar
+      ctx.translate(sunX, sunY);
+      ctx.rotate(timestamp * 0.0005);
+      ctx.strokeStyle = '#fde047';
+      ctx.lineWidth = 3.5;
+      ctx.lineCap = 'round';
+      for (let i = 0; i < 12; i++) {
+        const ang = (i / 12) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(ang) * (sunR + 6), Math.sin(ang) * (sunR + 6));
+        ctx.lineTo(Math.cos(ang) * (sunR + 14 + sunNorm * 10), Math.sin(ang) * (sunR + 14 + sunNorm * 10));
+        ctx.stroke();
+      }
+      ctx.rotate(-timestamp * 0.0005);
+
+      // Bola Matahari
+      ctx.fillStyle = '#facc15';
+      ctx.strokeStyle = '#f7630c';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(0, 0, sunR, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      // 4. PEGUNUNGAN LATAR & PUNCAK BERSALJU TIPIS
+      // Gunung Belakang
+      ctx.fillStyle = '#475569';
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(0, H * 0.68);
+      ctx.lineTo(W * 0.14, H * 0.25);
+      ctx.lineTo(W * 0.31, H * 0.56);
+      ctx.lineTo(W * 0.43, H * 0.34);
+      ctx.lineTo(W * 0.58, H * 0.68);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Tudung Salju Puncak Gunung Utama
+      ctx.fillStyle = '#f8fafc';
+      ctx.beginPath();
+      ctx.moveTo(W * 0.14, H * 0.25);
+      ctx.lineTo(W * 0.088, H * 0.39);
+      ctx.lineTo(W * 0.12, H * 0.37);
+      ctx.lineTo(W * 0.145, H * 0.41);
+      ctx.lineTo(W * 0.17, H * 0.36);
+      ctx.lineTo(W * 0.198, H * 0.39);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // 5. LERENG HIJAU, PENAMPANG LAPISAN TANAH & LAUTAN LUAS
+      // Permukaan Daratan Hijau (Kiri hingga Pantai)
+      const landGrad = ctx.createLinearGradient(0, H * 0.45, 0, H * 0.74);
+      landGrad.addColorStop(0, '#22c55e');
+      landGrad.addColorStop(1, '#15803d');
+      ctx.fillStyle = landGrad;
+      ctx.beginPath();
+      ctx.moveTo(0, H * 0.48);
+      ctx.quadraticCurveTo(W * 0.26, H * 0.52, W * 0.48, H * 0.62);
+      ctx.quadraticCurveTo(W * 0.62, H * 0.68, W * 0.71, H * 0.70);
+      ctx.lineTo(W * 0.71, H * 0.76);
+      ctx.lineTo(0, H * 0.76);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Lautan Luas di Sisi Kanan (x: 0.68W .. W)
+      const seaTopY = H * 0.68;
+      const seaGrad = ctx.createLinearGradient(0, seaTopY, 0, H);
+      seaGrad.addColorStop(0, '#0ea5e9');
+      seaGrad.addColorStop(0.5, '#0284c7');
+      seaGrad.addColorStop(1, '#0369a1');
+      ctx.fillStyle = seaGrad;
+      ctx.beginPath();
+      ctx.moveTo(W * 0.67, seaTopY);
+      // Ombak halus di permukaan laut
+      for (let x = W * 0.67; x <= W + 10; x += 18) {
+        const waveY = seaTopY + Math.sin(x * 0.04 + timestamp * 0.004) * 3.5;
+        ctx.lineTo(x, waveY);
+      }
+      ctx.lineTo(W, H);
+      ctx.lineTo(W * 0.65, H);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Penampang Lapisan Tanah Bawah Permukaan (Subsurface Cross-Section)
+      const soilGrad = ctx.createLinearGradient(0, H * 0.72, 0, H);
+      soilGrad.addColorStop(0, '#92400e');
+      soilGrad.addColorStop(0.55, '#78350f');
+      soilGrad.addColorStop(1, '#451a03');
+      ctx.fillStyle = soilGrad;
+      ctx.beginPath();
+      ctx.moveTo(0, H * 0.70);
+      ctx.quadraticCurveTo(W * 0.35, H * 0.72, W * 0.68, H * 0.74);
+      ctx.lineTo(W * 0.68, H);
+      ctx.lineTo(0, H);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Lapisan Akuifer Air Tanah Bawah Tanah
+      ctx.fillStyle = 'rgba(14, 165, 233, 0.26)';
+      ctx.beginPath();
+      ctx.moveTo(W * 0.08, H * 0.84);
+      ctx.quadraticCurveTo(W * 0.42, H * 0.86, W * 0.68, H * 0.85);
+      ctx.lineTo(W * 0.68, H * 0.97);
+      ctx.lineTo(W * 0.08, H * 0.97);
+      ctx.closePath();
+      ctx.fill();
+
+      // Titik-titik Air Tanah (Infiltrasi) Bergerak Menuju Laut
+      SimState.groundWaterDots.forEach(dot => {
+        const flowBoost = isRaining ? 2.1 : 1.0;
+        dot.x += dot.speed * flowBoost * dt;
+        if (dot.x > 0.67) {
+          dot.x = 0.14 + Math.random() * 0.08;
+        }
+        ctx.fillStyle = '#7dd3fc';
+        ctx.beginPath();
+        ctx.arc(dot.x * W, dot.y * H, dot.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // 6. ALIRAN SUNGAI BERKELOK DARI GUNUNG KE LAUT
+      ctx.save();
+      ctx.strokeStyle = isRaining ? '#38bdf8' : '#0ea5e9';
+      ctx.lineWidth = isRaining ? 13 : 9;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(W * 0.18, H * 0.51);
+      ctx.bezierCurveTo(W * 0.32, H * 0.56, W * 0.45, H * 0.66, W * 0.68, H * 0.695);
+      ctx.stroke();
+
+      // Arus air putih mengalir di dalam sungai
+      ctx.strokeStyle = '#e0f2fe';
+      ctx.lineWidth = 2.5;
+      SimState.riverFlows.forEach(rf => {
+        rf.t += (isRaining ? 0.36 : 0.18) * dt;
+        if (rf.t > 1) rf.t -= 1;
+        const t = rf.t;
+        // Titik sepanjang kurva sungai
+        const rx = (1 - t) * (1 - t) * (W * 0.18) + 2 * (1 - t) * t * (W * 0.42) + t * t * (W * 0.68);
+        const ry = (1 - t) * (1 - t) * (H * 0.51) + 2 * (1 - t) * t * (H * 0.63) + t * t * (H * 0.695);
+        ctx.beginPath();
+        ctx.moveTo(rx - 6, ry - 1);
+        ctx.lineTo(rx + 6, ry + 1);
+        ctx.stroke();
+      });
+      ctx.restore();
+
+      // 7. PEPOPOHONAN HUTAN DI LERENG (TRANSPIRASI)
+      const treePositions = [
+        { x: 0.33, y: 0.54, s: 0.85 },
+        { x: 0.39, y: 0.57, s: 1.0 },
+        { x: 0.46, y: 0.59, s: 0.92 },
+        { x: 0.53, y: 0.63, s: 0.82 },
+        { x: 0.27, y: 0.64, s: 0.95 }
+      ];
+      treePositions.forEach(tp => drawTree(tp.x * W, tp.y * H, tp.s));
+
+      // 8. PARTIKEL UAP AIR (EVAPORASI DARI LAUT & TRANSPIRASI DARI HUTAN)
+      const spawnProb = sunNorm * 0.65;
+      if (Math.random() < spawnProb) {
+        const fromForest = Math.random() < 0.36;
+        SimState.vapors.push({
+          x: fromForest ? (0.33 + Math.random() * 0.22) * W : (0.70 + Math.random() * 0.27) * W,
+          y: fromForest ? (0.50 + Math.random() * 0.08) * H : (0.66 + Math.random() * 0.04) * H,
+          vy: -(24 + sunNorm * 38),
+          vx: -SimState.windSpeed * 6,
+          alpha: 0.85,
+          r: 3.5 + Math.random() * 3,
+          phase: Math.random() * Math.PI * 2,
+          isForest: fromForest
+        });
+      }
+
+      for (let i = SimState.vapors.length - 1; i >= 0; i--) {
+        const v = SimState.vapors[i];
+        v.y += v.vy * dt;
+        v.x += (v.vx + Math.sin(timestamp * 0.004 + v.phase) * 14) * dt;
+        v.alpha -= 0.24 * dt;
+
+        if (v.alpha <= 0.03 || v.y < H * 0.18) {
+          SimState.vapors.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = v.alpha;
+        ctx.fillStyle = v.isForest ? '#bbf7d0' : '#e0f2fe';
+        ctx.beginPath();
+        ctx.arc(v.x, v.y, v.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 9. RINTIK HUJAN & SALJU (PRESIPITASI)
+      if (isRaining) {
+        const dropsToSpawn = Math.ceil(rainStrength * 14);
+        for (let k = 0; k < dropsToSpawn; k++) {
+          const rx = (0.12 + Math.random() * 0.56) * W;
+          const isSnow = rx < W * 0.21; // Puncak gunung tinggi turun salju
+          SimState.raindrops.push({
+            x: rx,
+            y: (0.20 + Math.random() * 0.08) * H,
+            vy: isSnow ? 75 + Math.random() * 35 : 310 + rainStrength * 180,
+            vx: -SimState.windSpeed * 18,
+            isSnow
+          });
+        }
+      }
+
+      for (let i = SimState.raindrops.length - 1; i >= 0; i--) {
+        const d = SimState.raindrops[i];
+        d.x += d.vx * dt;
+        d.y += d.vy * dt;
+
+        if (d.y > H * 0.69) {
+          SimState.raindrops.splice(i, 1);
+          continue;
+        }
+
+        if (d.isSnow) {
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.strokeStyle = 'rgba(186, 230, 253, 0.85)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(d.x, d.y);
+          ctx.lineTo(d.x + d.vx * 0.03, d.y + 12);
+          ctx.stroke();
+        }
+      }
+
+      // 10. KILAT PETIR SAAT BADAI PETIR
+      if (SimState.stormMode || (satNorm >= 0.9 && SimState.windSpeed >= 4)) {
+        SimState.nextLightningTimer -= dt;
+        if (SimState.nextLightningTimer <= 0) {
+          SimState.nextLightningTimer = 2.6 + Math.random() * 3.2;
+          SimState.lightningAlpha = 1.0;
+          const boltX = (0.24 + Math.random() * 0.36) * W;
+          SimState.lightningBolt = generateLightningBolt(boltX, H * 0.22, H * 0.60);
+          NatureAudio.thunder();
+        }
+      }
+
+      if (SimState.lightningAlpha > 0.02) {
+        ctx.save();
+        // Kilatan cahaya di langit
+        ctx.fillStyle = `rgba(254, 249, 195, ${SimState.lightningAlpha * 0.25})`;
+        ctx.fillRect(0, 0, W, H * 0.72);
+
+        // Garis petir zig-zag kuning terang
+        if (SimState.lightningBolt.length > 1) {
+          ctx.strokeStyle = `rgba(254, 240, 138, ${SimState.lightningAlpha})`;
+          ctx.lineWidth = 4.5;
+          ctx.lineJoin = 'round';
+          ctx.beginPath();
+          ctx.moveTo(SimState.lightningBolt[0].x, SimState.lightningBolt[0].y);
+          for (let p = 1; p < SimState.lightningBolt.length; p++) {
+            ctx.lineTo(SimState.lightningBolt[p].x, SimState.lightningBolt[p].y);
+          }
+          ctx.stroke();
+        }
+        ctx.restore();
+        SimState.lightningAlpha = Math.max(0, SimState.lightningAlpha - dt * 2.4);
+      }
+
+      // 11. AWAN BERGERAK TERTIUP ANGIN DARI LAUT KE PEGUNUNGAN (KONDENSASI)
+      const cloudSizeBoost = 0.75 + satNorm * 0.55;
+      SimState.clouds.forEach(cl => {
+        cl.x -= SimState.windSpeed * 0.014 * cl.speedFactor * dt;
+        if (cl.x < 0.12) {
+          cl.x = 0.86;
+        }
+        drawFluffyCloud(cl.x * W, cl.y * H, cl.scale * cloudSizeBoost, satNorm);
+      });
+
+      requestAnimationFrame(renderSimulationLoop);
+    }
+
+    /**
+     * 7. MODE ALUR 4 TAHAP TERPANDU
+     */
+    function applyGuidedStep(stepIdx) {
+      SimState.guidedStepIdx = stepIdx;
+      const g = GUIDED_4_STEPS[stepIdx];
+      document.getElementById('guided-step-tag').textContent = g.tag;
+      document.getElementById('guided-step-summary').textContent = g.summary;
+      selectStageCard(g.stageIdx);
+      applyWeatherPreset(g.preset, false);
+    }
+
+    /**
+     * 8. MODE KUIS KILAT IPAS SD (10 SOAL)
+     */
+    function renderQuizView() {
+      const qState = SimState.quiz;
+      const body = document.getElementById('quiz-inner-body');
+      const prog = document.getElementById('quiz-prog-text');
+      const score = document.getElementById('quiz-score-text');
+
+      score.textContent = `⭐ Skor Kelas: ${qState.score * 10} / 100`;
+
+      if (qState.idx >= QUIZ_BANK.length) {
+        prog.textContent = '🏆 Kuis Kilat Selesai!';
+        NatureAudio.chime();
+        launchConfetti();
+
+        body.innerHTML = `
+          <div style="text-align:center; padding:12px 6px;">
+            <div class="font-display" style="font-size:2rem; color:#f7630c;">🎉 LUAR BIASA! SAHABAT ALAM!</div>
+            <p style="font-size:1rem; font-weight:800; color:#334155; margin-top:6px;">
+              Kelas berhasil menjawab benar <strong>${qState.score} dari ${QUIZ_BANK.length}</strong> soal Siklus Air & Cuaca!
+            </p>
+            <div class="font-display" style="font-size:2.6rem; color:#0f172a; margin:12px 0;">
+              Nilai Akhir: ${qState.score * 10}
+            </div>
+            <button type="button" id="btn-retry-quiz" class="neo-btn btn-green font-display" style="font-size:1.2rem; padding:10px 26px;">
+              🔄 ULANGI KUIS KILAT
+            </button>
+          </div>
+        `;
+
+        document.getElementById('btn-retry-quiz').addEventListener('click', () => {
+          NatureAudio.click();
+          stopConfetti();
+          SimState.quiz = { idx: 0, score: 0, answered: false };
+          renderQuizView();
+        });
+        return;
+      }
+
+      prog.textContent = `🎯 Soal ${qState.idx + 1} dari ${QUIZ_BANK.length}`;
+      const item = QUIZ_BANK[qState.idx];
+      const letters = ['A', 'B', 'C', 'D'];
+
+      body.innerHTML = `
+        <div class="quiz-question-panel">${item.q}</div>
+        <div class="quiz-options-grid" id="quiz-opts-box"></div>
+        <div class="quiz-fb-strip" id="quiz-fb-box"></div>
+        <div style="display:flex; justify-content:flex-end;">
+          <button type="button" id="btn-next-q" class="neo-btn btn-orange" style="display:none; padding:9px 20px; font-size:0.9rem;">
+            ${qState.idx + 1 === QUIZ_BANK.length ? 'Lihat Hasil Akhir 🏆' : 'Soal Berikutnya ➔'}
+          </button>
+        </div>
+      `;
+
+      const optsBox = document.getElementById('quiz-opts-box');
+      item.opts.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'quiz-choice-btn';
+        btn.innerHTML = `
+          <span class="choice-letter">${letters[idx]}</span>
+          <span>${optText}</span>
+        `;
+        btn.addEventListener('click', () => {
+          if (qState.answered) return;
+          qState.answered = true;
+          const isOk = idx === item.ans;
+          if (isOk) {
+            qState.score++;
+            NatureAudio.chime();
+          } else {
+            NatureAudio.wrong();
+          }
+
+          score.textContent = `⭐ Skor Kelas: ${qState.score * 10} / 100`;
+
+          document.querySelectorAll('.quiz-choice-btn').forEach((b, bIdx) => {
+            b.disabled = true;
+            if (bIdx === item.ans) b.classList.add('correct');
+            if (bIdx === idx && !isOk) b.classList.add('wrong');
+          });
+
+          const fb = document.getElementById('quiz-fb-box');
+          fb.className = 'quiz-fb-strip ' + (isOk ? 'ok' : 'no');
+          fb.innerHTML = isOk
+            ? `✅ <strong>BENAR!</strong> ${item.exp}`
+            : `❌ <strong>KURANG TEPAT!</strong> Jawaban yang benar adalah <strong>${letters[item.ans]}. ${item.opts[item.ans]}</strong>. ${item.exp}`;
+
+          document.getElementById('btn-next-q').style.display = 'inline-flex';
+        });
+        optsBox.appendChild(btn);
+      });
+
+      document.getElementById('btn-next-q').addEventListener('click', () => {
+        NatureAudio.click();
+        qState.idx++;
+        qState.answered = false;
+        renderQuizView();
+      });
+    }
+
+    /**
+     * 9. KONFETI KEMENANGAN KUIS
+     */
+    let confettiAnim = null;
+    function launchConfetti() {
+      const c = document.getElementById('confetti-canvas');
+      const cx = c.getContext('2d');
+      c.width = window.innerWidth;
+      c.height = window.innerHeight;
+
+      const palette = ['#f7630c', '#0284c7', '#38bdf8', '#facc15', '#16a34a'];
+      const bits = Array.from({ length: 100 }, () => ({
+        x: Math.random() * c.width,
+        y: Math.random() * -c.height,
+        w: 8 + Math.random() * 8,
+        h: 5 + Math.random() * 6,
+        color: palette[Math.floor(Math.random() * palette.length)],
+        vy: 2.2 + Math.random() * 3.2,
+        vx: -1.5 + Math.random() * 3,
+        rot: Math.random() * Math.PI * 2,
+        vrot: -0.08 + Math.random() * 0.16
+      }));
+
+      function step() {
+        cx.clearRect(0, 0, c.width, c.height);
+        bits.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          if (p.y > c.height + 20) {
+            p.y = -15;
+            p.x = Math.random() * c.width;
+          }
+          cx.save();
+          cx.translate(p.x, p.y);
+          cx.rotate(p.rot);
+          cx.fillStyle = p.color;
+          cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          cx.restore();
+        });
+        confettiAnim = requestAnimationFrame(step);
+      }
+      cancelAnimationFrame(confettiAnim);
+      step();
+    }
+
+    function stopConfetti() {
+      cancelAnimationFrame(confettiAnim);
+      const c = document.getElementById('confetti-canvas');
+      if (c) {
+        const cx = c.getContext('2d');
+        cx.clearRect(0, 0, c.width, c.height);
+      }
+    }
+
+    /**
+     * 10. EVENT BINDING & PROTEKSI LAYAR SENTUH KELAS (IFP)
+     */
+    function initEvents() {
+      // Nonaktifkan klik kanan & cubit zoom agar nyaman disentuh siswa di IFP
+      document.addEventListener('contextmenu', e => e.preventDefault());
+      document.addEventListener('gesturestart', e => e.preventDefault());
+
+      // 3 Tab Mode Utama
+      document.querySelectorAll('.mode-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          NatureAudio.click();
+          stopConfetti();
+          document.querySelectorAll('.mode-tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          const mode = btn.dataset.mode;
+          SimState.mode = mode;
+
+          document.getElementById('guided-banner').classList.toggle('active', mode === 'guided');
+          document.getElementById('quiz-stage-overlay').classList.toggle('active', mode === 'quiz');
+
+          if (mode === 'guided') {
+            applyGuidedStep(SimState.guidedStepIdx);
+          } else if (mode === 'quiz') {
+            renderQuizView();
+          }
+        });
+      });
+
+      // 5 Pin Hotspot Interaktif di atas Kanvas
+      document.querySelectorAll('.stage-hotspot').forEach(pin => {
+        pin.addEventListener('click', () => {
+          NatureAudio.click();
+          selectStageCard(Number(pin.dataset.stage));
+        });
+      });
+
+      // Slider Panas Matahari
+      document.getElementById('slider-sun').addEventListener('input', (e) => {
+        NatureAudio.unlock();
+        SimState.sunIntensity = Number(e.target.value);
+        document.querySelectorAll('.preset-btn[data-preset]').forEach(b => b.classList.remove('active-preset'));
+        syncControlsUI();
+      });
+
+      // Slider Kecepatan Angin
+      document.getElementById('slider-wind').addEventListener('input', (e) => {
+        NatureAudio.unlock();
+        SimState.windSpeed = Number(e.target.value);
+        document.querySelectorAll('.preset-btn[data-preset]').forEach(b => b.classList.remove('active-preset'));
+        syncControlsUI();
+      });
+
+      // 4 Tombol Preset Cuaca Cepat
+      document.querySelectorAll('.preset-btn[data-preset]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          NatureAudio.click();
+          applyWeatherPreset(btn.dataset.preset, true);
+        });
+      });
+
+      // Tombol "Turunkan Hujan Sekarang"
+      document.getElementById('btn-trigger-rain').addEventListener('click', () => {
+        NatureAudio.click();
+        SimState.cloudSaturation = 94;
+        SimState.stormMode = false;
+        syncControlsUI();
+      });
+
+      // Navigasi Kartu Penjelasan Kanan (Sebelumnya / Selanjutnya)
+      document.getElementById('btn-stage-prev').addEventListener('click', () => {
+        NatureAudio.click();
+        const prevIdx = (SimState.selectedStageIdx - 1 + WATER_STAGES.length) % WATER_STAGES.length;
+        selectStageCard(prevIdx);
+      });
+
+      document.getElementById('btn-stage-next').addEventListener('click', () => {
+        NatureAudio.click();
+        const nextIdx = (SimState.selectedStageIdx + 1) % WATER_STAGES.length;
+        selectStageCard(nextIdx);
+      });
+
+      // Navigasi Mode Terpandu "Alur 4 Tahap"
+      document.getElementById('btn-guided-prev').addEventListener('click', () => {
+        NatureAudio.click();
+        const prev = (SimState.guidedStepIdx - 1 + GUIDED_4_STEPS.length) % GUIDED_4_STEPS.length;
+        applyGuidedStep(prev);
+      });
+
+      document.getElementById('btn-guided-next').addEventListener('click', () => {
+        NatureAudio.click();
+        const next = (SimState.guidedStepIdx + 1) % GUIDED_4_STEPS.length;
+        applyGuidedStep(next);
+      });
+
+      // Toggle Label Tahapan ON/OFF
+      const lblBtn = document.getElementById('btn-toggle-labels');
+      lblBtn.addEventListener('click', () => {
+        NatureAudio.click();
+        SimState.showLabels = !SimState.showLabels;
+        document.getElementById('hotspots-overlay').style.display = SimState.showLabels ? 'block' : 'none';
+        lblBtn.textContent = SimState.showLabels ? '🏷️ Label Tahapan: ON' : '🏷️ Label Tahapan: OFF';
+      });
+
+      // Toggle Suara Alam
+      const sndBtn = document.getElementById('btn-toggle-sound');
+      sndBtn.addEventListener('click', () => {
+        const isMuted = NatureAudio.toggleMute();
+        sndBtn.textContent = isMuted ? '🔇 Bisu' : '🔊 Suara Alam';
+      });
+
+      // Layar Penuh
+      document.getElementById('btn-fullscreen').addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      });
+
+      // Pintasan Panah Keyboard Kiri / Kanan
+      window.addEventListener('keydown', (e) => {
+        if (SimState.mode === 'guided') {
+          if (e.code === 'ArrowLeft') {
+            e.preventDefault();
+            applyGuidedStep((SimState.guidedStepIdx - 1 + GUIDED_4_STEPS.length) % GUIDED_4_STEPS.length);
+          } else if (e.code === 'ArrowRight') {
+            e.preventDefault();
+            applyGuidedStep((SimState.guidedStepIdx + 1) % GUIDED_4_STEPS.length);
+          }
+        } else if (SimState.mode === 'sim') {
+          if (e.code === 'ArrowLeft') {
+            selectStageCard((SimState.selectedStageIdx - 1 + WATER_STAGES.length) % WATER_STAGES.length);
+          } else if (e.code === 'ArrowRight') {
+            selectStageCard((SimState.selectedStageIdx + 1) % WATER_STAGES.length);
+          }
+        }
+      });
+
+      window.addEventListener('resize', resizeCanvas);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      resizeCanvas();
+      initParticles();
+      selectStageCard(0);
+      syncControlsUI();
+      initEvents();
+      requestAnimationFrame(renderSimulationLoop);
+    });
+  </script>
+</body>
+</html>

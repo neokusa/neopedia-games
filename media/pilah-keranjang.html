@@ -1,0 +1,2185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Pilah Keranjang (Sorter) - Game Edukasi Interaktif Kelas</title>
+  <!-- Google Fonts: Lilita One & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Lilita+One&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-cream: #fdf8f3;
+      --bg-dots: #f1e6d8;
+      --primary-orange: #f7630c;
+      --primary-orange-dark: #c2410c;
+      --warm-yellow: #f59e0b;
+      --sky-blue: #0284c7;
+      --sky-blue-dark: #0369a1;
+      --leaf-green: #16a34a;
+      --leaf-green-dark: #15803d;
+      --ink-dark: #1e293b;
+      --ink-muted: #64748b;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(var(--bg-dots) 2px, transparent 2px);
+      background-size: 28px 28px;
+      color: var(--ink-dark);
+      touch-action: none;
+    }
+
+    input, textarea, select {
+      user-select: text;
+      -webkit-user-select: text;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .font-display {
+      font-family: 'Lilita One', 'Inter', sans-serif;
+      letter-spacing: 0.03em;
+    }
+
+    /* ==================== LAYOUT UTAMA ==================== */
+    #app-shell {
+      display: flex;
+      flex-direction: column;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Header Top Bar */
+    #top-bar {
+      height: 68px;
+      min-height: 60px;
+      background: var(--white);
+      border-bottom: 4px solid var(--primary-orange);
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(247, 99, 12, 0.12);
+      z-index: 30;
+      flex-shrink: 0;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--primary-orange);
+      border: 3px solid #fed7aa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 0 var(--primary-orange-dark);
+    }
+
+    .brand-title {
+      font-family: 'Lilita One', sans-serif;
+      font-size: clamp(1.2rem, 2.2vw, 1.75rem);
+      color: var(--ink-dark);
+      line-height: 1.05;
+      white-space: nowrap;
+    }
+
+    .brand-title span {
+      color: var(--primary-orange);
+    }
+
+    .brand-subtitle {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Timer Tengah */
+    .timer-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fffbeb;
+      border: 3px solid var(--warm-yellow);
+      padding: 6px 18px;
+      border-radius: 999px;
+      box-shadow: 0 3px 0 #d97706;
+      flex-shrink: 0;
+    }
+
+    .timer-pill.urgent {
+      background: #fef2f2;
+      border-color: #ef4444;
+      box-shadow: 0 3px 0 #b91c1c;
+      animation: pulseUrgent 0.65s infinite alternate;
+    }
+
+    .timer-value {
+      font-family: 'Lilita One', sans-serif;
+      font-size: clamp(1.35rem, 2.4vw, 1.95rem);
+      color: var(--ink-dark);
+      min-width: 58px;
+      text-align: center;
+    }
+
+    .timer-pill.urgent .timer-value {
+      color: #dc2626;
+    }
+
+    /* Tombol Aksi Header */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-3d {
+      border: none;
+      border-radius: 14px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
+    }
+
+    .btn-3d:hover {
+      filter: brightness(1.04);
+    }
+
+    .btn-3d:active {
+      transform: translateY(3px);
+    }
+
+    .btn-orange {
+      background: var(--primary-orange);
+      color: var(--white);
+      box-shadow: 0 4px 0 var(--primary-orange-dark);
+      padding: 9px 14px;
+      font-size: 0.88rem;
+    }
+
+    .btn-yellow {
+      background: var(--warm-yellow);
+      color: var(--ink-dark);
+      box-shadow: 0 4px 0 #b45309;
+      padding: 9px 12px;
+      font-size: 0.88rem;
+    }
+
+    .btn-slate {
+      background: #e2e8f0;
+      color: var(--ink-dark);
+      box-shadow: 0 4px 0 #94a3b8;
+      padding: 9px 11px;
+      font-size: 0.88rem;
+    }
+
+    .btn-green {
+      background: var(--leaf-green);
+      color: var(--white);
+      box-shadow: 0 5px 0 var(--leaf-green-dark);
+      padding: 12px 24px;
+      font-size: 1.05rem;
+    }
+
+    /* ==================== ARENA PERMAINAN ==================== */
+    #game-arena {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      display: flex;
+      overflow: hidden;
+    }
+
+    .player-lane {
+      position: relative;
+      flex: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px 16px 16px;
+      overflow: hidden;
+    }
+
+    /* Pembatas Tengah Mode 2 Pemain */
+    #lane-divider {
+      display: none;
+      width: 8px;
+      background: repeating-linear-gradient(
+        180deg,
+        var(--primary-orange) 0px,
+        var(--primary-orange) 18px,
+        var(--warm-yellow) 18px,
+        var(--warm-yellow) 36px
+      );
+      border-left: 2px solid var(--white);
+      border-right: 2px solid var(--white);
+      box-shadow: 0 0 14px rgba(0, 0, 0, 0.12);
+      z-index: 15;
+      flex-shrink: 0;
+    }
+
+    #game-arena.two-players #lane-divider {
+      display: block;
+    }
+
+    /* HUD Pemain di Atas Lane */
+    .lane-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--white);
+      border: 3px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 8px 16px;
+      box-shadow: 0 4px 0 #cbd5e1;
+      z-index: 10;
+    }
+
+    .lane-hud.p1-theme {
+      border-color: var(--primary-orange);
+      box-shadow: 0 4px 0 #fed7aa;
+    }
+
+    .lane-hud.p2-theme {
+      border-color: var(--sky-blue);
+      box-shadow: 0 4px 0 #bae6fd;
+    }
+
+    .player-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .player-tag {
+      padding: 4px 10px;
+      border-radius: 10px;
+      font-weight: 900;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .p1-theme .player-tag { background: var(--primary-orange); }
+    .p2-theme .player-tag { background: var(--sky-blue); }
+
+    .score-display {
+      font-family: 'Lilita One', sans-serif;
+      font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+      color: var(--ink-dark);
+      line-height: 1;
+    }
+
+    .streak-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      border: 2px solid #cbd5e1;
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      transition: all 0.2s ease;
+    }
+
+    .streak-pill.combo-active {
+      background: linear-gradient(135deg, #fef08a 0%, #f59e0b 100%);
+      border-color: #b45309;
+      color: #451a03;
+      transform: scale(1.06);
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.65);
+    }
+
+    /* Zona Kartu Tengah */
+    .card-spawn-zone {
+      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+      min-height: 0;
+    }
+
+    .instruction-hint {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--ink-muted);
+      background: rgba(255, 255, 255, 0.85);
+      padding: 4px 14px;
+      border-radius: 999px;
+      border: 2px solid #e2e8f0;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    /* Kartu Objek yang Dapat Diseret */
+    .item-card {
+      position: relative;
+      width: min(82%, 310px);
+      min-height: 155px;
+      max-height: 225px;
+      background: var(--white);
+      border: 5px solid var(--ink-dark);
+      border-radius: 28px;
+      box-shadow: 0 10px 0 rgba(30, 41, 59, 0.22), 0 16px 28px rgba(0, 0, 0, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 18px;
+      text-align: center;
+      cursor: grab;
+      touch-action: none;
+      will-change: transform;
+      z-index: 25;
+    }
+
+    .two-players .item-card {
+      width: min(86%, 265px);
+      min-height: 140px;
+      padding: 12px 14px;
+    }
+
+    .item-card.dragging {
+      cursor: grabbing;
+      z-index: 60;
+      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.26);
+      border-color: var(--primary-orange);
+    }
+
+    .item-card.pop-in {
+      animation: cardPopIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .item-card.shake-error {
+      animation: cardShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+      border-color: #ef4444;
+      background: #fef2f2;
+    }
+
+    .item-card.fly-success {
+      transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.24s ease;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .item-visual {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      background: #fff7ed;
+      border: 3px solid #fed7aa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.3rem;
+      margin-bottom: 10px;
+      flex-shrink: 0;
+    }
+
+    .two-players .item-visual {
+      width: 56px;
+      height: 56px;
+      font-size: 1.9rem;
+      margin-bottom: 8px;
+    }
+
+    .item-label {
+      font-family: 'Lilita One', sans-serif;
+      font-size: clamp(1.45rem, 2.8vw, 2.2rem);
+      color: var(--ink-dark);
+      line-height: 1.12;
+      word-break: break-word;
+    }
+
+    .two-players .item-label {
+      font-size: clamp(1.25rem, 2.2vw, 1.85rem);
+    }
+
+    /* Baris Keranjang Kategori di Bawah */
+    .baskets-row {
+      display: grid;
+      gap: 12px;
+      width: 100%;
+      z-index: 15;
+      flex-shrink: 0;
+    }
+
+    .baskets-row.cols-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .baskets-row.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .basket-target {
+      position: relative;
+      border-radius: 24px;
+      padding: 12px 10px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      border: 4px solid rgba(255, 255, 255, 0.9);
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease, filter 0.14s ease;
+      min-height: 118px;
+    }
+
+    .two-players .basket-target {
+      min-height: 108px;
+      padding: 10px 6px 12px;
+    }
+
+    .basket-target:hover,
+    .basket-target.drag-over {
+      transform: translateY(-6px) scale(1.03);
+      filter: brightness(1.06);
+    }
+
+    .basket-target.basket-orange {
+      background: linear-gradient(180deg, #fb923c 0%, #f7630c 100%);
+      box-shadow: 0 7px 0 #9a3412;
+    }
+
+    .basket-target.basket-blue {
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+      box-shadow: 0 7px 0 #075985;
+    }
+
+    .basket-target.basket-green {
+      background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+      box-shadow: 0 7px 0 #14532d;
+    }
+
+    /* Efek Api / Bintang Kombo 2x pada Keranjang */
+    .basket-target.combo-glow {
+      box-shadow: 0 0 0 4px #fef08a, 0 0 22px #f59e0b, 0 7px 0 #92400e;
+    }
+
+    .basket-key-badge {
+      position: absolute;
+      top: 8px;
+      left: 10px;
+      background: rgba(15, 23, 42, 0.32);
+      color: var(--white);
+      font-weight: 900;
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 8px;
+    }
+
+    .basket-combo-star {
+      position: absolute;
+      top: -12px;
+      right: 10px;
+      background: #facc15;
+      color: #78350f;
+      border: 2px solid var(--white);
+      font-family: 'Lilita One', sans-serif;
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+      display: none;
+    }
+
+    .basket-target.combo-glow .basket-combo-star {
+      display: inline-block;
+      animation: bobStar 0.8s infinite alternate;
+    }
+
+    .basket-title {
+      font-family: 'Lilita One', sans-serif;
+      font-size: clamp(1.05rem, 1.9vw, 1.55rem);
+      color: var(--white);
+      text-shadow: 0 2px 0 rgba(0, 0, 0, 0.28);
+      line-height: 1.15;
+      margin-top: 4px;
+    }
+
+    .two-players .basket-title {
+      font-size: clamp(0.92rem, 1.45vw, 1.25rem);
+    }
+
+    /* Skor Melayang (+10 / +20 / Salah) */
+    .floating-feedback {
+      position: absolute;
+      font-family: 'Lilita One', sans-serif;
+      font-size: 2rem;
+      pointer-events: none;
+      z-index: 80;
+      text-shadow: 0 3px 0 #ffffff, 0 -2px 0 #ffffff, 2px 0 0 #ffffff, -2px 0 0 #ffffff;
+      animation: floatUpFade 0.85s ease-out forwards;
+    }
+
+    /* ==================== MODAL OVERLAY (LOBBY / KUSTOM / HASIL) ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.hidden {
+      display: none;
+    }
+
+    .modal-card {
+      background: var(--bg-cream);
+      border: 5px solid var(--primary-orange);
+      border-radius: 30px;
+      width: 100%;
+      max-width: 880px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      animation: cardPopIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .modal-header {
+      background: linear-gradient(90deg, var(--primary-orange) 0%, var(--warm-yellow) 100%);
+      padding: 16px 24px;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .modal-header h2 {
+      font-family: 'Lilita One', sans-serif;
+      font-size: clamp(1.4rem, 2.6vw, 2rem);
+      text-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-body {
+      padding: 20px 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .modal-footer {
+      padding: 14px 24px;
+      background: var(--white);
+      border-top: 3px solid #ffedd5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .panel-box {
+      background: var(--white);
+      border: 3px solid #fed7aa;
+      border-radius: 20px;
+      padding: 14px 16px;
+    }
+
+    .section-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary-orange);
+      margin-bottom: 10px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 680px) {
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .brand-subtitle {
+        display: none;
+      }
+    }
+
+    .option-card {
+      background: #f8fafc;
+      border: 3px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 10px 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .option-card:hover {
+      border-color: #fdba74;
+    }
+
+    .option-card.selected {
+      background: #fff7ed;
+      border-color: var(--primary-orange);
+      box-shadow: 0 3px 0 #fed7aa;
+    }
+
+    .option-card-title {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--ink-dark);
+    }
+
+    .option-card.selected .option-card-title {
+      color: var(--primary-orange);
+    }
+
+    .option-card-desc {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .text-input, .textarea-input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+      background: var(--white);
+      outline: none;
+    }
+
+    .text-input:focus, .textarea-input:focus {
+      border-color: var(--primary-orange);
+    }
+
+    /* Overlay Hitung Mundur */
+    #countdown-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 90;
+      pointer-events: none;
+    }
+
+    #countdown-overlay.active {
+      display: flex;
+    }
+
+    #countdown-number {
+      font-family: 'Lilita One', sans-serif;
+      font-size: clamp(5rem, 15vw, 9.5rem);
+      color: #fde047;
+      text-shadow: 0 8px 0 var(--ink-dark);
+      animation: cardPopIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Konfeti Kemenangan */
+    #confetti-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 105;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      top: -20px;
+      border-radius: 3px;
+      animation: confettiDrop linear forwards;
+    }
+
+    /* ==================== KEYFRAMES ANIMASI ==================== */
+    @keyframes cardPopIn {
+      0% { transform: scale(0.45); opacity: 0; }
+      70% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes cardShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-14px) rotate(-3deg); }
+      40% { transform: translateX(14px) rotate(3deg); }
+      60% { transform: translateX(-10px) rotate(-2deg); }
+      80% { transform: translateX(10px) rotate(2deg); }
+    }
+
+    @keyframes floatUpFade {
+      0% { transform: translate(-50%, 0) scale(0.7); opacity: 1; }
+      100% { transform: translate(-50%, -65px) scale(1.15); opacity: 0; }
+    }
+
+    @keyframes pulseUrgent {
+      from { transform: scale(1); }
+      to { transform: scale(1.06); }
+    }
+
+    @keyframes bobStar {
+      from { transform: translateY(0) rotate(-4deg); }
+      to { transform: translateY(-4px) rotate(4deg); }
+    }
+
+    @keyframes confettiDrop {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(108vh) rotate(720deg); opacity: 0.9; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app-shell">
+    <!-- ==================== 1. HEADER TOP BAR ==================== -->
+    <header id="top-bar">
+      <div class="brand-box">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="#ffffff">
+            <path d="M3 10h18l-1.6 9.2A2.5 2.5 0 0 1 16.94 21H7.06a2.5 2.5 0 0 1-2.46-1.8L3 10zm5.5-6h7l1.8 4H6.7l1.8-4z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">PILAH <span>KERANJANG</span></h1>
+          <div id="header-topic-info" class="brand-subtitle">IPAS: Makhluk Hidup vs Benda Mati • Mode 1 Pemain</div>
+        </div>
+      </div>
+
+      <!-- Timer Pertandingan -->
+      <div id="timer-pill" class="timer-pill">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.8">
+          <circle cx="12" cy="13" r="8"/>
+          <path d="M12 9v4l2.5 2.5M9 2h6" stroke-linecap="round"/>
+        </svg>
+        <span id="timer-text" class="timer-value">60d</span>
+      </div>
+
+      <!-- Tombol Kontrol Guru -->
+      <div class="header-actions">
+        <button id="btn-open-settings" class="btn-3d btn-orange" title="Pengaturan & Materi">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span>Materi & Aturan</span>
+        </button>
+
+        <button id="btn-restart-now" class="btn-3d btn-yellow" title="Ulangi Pertandingan">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <button id="btn-toggle-sound" class="btn-3d btn-slate" title="Suara Efek">
+          <svg id="icon-sound-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.6">
+            <path d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <svg id="icon-sound-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2.6" style="display:none;">
+            <path d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <button id="btn-fullscreen" class="btn-3d btn-slate" title="Layar Penuh (IFP)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2.6">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== 2. ARENA PERMAINAN (1P / 2P SPLIT) ==================== -->
+    <main id="game-arena">
+      <!-- LANE PEMAIN 1 -->
+      <section id="lane-0" class="player-lane">
+        <div class="lane-hud p1-theme">
+          <div class="player-badge">
+            <span class="player-tag">P1</span>
+            <span id="p1-name-hud" style="font-weight:900; font-size:0.95rem;">Pemain 1</span>
+          </div>
+          <div id="p1-streak-pill" class="streak-pill">
+            <span>🔥 Beruntun: 0</span>
+          </div>
+          <div id="p1-score-hud" class="score-display">0</div>
+        </div>
+
+        <div id="spawn-zone-0" class="card-spawn-zone">
+          <div id="hint-0" class="instruction-hint">Seret kartu ke keranjang atau ketuk keranjang tujuan!</div>
+          <!-- Kartu Objek Aktif P1 dirender via JS -->
+        </div>
+
+        <div id="baskets-0" class="baskets-row cols-2">
+          <!-- Keranjang Kategori P1 dirender via JS -->
+        </div>
+      </section>
+
+      <!-- PEMBATAS TENGAH (MODE 2 PEMAIN) -->
+      <div id="lane-divider"></div>
+
+      <!-- LANE PEMAIN 2 -->
+      <section id="lane-1" class="player-lane" style="display:none;">
+        <div class="lane-hud p2-theme">
+          <div class="player-badge">
+            <span class="player-tag">P2</span>
+            <span id="p2-name-hud" style="font-weight:900; font-size:0.95rem;">Pemain 2</span>
+          </div>
+          <div id="p2-streak-pill" class="streak-pill">
+            <span>🔥 Beruntun: 0</span>
+          </div>
+          <div id="p2-score-hud" class="score-display">0</div>
+        </div>
+
+        <div id="spawn-zone-1" class="card-spawn-zone">
+          <div id="hint-1" class="instruction-hint">Seret kartu atau ketuk keranjang di sisi kanan!</div>
+          <!-- Kartu Objek Aktif P2 dirender via JS -->
+        </div>
+
+        <div id="baskets-1" class="baskets-row cols-2">
+          <!-- Keranjang Kategori P2 dirender via JS -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== 3. OVERLAY HITUNG MUNDUR ==================== -->
+  <div id="countdown-overlay">
+    <div id="countdown-number">3</div>
+  </div>
+
+  <!-- ==================== 4. MODAL PENGATURAN & MATERI GURU ==================== -->
+  <div id="settings-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2>PILAH KERANJANG (SORTER)</h2>
+          <p style="font-size:0.82rem; font-weight:700; opacity:0.95;">Atur mode pemain, durasi waktu, dan paket materi pembelajaran SD</p>
+        </div>
+        <button id="btn-close-modal" class="btn-3d btn-slate" style="display:none; padding:6px 12px;">✕ Tutup</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- 1. Mode Pemain & Nama -->
+        <div class="panel-box">
+          <span class="section-label">1. Mode Bermain & Nama Siswa</span>
+          <div class="grid-2" style="margin-bottom:10px;">
+            <button type="button" class="option-card selected" data-mode="1">
+              <div class="option-card-title">👤 1 Pemain (Layar Penuh)</div>
+              <div class="option-card-desc">Seret kartu, ketuk keranjang, atau tombol 1-2-3</div>
+            </button>
+            <button type="button" class="option-card" data-mode="2">
+              <div class="option-card-title">👥 2 Pemain (Duel Layar Terpisah)</div>
+              <div class="option-card-desc">Multi-touch IFP kiri vs kanan secara bersamaan</div>
+            </button>
+          </div>
+          <div id="names-grid" class="grid-2">
+            <div>
+              <label style="display:block; font-size:0.75rem; font-weight:800; color:#f7630c; margin-bottom:4px;">Nama Pemain 1 (Kiri)</label>
+              <input id="inp-p1-name" class="text-input" type="text" value="Pemain 1" maxlength="16" />
+            </div>
+            <div id="p2-name-box" style="display:none;">
+              <label style="display:block; font-size:0.75rem; font-weight:800; color:#0284c7; margin-bottom:4px;">Nama Pemain 2 (Kanan)</label>
+              <input id="inp-p2-name" class="text-input" type="text" value="Pemain 2" maxlength="16" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Durasi & Aturan Kombo -->
+        <div class="grid-2">
+          <div class="panel-box">
+            <span class="section-label">2. Durasi Permainan</span>
+            <div class="grid-3">
+              <button type="button" class="option-card selected" data-duration="60" style="text-align:center;">
+                <div class="option-card-title">60 Detik</div>
+                <div class="option-card-desc">Cepat</div>
+              </button>
+              <button type="button" class="option-card" data-duration="90" style="text-align:center;">
+                <div class="option-card-title">90 Detik</div>
+                <div class="option-card-desc">Standar</div>
+              </button>
+              <button type="button" class="option-card" data-duration="120" style="text-align:center;">
+                <div class="option-card-title">120 Detik</div>
+                <div class="option-card-desc">Santai</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="panel-box">
+            <span class="section-label">3. Tempo & Bonus Kombo</span>
+            <div class="grid-2">
+              <button type="button" class="option-card selected" data-combo="standard">
+                <div class="option-card-title">Kombo 2x (3 Beruntun)</div>
+                <div class="option-card-desc">+10 poin, 3x benar jadi +20 poin</div>
+              </button>
+              <button type="button" class="option-card" data-combo="fast">
+                <div class="option-card-title">Kilat + Kombo 2x</div>
+                <div class="option-card-desc">Transisi kartu super cepat</div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Pilihan 6 Paket Materi SD + Editor Kustom Guru -->
+        <div class="panel-box">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+            <span class="section-label" style="margin-bottom:0;">4. Pilih Materi Pelajaran SD</span>
+            <button type="button" id="btn-toggle-custom-editor" class="btn-3d btn-yellow" style="padding:6px 12px; font-size:0.78rem;">
+              ✏️ Edit / Buat Kategori Kustom
+            </button>
+          </div>
+
+          <div class="grid-3" id="preset-grid">
+            <button type="button" class="option-card selected" data-pack="living">
+              <div class="option-card-title">1. IPAS: Makhluk Hidup vs Mati</div>
+              <div class="option-card-desc">2 Keranjang • Hewan, tumbuhan, benda</div>
+            </button>
+            <button type="button" class="option-card" data-pack="shapes">
+              <div class="option-card-title">2. Matematika: Bangun Datar vs Ruang</div>
+              <div class="option-card-desc">2 Keranjang • Persegi, kubus, bola, dll</div>
+            </button>
+            <button type="button" class="option-card" data-pack="words">
+              <div class="option-card-title">3. B. Indonesia: Benda, Kerja, Sifat</div>
+              <div class="option-card-desc">3 Keranjang • Klasifikasi jenis kata</div>
+            </button>
+            <button type="button" class="option-card" data-pack="parity">
+              <div class="option-card-title">4. Matematika: Genap vs Ganjil</div>
+              <div class="option-card-desc">2 Keranjang • Bilangan 1 sampai 99</div>
+            </button>
+            <button type="button" class="option-card" data-pack="animals">
+              <div class="option-card-title">5. IPAS: Herbivora, Karnivora, Omnivora</div>
+              <div class="option-card-desc">3 Keranjang • Penggolongan hewan</div>
+            </button>
+            <button type="button" class="option-card" data-pack="ppkn">
+              <div class="option-card-title">6. PPKn: Hak vs Kewajiban di Sekolah</div>
+              <div class="option-card-desc">2 Keranjang • Sikap warga sekolah</div>
+            </button>
+            <button type="button" class="option-card" data-pack="custom" id="card-pack-custom">
+              <div class="option-card-title">⭐ Materi Kustom Guru</div>
+              <div class="option-card-desc" id="custom-pack-summary">2 Keranjang • Tersimpan di browser</div>
+            </button>
+          </div>
+
+          <!-- Editor Kategori Kustom Guru -->
+          <div id="custom-editor-box" style="display:none; margin-top:14px; padding-top:14px; border-top:3px dashed #fed7aa;">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+              <strong style="font-size:0.88rem; color:#f7630c;">Editor Kategori Kustom (Otomatis Tersimpan di Browser)</strong>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="btn-3d btn-orange" id="btn-custom-2b" style="padding:5px 10px; font-size:0.75rem;">2 Keranjang</button>
+                <button type="button" class="btn-3d btn-slate" id="btn-custom-3b" style="padding:5px 10px; font-size:0.75rem;">3 Keranjang</button>
+              </div>
+            </div>
+
+            <div id="custom-baskets-inputs" class="grid-3">
+              <!-- Diisi via JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="btn-start-game" class="btn-3d btn-green font-display" style="font-size:1.55rem; padding:12px 42px; letter-spacing:0.04em;">
+          MULAI PILAH KERANJANG!
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 5. MODAL HASIL AKHIR PERTANDINGAN ==================== -->
+  <div id="victory-modal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:660px; border-color:#f59e0b;">
+      <div class="modal-header" style="justify-content:center; text-align:center;">
+        <div>
+          <div style="font-size:0.8rem; font-weight:900; letter-spacing:0.08em; text-transform:uppercase;">WAKTU HABIS • HASIL PERTANDINGAN</div>
+          <h2 id="victory-headline" style="font-size:clamp(1.7rem, 3.5vw, 2.5rem);">PEMAIN 1 MENANG!</h2>
+        </div>
+      </div>
+
+      <div class="modal-body" style="text-align:center;">
+        <div id="victory-stats-container" class="grid-2">
+          <!-- Kartu Statistik Pemain Dirender via JS -->
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="btn-play-again" class="btn-3d btn-green font-display" style="font-size:1.35rem;">
+          MAIN LAGI
+        </button>
+        <button id="btn-change-topic" class="btn-3d btn-orange font-display" style="font-size:1.35rem; padding:12px 24px;">
+          GANTI MATERI
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LAYER KONFETI -->
+  <div id="confetti-layer"></div>
+
+  <!-- ==================== 6. LOGIKA GAME & WEB AUDIO API ==================== -->
+  <script>
+    /**
+     * 1. MODUL AUDIO SINTETIS (WEB AUDIO API)
+     */
+    const AudioEngine = (() => {
+      let ctx = null;
+      let muted = false;
+
+      function ensure() {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) ctx = new AC();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume();
+      }
+
+      function playTone(f1, f2, type, duration, delay = 0, gainVal = 0.22) {
+        if (muted) return;
+        ensure();
+        if (!ctx) return;
+
+        const now = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(f1, now);
+        if (f2 && f2 !== f1) {
+          osc.frequency.exponentialRampToValueAtTime(f2, now + duration);
+        }
+        gain.gain.setValueAtTime(gainVal, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration);
+      }
+
+      return {
+        toggleMute() {
+          muted = !muted;
+          return muted;
+        },
+        click() {
+          playTone(540, 540, 'sine', 0.05, 0, 0.12);
+        },
+        tick(go = false) {
+          if (go) {
+            playTone(587.33, 880, 'triangle', 0.24, 0, 0.26);
+          } else {
+            playTone(440, 440, 'sine', 0.12, 0, 0.2);
+          }
+        },
+        correct() {
+          playTone(523.25, 659.25, 'sine', 0.13, 0, 0.24);
+          playTone(783.99, 1046.5, 'triangle', 0.2, 0.05, 0.24);
+        },
+        combo() {
+          playTone(587.33, 783.99, 'triangle', 0.11, 0, 0.24);
+          playTone(880, 1174.66, 'triangle', 0.15, 0.05, 0.25);
+          playTone(1318.5, 1567.98, 'sine', 0.22, 0.1, 0.26);
+        },
+        wrong() {
+          playTone(260, 140, 'sawtooth', 0.22, 0, 0.16);
+          playTone(210, 110, 'sine', 0.24, 0.03, 0.2);
+        },
+        victory() {
+          const notes = [
+            { f: 523.25, d: 0.13, t: 0.0 },
+            { f: 659.25, d: 0.13, t: 0.13 },
+            { f: 783.99, d: 0.13, t: 0.26 },
+            { f: 1046.5, d: 0.35, t: 0.39 },
+            { f: 783.99, d: 0.14, t: 0.62 },
+            { f: 1046.5, d: 0.5, t: 0.76 }
+          ];
+          notes.forEach(n => playTone(n.f, n.f, 'triangle', n.d, n.t, 0.26));
+        }
+      };
+    })();
+
+    /**
+     * 2. BANK DATA 6 PAKET MATERI SD + MATERI KUSTOM GURU
+     */
+    const STORAGE_KEY = 'pilah_keranjang_custom_v1';
+
+    const PRESET_PACKS = {
+      living: {
+        title: 'IPAS: Makhluk Hidup vs Benda Mati',
+        baskets: [
+          {
+            name: 'Makhluk Hidup',
+            items: [
+              { text: 'Kucing', icon: '🐱' },
+              { text: 'Pohon Mangga', icon: '🌳' },
+              { text: 'Kupu-Kupu', icon: '🦋' },
+              { text: 'Ikan Mas', icon: '🐟' },
+              { text: 'Bunga Mawar', icon: '🌹' },
+              { text: 'Burung Elang', icon: '🦅' },
+              { text: 'Ayam Jago', icon: '🐓' },
+              { text: 'Katak Hijau', icon: '🐸' },
+              { text: 'Pohon Pisang', icon: '🌴' },
+              { text: 'Semut Merah', icon: '🐜' }
+            ]
+          },
+          {
+            name: 'Benda Mati',
+            items: [
+              { text: 'Batu Kali', icon: '🪨' },
+              { text: 'Kursi Kayu', icon: '🪑' },
+              { text: 'Sepeda', icon: '🚲' },
+              { text: 'Pensil', icon: '✏️' },
+              { text: 'Bola Sepak', icon: '⚽' },
+              { text: 'Buku Tulis', icon: '📘' },
+              { text: 'Meja Belajar', icon: '🪵' },
+              { text: 'Gelas Kaca', icon: '🥛' },
+              { text: 'Payung', icon: '☂️' },
+              { text: 'Jam Dinding', icon: '⏰' }
+            ]
+          }
+        ]
+      },
+      shapes: {
+        title: 'Matematika: Bangun Datar vs Bangun Ruang',
+        baskets: [
+          {
+            name: 'Bangun Datar',
+            items: [
+              { text: 'Persegi', icon: '🟦' },
+              { text: 'Segitiga', icon: '🔺' },
+              { text: 'Lingkaran', icon: '⭕' },
+              { text: 'Persegi Panjang', icon: '▭' },
+              { text: 'Belah Ketupat', icon: '💠' },
+              { text: 'Trapesium', icon: '⏢' },
+              { text: 'Jajar Genjang', icon: '▱' },
+              { text: 'Layang-Layang', icon: '🪁' }
+            ]
+          },
+          {
+            name: 'Bangun Ruang',
+            items: [
+              { text: 'Kubus', icon: '🧊' },
+              { text: 'Balok', icon: '📦' },
+              { text: 'Bola', icon: '🏀' },
+              { text: 'Tabung', icon: '🥫' },
+              { text: 'Kerucut', icon: '🎉' },
+              { text: 'Prisma Segitiga', icon: '⛺' },
+              { text: 'Limas Segiempat', icon: '🛕' },
+              { text: 'Silinder', icon: '🛢️' }
+            ]
+          }
+        ]
+      },
+      words: {
+        title: 'B. Indonesia: Kata Benda, Kerja, Sifat',
+        baskets: [
+          {
+            name: 'Kata Benda',
+            items: [
+              { text: 'Sekolah', icon: '🏫' },
+              { text: 'Tas Ransel', icon: '🎒' },
+              { text: 'Sepatu', icon: '👟' },
+              { text: 'Papan Tulis', icon: '📋' },
+              { text: 'Topi', icon: '🧢' },
+              { text: 'Komputer', icon: '💻' },
+              { text: 'Rumah', icon: '🏠' },
+              { text: 'Jendela', icon: '🪟' }
+            ]
+          },
+          {
+            name: 'Kata Kerja',
+            items: [
+              { text: 'Membaca', icon: '📖' },
+              { text: 'Menulis', icon: '✍️' },
+              { text: 'Berlari', icon: '🏃' },
+              { text: 'Melompat', icon: '🤸' },
+              { text: 'Menyapu', icon: '🧹' },
+              { text: 'Memasak', icon: '🍳' },
+              { text: 'Menyanyi', icon: '🎤' },
+              { text: 'Menggambar', icon: '🎨' }
+            ]
+          },
+          {
+            name: 'Kata Sifat',
+            items: [
+              { text: 'Rajin', icon: '⭐' },
+              { text: 'Jujur', icon: '💎' },
+              { text: 'Tinggi', icon: '🦒' },
+              { text: 'Cepat', icon: '⚡' },
+              { text: 'Bersih', icon: '✨' },
+              { text: 'Ramah', icon: '😊' },
+              { text: 'Kuat', icon: '💪' },
+              { text: 'Cerdas', icon: '🧠' }
+            ]
+          }
+        ]
+      },
+      parity: {
+        title: 'Matematika: Bilangan Genap vs Ganjil',
+        baskets: [
+          {
+            name: 'Bilangan Genap',
+            items: [
+              { text: '2', icon: '🔢' }, { text: '8', icon: '🔢' },
+              { text: '14', icon: '🔢' }, { text: '20', icon: '🔢' },
+              { text: '26', icon: '🔢' }, { text: '32', icon: '🔢' },
+              { text: '48', icon: '🔢' }, { text: '54', icon: '🔢' },
+              { text: '60', icon: '🔢' }, { text: '76', icon: '🔢' },
+              { text: '84', icon: '🔢' }, { text: '98', icon: '🔢' }
+            ]
+          },
+          {
+            name: 'Bilangan Ganjil',
+            items: [
+              { text: '1', icon: '🔢' }, { text: '7', icon: '🔢' },
+              { text: '13', icon: '🔢' }, { text: '19', icon: '🔢' },
+              { text: '25', icon: '🔢' }, { text: '31', icon: '🔢' },
+              { text: '47', icon: '🔢' }, { text: '53', icon: '🔢' },
+              { text: '69', icon: '🔢' }, { text: '75', icon: '🔢' },
+              { text: '81', icon: '🔢' }, { text: '99', icon: '🔢' }
+            ]
+          }
+        ]
+      },
+      animals: {
+        title: 'IPAS: Herbivora, Karnivora, Omnivora',
+        baskets: [
+          {
+            name: 'Herbivora',
+            items: [
+              { text: 'Sapi', icon: '🐄' },
+              { text: 'Kambing', icon: '🐐' },
+              { text: 'Kelinci', icon: '🐇' },
+              { text: 'Kuda', icon: '🐎' },
+              { text: 'Jerapah', icon: '🦒' },
+              { text: 'Gajah', icon: '🐘' },
+              { text: 'Rusa', icon: '🦌' }
+            ]
+          },
+          {
+            name: 'Karnivora',
+            items: [
+              { text: 'Harimau', icon: '🐅' },
+              { text: 'Singa', icon: '🦁' },
+              { text: 'Buaya', icon: '🐊' },
+              { text: 'Elang', icon: '🦅' },
+              { text: 'Hiu', icon: '🦈' },
+              { text: 'Serigala', icon: '🐺' },
+              { text: 'Ular', icon: '🐍' }
+            ]
+          },
+          {
+            name: 'Omnivora',
+            items: [
+              { text: 'Ayam', icon: '🐔' },
+              { text: 'Bebek', icon: '🦆' },
+              { text: 'Beruang', icon: '🐻' },
+              { text: 'Monyet', icon: '🐒' },
+              { text: 'Tikus', icon: '🐁' },
+              { text: 'Orangutan', icon: '🦧' },
+              { text: 'Burung Gagak', icon: '🐦‍⬛' }
+            ]
+          }
+        ]
+      },
+      ppkn: {
+        title: 'PPKn: Hak vs Kewajiban di Sekolah',
+        baskets: [
+          {
+            name: 'Hak di Sekolah',
+            items: [
+              { text: 'Mendapat Ilmu', icon: '🎓' },
+              { text: 'Memakai Perpustakaan', icon: '📚' },
+              { text: 'Bertanya pada Guru', icon: '🙋' },
+              { text: 'Mendapat Nilai', icon: '📝' },
+              { text: 'Bermain saat Istirahat', icon: '⛹️' },
+              { text: 'Kelas yang Bersih', icon: '🏫' },
+              { text: 'Diperlakukan Adil', icon: '🤝' }
+            ]
+          },
+          {
+            name: 'Kewajiban di Sekolah',
+            items: [
+              { text: 'Piket Kelas', icon: '🧹' },
+              { text: 'Memakai Seragam Rapi', icon: '👔' },
+              { text: 'Datang Tepat Waktu', icon: '⏰' },
+              { text: 'Menghormati Guru', icon: '🙏' },
+              { text: 'Mengerjakan Tugas', icon: '✍️' },
+              { text: 'Menjaga Kebersihan', icon: '🗑️' },
+              { text: 'Menaati Tata Tertib', icon: '📜' }
+            ]
+          }
+        ]
+      }
+    };
+
+    const DEFAULT_CUSTOM_DATA = {
+      basketCount: 2,
+      baskets: [
+        { name: 'Buah-Buahan', itemsText: 'Apel, Mangga, Pisang, Jeruk, Semangka, Anggur' },
+        { name: 'Sayur-Sayuran', itemsText: 'Wortel, Bayam, Brokoli, Kangkung, Tomat, Sawi' },
+        { name: 'Lauk Pauk', itemsText: 'Telur, Ikan, Ayam, Tempe, Tahu' }
+      ]
+    };
+
+    const BASKET_STYLES = ['basket-orange', 'basket-blue', 'basket-green'];
+
+    /**
+     * 3. STATE UTAMA PERMAINAN
+     */
+    const State = {
+      config: {
+        mode: 1, // 1 atau 2 pemain
+        p1Name: 'Pemain 1',
+        p2Name: 'Pemain 2',
+        duration: 60,
+        comboMode: 'standard', // 'standard' | 'fast'
+        packKey: 'living'
+      },
+      customData: JSON.parse(JSON.stringify(DEFAULT_CUSTOM_DATA)),
+      status: 'lobby', // 'lobby' | 'countdown' | 'playing' | 'ended'
+      timeLeft: 60,
+      timerInterval: null,
+      activeBaskets: [], // [{ name, items: [{ text, icon }] }]
+      players: []
+    };
+
+    /**
+     * 4. PENGELOLAAN DATA KUSTOM & LOCALSTORAGE
+     */
+    function loadCustomFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.baskets) && parsed.baskets.length >= 2) {
+            State.customData = parsed;
+          }
+        }
+      } catch (_) {}
+      updateCustomSummary();
+    }
+
+    function saveCustomToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(State.customData));
+      } catch (_) {}
+      updateCustomSummary();
+    }
+
+    function updateCustomSummary() {
+      const el = document.getElementById('custom-pack-summary');
+      const count = State.customData.basketCount;
+      const names = State.customData.baskets.slice(0, count).map(b => b.name || 'Kategori').join(' vs ');
+      el.textContent = `${count} Keranjang • ${names}`;
+    }
+
+    function renderCustomEditorInputs() {
+      const container = document.getElementById('custom-baskets-inputs');
+      const count = State.customData.basketCount;
+      container.className = count === 3 ? 'grid-3' : 'grid-2';
+      container.innerHTML = '';
+
+      document.getElementById('btn-custom-2b').className = `btn-3d ${count === 2 ? 'btn-orange' : 'btn-slate'}`;
+      document.getElementById('btn-custom-3b').className = `btn-3d ${count === 3 ? 'btn-orange' : 'btn-slate'}`;
+
+      const colors = ['#f7630c', '#0284c7', '#16a34a'];
+      for (let i = 0; i < count; i++) {
+        const b = State.customData.baskets[i] || { name: `Keranjang ${i + 1}`, itemsText: '' };
+        const div = document.createElement('div');
+        div.style.background = '#f8fafc';
+        div.style.border = `2px solid ${colors[i]}`;
+        div.style.borderRadius = '14px';
+        div.style.padding = '10px';
+        div.innerHTML = `
+          <label style="display:block; font-size:0.72rem; font-weight:900; color:${colors[i]}; margin-bottom:4px;">
+            Nama Keranjang ${i + 1}
+          </label>
+          <input type="text" class="text-input custom-b-name" data-idx="${i}" value="${escapeHtml(b.name)}" maxlength="22" style="margin-bottom:8px;" />
+          <label style="display:block; font-size:0.7rem; font-weight:800; color:#64748b; margin-bottom:4px;">
+            Daftar Item (pisahkan dengan koma)
+          </label>
+          <textarea rows="3" class="textarea-input custom-b-items" data-idx="${i}" placeholder="Item 1, Item 2, Item 3">${escapeHtml(b.itemsText)}</textarea>
+        `;
+        container.appendChild(div);
+      }
+
+      container.querySelectorAll('.custom-b-name').forEach(inp => {
+        inp.addEventListener('input', () => {
+          const i = Number(inp.dataset.idx);
+          State.customData.baskets[i].name = inp.value;
+          saveCustomToStorage();
+        });
+      });
+
+      container.querySelectorAll('.custom-b-items').forEach(ta => {
+        ta.addEventListener('input', () => {
+          const i = Number(ta.dataset.idx);
+          State.customData.baskets[i].itemsText = ta.value;
+          saveCustomToStorage();
+        });
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getSelectedTopicData() {
+      if (State.config.packKey === 'custom') {
+        const count = State.customData.basketCount;
+        const baskets = [];
+        for (let i = 0; i < count; i++) {
+          const rawB = State.customData.baskets[i];
+          const parsedItems = (rawB.itemsText || '')
+            .split(',')
+            .map(s => s.trim())
+            .filter(Boolean)
+            .map(text => ({ text, icon: '🏷️' }));
+
+          baskets.push({
+            name: (rawB.name || `Keranjang ${i + 1}`).trim(),
+            items: parsedItems.length > 0 ? parsedItems : [{ text: `Contoh ${i + 1}`, icon: '🏷️' }]
+          });
+        }
+        return {
+          title: 'Materi Kustom: ' + baskets.map(b => b.name).join(' vs '),
+          baskets
+        };
+      }
+      return PRESET_PACKS[State.config.packKey];
+    }
+
+    /**
+     * 5. INISIALISASI PEMAIN, DEK KARTU & RENDER KERANJANG
+     */
+    function createPlayerState(index, name) {
+      return {
+        index,
+        name,
+        score: 0,
+        streak: 0,
+        bestStreak: 0,
+        correctCount: 0,
+        totalAttempts: 0,
+        deck: [],
+        currentItem: null,
+        locked: false,
+        dragState: null
+      };
+    }
+
+    function refillPlayerDeck(player) {
+      const pool = [];
+      State.activeBaskets.forEach((b, bIdx) => {
+        b.items.forEach(item => {
+          pool.push({
+            text: item.text,
+            icon: item.icon,
+            targetBasketIdx: bIdx
+          });
+        });
+      });
+      // Fisher-Yates Shuffle
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      player.deck = pool;
+    }
+
+    function drawNextCard(player) {
+      if (player.deck.length === 0) {
+        refillPlayerDeck(player);
+      }
+      // Hindari kartu identik muncul berturut-turut jika dek > 1
+      let next = player.deck.pop();
+      if (player.currentItem && next.text === player.currentItem.text && player.deck.length > 0) {
+        const alt = player.deck.pop();
+        player.deck.unshift(next);
+        next = alt;
+      }
+      player.currentItem = next;
+      renderPlayerCard(player);
+    }
+
+    function renderBasketsForPlayer(player) {
+      const container = document.getElementById(`baskets-${player.index}`);
+      const count = State.activeBaskets.length;
+      container.className = `baskets-row cols-${count}`;
+      container.innerHTML = '';
+
+      const keyHintsP1 = ['1', '2', '3'];
+      const keyHintsP2 = ['←', '↓', '→'];
+
+      State.activeBaskets.forEach((b, bIdx) => {
+        const styleClass = BASKET_STYLES[bIdx % BASKET_STYLES.length];
+        const keyLabel = State.config.mode === 1
+          ? keyHintsP1[bIdx]
+          : (player.index === 0 ? ['A', 'S', 'D'][bIdx] : keyHintsP2[bIdx]);
+
+        const btn = document.createElement('div');
+        btn.className = `basket-target ${styleClass}`;
+        btn.dataset.playerIdx = player.index;
+        btn.dataset.basketIdx = bIdx;
+        btn.innerHTML = `
+          <span class="basket-key-badge">${keyLabel}</span>
+          <span class="basket-combo-star">★ KOMBO 2x</span>
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="rgba(255,255,255,0.92)" aria-hidden="true">
+            <path d="M3 10h18l-1.5 9A2.5 2.5 0 0 1 17.03 21H6.97a2.5 2.5 0 0 1-2.47-2L3 10zm5-6h8l1.6 4H6.4L8 4z"/>
+          </svg>
+          <div class="basket-title">${escapeHtml(b.name)}</div>
+        `;
+
+        // Klik/ketuk langsung keranjang untuk memasukkan kartu aktif
+        btn.addEventListener('pointerdown', (e) => {
+          if (State.status !== 'playing' || player.locked) return;
+          e.preventDefault();
+          evaluateSort(player, bIdx, btn);
+        });
+
+        container.appendChild(btn);
+      });
+    }
+
+    function renderPlayerCard(player) {
+      const zone = document.getElementById(`spawn-zone-${player.index}`);
+      const oldCard = zone.querySelector('.item-card');
+      if (oldCard) oldCard.remove();
+
+      const item = player.currentItem;
+      if (!item) return;
+
+      const card = document.createElement('div');
+      card.className = 'item-card pop-in';
+      card.id = `active-card-${player.index}`;
+      card.innerHTML = `
+        <div class="item-visual">${item.icon}</div>
+        <div class="item-label">${escapeHtml(item.text)}</div>
+      `;
+
+      attachMultiTouchDrag(card, player);
+      zone.appendChild(card);
+    }
+
+    /**
+     * 6. KONTROL DRAG-AND-DROP MULTI-TOUCH (POINTER EVENTS API)
+     * Setiap kartu melacak pointerId-nya sendiri sehingga P1 & P2 di IFP
+     * dapat menyeret kartu secara bersamaan tanpa saling bentrok.
+     */
+    function attachMultiTouchDrag(card, player) {
+      card.addEventListener('pointerdown', (e) => {
+        if (State.status !== 'playing' || player.locked) return;
+        e.preventDefault();
+        e.stopPropagation();
+
+        card.classList.remove('pop-in', 'shake-error');
+        card.classList.add('dragging');
+
+        player.dragState = {
+          pointerId: e.pointerId,
+          startX: e.clientX,
+          startY: e.clientY,
+          dx: 0,
+          dy: 0
+        };
+
+        try {
+          card.setPointerCapture(e.pointerId);
+        } catch (_) {}
+      });
+
+      card.addEventListener('pointermove', (e) => {
+        const ds = player.dragState;
+        if (!ds || ds.pointerId !== e.pointerId) return;
+        e.preventDefault();
+
+        ds.dx = e.clientX - ds.startX;
+        ds.dy = e.clientY - ds.startY;
+        const rot = Math.max(-14, Math.min(14, ds.dx * 0.05));
+        card.style.transform = `translate3d(${ds.dx}px, ${ds.dy}px, 0) rotate(${rot}deg) scale(1.05)`;
+
+        highlightHoveredBasket(player, e.clientX, e.clientY);
+      });
+
+      const finishDrag = (e) => {
+        const ds = player.dragState;
+        if (!ds || ds.pointerId !== e.pointerId) return;
+        player.dragState = null;
+        card.classList.remove('dragging');
+        clearBasketHighlights(player.index);
+
+        const targetBasketIdx = findBasketAtPoint(player.index, e.clientX, e.clientY);
+        if (targetBasketIdx !== -1 && State.status === 'playing' && !player.locked) {
+          const basketEl = document.querySelector(`#baskets-${player.index} .basket-target[data-basket-idx="${targetBasketIdx}"]`);
+          evaluateSort(player, targetBasketIdx, basketEl);
+        } else {
+          // Kembalikan kartu ke posisi semula dengan mulus
+          card.style.transition = 'transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1)';
+          card.style.transform = 'translate3d(0, 0, 0) rotate(0deg) scale(1)';
+          setTimeout(() => {
+            if (card) card.style.transition = '';
+          }, 210);
+        }
+      };
+
+      card.addEventListener('pointerup', finishDrag);
+      card.addEventListener('pointercancel', finishDrag);
+    }
+
+    function findBasketAtPoint(playerIdx, clientX, clientY) {
+      const baskets = document.querySelectorAll(`#baskets-${playerIdx} .basket-target`);
+      for (const b of baskets) {
+        const rect = b.getBoundingClientRect();
+        // Tambahkan toleransi 14px di sekeliling keranjang agar nyaman untuk jari siswa
+        if (
+          clientX >= rect.left - 14 &&
+          clientX <= rect.right + 14 &&
+          clientY >= rect.top - 14 &&
+          clientY <= rect.bottom + 14
+        ) {
+          return Number(b.dataset.basketIdx);
+        }
+      }
+      return -1;
+    }
+
+    function highlightHoveredBasket(player, clientX, clientY) {
+      const hoveredIdx = findBasketAtPoint(player.index, clientX, clientY);
+      document.querySelectorAll(`#baskets-${player.index} .basket-target`).forEach(b => {
+        b.classList.toggle('drag-over', Number(b.dataset.basketIdx) === hoveredIdx);
+      });
+    }
+
+    function clearBasketHighlights(playerIdx) {
+      document.querySelectorAll(`#baskets-${playerIdx} .basket-target`).forEach(b => {
+        b.classList.remove('drag-over');
+      });
+    }
+
+    /**
+     * 7. EVALUASI JAWABAN, KOMBO 2x & UMPAN BALIK VISUAL
+     */
+    function evaluateSort(player, chosenBasketIdx, basketEl) {
+      if (!player.currentItem || player.locked) return;
+      player.locked = true;
+      player.totalAttempts += 1;
+
+      const isCorrect = chosenBasketIdx === player.currentItem.targetBasketIdx;
+      const card = document.getElementById(`active-card-${player.index}`);
+
+      if (isCorrect) {
+        player.correctCount += 1;
+        player.streak += 1;
+        if (player.streak > player.bestStreak) {
+          player.bestStreak = player.streak;
+        }
+
+        const isCombo = player.streak >= 3;
+        const points = isCombo ? 20 : 10;
+        player.score += points;
+
+        if (isCombo) {
+          AudioEngine.combo();
+        } else {
+          AudioEngine.correct();
+        }
+
+        // Animasi kartu melesat ke arah keranjang tujuan
+        if (card && basketEl) {
+          const cRect = card.getBoundingClientRect();
+          const bRect = basketEl.getBoundingClientRect();
+          const tx = (bRect.left + bRect.width / 2) - (cRect.left + cRect.width / 2);
+          const ty = (bRect.top + bRect.height / 2) - (cRect.top + cRect.height / 2);
+          card.classList.add('fly-success');
+          card.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(0.25)`;
+        }
+
+        spawnFloatingText(player.index, basketEl, isCombo ? `🔥 +${points}` : `+${points}`, isCombo ? '#f59e0b' : '#16a34a');
+        updatePlayerHUD(player);
+
+        const nextDelay = State.config.comboMode === 'fast' ? 140 : 230;
+        setTimeout(() => {
+          player.locked = false;
+          if (State.status === 'playing') {
+            drawNextCard(player);
+          }
+        }, nextDelay);
+      } else {
+        // Jawaban salah: reset beruntun, kartu bergetar, lalu kembali ke tengah
+        player.streak = 0;
+        AudioEngine.wrong();
+        updatePlayerHUD(player);
+
+        if (card) {
+          card.style.transform = 'translate3d(0, 0, 0)';
+          card.classList.remove('pop-in', 'shake-error');
+          void card.offsetWidth; // trigger reflow
+          card.classList.add('shake-error');
+        }
+
+        spawnFloatingText(player.index, card || basketEl, 'Coba Lagi!', '#dc2626');
+
+        setTimeout(() => {
+          if (card) card.classList.remove('shake-error');
+          player.locked = false;
+        }, 420);
+      }
+    }
+
+    function spawnFloatingText(playerIdx, anchorEl, text, color) {
+      const lane = document.getElementById(`lane-${playerIdx}`);
+      if (!lane || !anchorEl) return;
+
+      const laneRect = lane.getBoundingClientRect();
+      const elRect = anchorEl.getBoundingClientRect();
+
+      const badge = document.createElement('div');
+      badge.className = 'floating-feedback';
+      badge.textContent = text;
+      badge.style.color = color;
+      badge.style.left = `${(elRect.left - laneRect.left) + elRect.width / 2}px`;
+      badge.style.top = `${(elRect.top - laneRect.top) + 12}px`;
+
+      lane.appendChild(badge);
+      setTimeout(() => badge.remove(), 860);
+    }
+
+    function updatePlayerHUD(player) {
+      document.getElementById(`p${player.index + 1}-score-hud`).textContent = player.score;
+
+      const pill = document.getElementById(`p${player.index + 1}-streak-pill`);
+      const isCombo = player.streak >= 3;
+      if (isCombo) {
+        pill.classList.add('combo-active');
+        pill.innerHTML = `<span>🔥 KOMBO 2x (${player.streak})</span>`;
+      } else {
+        pill.classList.remove('combo-active');
+        pill.innerHTML = `<span>🔥 Beruntun: ${player.streak}</span>`;
+      }
+
+      // Nyalakan efek api/bintang emas pada keranjang jika Kombo 2x aktif
+      document.querySelectorAll(`#baskets-${player.index} .basket-target`).forEach(b => {
+        b.classList.toggle('combo-glow', isCombo);
+      });
+    }
+
+    /**
+     * 8. ALUR MULAI, TIMER & LAYAR AKHIR PERTANDINGAN
+     */
+    function startGame() {
+      // Ambil pengaturan terbaru dari form
+      State.config.p1Name = document.getElementById('inp-p1-name').value.trim() || 'Pemain 1';
+      State.config.p2Name = document.getElementById('inp-p2-name').value.trim() || 'Pemain 2';
+
+      const topic = getSelectedTopicData();
+      State.activeBaskets = topic.baskets;
+
+      // Update Header Info
+      const modeText = State.config.mode === 1 ? 'Mode 1 Pemain' : 'Duel 2 Pemain';
+      document.getElementById('header-topic-info').textContent = `${topic.title} • ${modeText}`;
+
+      // Atur tampilan 1 Lane vs 2 Lane
+      const arena = document.getElementById('game-arena');
+      const lane1 = document.getElementById('lane-1');
+      if (State.config.mode === 2) {
+        arena.classList.add('two-players');
+        lane1.style.display = 'flex';
+      } else {
+        arena.classList.remove('two-players');
+        lane1.style.display = 'none';
+      }
+
+      // Siapkan State Pemain
+      State.players = [];
+      const p1 = createPlayerState(0, State.config.p1Name);
+      State.players.push(p1);
+      document.getElementById('p1-name-hud').textContent = p1.name;
+      renderBasketsForPlayer(p1);
+      updatePlayerHUD(p1);
+
+      if (State.config.mode === 2) {
+        const p2 = createPlayerState(1, State.config.p2Name);
+        State.players.push(p2);
+        document.getElementById('p2-name-hud').textContent = p2.name;
+        renderBasketsForPlayer(p2);
+        updatePlayerHUD(p2);
+      }
+
+      // Bersihkan kartu lama & konfeti
+      [0, 1].forEach(idx => {
+        const old = document.querySelector(`#spawn-zone-${idx} .item-card`);
+        if (old) old.remove();
+      });
+      document.getElementById('confetti-layer').innerHTML = '';
+
+      // Reset Timer
+      clearInterval(State.timerInterval);
+      State.timeLeft = State.config.duration;
+      updateTimerDisplay();
+
+      // Tutup semua modal
+      document.getElementById('settings-modal').classList.add('hidden');
+      document.getElementById('victory-modal').classList.add('hidden');
+      document.getElementById('btn-close-modal').style.display = 'inline-flex';
+
+      // Jalankan Hitung Mundur 3 - 2 - 1 - MULAI!
+      runCountdown(() => {
+        State.status = 'playing';
+        State.players.forEach(p => drawNextCard(p));
+        startMatchTimer();
+      });
+    }
+
+    function runCountdown(onComplete) {
+      State.status = 'countdown';
+      const overlay = document.getElementById('countdown-overlay');
+      const numEl = document.getElementById('countdown-number');
+      overlay.classList.add('active');
+
+      const steps = ['3', '2', '1', 'MULAI!'];
+      let idx = 0;
+
+      function nextStep() {
+        if (State.status !== 'countdown') return;
+        if (idx >= steps.length) {
+          overlay.classList.remove('active');
+          onComplete();
+          return;
+        }
+        const label = steps[idx];
+        numEl.textContent = label;
+        numEl.style.animation = 'none';
+        void numEl.offsetWidth;
+        numEl.style.animation = 'cardPopIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)';
+        AudioEngine.tick(label === 'MULAI!');
+        idx++;
+        setTimeout(nextStep, 600);
+      }
+
+      nextStep();
+    }
+
+    function startMatchTimer() {
+      clearInterval(State.timerInterval);
+      State.timerInterval = setInterval(() => {
+        if (State.status !== 'playing') return;
+        State.timeLeft -= 1;
+        updateTimerDisplay();
+        if (State.timeLeft <= 0) {
+          endMatch();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const pill = document.getElementById('timer-pill');
+      const text = document.getElementById('timer-text');
+      text.textContent = `${Math.max(0, State.timeLeft)}d`;
+      pill.classList.toggle('urgent', State.timeLeft <= 10 && State.timeLeft > 0);
+    }
+
+    function endMatch() {
+      clearInterval(State.timerInterval);
+      State.status = 'ended';
+      AudioEngine.victory();
+      launchConfetti();
+
+      const headline = document.getElementById('victory-headline');
+      const container = document.getElementById('victory-stats-container');
+
+      if (State.config.mode === 1) {
+        const p1 = State.players[0];
+        headline.textContent = `HEBAT, ${p1.name.toUpperCase()}!`;
+        container.className = '';
+        container.innerHTML = buildPlayerResultCard(p1, '#f7630c', true);
+      } else {
+        const [p1, p2] = State.players;
+        if (p1.score > p2.score) {
+          headline.textContent = `🏆 ${p1.name.toUpperCase()} MENANG!`;
+        } else if (p2.score > p1.score) {
+          headline.textContent = `🏆 ${p2.name.toUpperCase()} MENANG!`;
+        } else {
+          headline.textContent = '🤝 PERTANDINGAN SERI!';
+        }
+        container.className = 'grid-2';
+        container.innerHTML =
+          buildPlayerResultCard(p1, '#f7630c', p1.score >= p2.score) +
+          buildPlayerResultCard(p2, '#0284c7', p2.score >= p1.score);
+      }
+
+      document.getElementById('victory-modal').classList.remove('hidden');
+    }
+
+    function buildPlayerResultCard(player, accentColor, isWinner) {
+      const accuracy = player.totalAttempts > 0
+        ? Math.round((player.correctCount / player.totalAttempts) * 100)
+        : 0;
+
+      return `
+        <div class="panel-box" style="border-color:${accentColor}; position:relative;">
+          ${isWinner ? `<div style="position:absolute; top:-13px; right:14px; background:#facc15; color:#78350f; font-family:'Lilita One',sans-serif; font-size:0.8rem; padding:2px 10px; border-radius:999px; border:2px solid #fff;">★ TERBAIK</div>` : ''}
+          <div style="font-family:'Lilita One',sans-serif; font-size:1.35rem; color:${accentColor}; margin-bottom:4px;">
+            ${escapeHtml(player.name)}
+          </div>
+          <div style="font-family:'Lilita One',sans-serif; font-size:3.1rem; color:#1e293b; line-height:1.05; margin-bottom:10px;">
+            ${player.score} <span style="font-size:1.1rem; color:#64748b;">POIN</span>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:12px;">
+            <div>
+              <div style="font-weight:900; font-size:1.05rem; color:#16a34a;">${player.correctCount}</div>
+              <div style="font-size:0.68rem; font-weight:800; color:#64748b;">Benar</div>
+            </div>
+            <div>
+              <div style="font-weight:900; font-size:1.05rem; color:#0284c7;">${accuracy}%</div>
+              <div style="font-size:0.68rem; font-weight:800; color:#64748b;">Akurasi</div>
+            </div>
+            <div>
+              <div style="font-weight:900; font-size:1.05rem; color:#f59e0b;">${player.bestStreak}x</div>
+              <div style="font-size:0.68rem; font-weight:800; color:#64748b;">Kombo Max</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function launchConfetti() {
+      const layer = document.getElementById('confetti-layer');
+      layer.innerHTML = '';
+      const colors = ['#f7630c', '#f59e0b', '#0284c7', '#16a34a', '#ec4899', '#8b5cf6'];
+      for (let i = 0; i < 90; i++) {
+        const p = document.createElement('div');
+        p.className = 'confetti-piece';
+        const w = 8 + Math.random() * 9;
+        p.style.width = `${w}px`;
+        p.style.height = `${w * 0.55}px`;
+        p.style.left = `${Math.random() * 100}vw`;
+        p.style.background = colors[i % colors.length];
+        p.style.animationDuration = `${2.2 + Math.random() * 2.2}s`;
+        p.style.animationDelay = `${Math.random() * 0.6}s`;
+        layer.appendChild(p);
+      }
+    }
+
+    /**
+     * 9. INISIALISASI KONTROL UI LOBBY & KEYBOARD
+     */
+    function initEventListeners() {
+      // Pilihan Mode Pemain (1P vs 2P)
+      document.querySelectorAll('[data-mode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          AudioEngine.click();
+          document.querySelectorAll('[data-mode]').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          State.config.mode = Number(btn.dataset.mode);
+          document.getElementById('p2-name-box').style.display = State.config.mode === 2 ? 'block' : 'none';
+        });
+      });
+
+      // Pilihan Durasi
+      document.querySelectorAll('[data-duration]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          AudioEngine.click();
+          document.querySelectorAll('[data-duration]').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          State.config.duration = Number(btn.dataset.duration);
+        });
+      });
+
+      // Pilihan Tempo Kombo
+      document.querySelectorAll('[data-combo]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          AudioEngine.click();
+          document.querySelectorAll('[data-combo]').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          State.config.comboMode = btn.dataset.combo;
+        });
+      });
+
+      // Pilihan Paket Materi
+      document.querySelectorAll('[data-pack]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          AudioEngine.click();
+          document.querySelectorAll('[data-pack]').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          State.config.packKey = btn.dataset.pack;
+        });
+      });
+
+      // Toggle Editor Kategori Kustom Guru
+      const editorBox = document.getElementById('custom-editor-box');
+      document.getElementById('btn-toggle-custom-editor').addEventListener('click', () => {
+        AudioEngine.click();
+        const isHidden = editorBox.style.display === 'none';
+        editorBox.style.display = isHidden ? 'block' : 'none';
+        if (isHidden) {
+          // Otomatis pilih kartu Materi Kustom Guru saat editor dibuka
+          document.querySelectorAll('[data-pack]').forEach(b => b.classList.remove('selected'));
+          document.getElementById('card-pack-custom').classList.add('selected');
+          State.config.packKey = 'custom';
+          renderCustomEditorInputs();
+        }
+      });
+
+      document.getElementById('btn-custom-2b').addEventListener('click', () => {
+        AudioEngine.click();
+        State.customData.basketCount = 2;
+        saveCustomToStorage();
+        renderCustomEditorInputs();
+      });
+
+      document.getElementById('btn-custom-3b').addEventListener('click', () => {
+        AudioEngine.click();
+        State.customData.basketCount = 3;
+        saveCustomToStorage();
+        renderCustomEditorInputs();
+      });
+
+      // Tombol Mulai, Ulangi, Pengaturan, Mute, Fullscreen
+      document.getElementById('btn-start-game').addEventListener('click', startGame);
+      document.getElementById('btn-play-again').addEventListener('click', startGame);
+      document.getElementById('btn-restart-now').addEventListener('click', () => {
+        AudioEngine.click();
+        startGame();
+      });
+
+      const openSettings = () => {
+        AudioEngine.click();
+        clearInterval(State.timerInterval);
+        State.status = 'lobby';
+        document.getElementById('victory-modal').classList.add('hidden');
+        document.getElementById('settings-modal').classList.remove('hidden');
+      };
+
+      document.getElementById('btn-open-settings').addEventListener('click', openSettings);
+      document.getElementById('btn-change-topic').addEventListener('click', openSettings);
+
+      document.getElementById('btn-close-modal').addEventListener('click', () => {
+        AudioEngine.click();
+        document.getElementById('settings-modal').classList.add('hidden');
+        if (State.timeLeft > 0 && State.players.length > 0) {
+          State.status = 'playing';
+          startMatchTimer();
+        }
+      });
+
+      document.getElementById('btn-toggle-sound').addEventListener('click', () => {
+        const isMuted = AudioEngine.toggleMute();
+        document.getElementById('icon-sound-on').style.display = isMuted ? 'none' : 'block';
+        document.getElementById('icon-sound-off').style.display = isMuted ? 'block' : 'none';
+      });
+
+      document.getElementById('btn-fullscreen').addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      });
+
+      // Pintasan Keyboard untuk Bermain Cepat
+      window.addEventListener('keydown', (e) => {
+        if (State.status !== 'playing') return;
+        const basketCount = State.activeBaskets.length;
+
+        if (State.config.mode === 1) {
+          const p1 = State.players[0];
+          const map1P = {
+            Digit1: 0, Numpad1: 0, ArrowLeft: 0,
+            Digit2: 1, Numpad2: 1, ArrowRight: 1, ArrowDown: 1,
+            Digit3: 2, Numpad3: 2
+          };
+          if (e.code in map1P && map1P[e.code] < basketCount) {
+            const idx = map1P[e.code];
+            const el = document.querySelector(`#baskets-0 .basket-target[data-basket-idx="${idx}"]`);
+            evaluateSort(p1, idx, el);
+          }
+        } else {
+          // Mode 2 Pemain: P1 memakai A/S/D, P2 memakai Panah Kiri/Bawah/Kanan
+          const p1 = State.players[0];
+          const p2 = State.players[1];
+          const mapP1 = { KeyA: 0, KeyS: 1, KeyD: 2 };
+          const mapP2 = { ArrowLeft: 0, ArrowDown: 1, ArrowRight: 2 };
+
+          if (e.code in mapP1 && mapP1[e.code] < basketCount) {
+            const idx = mapP1[e.code];
+            const el = document.querySelector(`#baskets-0 .basket-target[data-basket-idx="${idx}"]`);
+            evaluateSort(p1, idx, el);
+          }
+          if (e.code in mapP2 && mapP2[e.code] < basketCount) {
+            const idx = mapP2[e.code];
+            const el = document.querySelector(`#baskets-1 .basket-target[data-basket-idx="${idx}"]`);
+            evaluateSort(p2, idx, el);
+          }
+        }
+      });
+    }
+
+    // Bootstrap
+    window.addEventListener('DOMContentLoaded', () => {
+      loadCustomFromStorage();
+      initEventListeners();
+    });
+  </script>
+</body>
+</html>

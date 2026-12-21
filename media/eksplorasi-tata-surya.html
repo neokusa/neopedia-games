@@ -1,0 +1,2237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Eksplorasi Tata Surya - Media Presentasi Interaktif Kelas</title>
+  <!-- Google Fonts: Lilita One & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Lilita+One&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --space-deep: #0b1026;
+      --space-mid: #17224d;
+      --accent-orange: #f7630c;
+      --accent-orange-soft: #fff7ed;
+      --accent-yellow: #facc15;
+      --accent-blue: #0284c7;
+      --accent-green: #16a34a;
+      --surface-white: #ffffff;
+      --surface-slate: #f8fafc;
+      --ink-dark: #0f172a;
+      --ink-muted: #475569;
+      --border-bold: 3px solid #0f172a;
+      --shadow-bold: 4px 4px 0 #0f172a;
+      --shadow-sm: 2.5px 2.5px 0 #0f172a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 35% 35%, var(--space-mid) 0%, var(--space-deep) 75%);
+      color: var(--ink-dark);
+    }
+
+    .font-display {
+      font-family: 'Lilita One', 'Inter', sans-serif;
+      letter-spacing: 0.03em;
+    }
+
+    /* ==================== TOMBOL & KARTU GAYA PRESENTASI KELAS ==================== */
+    .neo-btn {
+      border: 2.5px solid #0f172a;
+      box-shadow: var(--shadow-sm);
+      border-radius: 14px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.14s ease, color 0.14s ease;
+      touch-action: manipulation;
+      white-space: nowrap;
+    }
+
+    .neo-btn:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 #0f172a;
+    }
+
+    .neo-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 #0f172a;
+    }
+
+    .neo-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-orange { background: var(--accent-orange); color: #ffffff; }
+    .btn-yellow { background: var(--accent-yellow); color: var(--ink-dark); }
+    .btn-white  { background: #ffffff; color: var(--ink-dark); }
+    .btn-blue   { background: var(--accent-blue); color: #ffffff; }
+    .btn-green  { background: var(--accent-green); color: #ffffff; }
+    .btn-dark   { background: #1e293b; color: #f8fafc; border-color: #475569; }
+
+    /* ==================== KERANGKA UTAMA 100VH ==================== */
+    #app-shell {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 10px 14px;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    /* 1. TOP HEADER BAR */
+    .top-header {
+      background: rgba(15, 23, 42, 0.86);
+      backdrop-filter: blur(8px);
+      border: 2.5px solid rgba(255, 255, 255, 0.18);
+      border-radius: 18px;
+      padding: 7px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+      z-index: 20;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-family: 'Lilita One', sans-serif;
+      font-size: clamp(1.15rem, 2.1vw, 1.65rem);
+      color: #ffffff;
+      text-shadow: 2px 2px 0 var(--accent-orange);
+      white-space: nowrap;
+    }
+
+    .mode-switcher {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 4px;
+      border-radius: 15px;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .mode-pill {
+      border: none;
+      border-radius: 11px;
+      padding: 7px 13px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: clamp(0.75rem, 1.1vw, 0.88rem);
+      cursor: pointer;
+      color: #cbd5e1;
+      background: transparent;
+      transition: all 0.14s ease;
+      touch-action: manipulation;
+      white-space: nowrap;
+    }
+
+    .mode-pill:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .mode-pill.active {
+      background: var(--accent-orange);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(247, 99, 12, 0.5);
+    }
+
+    .header-utils {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .util-btn {
+      padding: 7px 11px;
+      font-size: 0.8rem;
+      border-radius: 12px;
+    }
+
+    /* 2. WORKSPACE UTAMA (STAGE KIRI ~68% + INSPECTOR KANAN ~32%) */
+    .main-workspace {
+      flex: 1;
+      display: flex;
+      gap: 12px;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* Kolom Kiri: Stage Interaktif + Dock Planet Bawah */
+    .stage-column {
+      flex: 0 0 68%;
+      max-width: 68%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .interactive-viewport {
+      flex: 1;
+      position: relative;
+      border-radius: 22px;
+      border: 2.5px solid rgba(255, 255, 255, 0.22);
+      background: radial-gradient(circle at 48% 48%, #1a285c 0%, #090d20 82%);
+      overflow: hidden;
+      min-height: 0;
+      box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Latar Belakang Bintang Berkelip & Bintang Jatuh */
+    .stars-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .star-dot {
+      position: absolute;
+      border-radius: 50%;
+      background: #ffffff;
+      animation: twinkle var(--tw-dur, 3s) infinite ease-in-out alternate;
+    }
+
+    .nebula-glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(55px);
+      pointer-events: none;
+      opacity: 0.25;
+      z-index: 1;
+    }
+
+    .shooting-star {
+      position: absolute;
+      width: 90px;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(255,255,255,0) 0%, #ffffff 100%);
+      border-radius: 999px;
+      opacity: 0;
+      transform: rotate(-28deg);
+      animation: shoot 9s infinite ease-in;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* VIEW 1: SIMULASI ORBIT */
+    #view-orbit {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    #view-orbit:active {
+      cursor: grabbing;
+    }
+
+    #solar-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .planet-hit-group {
+      cursor: pointer;
+    }
+
+    .planet-label-svg {
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 11px;
+      fill: #f8fafc;
+      text-anchor: middle;
+      pointer-events: none;
+      paint-order: stroke fill;
+      stroke: #0b1026;
+      stroke-width: 3.5px;
+      stroke-linejoin: round;
+    }
+
+    /* Floating Controls di dalam Stage Orbit */
+    .orbit-top-overlay {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+      z-index: 12;
+    }
+
+    .orbit-status-badge {
+      pointer-events: auto;
+      background: rgba(15, 23, 42, 0.84);
+      color: #f8fafc;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .zoom-pill-group {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .orbit-bottom-controls {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      border-radius: 16px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      z-index: 12;
+    }
+
+    .control-cluster {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .speed-slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: #f8fafc;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 5px 10px;
+      border-radius: 11px;
+    }
+
+    .speed-slider-wrap input[type="range"] {
+      width: 96px;
+      accent-color: var(--accent-orange);
+      cursor: pointer;
+    }
+
+    .toggle-chip {
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+      color: #cbd5e1;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .toggle-chip.on {
+      background: rgba(247, 99, 12, 0.25);
+      border-color: var(--accent-orange);
+      color: #ffffff;
+    }
+
+    /* VIEW 2: PERBANDINGAN UKURAN */
+    #view-scale {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px 18px;
+    }
+
+    #view-scale.active {
+      display: flex;
+    }
+
+    .scale-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      z-index: 4;
+    }
+
+    .scale-title-box h2 {
+      font-family: 'Lilita One', sans-serif;
+      color: #ffffff;
+      font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+    }
+
+    .scale-title-box p {
+      color: #cbd5e1;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .scale-canvas-stage {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding-left: 13%;
+      padding-right: 2%;
+      min-height: 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    .sun-edge-arc {
+      position: absolute;
+      left: -260px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 70% 50%, #fef08a 0%, #f59e0b 55%, #ea580c 100%);
+      box-shadow: 0 0 60px rgba(245, 158, 11, 0.7);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 18px;
+      transition: transform 0.15s ease;
+    }
+
+    .sun-edge-arc:hover {
+      transform: translateY(-50%) scale(1.03);
+    }
+
+    .sun-edge-label {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-family: 'Lilita One', sans-serif;
+      color: #0f172a;
+      font-size: 0.95rem;
+      letter-spacing: 0.05em;
+    }
+
+    .scale-planet-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      padding: 8px 6px;
+      border-radius: 16px;
+      transition: background 0.15s ease, transform 0.15s ease;
+      min-width: 68px;
+    }
+
+    .scale-planet-col:hover,
+    .scale-planet-col.selected {
+      background: rgba(255, 255, 255, 0.12);
+      transform: translateY(-4px);
+    }
+
+    .scale-planet-col.selected {
+      outline: 2px solid var(--accent-orange);
+    }
+
+    .scale-planet-name {
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.82rem;
+      text-align: center;
+    }
+
+    .scale-planet-km {
+      color: #facc15;
+      font-weight: 700;
+      font-size: 0.72rem;
+      text-align: center;
+    }
+
+    .scale-fun-note {
+      background: rgba(247, 99, 12, 0.22);
+      border: 2px solid var(--accent-orange);
+      border-radius: 15px;
+      padding: 10px 16px;
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* VIEW 3: KUIS KILAT KELAS */
+    #view-quiz {
+      position: absolute;
+      inset: 0;
+      z-index: 7;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow-y: auto;
+    }
+
+    #view-quiz.active {
+      display: flex;
+    }
+
+    .quiz-card-shell {
+      width: 100%;
+      max-width: 740px;
+      background: #ffffff;
+      border: var(--border-bold);
+      box-shadow: 6px 6px 0 #0f172a;
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .quiz-top-strip {
+      background: var(--accent-orange);
+      color: #ffffff;
+      padding: 11px 18px;
+      border-bottom: var(--border-bold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .quiz-content-area {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background: #f8fafc;
+    }
+
+    .quiz-q-box {
+      background: #ffffff;
+      border: 2.5px solid #0f172a;
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: clamp(1rem, 1.8vw, 1.28rem);
+      font-weight: 800;
+      color: var(--ink-dark);
+      text-align: center;
+      line-height: 1.38;
+    }
+
+    .quiz-opts-2col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .quiz-opts-2col { grid-template-columns: 1fr; }
+    }
+
+    .quiz-opt-btn {
+      background: #ffffff;
+      border: 2.5px solid #0f172a;
+      box-shadow: 3px 3px 0 #0f172a;
+      border-radius: 14px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      font-weight: 800;
+      font-size: 0.94rem;
+      color: var(--ink-dark);
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.08s ease, background 0.12s ease;
+    }
+
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: #fef9c3;
+      transform: translate(-1px, -1px);
+    }
+
+    .quiz-opt-btn.correct {
+      background: #bbf7d0 !important;
+      border-color: #15803d !important;
+      color: #14532d !important;
+    }
+
+    .quiz-opt-btn.wrong {
+      background: #fecaca !important;
+      border-color: #b91c1c !important;
+      color: #7f1d1d !important;
+    }
+
+    .opt-badge-char {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--accent-orange);
+      color: #ffffff;
+      border: 2px solid #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Lilita One', sans-serif;
+      flex-shrink: 0;
+    }
+
+    .quiz-feedback-banner {
+      display: none;
+      border: 2.5px solid #0f172a;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .quiz-feedback-banner.ok {
+      display: block;
+      background: #dcfce7;
+      color: #14532d;
+    }
+
+    .quiz-feedback-banner.no {
+      display: block;
+      background: #fee2e2;
+      color: #7f1d1d;
+    }
+
+    /* 3. BOTTOM PLANET QUICK-SELECT DOCK */
+    .planet-dock {
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(8px);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-radius: 18px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      overflow-x: auto;
+      flex-shrink: 0;
+    }
+
+    .dock-item {
+      flex: 1;
+      min-width: 72px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 2px solid transparent;
+      border-radius: 13px;
+      padding: 5px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      color: #e2e8f0;
+      transition: all 0.14s ease;
+      touch-action: manipulation;
+    }
+
+    .dock-item:hover {
+      background: rgba(255, 255, 255, 0.14);
+      transform: translateY(-2px);
+    }
+
+    .dock-item.active {
+      background: rgba(247, 99, 12, 0.28);
+      border-color: var(--accent-orange);
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(247, 99, 12, 0.35);
+    }
+
+    .dock-icon-box {
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dock-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* 4. RIGHT INSPECTOR / FACT CARD PANEL (~32%) */
+    .inspector-column {
+      flex: 1;
+      height: 100%;
+      background: var(--surface-white);
+      border: var(--border-bold);
+      box-shadow: var(--shadow-bold);
+      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .inspector-hero {
+      background: radial-gradient(circle at 50% 45%, #1e293b 0%, #0b1026 100%);
+      padding: 14px 16px 12px 16px;
+      border-bottom: var(--border-bold);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .category-badge {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      background: var(--accent-yellow);
+      color: var(--ink-dark);
+      border: 2px solid #0f172a;
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .order-badge {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+
+    .hero-planet-svg {
+      width: clamp(82px, 11vh, 108px);
+      height: clamp(82px, 11vh, 108px);
+      margin-top: 12px;
+      margin-bottom: 6px;
+      animation: floatGentle 3.6s infinite ease-in-out alternate;
+    }
+
+    .hero-planet-name {
+      font-family: 'Lilita One', sans-serif;
+      font-size: clamp(1.5rem, 2.4vw, 1.95rem);
+      color: #ffffff;
+      line-height: 1.05;
+    }
+
+    .hero-planet-tagline {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fdba74;
+      margin-top: 2px;
+    }
+
+    .inspector-scroll-body {
+      flex: 1;
+      padding: 12px 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--surface-slate);
+    }
+
+    /* 4 Kotak Statistik Utama */
+    .stats-grid-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+
+    .stat-tile {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 13px;
+      padding: 7px 9px;
+    }
+
+    .stat-tile-label {
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      letter-spacing: 0.03em;
+    }
+
+    .stat-tile-val {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--ink-dark);
+      margin-top: 2px;
+      line-height: 1.2;
+    }
+
+    /* Kotak Sorotan "Tahukah Kamu?" */
+    .fun-fact-card {
+      background: var(--accent-orange-soft);
+      border: 2.5px solid var(--accent-orange);
+      border-radius: 14px;
+      padding: 9px 11px;
+    }
+
+    .fun-fact-head {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--accent-orange);
+      text-transform: uppercase;
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .fun-fact-text {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+      line-height: 1.38;
+    }
+
+    /* Ciri Utama Bullet Points */
+    .traits-card {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 9px 12px;
+    }
+
+    .traits-head {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--ink-dark);
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .traits-list {
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: #334155;
+      line-height: 1.35;
+    }
+
+    /* Footer Navigasi Slide Sebelumnya / Selanjutnya */
+    .inspector-footer {
+      padding: 9px 12px;
+      background: #ffffff;
+      border-top: var(--border-bold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .slide-nav-btn {
+      flex: 1;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+    }
+
+    /* Responsif Layar Kecil / Tablet Potret */
+    @media (max-width: 900px) {
+      html, body { overflow-y: auto; height: auto; }
+      #app-shell { height: auto; min-height: 100vh; overflow: visible; }
+      .main-workspace { flex-direction: column; overflow: visible; }
+      .stage-column { flex: none; max-width: 100%; height: 62vh; min-height: 400px; }
+      .inspector-column { height: auto; }
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 90;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.25; transform: scale(0.85); }
+      100% { opacity: 1; transform: scale(1.2); }
+    }
+
+    @keyframes floatGentle {
+      from { transform: translateY(0) rotate(-2deg); }
+      to   { transform: translateY(-6px) rotate(2deg); }
+    }
+
+    @keyframes shoot {
+      0%, 82% { opacity: 0; transform: translate(0, 0) rotate(-28deg); }
+      86%     { opacity: 1; }
+      95%     { opacity: 0; transform: translate(-340px, 185px) rotate(-28deg); }
+      100%    { opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="app-shell">
+    <!-- ==================== 1. TOP HEADER BAR ==================== -->
+    <header class="top-header">
+      <div class="brand-group">
+        <span class="brand-title">🚀 Eksplorasi Tata Surya</span>
+      </div>
+
+      <nav class="mode-switcher" aria-label="Mode Presentasi">
+        <button type="button" class="mode-pill active" data-mode="orbit">🌌 Simulasi Orbit</button>
+        <button type="button" class="mode-pill" data-mode="scale">📏 Perbandingan Ukuran</button>
+        <button type="button" class="mode-pill" data-mode="quiz">🎯 Kuis Kilat</button>
+      </nav>
+
+      <div class="header-utils">
+        <button type="button" id="btn-sound" class="neo-btn btn-white util-btn" title="Suara Efek Kosmik">🔊 Suara</button>
+        <button type="button" id="btn-fullscreen" class="neo-btn btn-yellow util-btn" title="Layar Penuh Proyektor">⛶ Layar Penuh</button>
+      </div>
+    </header>
+
+    <!-- ==================== 2. WORKSPACE UTAMA ==================== -->
+    <div class="main-workspace">
+      <!-- KOLOM KIRI (~68%): STAGE INTERAKTIF + DOCK PLANET -->
+      <div class="stage-column">
+        <div class="interactive-viewport">
+          <!-- Latar Belakang Langit Berbintang -->
+          <div class="stars-layer" id="stars-layer" aria-hidden="true">
+            <div class="nebula-glow" style="width:260px; height:260px; background:#3b82f6; top:8%; left:12%;"></div>
+            <div class="nebula-glow" style="width:240px; height:240px; background:#f7630c; bottom:12%; right:14%;"></div>
+            <div class="shooting-star" style="top:16%; left:78%;"></div>
+          </div>
+
+          <!-- VIEW A: SIMULASI ORBIT INTERAKTIF -->
+          <div id="view-orbit">
+            <div class="orbit-top-overlay">
+              <div class="orbit-status-badge" id="orbit-focus-label">
+                <span>🔭 Tampilan: Seluruh Tata Surya</span>
+              </div>
+              <div class="zoom-pill-group">
+                <button type="button" id="btn-zoom-in" class="neo-btn btn-white util-btn" title="Perbesar">➕</button>
+                <button type="button" id="btn-zoom-out" class="neo-btn btn-white util-btn" title="Perkecil">➖</button>
+                <button type="button" id="btn-reset-view" class="neo-btn btn-orange util-btn">🔄 Lihat Semua Orbit</button>
+              </div>
+            </div>
+
+            <svg id="solar-svg" viewBox="-460 -320 920 640" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <!-- Gradien Matahari -->
+                <radialGradient id="grad-sun" cx="42%" cy="40%" r="58%">
+                  <stop offset="0%" stop-color="#fef9c3" />
+                  <stop offset="45%" stop-color="#facc15" />
+                  <stop offset="82%" stop-color="#f97316" />
+                  <stop offset="100%" stop-color="#dc2626" />
+                </radialGradient>
+                <radialGradient id="grad-sun-halo" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#facc15" stop-opacity="0.55" />
+                  <stop offset="65%" stop-color="#f97316" stop-opacity="0.16" />
+                  <stop offset="100%" stop-color="#f97316" stop-opacity="0" />
+                </radialGradient>
+
+                <!-- Gradien 8 Planet -->
+                <radialGradient id="grad-merkurius" cx="35%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#e2e8f0" />
+                  <stop offset="60%" stop-color="#94a3b8" />
+                  <stop offset="100%" stop-color="#475569" />
+                </radialGradient>
+                <radialGradient id="grad-venus" cx="35%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#fef08a" />
+                  <stop offset="55%" stop-color="#f59e0b" />
+                  <stop offset="100%" stop-color="#b45309" />
+                </radialGradient>
+                <radialGradient id="grad-bumi" cx="35%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#7dd3fc" />
+                  <stop offset="55%" stop-color="#0284c7" />
+                  <stop offset="100%" stop-color="#1e3a8a" />
+                </radialGradient>
+                <radialGradient id="grad-mars" cx="35%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#fca5a5" />
+                  <stop offset="55%" stop-color="#ea580c" />
+                  <stop offset="100%" stop-color="#991b1b" />
+                </radialGradient>
+                <linearGradient id="grad-yupiter" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#fed7aa" />
+                  <stop offset="22%" stop-color="#d97706" />
+                  <stop offset="42%" stop-color="#fef3c7" />
+                  <stop offset="62%" stop-color="#b45309" />
+                  <stop offset="82%" stop-color="#fde68a" />
+                  <stop offset="100%" stop-color="#92400e" />
+                </linearGradient>
+                <linearGradient id="grad-saturnus" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#fef9c3" />
+                  <stop offset="45%" stop-color="#eab308" />
+                  <stop offset="75%" stop-color="#ca8a04" />
+                  <stop offset="100%" stop-color="#a16207" />
+                </linearGradient>
+                <radialGradient id="grad-uranus" cx="35%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#cffafe" />
+                  <stop offset="60%" stop-color="#22d3ee" />
+                  <stop offset="100%" stop-color="#0e7490" />
+                </radialGradient>
+                <radialGradient id="grad-neptunus" cx="35%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#93c5fd" />
+                  <stop offset="55%" stop-color="#2563eb" />
+                  <stop offset="100%" stop-color="#1e1b4b" />
+                </radialGradient>
+              </defs>
+
+              <!-- Layer Kamera yang Dapat Di-Zoom & Di-Geser -->
+              <g id="camera-world">
+                <!-- Garis Lintasan Orbit -->
+                <g id="orbit-rings-layer"></g>
+
+                <!-- Sabuk Asteroid antara Mars dan Yupiter -->
+                <g id="asteroid-belt-layer"></g>
+
+                <!-- Matahari di Pusat -->
+                <g id="sun-node" class="planet-hit-group">
+                  <circle cx="0" cy="0" r="62" fill="url(#grad-sun-halo)" />
+                  <circle cx="0" cy="0" r="34" fill="url(#grad-sun)" stroke="#fef08a" stroke-width="2" />
+                  <text x="0" y="48" class="planet-label-svg">Matahari</text>
+                </g>
+
+                <!-- Container 8 Planet (Digerakkan oleh requestAnimationFrame) -->
+                <g id="planets-dynamic-layer"></g>
+              </g>
+            </svg>
+
+            <!-- Floating Bottom Controls -->
+            <div class="orbit-bottom-controls">
+              <div class="control-cluster">
+                <button type="button" id="btn-play-pause" class="neo-btn btn-orange util-btn">⏸ Jeda Orbit</button>
+                <div class="speed-slider-wrap">
+                  <span>Kecepatan:</span>
+                  <input type="range" id="speed-slider" min="0.2" max="4" step="0.2" value="1" />
+                  <span id="speed-val-text" style="min-width:34px; color:#facc15;">1.0x</span>
+                </div>
+              </div>
+
+              <div class="control-cluster">
+                <button type="button" id="btn-toggle-labels" class="toggle-chip on">🏷️ Nama Planet</button>
+                <button type="button" id="btn-toggle-orbits" class="toggle-chip on">⭕ Garis Orbit</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- VIEW B: PERBANDINGAN UKURAN PLANET -->
+          <div id="view-scale">
+            <div class="scale-header-bar">
+              <div class="scale-title-box">
+                <h2>📏 Perbandingan Ukuran Benda Langit</h2>
+                <p>Urutan dari yang terbesar (Yupiter) hingga terkecil (Merkurius) dibanding lengkung Matahari</p>
+              </div>
+              <button type="button" id="btn-toggle-km" class="neo-btn btn-yellow util-btn">📐 Sembunyikan Diameter (km)</button>
+            </div>
+
+            <div class="scale-canvas-stage" id="scale-stage-container">
+              <!-- Dirender secara dinamis dari data planet -->
+            </div>
+
+            <div class="scale-fun-note" id="scale-fun-note">
+              💡 Tahukah kamu? Sekitar <strong>1.300 planet Bumi</strong> bisa muat di dalam bola raksasa <strong>Yupiter</strong>, dan <strong>1,3 juta Bumi</strong> muat di dalam <strong>Matahari</strong>!
+            </div>
+          </div>
+
+          <!-- VIEW C: KUIS KILAT TATA SURYA -->
+          <div id="view-quiz">
+            <div class="quiz-card-shell">
+              <div class="quiz-top-strip">
+                <span id="quiz-progress-label">🎯 Soal 1 dari 10</span>
+                <span id="quiz-score-label">⭐ Skor Kelas: 0</span>
+              </div>
+
+              <div class="quiz-content-area" id="quiz-body-area">
+                <!-- Dirender via JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. BOTTOM PLANET QUICK-SELECT DOCK -->
+        <div class="planet-dock" id="planet-dock" role="tablist" aria-label="Pilih Benda Langit">
+          <!-- 9 Tombol (Matahari + 8 Planet) dirender via JS -->
+        </div>
+      </div>
+
+      <!-- KOLOM KANAN (~32%): INSPECTOR / KARTU FAKTA BENDA LANGIT -->
+      <aside class="inspector-column" aria-live="polite">
+        <div class="inspector-hero" id="inspector-hero">
+          <span class="category-badge" id="insp-category">Bintang Pusat</span>
+          <span class="order-badge" id="insp-order">1 / 9</span>
+          <div class="hero-planet-svg" id="insp-svg-box"></div>
+          <h1 class="hero-planet-name" id="insp-name">Matahari</h1>
+          <div class="hero-planet-tagline" id="insp-tagline">Bintang Pusat Tata Surya Kita</div>
+        </div>
+
+        <div class="inspector-scroll-body">
+          <!-- 4 Kotak Statistik -->
+          <div class="stats-grid-2x2">
+            <div class="stat-tile">
+              <div class="stat-tile-label">📏 Diameter</div>
+              <div class="stat-tile-val" id="stat-diameter">1.392.700 km</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-tile-label">☀️ Jarak Matahari</div>
+              <div class="stat-tile-val" id="stat-distance">0 km (Pusat)</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-tile-label">🌡️ Suhu Rata-rata</div>
+              <div class="stat-tile-val" id="stat-temp">5.500 °C</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-tile-label">🛰️ Satelit / Revolusi</div>
+              <div class="stat-tile-val" id="stat-orbit">8 Planet Mengorbit</div>
+            </div>
+          </div>
+
+          <!-- Tahukah Kamu? -->
+          <div class="fun-fact-card">
+            <div class="fun-fact-head">💡 Tahukah Kamu?</div>
+            <div class="fun-fact-text" id="insp-funfact"></div>
+          </div>
+
+          <!-- Ciri Utama -->
+          <div class="traits-card">
+            <div class="traits-head">🔍 Ciri Utama</div>
+            <ul class="traits-list" id="insp-traits"></ul>
+          </div>
+        </div>
+
+        <!-- Navigasi Slide Sebelumnya / Selanjutnya -->
+        <div class="inspector-footer">
+          <button type="button" id="btn-prev-body" class="neo-btn btn-white slide-nav-btn">◄ Sebelumnya</button>
+          <button type="button" id="btn-next-body" class="neo-btn btn-orange slide-nav-btn">Selanjutnya ►</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <script>
+    /**
+     * 1. EFEK SUARA KOSMIK (WEB AUDIO API MANDIRI)
+     */
+    const CosmicAudio = (() => {
+      let ctx = null;
+      let muted = false;
+
+      function getCtx() {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) ctx = new AC();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume();
+        return ctx;
+      }
+
+      function playTone(f1, f2, type, dur, delay = 0, vol = 0.16) {
+        if (muted) return;
+        const c = getCtx();
+        if (!c) return;
+        const t0 = c.currentTime + delay;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(f1, t0);
+        if (f2 && f2 !== f1) {
+          osc.frequency.exponentialRampToValueAtTime(f2, t0 + dur);
+        }
+        gain.gain.setValueAtTime(vol, t0);
+        gain.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(t0);
+        osc.stop(t0 + dur);
+      }
+
+      return {
+        toggleMute() {
+          muted = !muted;
+          return muted;
+        },
+        isMuted() {
+          return muted;
+        },
+        tick() {
+          playTone(580, 720, 'sine', 0.06, 0, 0.12);
+        },
+        zoomWhoosh() {
+          playTone(220, 480, 'sine', 0.22, 0, 0.14);
+          playTone(660, 880, 'triangle', 0.18, 0.05, 0.1);
+        },
+        chime() {
+          playTone(523.25, 659.25, 'sine', 0.14, 0, 0.18);
+          playTone(783.99, 1046.5, 'triangle', 0.24, 0.07, 0.18);
+        },
+        wrong() {
+          playTone(230, 140, 'sawtooth', 0.22, 0, 0.13);
+        }
+      };
+    })();
+
+    /**
+     * 2. DATA EDUKATIF LENGKAP 9 BENDA LANGIT (BAHASA INDONESIA)
+     */
+    const CELESTIAL_BODIES = [
+      {
+        id: 'matahari',
+        name: 'Matahari',
+        category: 'Bintang Pusat',
+        tagline: 'Bintang Pusat Tata Surya Kita',
+        diameter: '1.392.700 km',
+        diameterNum: 1392700,
+        distance: '0 km (Pusat)',
+        temp: '5.500 °C (Permukaan)',
+        orbitInfo: '8 Planet Mengorbit',
+        orbitRadius: 0,
+        visualRadius: 34,
+        scalePx: 140,
+        angularSpeed: 0,
+        startAngle: 0,
+        funFact: 'Matahari menyimpan 99,86% dari seluruh massa di Tata Surya! Cahaya Matahari membutuhkan waktu sekitar 8 menit 20 detik untuk sampai ke Bumi.',
+        traits: [
+          'Merupakan bola gas raksasa yang sangat panas, tersusun terutama dari gas hidrogen dan helium.',
+          'Menjadi sumber energi panas dan cahaya utama bagi seluruh kehidupan di Bumi.',
+          'Gaya gravitasinya yang sangat kuat menjaga kedelapan planet tetap berada pada lintasan orbitnya.'
+        ]
+      },
+      {
+        id: 'merkurius',
+        name: 'Merkurius',
+        category: 'Planet Terestrial',
+        tagline: 'Planet Terkecil & Terdekat Matahari',
+        diameter: '4.879 km',
+        diameterNum: 4879,
+        distance: '57,9 juta km',
+        temp: '167 °C (Siang 430 °C)',
+        orbitInfo: '0 Satelit • 88 Hari',
+        orbitRadius: 62,
+        visualRadius: 6.5,
+        scalePx: 18,
+        angularSpeed: 1.65,
+        startAngle: 0.4,
+        funFact: 'Meskipun paling dekat dengan Matahari, Merkurius bukanlah planet terpanas karena tidak memiliki atmosfer tebal untuk memerangkap panas.',
+        traits: [
+          'Planet terkecil di Tata Surya, ukurannya hanya sedikit lebih besar dari Bulan milik Bumi.',
+          'Permukaannya berbatu abu-abu dan penuh kawah akibat tumbukan meteoroid.',
+          'Bergerak mengelilingi Matahari paling cepat, hanya 88 hari Bumi untuk satu kali revolusi.'
+        ]
+      },
+      {
+        id: 'venus',
+        name: 'Venus',
+        category: 'Planet Terestrial',
+        tagline: 'Planet Terpanas & Bintang Kejora',
+        diameter: '12.104 km',
+        diameterNum: 12104,
+        distance: '108,2 juta km',
+        temp: '464 °C (Terpanas)',
+        orbitInfo: '0 Satelit • 225 Hari',
+        orbitRadius: 90,
+        visualRadius: 9.5,
+        scalePx: 30,
+        angularSpeed: 1.22,
+        startAngle: 2.1,
+        funFact: 'Venus berotasi dari timur ke barat (berlawanan dengan Bumi), sehingga di planet Venus matahari terbit dari arah barat!',
+        traits: [
+          'Diselimuti awan tebal gas karbon dioksida yang menyebabkan efek rumah kaca ekstrem.',
+          'Sering terlihat sangat terang dari Bumi pada waktu fajar atau senja sebagai Bintang Kejora.',
+          'Ukurannya hampir sama dengan Bumi sehingga dijuluki sebagai “kembaran Bumi”.'
+        ]
+      },
+      {
+        id: 'bumi',
+        name: 'Bumi',
+        category: 'Planet Terestrial',
+        tagline: 'Planet Biru Rumah Kita',
+        diameter: '12.742 km',
+        diameterNum: 12742,
+        distance: '149,6 juta km',
+        temp: '15 °C (Sejuk & Nyaman)',
+        orbitInfo: '1 Satelit (Bulan) • 365,25 Hari',
+        orbitRadius: 124,
+        visualRadius: 10.5,
+        scalePx: 32,
+        angularSpeed: 0.96,
+        startAngle: 3.7,
+        hasMoon: true,
+        funFact: 'Bumi adalah satu-satunya planet yang diketahui memiliki air cair melimpah di permukaannya serta kehidupan yang beraneka ragam.',
+        traits: [
+          'Sekitar 71% permukaan Bumi tertutup lautan air yang membuatnya tampak biru dari luar angkasa.',
+          'Memiliki lapisan atmosfer kaya oksigen dan ozon yang melindungi makhluk hidup dari radiasi.',
+          'Memiliki satu satelit alami bernama Bulan yang memengaruhi pasang surut air laut.'
+        ]
+      },
+      {
+        id: 'mars',
+        name: 'Mars',
+        category: 'Planet Terestrial',
+        tagline: 'Si Planet Merah',
+        diameter: '6.779 km',
+        diameterNum: 6779,
+        distance: '227,9 juta km',
+        temp: '-65 °C (Dingin)',
+        orbitInfo: '2 Satelit • 687 Hari',
+        orbitRadius: 158,
+        visualRadius: 8,
+        scalePx: 22,
+        angularSpeed: 0.76,
+        startAngle: 5.1,
+        funFact: 'Mars memiliki gunung berapi terbesar di seluruh Tata Surya bernama Olympus Mons, yang tingginya hampir tiga kali lipat Gunung Everest!',
+        traits: [
+          'Berwarna kemerahan karena tanah dan batuan di permukaannya kaya akan zat besi berkarat (besi oksida).',
+          'Memiliki lapisan es di kutub utara dan selatannya serta lembah sungai purba.',
+          'Memiliki dua satelit alami kecil berbentuk tidak beraturan bernama Phobos dan Deimos.'
+        ]
+      },
+      {
+        id: 'yupiter',
+        name: 'Yupiter',
+        category: 'Raksasa Gas',
+        tagline: 'Planet Raksasa Terbesar',
+        diameter: '139.820 km',
+        diameterNum: 139820,
+        distance: '778,5 juta km',
+        temp: '-110 °C',
+        orbitInfo: '95 Satelit • 11,9 Tahun',
+        orbitRadius: 204,
+        visualRadius: 21,
+        scalePx: 112,
+        angularSpeed: 0.48,
+        startAngle: 1.2,
+        funFact: 'Bintik Merah Raksasa di permukaan Yupiter adalah badai angin raksasa yang telah berputar selama ratusan tahun dan ukurannya lebih besar dari Bumi!',
+        traits: [
+          'Planet terbesar di Tata Surya dengan garis-garis awan berwarna krem, oranye, dan cokelat.',
+          'Tersusun dari gas hidrogen dan helium tanpa permukaan daratan padat untuk dipijak.',
+          'Berotasi sangat cepat, satu hari di Yupiter hanya berlangsung sekitar 10 jam.'
+        ]
+      },
+      {
+        id: 'saturnus',
+        name: 'Saturnus',
+        category: 'Raksasa Gas',
+        tagline: 'Permata Bercincin Tata Surya',
+        diameter: '116.460 km',
+        diameterNum: 116460,
+        distance: '1,43 miliar km',
+        temp: '-140 °C',
+        orbitInfo: '146 Satelit • 29,5 Tahun',
+        orbitRadius: 252,
+        visualRadius: 17.5,
+        scalePx: 94,
+        angularSpeed: 0.36,
+        startAngle: 4.4,
+        hasRings: true,
+        funFact: 'Massa jenis Saturnus lebih ringan daripada air! Jika ada kolam renang raksasa yang cukup besar, Saturnus akan mengapung di atas air.',
+        traits: [
+          'Terkenal dengan sistem cincin megah dan lebar yang tersusun dari miliaran bongkahan es dan debu.',
+          'Merupakan planet terbesar kedua setelah Yupiter dengan warna kuning keemasan pucat.',
+          'Memiliki satelit terbesar bernama Titan yang memiliki atmosfer tebal.'
+        ]
+      },
+      {
+        id: 'uranus',
+        name: 'Uranus',
+        category: 'Raksasa Es',
+        tagline: 'Raksasa Es yang Menggelinding',
+        diameter: '50.724 km',
+        diameterNum: 50724,
+        distance: '2,87 miliar km',
+        temp: '-195 °C',
+        orbitInfo: '28 Satelit • 84 Tahun',
+        orbitRadius: 294,
+        visualRadius: 13,
+        scalePx: 54,
+        angularSpeed: 0.25,
+        startAngle: 2.8,
+        funFact: 'Poros rotasi Uranus miring hampir 98 derajat, sehingga Uranus tampak mengelilingi Matahari sambil “menggelinding” menyamping!',
+        traits: [
+          'Berwarna biru kehijauan cerah karena kandungan gas metana di atmosfer atasnya.',
+          'Termasuk kelompok planet raksasa es yang tersusun atas air, amonia, dan metana beku.',
+          'Memiliki sistem cincin tipis vertikal yang mengelilinginya.'
+        ]
+      },
+      {
+        id: 'neptunus',
+        name: 'Neptunus',
+        category: 'Raksasa Es',
+        tagline: 'Planet Terjauh & Berangin Kencang',
+        diameter: '49.244 km',
+        diameterNum: 49244,
+        distance: '4,50 miliar km',
+        temp: '-200 °C (Terdingin)',
+        orbitInfo: '16 Satelit • 165 Tahun',
+        orbitRadius: 332,
+        visualRadius: 12.5,
+        scalePx: 52,
+        angularSpeed: 0.19,
+        startAngle: 5.8,
+        funFact: 'Neptunus memiliki badai angin terkencang di Tata Surya, dengan kecepatan hembusan angin mencapai lebih dari 2.000 km per jam!',
+        traits: [
+          'Planet terjauh dari Matahari sehingga membutuhkan 165 tahun Bumi untuk satu kali mengorbit Matahari.',
+          'Berwarna biru tua pekat dan menjadi satu-satunya planet yang ditemukan lewat perhitungan matematika.',
+          'Memiliki satelit besar bernama Triton yang menyemburkan geyser es.'
+        ]
+      }
+    ];
+
+    /**
+     * 3. BANK SOAL KUIS KILAT KELAS (10 SOAL)
+     */
+    const QUIZ_QUESTIONS = [
+      {
+        q: 'Benda langit yang menjadi pusat Tata Surya dan memancarkan cahayanya sendiri adalah...',
+        opts: ['Bulan', 'Matahari', 'Yupiter', 'Bumi'],
+        ans: 1,
+        exp: 'Matahari adalah bintang pusat Tata Surya yang menghasilkan energi panas dan cahaya sendiri.'
+      },
+      {
+        q: 'Planet manakah yang ukurannya paling kecil sekaligus paling dekat dengan Matahari?',
+        opts: ['Mars', 'Venus', 'Merkurius', 'Neptunus'],
+        ans: 2,
+        exp: 'Merkurius adalah planet pertama dari Matahari dan memiliki diameter terkecil (4.879 km).'
+      },
+      {
+        q: 'Meskipun bukan yang paling dekat dengan Matahari, planet terpanas di Tata Surya adalah...',
+        opts: ['Venus', 'Merkurius', 'Mars', 'Saturnus'],
+        ans: 0,
+        exp: 'Venus memiliki atmosfer karbon dioksida sangat tebal yang memerangkap panas hingga suhu 464 °C.'
+      },
+      {
+        q: 'Planet yang dijuluki "Planet Merah" karena permukaannya kaya akan batuan besi berkarat adalah...',
+        opts: ['Yupiter', 'Uranus', 'Mars', 'Venus'],
+        ans: 2,
+        exp: 'Mars tampak berwarna kemerahan karena kandungan oksida besi pada tanah dan debunya.'
+      },
+      {
+        q: 'Sabuk Asteroid di Tata Surya terletak di antara lintasan orbit dua planet, yaitu...',
+        opts: ['Bumi dan Mars', 'Mars dan Yupiter', 'Yupiter dan Saturnus', 'Uranus dan Neptunus'],
+        ans: 1,
+        exp: 'Sabuk Asteroid berada di antara orbit Mars (planet dalam) dan Yupiter (planet luar).'
+      },
+      {
+        q: 'Planet terbesar di Tata Surya yang memiliki badai Bintik Merah Raksasa adalah...',
+        opts: ['Saturnus', 'Neptunus', 'Yupiter', 'Bumi'],
+        ans: 2,
+        exp: 'Yupiter adalah planet terbesar di Tata Surya; sekitar 1.300 Bumi dapat muat di dalamnya.'
+      },
+      {
+        q: 'Planet manakah yang paling terkenal memiliki sistem cincin es dan debu yang luas dan indah?',
+        opts: ['Merkurius', 'Saturnus', 'Mars', 'Venus'],
+        ans: 1,
+        exp: 'Saturnus dikelilingi cincin megah yang tersusun dari miliaran potongan es dan batuan.'
+      },
+      {
+        q: 'Planet raksasa es yang memiliki kemiringan sumbu ekstrem sehingga tampak menggelinding menyamping adalah...',
+        opts: ['Uranus', 'Neptunus', 'Yupiter', 'Bumi'],
+        ans: 0,
+        exp: 'Sumbu rotasi Uranus miring sekitar 98 derajat sehingga berputar seperti bola yang menggelinding.'
+      },
+      {
+        q: 'Planet kedelapan yang letaknya paling jauh dari Matahari dan memiliki angin tercepat adalah...',
+        opts: ['Uranus', 'Saturnus', 'Neptunus', 'Mars'],
+        ans: 2,
+        exp: 'Neptunus berada pada jarak sekitar 4,5 miliar km dari Matahari dengan angin supersonik.'
+      },
+      {
+        q: 'Satu-satunya planet di Tata Surya yang diketahui memiliki air cair melimpah dan kehidupan adalah...',
+        opts: ['Venus', 'Bumi', 'Mars', 'Merkurius'],
+        ans: 1,
+        exp: 'Bumi memiliki suhu sejuk, atmosfer kaya oksigen, dan lautan air yang mendukung kehidupan.'
+      }
+    ];
+
+    /**
+     * 4. GENERATOR ILUSTRASI SVG BESAR UNTUK INSPECTOR & PERBANDINGAN UKURAN
+     */
+    function createPlanetIllustrationSVG(id) {
+      switch (id) {
+        case 'matahari':
+          return `<svg viewBox="0 0 120 120" width="100%" height="100%">
+            <circle cx="60" cy="60" r="54" fill="url(#grad-sun-halo)" />
+            <circle cx="60" cy="60" r="40" fill="url(#grad-sun)" stroke="#fef08a" stroke-width="2.5" />
+            <circle cx="46" cy="48" r="6" fill="#fef9c3" opacity="0.45" />
+            <circle cx="72" cy="68" r="4.5" fill="#ea580c" opacity="0.4" />
+          </svg>`;
+        case 'merkurius':
+          return `<svg viewBox="0 0 120 120" width="100%" height="100%">
+            <circle cx="60" cy="60" r="42" fill="url(#grad-merkurius)" stroke="#cbd5e1" stroke-width="2" />
+            <circle cx="44" cy="46" r="7" fill="#64748b" opacity="0.55" />
+            <circle cx="72" cy="54" r="9" fill="#64748b" opacity="0.5" />
+            <circle cx="56" cy="76" r="5.5" fill="#475569" opacity="0.6" />
+          </svg>`;
+        case 'venus':
+          return `<svg viewBox="0 0 120 120" width="100%" height="100%">
+            <circle cx="60" cy="60" r="42" fill="url(#grad-venus)" stroke="#fef08a" stroke-width="2" />
+            <path d="M26 48 Q60 38 94 48" stroke="#fef9c3" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.45" />
+            <path d="M24 68 Q60 78 96 68" stroke="#d97706" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.4" />
+          </svg>`;
+        case 'bumi':
+          return `<svg viewBox="0 0 120 120" width="100%" height="100%">
+            <circle cx="60" cy="60" r="42" fill="url(#grad-bumi)" stroke="#bae6fd" stroke-width="2" />
+            <path d="M36 42 C46 34 58 40 55 52 C52 62 40 60 36 42 Z" fill="#22c55e" />
+            <path d="M64 56 C78 52 88 64 80 78 C72 86 60 76 64 56 Z" fill="#16a34a" />
+            <path d="M30 68 Q58 62 86 72" stroke="#ffffff" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.55" />
+          </svg>`;
+        case 'mars':
+          return `<svg viewBox="0 0 120 120" width="100%" height="100%">
+            <circle cx="60" cy="60" r="42" fill="url(#grad-mars)" stroke="#fecaca" stroke-width="2" />
+            <ellipse cx="60" cy="21" rx="14" ry="4" fill="#ffffff" opacity="0.85" />
+            <circle cx="48" cy="56" r="9" fill="#7f1d1d" opacity="0.45" />
+            <circle cx="74" cy="66" r="6" fill="#7f1d1d" opacity="0.4" />
+          </svg>`;
+        case 'yupiter':
+          return `<svg viewBox="0 0 120 120" width="100%" height="100%">
+            <circle cx="60" cy="60" r="44" fill="url(#grad-yupiter)" stroke="#fed7aa" stroke-width="2" />
+            <ellipse cx="72" cy="70" rx="11" ry="6.5" fill="#dc2626" opacity="0.85" />
+          </svg>`;
+        case 'saturnus':
+          return `<svg viewBox="0 0 140 120" width="100%" height="100%">
+            <ellipse cx="70" cy="60" rx="62" ry="18" transform="rotate(-18 70 60)" fill="none" stroke="#fde047" stroke-width="9" opacity="0.78" />
+            <ellipse cx="70" cy="60" rx="52" ry="14" transform="rotate(-18 70 60)" fill="none" stroke="#fef9c3" stroke-width="3.5" opacity="0.85" />
+            <circle cx="70" cy="60" r="32" fill="url(#grad-saturnus)" stroke="#fef08a" stroke-width="2" />
+            <path d="M14 77 A62 18 -18 0 0 126 43" fill="none" stroke="#facc15" stroke-width="8" opacity="0.88" />
+          </svg>`;
+        case 'uranus':
+          return `<svg viewBox="0 0 120 120" width="100%" height="100%">
+            <ellipse cx="60" cy="60" rx="14" ry="52" transform="rotate(14 60 60)" fill="none" stroke="#a5f3fc" stroke-width="3" opacity="0.65" />
+            <circle cx="60" cy="60" r="38" fill="url(#grad-uranus)" stroke="#cffafe" stroke-width="2" />
+          </svg>`;
+        default: // neptunus
+          return `<svg viewBox="0 0 120 120" width="100%" height="100%">
+            <circle cx="60" cy="60" r="40" fill="url(#grad-neptunus)" stroke="#bfdbfe" stroke-width="2" />
+            <path d="M28 52 Q60 44 92 52" stroke="#60a5fa" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.55" />
+            <ellipse cx="48" cy="68" rx="9" ry="5" fill="#172554" opacity="0.7" />
+          </svg>`;
+      }
+    }
+
+    /**
+     * 5. STATE APLIKASI & SIMULASI ORBIT
+     */
+    const AppState = {
+      mode: 'orbit', // 'orbit' | 'scale' | 'quiz'
+      selectedIndex: 3, // Default: Bumi (indeks 3)
+      isPlaying: true,
+      speedMultiplier: 1.0,
+      showLabels: true,
+      showOrbits: true,
+      showScaleKm: true,
+
+      // Kamera SVG Orbit (Pan & Zoom + Follow Planet)
+      camera: {
+        x: 0,
+        y: 0,
+        zoom: 1,
+        targetX: 0,
+        targetY: 0,
+        targetZoom: 1,
+        followBodyId: null,
+        isDragging: false,
+        dragStartX: 0,
+        dragStartY: 0
+      },
+
+      // Sudut orbit dinamis tiap planet
+      angles: CELESTIAL_BODIES.map(b => b.startAngle),
+      moonAngle: 0,
+      lastFrameTime: 0,
+
+      // State Kuis Kilat
+      quiz: {
+        currentIdx: 0,
+        score: 0,
+        answered: false,
+        chosenOpt: -1
+      }
+    };
+
+    /**
+     * 6. INISIALISASI BINTANG LATAR, ORBIT SVG & DOCK PLANET
+     */
+    function buildStarfield() {
+      const layer = document.getElementById('stars-layer');
+      for (let i = 0; i < 75; i++) {
+        const star = document.createElement('div');
+        star.className = 'star-dot';
+        const size = (Math.random() * 2.4 + 1).toFixed(1);
+        star.style.width = `${size}px`;
+        star.style.height = `${size}px`;
+        star.style.left = `${(Math.random() * 100).toFixed(2)}%`;
+        star.style.top = `${(Math.random() * 100).toFixed(2)}%`;
+        star.style.setProperty('--tw-dur', `${(Math.random() * 3 + 1.8).toFixed(1)}s`);
+        layer.appendChild(star);
+      }
+    }
+
+    function buildSolarSystemSVG() {
+      const orbitRingsLayer = document.getElementById('orbit-rings-layer');
+      const asteroidLayer = document.getElementById('asteroid-belt-layer');
+      const planetsLayer = document.getElementById('planets-dynamic-layer');
+
+      orbitRingsLayer.innerHTML = '';
+      asteroidLayer.innerHTML = '';
+      planetsLayer.innerHTML = '';
+
+      // 1) Sabuk Asteroid di antara Mars (158) dan Yupiter (204)
+      for (let i = 0; i < 95; i++) {
+        const angle = (i / 95) * Math.PI * 2 + Math.random() * 0.12;
+        const r = 175 + Math.random() * 14;
+        const cx = Math.cos(angle) * r;
+        const cy = Math.sin(angle) * r * 0.72; // Sedikit elips perspektif ruang angkasa
+        const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        dot.setAttribute('cx', cx.toFixed(1));
+        dot.setAttribute('cy', cy.toFixed(1));
+        dot.setAttribute('r', (Math.random() * 1.3 + 0.7).toFixed(1));
+        dot.setAttribute('fill', '#94a3b8');
+        dot.setAttribute('opacity', '0.55');
+        asteroidLayer.appendChild(dot);
+      }
+
+      // 2) Garis Orbit & Node 8 Planet
+      CELESTIAL_BODIES.forEach((body, idx) => {
+        if (idx === 0) return; // Matahari di pusat
+
+        // Lintasan elips halus
+        const ellipse = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+        ellipse.setAttribute('cx', '0');
+        ellipse.setAttribute('cy', '0');
+        ellipse.setAttribute('rx', body.orbitRadius);
+        ellipse.setAttribute('ry', (body.orbitRadius * 0.72).toFixed(1));
+        ellipse.setAttribute('fill', 'none');
+        ellipse.setAttribute('stroke', 'rgba(255, 255, 255, 0.2)');
+        ellipse.setAttribute('stroke-width', '1.3');
+        ellipse.setAttribute('stroke-dasharray', '4 4');
+        orbitRingsLayer.appendChild(ellipse);
+
+        // Grup Planet
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.setAttribute('id', `planet-node-${body.id}`);
+        g.setAttribute('class', 'planet-hit-group');
+
+        // Area sentuh transparan lebih luas agar mudah diketuk siswa di papan IFP
+        const hitCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        hitCircle.setAttribute('r', Math.max(18, body.visualRadius + 10));
+        hitCircle.setAttribute('fill', 'transparent');
+        g.appendChild(hitCircle);
+
+        // Cincin belakang Saturnus
+        if (body.hasRings) {
+          const ringBack = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+          ringBack.setAttribute('rx', body.visualRadius * 1.95);
+          ringBack.setAttribute('ry', body.visualRadius * 0.58);
+          ringBack.setAttribute('transform', 'rotate(-18)');
+          ringBack.setAttribute('fill', 'none');
+          ringBack.setAttribute('stroke', '#fde047');
+          ringBack.setAttribute('stroke-width', '4.2');
+          ringBack.setAttribute('opacity', '0.82');
+          g.appendChild(ringBack);
+        }
+
+        // Bola Planet
+        const sphere = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        sphere.setAttribute('r', body.visualRadius);
+        sphere.setAttribute('fill', `url(#grad-${body.id})`);
+        sphere.setAttribute('stroke', '#ffffff');
+        sphere.setAttribute('stroke-width', '0.9');
+        g.appendChild(sphere);
+
+        // Bulan mengorbit Bumi
+        if (body.hasMoon) {
+          const moon = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          moon.setAttribute('id', 'earth-moon-node');
+          moon.setAttribute('r', '3.2');
+          moon.setAttribute('fill', '#e2e8f0');
+          moon.setAttribute('stroke', '#0f172a');
+          moon.setAttribute('stroke-width', '0.8');
+          g.appendChild(moon);
+        }
+
+        // Label Nama Planet
+        const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        label.setAttribute('x', '0');
+        label.setAttribute('y', body.visualRadius + 14);
+        label.setAttribute('class', 'planet-label-svg');
+        label.textContent = body.name;
+        g.appendChild(label);
+
+        g.addEventListener('pointerdown', (e) => {
+          e.stopPropagation();
+          selectCelestialBody(idx, true);
+        });
+
+        planetsLayer.appendChild(g);
+      });
+
+      // Klik Matahari di pusat
+      document.getElementById('sun-node').addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        selectCelestialBody(0, true);
+      });
+    }
+
+    function buildPlanetDock() {
+      const dock = document.getElementById('planet-dock');
+      dock.innerHTML = '';
+
+      CELESTIAL_BODIES.forEach((body, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'dock-item' + (idx === AppState.selectedIndex ? ' active' : '');
+        btn.dataset.idx = idx;
+        btn.innerHTML = `
+          <div class="dock-icon-box">${createPlanetIllustrationSVG(body.id)}</div>
+          <span class="dock-label">${body.name}</span>
+        `;
+        btn.addEventListener('click', () => {
+          selectCelestialBody(idx, AppState.mode === 'orbit');
+        });
+        dock.appendChild(btn);
+      });
+    }
+
+    /**
+     * 7. PEMILIHAN BENDA LANGIT, ZOOM KAMERA & INSPECTOR KANAN
+     */
+    function selectCelestialBody(idx, focusInOrbit = false) {
+      AppState.selectedIndex = idx;
+      const body = CELESTIAL_BODIES[idx];
+      CosmicAudio.zoomWhoosh();
+
+      // Update status aktif pada Dock bawah
+      document.querySelectorAll('.dock-item').forEach((el, i) => {
+        el.classList.toggle('active', i === idx);
+      });
+
+      // Update Kartu Inspector di sebelah kanan
+      document.getElementById('insp-category').textContent = body.category;
+      document.getElementById('insp-order').textContent = `${idx + 1} / ${CELESTIAL_BODIES.length}`;
+      document.getElementById('insp-svg-box').innerHTML = createPlanetIllustrationSVG(body.id);
+      document.getElementById('insp-name').textContent = body.name;
+      document.getElementById('insp-tagline').textContent = body.tagline;
+
+      document.getElementById('stat-diameter').textContent = body.diameter;
+      document.getElementById('stat-distance').textContent = body.distance;
+      document.getElementById('stat-temp').textContent = body.temp;
+      document.getElementById('stat-orbit').textContent = body.orbitInfo;
+      document.getElementById('insp-funfact').textContent = body.funFact;
+
+      const traitsList = document.getElementById('insp-traits');
+      traitsList.innerHTML = '';
+      body.traits.forEach(t => {
+        const li = document.createElement('li');
+        li.textContent = t;
+        traitsList.appendChild(li);
+      });
+
+      // Sorot juga pada mode Perbandingan Ukuran
+      if (AppState.mode === 'scale') {
+        renderScaleComparison();
+      }
+
+      // Fokuskan kamera jika sedang di mode Simulasi Orbit
+      if (focusInOrbit && AppState.mode === 'orbit') {
+        AppState.camera.followBodyId = body.id;
+        AppState.camera.targetZoom = idx === 0 ? 1.85 : 2.35;
+        document.getElementById('orbit-focus-label').innerHTML =
+          `<span>🔭 Fokus Kamera: <strong>${body.name}</strong></span>`;
+      }
+    }
+
+    function resetOrbitCamera() {
+      CosmicAudio.tick();
+      AppState.camera.followBodyId = null;
+      AppState.camera.targetX = 0;
+      AppState.camera.targetY = 0;
+      AppState.camera.targetZoom = 1.0;
+      document.getElementById('orbit-focus-label').innerHTML =
+        `<span>🔭 Tampilan: Seluruh Tata Surya</span>`;
+    }
+
+    /**
+     * 8. LOOP ANIMASI ORBIT (60 FPS)
+     */
+    function animateSolarSystem(timestamp) {
+      if (!AppState.lastFrameTime) AppState.lastFrameTime = timestamp;
+      const dt = Math.min(0.05, (timestamp - AppState.lastFrameTime) / 1000);
+      AppState.lastFrameTime = timestamp;
+
+      // Perbarui posisi tiap planet
+      CELESTIAL_BODIES.forEach((body, idx) => {
+        if (idx === 0) return;
+        if (AppState.isPlaying) {
+          AppState.angles[idx] += body.angularSpeed * AppState.speedMultiplier * dt * 0.45;
+        }
+        const x = Math.cos(AppState.angles[idx]) * body.orbitRadius;
+        const y = Math.sin(AppState.angles[idx]) * body.orbitRadius * 0.72;
+
+        const node = document.getElementById(`planet-node-${body.id}`);
+        if (node) {
+          node.setAttribute('transform', `translate(${x.toFixed(2)}, ${y.toFixed(2)})`);
+        }
+
+        // Gerakkan Bulan mengelilingi Bumi
+        if (body.hasMoon) {
+          if (AppState.isPlaying) {
+            AppState.moonAngle += 3.6 * AppState.speedMultiplier * dt;
+          }
+          const moonNode = document.getElementById('earth-moon-node');
+          if (moonNode) {
+            const mx = Math.cos(AppState.moonAngle) * 17;
+            const my = Math.sin(AppState.moonAngle) * 13;
+            moonNode.setAttribute('cx', mx.toFixed(2));
+            moonNode.setAttribute('cy', my.toFixed(2));
+          }
+        }
+
+        // Jika kamera sedang mengikuti planet tertentu
+        if (AppState.camera.followBodyId === body.id) {
+          AppState.camera.targetX = -x;
+          AppState.camera.targetY = -y;
+        }
+      });
+
+      if (AppState.camera.followBodyId === 'matahari') {
+        AppState.camera.targetX = 0;
+        AppState.camera.targetY = 0;
+      }
+
+      // Interpolasi kamera yang halus (lerp)
+      const cam = AppState.camera;
+      cam.x += (cam.targetX - cam.x) * 0.12;
+      cam.y += (cam.targetY - cam.y) * 0.12;
+      cam.zoom += (cam.targetZoom - cam.zoom) * 0.12;
+
+      const world = document.getElementById('camera-world');
+      if (world) {
+        world.setAttribute(
+          'transform',
+          `scale(${cam.zoom.toFixed(4)}) translate(${cam.x.toFixed(2)}, ${cam.y.toFixed(2)})`
+        );
+      }
+
+      requestAnimationFrame(animateSolarSystem);
+    }
+
+    /**
+     * 9. MODE PERBANDINGAN UKURAN PLANET
+     */
+    function renderScaleComparison() {
+      const stage = document.getElementById('scale-stage-container');
+      stage.innerHTML = '';
+
+      // Lengkung Matahari di sisi kiri
+      const sunArc = document.createElement('div');
+      sunArc.className = 'sun-edge-arc';
+      sunArc.innerHTML = `<span class="sun-edge-label">MATAHARI (1.392.700 km)</span>`;
+      sunArc.addEventListener('click', () => selectCelestialBody(0, false));
+      stage.appendChild(sunArc);
+
+      // Urutkan 8 planet dari terbesar ke terkecil
+      const planetsOrdered = CELESTIAL_BODIES
+        .map((b, originalIdx) => ({ ...b, originalIdx }))
+        .filter(b => b.originalIdx !== 0)
+        .sort((a, b) => b.diameterNum - a.diameterNum);
+
+      planetsOrdered.forEach(p => {
+        const col = document.createElement('div');
+        col.className = 'scale-planet-col' + (p.originalIdx === AppState.selectedIndex ? ' selected' : '');
+        const boxW = p.id === 'saturnus' ? Math.round(p.scalePx * 1.45) : p.scalePx;
+        col.innerHTML = `
+          <div style="width:${boxW}px; height:${p.scalePx}px; display:flex; align-items:center; justify-content:center;">
+            ${createPlanetIllustrationSVG(p.id)}
+          </div>
+          <div class="scale-planet-name">${p.name}</div>
+          <div class="scale-planet-km" style="display:${AppState.showScaleKm ? 'block' : 'none'};">${p.diameter}</div>
+        `;
+        col.addEventListener('click', () => selectCelestialBody(p.originalIdx, false));
+        stage.appendChild(col);
+      });
+    }
+
+    /**
+     * 10. MODE KUIS KILAT KELAS (10 SOAL)
+     */
+    function renderQuizSlide() {
+      const qState = AppState.quiz;
+      const bodyArea = document.getElementById('quiz-body-area');
+      const progLabel = document.getElementById('quiz-progress-label');
+      const scoreLabel = document.getElementById('quiz-score-label');
+
+      scoreLabel.textContent = `⭐ Skor Kelas: ${qState.score * 10} / 100`;
+
+      // Layar Selesai Kuis
+      if (qState.currentIdx >= QUIZ_QUESTIONS.length) {
+        progLabel.textContent = '🏆 Kuis Kilat Selesai!';
+        CosmicAudio.chime();
+        startConfetti();
+
+        bodyArea.innerHTML = `
+          <div style="text-align:center; padding:12px 6px;">
+            <div class="font-display" style="font-size:2rem; color:#f7630c;">🎉 HEBAT! PENJELAJAH ANTARIKSA!</div>
+            <p style="font-size:1rem; font-weight:700; color:#334155; margin-top:6px;">
+              Kelas berhasil menjawab benar <strong>${qState.score} dari ${QUIZ_QUESTIONS.length}</strong> soal Tata Surya!
+            </p>
+            <div class="font-display" style="font-size:2.6rem; color:#0f172a; margin:12px 0;">
+              Nilai Akhir: ${qState.score * 10}
+            </div>
+            <button type="button" id="btn-restart-quiz" class="neo-btn btn-green font-display" style="font-size:1.2rem; padding:10px 26px;">
+              🔄 ULANGI KUIS KILAT
+            </button>
+          </div>
+        `;
+
+        document.getElementById('btn-restart-quiz').addEventListener('click', () => {
+          CosmicAudio.tick();
+          stopConfetti();
+          AppState.quiz = { currentIdx: 0, score: 0, answered: false, chosenOpt: -1 };
+          renderQuizSlide();
+        });
+        return;
+      }
+
+      progLabel.textContent = `🎯 Soal ${qState.currentIdx + 1} dari ${QUIZ_QUESTIONS.length}`;
+      const item = QUIZ_QUESTIONS[qState.currentIdx];
+      const letters = ['A', 'B', 'C', 'D'];
+
+      bodyArea.innerHTML = `
+        <div class="quiz-q-box">${item.q}</div>
+        <div class="quiz-opts-2col" id="quiz-opts-container"></div>
+        <div class="quiz-feedback-banner" id="quiz-fb-banner"></div>
+        <div style="display:flex; justify-content:flex-end;">
+          <button type="button" id="btn-next-quiz-q" class="neo-btn btn-orange" style="display:none; padding:9px 20px; font-size:0.9rem;">
+            ${qState.currentIdx + 1 === QUIZ_QUESTIONS.length ? 'Lihat Hasil Kuis 🏆' : 'Soal Berikutnya ➔'}
+          </button>
+        </div>
+      `;
+
+      const optsContainer = document.getElementById('quiz-opts-container');
+      item.opts.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'quiz-opt-btn';
+        btn.innerHTML = `
+          <span class="opt-badge-char">${letters[idx]}</span>
+          <span>${optText}</span>
+        `;
+        btn.addEventListener('click', () => {
+          if (qState.answered) return;
+          qState.answered = true;
+          qState.chosenOpt = idx;
+
+          const isOk = idx === item.ans;
+          if (isOk) {
+            qState.score++;
+            CosmicAudio.chime();
+          } else {
+            CosmicAudio.wrong();
+          }
+
+          scoreLabel.textContent = `⭐ Skor Kelas: ${qState.score * 10} / 100`;
+
+          document.querySelectorAll('.quiz-opt-btn').forEach((b, bIdx) => {
+            b.disabled = true;
+            if (bIdx === item.ans) b.classList.add('correct');
+            if (bIdx === idx && !isOk) b.classList.add('wrong');
+          });
+
+          const fb = document.getElementById('quiz-fb-banner');
+          fb.className = 'quiz-feedback-banner ' + (isOk ? 'ok' : 'no');
+          fb.innerHTML = isOk
+            ? `✅ <strong>BENAR!</strong> ${item.exp}`
+            : `❌ <strong>KURANG TEPAT!</strong> Jawaban yang benar adalah <strong>${letters[item.ans]}. ${item.opts[item.ans]}</strong>. ${item.exp}`;
+
+          document.getElementById('btn-next-quiz-q').style.display = 'inline-flex';
+        });
+        optsContainer.appendChild(btn);
+      });
+
+      document.getElementById('btn-next-quiz-q').addEventListener('click', () => {
+        CosmicAudio.tick();
+        qState.currentIdx++;
+        qState.answered = false;
+        qState.chosenOpt = -1;
+        renderQuizSlide();
+      });
+    }
+
+    /**
+     * 11. KONFETI PERAYAAN KUIS
+     */
+    let confettiFrame = null;
+    function startConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const palette = ['#f7630c', '#facc15', '#38bdf8', '#22c55e', '#a855f7'];
+      const pieces = Array.from({ length: 95 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height,
+        w: 8 + Math.random() * 7,
+        h: 5 + Math.random() * 5,
+        color: palette[Math.floor(Math.random() * palette.length)],
+        vy: 2.2 + Math.random() * 3,
+        vx: -1.4 + Math.random() * 2.8,
+        rot: Math.random() * Math.PI * 2,
+        vrot: -0.08 + Math.random() * 0.16
+      }));
+
+      function loop() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          if (p.y > canvas.height + 20) {
+            p.y = -15;
+            p.x = Math.random() * canvas.width;
+          }
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        confettiFrame = requestAnimationFrame(loop);
+      }
+      cancelAnimationFrame(confettiFrame);
+      loop();
+    }
+
+    function stopConfetti() {
+      cancelAnimationFrame(confettiFrame);
+      const canvas = document.getElementById('confetti-canvas');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    /**
+     * 12. EVENT LISTENERS (SENTUH IFP, MOUSE PAN/ZOOM & KEYBOARD)
+     */
+    function bindInteractions() {
+      // Switcher 3 Mode Presentasi
+      document.querySelectorAll('.mode-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          CosmicAudio.tick();
+          stopConfetti();
+          document.querySelectorAll('.mode-pill').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          const mode = btn.dataset.mode;
+          AppState.mode = mode;
+
+          document.getElementById('view-orbit').style.display = mode === 'orbit' ? 'block' : 'none';
+          document.getElementById('view-scale').classList.toggle('active', mode === 'scale');
+          document.getElementById('view-quiz').classList.toggle('active', mode === 'quiz');
+
+          if (mode === 'scale') renderScaleComparison();
+          if (mode === 'quiz') renderQuizSlide();
+        });
+      });
+
+      // Play / Pause Animasi Orbit
+      const playPauseBtn = document.getElementById('btn-play-pause');
+      const togglePlayPause = () => {
+        CosmicAudio.tick();
+        AppState.isPlaying = !AppState.isPlaying;
+        playPauseBtn.textContent = AppState.isPlaying ? '⏸ Jeda Orbit' : '▶️ Jalankan Orbit';
+      };
+      playPauseBtn.addEventListener('click', togglePlayPause);
+
+      // Slider Kecepatan Orbit
+      const speedSlider = document.getElementById('speed-slider');
+      speedSlider.addEventListener('input', (e) => {
+        AppState.speedMultiplier = parseFloat(e.target.value);
+        document.getElementById('speed-val-text').textContent = `${AppState.speedMultiplier.toFixed(1)}x`;
+      });
+
+      // Toggle Label Nama Planet
+      const labelBtn = document.getElementById('btn-toggle-labels');
+      labelBtn.addEventListener('click', () => {
+        CosmicAudio.tick();
+        AppState.showLabels = !AppState.showLabels;
+        labelBtn.classList.toggle('on', AppState.showLabels);
+        document.querySelectorAll('.planet-label-svg').forEach(el => {
+          el.style.display = AppState.showLabels ? 'block' : 'none';
+        });
+      });
+
+      // Toggle Garis Orbit
+      const orbitLineBtn = document.getElementById('btn-toggle-orbits');
+      orbitLineBtn.addEventListener('click', () => {
+        CosmicAudio.tick();
+        AppState.showOrbits = !AppState.showOrbits;
+        orbitLineBtn.classList.toggle('on', AppState.showOrbits);
+        document.getElementById('orbit-rings-layer').style.display = AppState.showOrbits ? 'block' : 'none';
+      });
+
+      // Zoom In / Zoom Out / Reset Tampilan
+      document.getElementById('btn-zoom-in').addEventListener('click', () => {
+        CosmicAudio.tick();
+        AppState.camera.targetZoom = Math.min(3.5, AppState.camera.targetZoom + 0.35);
+      });
+
+      document.getElementById('btn-zoom-out').addEventListener('click', () => {
+        CosmicAudio.tick();
+        AppState.camera.targetZoom = Math.max(0.7, AppState.camera.targetZoom - 0.35);
+      });
+
+      document.getElementById('btn-reset-view').addEventListener('click', resetOrbitCamera);
+
+      // Geser (Pan) Kanvas Orbit dengan Sentuhan / Mouse Drag
+      const orbitViewport = document.getElementById('view-orbit');
+      orbitViewport.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button') || e.target.closest('input')) return;
+        AppState.camera.isDragging = true;
+        AppState.camera.followBodyId = null;
+        AppState.camera.dragStartX = e.clientX;
+        AppState.camera.dragStartY = e.clientY;
+        document.getElementById('orbit-focus-label').innerHTML =
+          `<span>🔭 Tampilan: Geser Bebas</span>`;
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!AppState.camera.isDragging) return;
+        const dx = (e.clientX - AppState.camera.dragStartX) / AppState.camera.zoom;
+        const dy = (e.clientY - AppState.camera.dragStartY) / AppState.camera.zoom;
+        AppState.camera.dragStartX = e.clientX;
+        AppState.camera.dragStartY = e.clientY;
+        AppState.camera.targetX += dx;
+        AppState.camera.targetY += dy;
+      });
+
+      window.addEventListener('pointerup', () => {
+        AppState.camera.isDragging = false;
+      });
+
+      // Toggle Diameter (km) pada Mode Perbandingan Ukuran
+      const kmBtn = document.getElementById('btn-toggle-km');
+      kmBtn.addEventListener('click', () => {
+        CosmicAudio.tick();
+        AppState.showScaleKm = !AppState.showScaleKm;
+        kmBtn.textContent = AppState.showScaleKm ? '📐 Sembunyikan Diameter (km)' : '📐 Tampilkan Diameter (km)';
+        renderScaleComparison();
+      });
+
+      // Navigasi Slide Sebelumnya / Selanjutnya di Panel Kanan
+      document.getElementById('btn-prev-body').addEventListener('click', () => {
+        const nextIdx = (AppState.selectedIndex - 1 + CELESTIAL_BODIES.length) % CELESTIAL_BODIES.length;
+        selectCelestialBody(nextIdx, AppState.mode === 'orbit');
+      });
+
+      document.getElementById('btn-next-body').addEventListener('click', () => {
+        const nextIdx = (AppState.selectedIndex + 1) % CELESTIAL_BODIES.length;
+        selectCelestialBody(nextIdx, AppState.mode === 'orbit');
+      });
+
+      // Suara & Fullscreen
+      const soundBtn = document.getElementById('btn-sound');
+      soundBtn.addEventListener('click', () => {
+        const isMuted = CosmicAudio.toggleMute();
+        soundBtn.textContent = isMuted ? '🔇 Bisu' : '🔊 Suara';
+      });
+
+      document.getElementById('btn-fullscreen').addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      });
+
+      // Pintasan Keyboard Presentasi (Panah Kiri/Kanan untuk ganti slide, Spasi untuk Jeda/Jalan Orbit)
+      window.addEventListener('keydown', (e) => {
+        if (e.code === 'ArrowLeft') {
+          e.preventDefault();
+          const prevIdx = (AppState.selectedIndex - 1 + CELESTIAL_BODIES.length) % CELESTIAL_BODIES.length;
+          selectCelestialBody(prevIdx, AppState.mode === 'orbit');
+        } else if (e.code === 'ArrowRight') {
+          e.preventDefault();
+          const nextIdx = (AppState.selectedIndex + 1) % CELESTIAL_BODIES.length;
+          selectCelestialBody(nextIdx, AppState.mode === 'orbit');
+        } else if (e.code === 'Space' && AppState.mode === 'orbit') {
+          e.preventDefault();
+          togglePlayPause();
+        }
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      buildStarfield();
+      buildSolarSystemSVG();
+      buildPlanetDock();
+      selectCelestialBody(3, false); // Mulai dengan Bumi terpilih pada panel kanan
+      bindInteractions();
+      requestAnimationFrame(animateSolarSystem);
+    });
+  </script>
+</body>
+</html>

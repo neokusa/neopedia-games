@@ -1,0 +1,2139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Timbangan Bilangan - Alat Peraga Manipulatif Digital Kelas</title>
+  <!-- Google Fonts: Lilita One & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Lilita+One&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-cream: #fffaf5;
+      --surface-white: #ffffff;
+      --surface-soft: #fff7ed;
+      --accent-orange: #f7630c;
+      --accent-blue: #2563eb;
+      --accent-emerald: #10b981;
+      --accent-purple: #a855f7;
+      --accent-yellow: #facc15;
+      --accent-pink: #ec4899;
+      --accent-red: #e11d48;
+      --ink-dark: #1e293b;
+      --ink-muted: #64748b;
+      --border-bold: 3px solid #1e293b;
+      --shadow-bold: 4px 4px 0 #1e293b;
+      --shadow-sm: 2.5px 2.5px 0 #1e293b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(#fed7aa 1.6px, transparent 1.6px);
+      background-size: 24px 24px;
+      color: var(--ink-dark);
+      touch-action: manipulation;
+    }
+
+    .font-display {
+      font-family: 'Lilita One', 'Inter', sans-serif;
+      letter-spacing: 0.03em;
+    }
+
+    /* ==================== TOMBOL GAYA ALAT PERAGA KELAS ==================== */
+    .neo-btn {
+      border: 2.5px solid #1e293b;
+      box-shadow: var(--shadow-sm);
+      border-radius: 14px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.14s ease, color 0.14s ease;
+      touch-action: manipulation;
+      white-space: nowrap;
+    }
+
+    .neo-btn:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 #1e293b;
+    }
+
+    .neo-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 #1e293b;
+    }
+
+    .neo-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-orange  { background: var(--accent-orange); color: #ffffff; }
+    .btn-blue    { background: var(--accent-blue); color: #ffffff; }
+    .btn-emerald { background: var(--accent-emerald); color: #ffffff; }
+    .btn-purple  { background: var(--accent-purple); color: #ffffff; }
+    .btn-yellow  { background: var(--accent-yellow); color: var(--ink-dark); }
+    .btn-red     { background: var(--accent-red); color: #ffffff; }
+    .btn-white   { background: #ffffff; color: var(--ink-dark); }
+    .btn-soft    { background: #ffedd5; color: var(--ink-dark); }
+
+    /* ==================== KERANGKA UTAMA 100DVH ==================== */
+    #app-shell {
+      width: 100vw;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding: 8px 14px;
+      gap: 8px;
+      overflow: hidden;
+    }
+
+    /* 1. HEADER & NAVIGASI 3 MODE */
+    .top-header {
+      background: var(--surface-white);
+      border: var(--border-bold);
+      box-shadow: var(--shadow-bold);
+      border-radius: 20px;
+      padding: 6px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+      z-index: 30;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--accent-orange);
+      border: 2.5px solid #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+      box-shadow: 2px 2px 0 #1e293b;
+    }
+
+    .brand-title {
+      font-family: 'Lilita One', sans-serif;
+      font-size: clamp(1.12rem, 2vw, 1.58rem);
+      color: var(--ink-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-title span {
+      color: var(--accent-orange);
+    }
+
+    .mode-tabs {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: #ffedd5;
+      padding: 4px;
+      border-radius: 16px;
+      border: 2px solid #1e293b;
+    }
+
+    .mode-tab-btn {
+      border: 2px solid transparent;
+      border-radius: 12px;
+      padding: 6px 12px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: clamp(0.74rem, 1.05vw, 0.86rem);
+      color: var(--ink-dark);
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+
+    .mode-tab-btn:hover {
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    .mode-tab-btn.active {
+      background: var(--accent-orange);
+      color: #ffffff;
+      border-color: #1e293b;
+      box-shadow: 2px 2px 0 #1e293b;
+    }
+
+    .header-utils {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .util-btn {
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      border-radius: 12px;
+    }
+
+    /* ==================== CONTAINER PANEL MODE ==================== */
+    .mode-panel {
+      flex: 1;
+      display: none;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .mode-panel.active {
+      display: flex;
+    }
+
+    /* ==================== MODE 1: LAB TIMBANGAN BEBAS (EKSPLORASI) ==================== */
+    #panel-lab {
+      gap: 12px;
+    }
+
+    /* Kolom Kiri (~70%): Toolbar Guru + Panggung Timbangan SVG + Baki Beban Kiri & Kanan */
+    .lab-stage-column {
+      flex: 0 0 70%;
+      max-width: 70%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .teacher-toolbar {
+      background: var(--surface-white);
+      border: var(--border-bold);
+      box-shadow: var(--shadow-sm);
+      border-radius: 18px;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tool-btn {
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      border-radius: 11px;
+    }
+
+    .tool-btn.active-tier {
+      background: var(--ink-dark);
+      color: #ffffff;
+    }
+
+    .tool-btn.locked-on {
+      background: var(--accent-yellow);
+      color: var(--ink-dark);
+      animation: pulseLock 1.5s infinite;
+    }
+
+    /* Panggung Utama Timbangan Raksasa */
+    .scale-arena-card {
+      flex: 1;
+      background: var(--surface-white);
+      border: var(--border-bold);
+      box-shadow: var(--shadow-bold);
+      border-radius: 22px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 8px 14px 4px 14px;
+      min-height: 0;
+      overflow: hidden;
+      background-image: radial-gradient(circle at 50% 88%, #ffedd5 0%, #ffffff 68%);
+    }
+
+    /* Baris Kotak Bacaan Ekspresi Matematika Kiri & Kanan */
+    .expr-header-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      z-index: 12;
+      flex-shrink: 0;
+    }
+
+    .expr-box {
+      background: #ffffff;
+      border: 2.5px solid #1e293b;
+      box-shadow: 3px 3px 0 #1e293b;
+      border-radius: 16px;
+      padding: 6px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .expr-box.left-box {
+      border-left: 8px solid var(--accent-blue);
+    }
+
+    .expr-box.right-box {
+      border-right: 8px solid var(--accent-orange);
+      text-align: right;
+    }
+
+    .expr-side-tag {
+      font-size: 0.68rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .expr-math-text {
+      font-family: 'Lilita One', sans-serif;
+      font-size: clamp(1.1rem, 1.9vw, 1.58rem);
+      color: var(--ink-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .center-relation-caption {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: var(--ink-dark);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    /* Pembungkus SVG Timbangan */
+    .scale-svg-container {
+      flex: 1;
+      width: 100%;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    #lab-scale-svg {
+      width: 100%;
+      height: 100%;
+      max-height: 340px;
+      overflow: visible;
+    }
+
+    .weight-block-node {
+      cursor: pointer;
+      transition: filter 0.12s ease;
+      touch-action: manipulation;
+    }
+
+    .weight-block-node:hover {
+      filter: brightness(1.08);
+    }
+
+    /* Panel Baki Beban Dua Sisi (Baki Kiri & Baki Kanan) */
+    .trays-dual-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .weight-tray-card {
+      background: var(--surface-white);
+      border: var(--border-bold);
+      box-shadow: var(--shadow-sm);
+      border-radius: 18px;
+      padding: 7px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .weight-tray-card.tray-left {
+      border-top: 6px solid var(--accent-blue);
+    }
+
+    .weight-tray-card.tray-right {
+      border-top: 6px solid var(--accent-orange);
+    }
+
+    .tray-top-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      font-weight: 900;
+    }
+
+    .tray-chips-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .weight-chip-btn {
+      min-width: 46px;
+      height: 40px;
+      padding: 0 10px;
+      border-radius: 12px;
+      border: 2.5px solid #1e293b;
+      box-shadow: 2px 2px 0 #1e293b;
+      font-family: 'Lilita One', sans-serif;
+      font-size: 1.15rem;
+      color: #1e293b;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.08s ease;
+      touch-action: manipulation;
+    }
+
+    .weight-chip-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .weight-chip-btn:active {
+      transform: translateY(2px);
+      box-shadow: 1px 1px 0 #1e293b;
+    }
+
+    /* Kode warna baku keping beban */
+    .w-color-1  { background: #facc15; color: #1e293b; }
+    .w-color-2  { background: #22c55e; color: #ffffff; text-shadow: 1px 1px 0 #1e293b; }
+    .w-color-5  { background: #3b82f6; color: #ffffff; text-shadow: 1px 1px 0 #1e293b; }
+    .w-color-10 { background: #f7630c; color: #ffffff; text-shadow: 1px 1px 0 #1e293b; }
+    .w-color-20 { background: #a855f7; color: #ffffff; text-shadow: 1px 1px 0 #1e293b; }
+    .w-color-50 { background: #ec4899; color: #ffffff; text-shadow: 1px 1px 0 #1e293b; }
+
+    /* KOLOM KANAN (~30%): KARTU INFO EDUKATIF */
+    .edu-sidebar-column {
+      flex: 1;
+      height: 100%;
+      background: var(--surface-white);
+      border: var(--border-bold);
+      box-shadow: var(--shadow-bold);
+      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .edu-sidebar-header {
+      padding: 11px 14px;
+      background: linear-gradient(135deg, #2563eb 0%, #1e293b 160%);
+      color: #ffffff;
+      border-bottom: var(--border-bold);
+      flex-shrink: 0;
+    }
+
+    .edu-sidebar-scroll {
+      flex: 1;
+      padding: 10px 12px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      background: #f8fafc;
+    }
+
+    .edu-card {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 8px 11px;
+    }
+
+    .edu-card-title {
+      font-size: 0.72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      margin-bottom: 4px;
+    }
+
+    .symbol-guide-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .symbol-guide-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 4px 8px;
+    }
+
+    .sym-pill {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 2px solid #1e293b;
+      font-family: 'Lilita One', sans-serif;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .funfact-card {
+      background: var(--surface-soft);
+      border: 2.5px solid var(--accent-orange);
+      border-radius: 14px;
+      padding: 8px 11px;
+    }
+
+    /* ==================== MODE 2: TANTANGAN KELAS ==================== */
+    #panel-challenge {
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .challenge-topbar {
+      background: var(--surface-white);
+      border: var(--border-bold);
+      box-shadow: var(--shadow-sm);
+      border-radius: 18px;
+      padding: 7px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .challenge-arena-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 12px;
+      min-height: 0;
+    }
+
+    .challenge-scale-box {
+      background: var(--surface-white);
+      border: var(--border-bold);
+      box-shadow: var(--shadow-bold);
+      border-radius: 22px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 0;
+      background-image: radial-gradient(circle at 50% 88%, #e0f2fe 0%, #ffffff 68%);
+    }
+
+    #chal-scale-svg {
+      width: 100%;
+      height: 100%;
+      max-height: 320px;
+      overflow: visible;
+    }
+
+    .challenge-control-box {
+      background: var(--surface-white);
+      border: var(--border-bold);
+      box-shadow: var(--shadow-bold);
+      border-radius: 22px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      overflow-y: auto;
+    }
+
+    .chal-prompt-banner {
+      background: #fffbeb;
+      border: 2.5px solid #1e293b;
+      border-radius: 16px;
+      padding: 11px 14px;
+    }
+
+    .symbol-vote-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .big-sym-vote-btn {
+      padding: 14px 8px;
+      border-radius: 18px;
+      flex-direction: column;
+      gap: 4px;
+      white-space: normal;
+      text-align: center;
+    }
+
+    .big-sym-char {
+      font-family: 'Lilita One', sans-serif;
+      font-size: 2.3rem;
+      line-height: 1;
+    }
+
+    .chal-feedback-card {
+      display: none;
+      border: 2.5px solid #1e293b;
+      border-radius: 15px;
+      padding: 10px 13px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.42;
+    }
+
+    .chal-feedback-card.ok { display: block; background: #dcfce7; color: #14532d; }
+    .chal-feedback-card.no { display: block; background: #fee2e2; color: #7f1d1d; }
+
+    /* ==================== MODE 3: KUIS KILAT (10 SOAL) ==================== */
+    #panel-quiz {
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+
+    .quiz-shell-box {
+      width: 100%;
+      max-width: 860px;
+      background: var(--surface-white);
+      border: var(--border-bold);
+      box-shadow: 6px 6px 0 #1e293b;
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      max-height: 100%;
+    }
+
+    .quiz-top-bar {
+      background: var(--accent-orange);
+      color: #ffffff;
+      padding: 11px 20px;
+      border-bottom: var(--border-bold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 900;
+      font-size: 0.95rem;
+    }
+
+    .quiz-body-scroll {
+      padding: 16px 22px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+    }
+
+    .quiz-q-layout {
+      background: #ffffff;
+      border: 2.5px solid #1e293b;
+      border-radius: 18px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .quiz-q-svg {
+      width: 168px;
+      height: 118px;
+      flex-shrink: 0;
+    }
+
+    .quiz-q-text {
+      flex: 1;
+      min-width: 220px;
+      font-size: clamp(1.02rem, 1.7vw, 1.25rem);
+      font-weight: 800;
+      color: var(--ink-dark);
+      line-height: 1.4;
+    }
+
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .quiz-options-grid { grid-template-columns: 1fr; }
+    }
+
+    .quiz-opt-btn {
+      background: #ffffff;
+      border: 2.5px solid #1e293b;
+      box-shadow: 3px 3px 0 #1e293b;
+      border-radius: 15px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-align: left;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: var(--ink-dark);
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.08s ease, background 0.12s ease;
+    }
+
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: #fef9c3;
+      transform: translate(-1px, -1px);
+    }
+
+    .quiz-opt-btn.correct {
+      background: #bbf7d0 !important;
+      border-color: #15803d !important;
+      color: #14532d !important;
+    }
+
+    .quiz-opt-btn.wrong {
+      background: #fecaca !important;
+      border-color: #b91c1c !important;
+      color: #7f1d1d !important;
+    }
+
+    .quiz-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-orange);
+      color: #ffffff;
+      border: 2px solid #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Lilita One', sans-serif;
+      flex-shrink: 0;
+    }
+
+    .quiz-fb-box {
+      display: none;
+      border: 2.5px solid #1e293b;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.42;
+    }
+
+    .quiz-fb-box.ok { display: block; background: #dcfce7; color: #14532d; }
+    .quiz-fb-box.no { display: block; background: #fee2e2; color: #7f1d1d; }
+
+    /* Responsif Layar Kecil */
+    @media (max-width: 960px) {
+      html, body { overflow-y: auto; height: auto; }
+      #app-shell { height: auto; min-height: 100dvh; overflow: visible; }
+      #panel-lab { flex-direction: column; overflow: visible; }
+      .lab-stage-column { flex: none; max-width: 100%; height: auto; }
+      .edu-sidebar-column { height: auto; }
+      .challenge-arena-grid { grid-template-columns: 1fr; }
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      pointer-events: none;
+      z-index: 95;
+    }
+
+    @keyframes pulseLock {
+      0%, 100% { box-shadow: 2.5px 2.5px 0 #1e293b, 0 0 0 0 rgba(250, 204, 21, 0.65); }
+      50%      { box-shadow: 2.5px 2.5px 0 #1e293b, 0 0 0 8px rgba(250, 204, 21, 0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="app-shell">
+    <!-- ==================== 1. HEADER & NAVIGASI 3 MODE ==================== -->
+    <header class="top-header">
+      <div class="brand-group">
+        <div class="brand-icon" aria-hidden="true">⚖️</div>
+        <h1 class="brand-title">Timbangan <span>Bilangan</span></h1>
+      </div>
+
+      <nav class="mode-tabs" aria-label="Pilih Mode Pembelajaran">
+        <button type="button" class="mode-tab-btn active" data-mode="lab">⚖️ Lab Timbangan Bebas</button>
+        <button type="button" class="mode-tab-btn" data-mode="challenge">🧩 Tantangan Kelas</button>
+        <button type="button" class="mode-tab-btn" data-mode="quiz">🎯 Kuis Kilat (10 Soal)</button>
+      </nav>
+
+      <div class="header-utils">
+        <button type="button" id="btn-sound" class="neo-btn btn-white util-btn" title="Aktif atau Bisukan Suara">🔊 Suara</button>
+        <button type="button" id="btn-fullscreen" class="neo-btn btn-yellow util-btn" title="Layar Penuh Proyektor">⛶ Layar Penuh</button>
+      </div>
+    </header>
+
+    <!-- ==================== 2. MODE 1: LAB TIMBANGAN BEBAS (EKSPLORASI) ==================== -->
+    <main id="panel-lab" class="mode-panel active">
+      <!-- KOLOM KIRI (~70%): KONTROL GURU + TIMBANGAN RAKSASA + BAKI BEBAN KIRI & KANAN -->
+      <div class="lab-stage-column">
+        <!-- Toolbar Kontrol Guru -->
+        <div class="teacher-toolbar">
+          <div class="toolbar-group">
+            <button type="button" id="btn-lock-scale" class="neo-btn btn-white tool-btn">
+              🔓 Timbangan Bebas (Kunci Prediksi)
+            </button>
+            <button type="button" id="btn-swap-sides" class="neo-btn btn-soft tool-btn">
+              🔄 Tukar Sisi
+            </button>
+            <button type="button" id="btn-clear-all" class="neo-btn btn-white tool-btn">
+              🗑️ Kosongkan Semua
+            </button>
+          </div>
+
+          <div class="toolbar-group">
+            <button type="button" id="btn-hide-sums" class="neo-btn btn-white tool-btn">
+              👁️ Sembunyikan Jumlah
+            </button>
+            <button type="button" class="neo-btn btn-white tool-btn active-tier" data-tier="satuan">
+              Satuan (1–10)
+            </button>
+            <button type="button" class="neo-btn btn-white tool-btn" data-tier="puluhan">
+              Puluhan (1–50)
+            </button>
+          </div>
+        </div>
+
+        <!-- Panggung Utama Timbangan SVG -->
+        <section class="scale-arena-card" aria-label="Panggung Timbangan Bilangan">
+          <div class="expr-header-row">
+            <div class="expr-box left-box">
+              <span class="expr-side-tag" style="color:var(--accent-blue);">Piringan Kiri (Biru)</span>
+              <div class="expr-math-text" id="lab-expr-left">10 + 5 = 15</div>
+            </div>
+
+            <div class="center-relation-caption" id="lab-relation-text">
+              ⚖️ Sama Dengan (Seimbang!)
+            </div>
+
+            <div class="expr-box right-box">
+              <span class="expr-side-tag" style="color:var(--accent-orange);">Piringan Kanan (Oranye)</span>
+              <div class="expr-math-text" id="lab-expr-right">5 + 5 + 5 = 15</div>
+            </div>
+          </div>
+
+          <div class="scale-svg-container">
+            <svg id="lab-scale-svg" viewBox="0 0 820 355" aria-label="Ilustrasi Timbangan Bilangan Interaktif"></svg>
+          </div>
+        </section>
+
+        <!-- Panel Baki Beban Kiri & Kanan di Bagian Bawah -->
+        <div class="trays-dual-grid">
+          <!-- Baki Kiri -->
+          <div class="weight-tray-card tray-left">
+            <div class="tray-top-line">
+              <span style="color:var(--accent-blue);">➕ Tambah ke Piringan Kiri:</span>
+              <button type="button" id="btn-clear-left" class="neo-btn btn-white" style="padding:2px 8px; font-size:0.7rem; border-radius:8px;">
+                Hapus Kiri
+              </button>
+            </div>
+            <div class="tray-chips-row" id="tray-chips-left"></div>
+          </div>
+
+          <!-- Baki Kanan -->
+          <div class="weight-tray-card tray-right">
+            <div class="tray-top-line">
+              <span style="color:var(--accent-orange);">➕ Tambah ke Piringan Kanan:</span>
+              <button type="button" id="btn-clear-right" class="neo-btn btn-white" style="padding:2px 8px; font-size:0.7rem; border-radius:8px;">
+                Hapus Kanan
+              </button>
+            </div>
+            <div class="tray-chips-row" id="tray-chips-right"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KOLOM KANAN (~30%): KARTU INFO EDUKATIF -->
+      <aside class="edu-sidebar-column" aria-label="Panduan Membaca Timbangan">
+        <div class="edu-sidebar-header">
+          <div style="font-size:0.68rem; font-weight:900; text-transform:uppercase; color:#fde047;">Media Presentasi Kelas</div>
+          <h2 class="font-display" style="font-size:1.45rem; line-height:1.1;">Cara Kerja Neraca</h2>
+        </div>
+
+        <div class="edu-sidebar-scroll">
+          <div class="edu-card">
+            <div class="edu-card-title">📏 Membaca Simbol Perbandingan</div>
+            <div class="symbol-guide-list">
+              <div class="symbol-guide-item">
+                <span class="sym-pill" style="background:#dbeafe; color:#1d4ed8;">&lt;</span>
+                <span><strong>Lebih Kecil Dari:</strong> Piringan kiri lebih ringan (naik ke atas).</span>
+              </div>
+              <div class="symbol-guide-item">
+                <span class="sym-pill" style="background:#dcfce7; color:#15803d;">=</span>
+                <span><strong>Sama Dengan:</strong> Kedua piringan sama berat &amp; sejajar lurus.</span>
+              </div>
+              <div class="symbol-guide-item">
+                <span class="sym-pill" style="background:#ffedd5; color:#c2410c;">&gt;</span>
+                <span><strong>Lebih Besar Dari:</strong> Piringan kiri lebih berat (turun ke bawah).</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="edu-card">
+            <div class="edu-card-title">⚖️ Prinsip Kesetaraan Bilangan</div>
+            <p style="font-size:0.78rem; font-weight:700; color:var(--ink-dark); line-height:1.42;">
+              Tanda <strong>"="</strong> bukan hanya berarti "hasil akhirnya", melainkan kedua sisi memiliki <strong>nilai yang sama berat</strong>! Contoh: <strong>10 + 5</strong> sama berat dengan <strong>5 + 5 + 5</strong>.
+            </p>
+            <div style="margin-top:6px; font-size:0.72rem; font-weight:800; color:var(--accent-blue);">
+              💡 Tip: Ketuk langsung balok beban di atas piringan untuk mengangkatnya!
+            </div>
+          </div>
+
+          <div class="funfact-card">
+            <div class="edu-card-title" style="color:var(--accent-orange);">🌟 Tahukah Kamu?</div>
+            <p style="font-size:0.78rem; font-weight:700; color:var(--ink-dark); line-height:1.42;">
+              Neraca dua piringan sudah digunakan sejak ribuan tahun lalu oleh pedagang kuno untuk menimbang emas dan rempah dengan adil. Di matematika, prinsip inilah yang menjadi dasar persamaan aljabar!
+            </p>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- ==================== 3. MODE 2: TANTANGAN KELAS ==================== -->
+    <section id="panel-challenge" class="mode-panel" aria-label="Tantangan Kelas Seimbangkan dan Bandingkan">
+      <div class="challenge-topbar">
+        <div class="toolbar-group">
+          <span style="font-size:0.76rem; font-weight:900; color:var(--ink-muted);">Tingkat:</span>
+          <button type="button" class="neo-btn btn-white tool-btn active-tier" data-chal-level="mudah">Mudah (1–20)</button>
+          <button type="button" class="neo-btn btn-white tool-btn" data-chal-level="sedang">Sedang (1–50)</button>
+          <button type="button" class="neo-btn btn-white tool-btn" data-chal-level="mahir">Mahir (1–100 &amp; Operasi)</button>
+        </div>
+
+        <div class="toolbar-group">
+          <span class="font-display" style="font-size:1.1rem; color:var(--accent-orange);" id="chal-stars-badge">
+            ⭐ Bintang Kelas: 0
+          </span>
+          <button type="button" id="btn-new-challenge" class="neo-btn btn-soft tool-btn">
+            🎲 Soal Baru
+          </button>
+        </div>
+      </div>
+
+      <div class="challenge-arena-grid">
+        <!-- Kiri: Timbangan Tantangan -->
+        <div class="challenge-scale-box">
+          <div class="expr-header-row">
+            <div class="expr-box left-box">
+              <span class="expr-side-tag" style="color:var(--accent-blue);">Piringan Kiri (Soal)</span>
+              <div class="expr-math-text" id="chal-expr-left">10 + 5 + 2 = 17</div>
+            </div>
+            <div class="center-relation-caption" id="chal-lock-status">🔒 Timbangan Terkunci Datar</div>
+            <div class="expr-box right-box">
+              <span class="expr-side-tag" style="color:var(--accent-orange);">Piringan Kanan</span>
+              <div class="expr-math-text" id="chal-expr-right">?</div>
+            </div>
+          </div>
+
+          <div class="scale-svg-container">
+            <svg id="chal-scale-svg" viewBox="0 0 820 345"></svg>
+          </div>
+        </div>
+
+        <!-- Kanan: Panel Interaksi Siswa -->
+        <div class="challenge-control-box">
+          <div class="chal-prompt-banner">
+            <div style="font-size:0.7rem; font-weight:900; text-transform:uppercase; color:var(--accent-purple);" id="chal-type-tag">
+              Jenis 1: Tantangan Seimbangkan (=)
+            </div>
+            <div class="font-display" style="font-size:1.28rem; color:var(--ink-dark); margin-top:3px;" id="chal-prompt-title">
+              Susun beban di Piringan Kanan agar sama berat dengan Piringan Kiri!
+            </div>
+          </div>
+
+          <!-- Area Kontrol Tipe 1: Baki Beban untuk Piringan Kanan -->
+          <div id="chal-balance-controls" style="display:flex; flex-direction:column; gap:10px;">
+            <div style="font-size:0.78rem; font-weight:800; color:var(--ink-muted);">
+              Ketuk keping beban untuk menaruh di Piringan Kanan (atau ketuk balok di piringan untuk menghapus):
+            </div>
+            <div class="tray-chips-row" id="chal-tray-chips"></div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" id="btn-chal-clear-right" class="neo-btn btn-white util-btn">🗑️ Ulangi Kanan</button>
+              <button type="button" id="btn-chal-check-balance" class="neo-btn btn-emerald util-btn" style="flex:1; font-size:0.95rem;">
+                ⚖️ Cek Keseimbangan!
+              </button>
+            </div>
+          </div>
+
+          <!-- Area Kontrol Tipe 2: Tebak Simbol (<, =, >) -->
+          <div id="chal-compare-controls" style="display:none; flex-direction:column; gap:10px;">
+            <div style="font-size:0.78rem; font-weight:800; color:var(--ink-muted);">
+              Bandingkan total nilai Piringan Kiri dengan Piringan Kanan sebelum kunci dibuka:
+            </div>
+            <div class="symbol-vote-row">
+              <button type="button" class="neo-btn btn-blue big-sym-vote-btn" data-sym-guess="<">
+                <span class="big-sym-char">&lt;</span>
+                <span style="font-size:0.72rem;">Lebih Kecil</span>
+              </button>
+              <button type="button" class="neo-btn btn-emerald big-sym-vote-btn" data-sym-guess="=">
+                <span class="big-sym-char">=</span>
+                <span style="font-size:0.72rem;">Sama Dengan</span>
+              </button>
+              <button type="button" class="neo-btn btn-orange big-sym-vote-btn" data-sym-guess=">">
+                <span class="big-sym-char">&gt;</span>
+                <span style="font-size:0.72rem;">Lebih Besar</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="chal-feedback-card" id="chal-feedback-card"></div>
+
+          <button type="button" id="btn-chal-next" class="neo-btn btn-orange util-btn" style="display:none; padding:11px; font-size:0.96rem;">
+            Tantangan Berikutnya ➔
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. MODE 3: KUIS KILAT (10 SOAL) ==================== -->
+    <section id="panel-quiz" class="mode-panel" aria-label="Kuis Kilat Timbangan Bilangan">
+      <div class="quiz-shell-box">
+        <div class="quiz-top-bar">
+          <span id="quiz-prog-label">🎯 Soal 1 dari 10</span>
+          <span id="quiz-score-label">⭐ Skor Kelas: 0 / 100</span>
+        </div>
+        <div class="quiz-body-scroll" id="quiz-body-scroll"></div>
+      </div>
+    </section>
+  </div>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <script>
+    /**
+     * 1. AUDIO SINTETIS WEB AUDIO API MANDIRI (DENTING LOGAM, ANGKAT BEBAN, LONCENG HARMONI)
+     */
+    const ScaleAudio = (() => {
+      let ctx = null;
+      let muted = false;
+
+      function getCtx() {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) ctx = new AC();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume();
+        return ctx;
+      }
+
+      function tone(f1, f2, type, dur, delay = 0, vol = 0.16) {
+        if (muted) return;
+        const c = getCtx();
+        if (!c) return;
+        const t0 = c.currentTime + delay;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(f1, t0);
+        if (f2 && f2 !== f1) {
+          osc.frequency.exponentialRampToValueAtTime(f2, t0 + dur);
+        }
+        gain.gain.setValueAtTime(vol, t0);
+        gain.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(t0);
+        osc.stop(t0 + dur);
+      }
+
+      return {
+        toggleMute() {
+          muted = !muted;
+          return muted;
+        },
+        click() {
+          tone(540, 700, 'sine', 0.06, 0, 0.14);
+        },
+        dropWeight(val) {
+          // Beban lebih besar terdengar lebih mantap (nada lebih dalam)
+          const pitch = Math.max(220, 620 - val * 6.5);
+          tone(pitch, pitch * 1.45, 'triangle', 0.12, 0, 0.2);
+          tone(pitch * 2, pitch * 2.1, 'sine', 0.08, 0.01, 0.09);
+        },
+        liftWeight() {
+          tone(340, 560, 'sine', 0.09, 0, 0.14);
+        },
+        balanceHarmony() {
+          tone(523.25, 523.25, 'sine', 0.22, 0, 0.16);
+          tone(659.25, 659.25, 'sine', 0.22, 0.05, 0.16);
+          tone(783.99, 1046.5, 'triangle', 0.32, 0.1, 0.18);
+        },
+        wrong() {
+          tone(210, 125, 'sawtooth', 0.22, 0, 0.15);
+        }
+      };
+    })();
+
+    /**
+     * 2. PALET WARNA & DIMENSI KEPING BEBAN BILANGAN
+     */
+    const WEIGHT_SPECS = {
+      1:  { fill: '#facc15', text: '#1e293b', w: 42, h: 24 },
+      2:  { fill: '#22c55e', text: '#ffffff', w: 48, h: 25 },
+      5:  { fill: '#3b82f6', text: '#ffffff', w: 54, h: 27 },
+      10: { fill: '#f7630c', text: '#ffffff', w: 62, h: 29 },
+      20: { fill: '#a855f7', text: '#ffffff', w: 70, h: 31 },
+      50: { fill: '#ec4899', text: '#ffffff', w: 80, h: 33 }
+    };
+
+    function sumWeights(arr) {
+      return arr.reduce((acc, v) => acc + v, 0);
+    }
+
+    function formatExpression(arr, hideTotal = false) {
+      if (arr.length === 0) return hideTotal ? '0' : '0';
+      const total = sumWeights(arr);
+      if (arr.length === 1) {
+        return hideTotal ? `${arr[0]} = ?` : `${arr[0]}`;
+      }
+      const joined = arr.join(' + ');
+      return hideTotal ? `${joined} = ?` : `${joined} = ${total}`;
+    }
+
+    /**
+     * 3. MESIN RENDER TIMBANGAN SVG VEKTOR TAJAM DENGAN RANTAI VERTIKAL GRAVITASI
+     */
+    function renderBalanceScaleSVG(svgEl, config) {
+      const {
+        leftWeights,
+        rightWeights,
+        angleDeg,
+        locked,
+        interactiveSideLeft = false,
+        interactiveSideRight = false,
+        sideTag = 'lab'
+      } = config;
+
+      const totalL = sumWeights(leftWeights);
+      const totalR = sumWeights(rightWeights);
+
+      let symbolChar = '=';
+      let badgeFill = '#10b981';
+      let badgeText = '#ffffff';
+      if (locked) {
+        symbolChar = '?';
+        badgeFill = '#facc15';
+        badgeText = '#1e293b';
+      } else if (totalL < totalR) {
+        symbolChar = '<';
+        badgeFill = '#2563eb';
+        badgeText = '#ffffff';
+      } else if (totalL > totalR) {
+        symbolChar = '>';
+        badgeFill = '#f7630c';
+        badgeText = '#ffffff';
+      }
+
+      const cx = 410;
+      const pivotY = 128;
+      const beamHalf = 225;
+      const rad = (angleDeg * Math.PI) / 180;
+
+      // Koordinat ujung lengan kiri dan kanan yang berputar mengelilingi poros (cx, pivotY)
+      const leftHookX = cx - beamHalf * Math.cos(rad);
+      const leftHookY = pivotY - beamHalf * Math.sin(rad);
+
+      const rightHookX = cx + beamHalf * Math.cos(rad);
+      const rightHookY = pivotY + beamHalf * Math.sin(rad);
+
+      // Piringan menggantung vertikal lurus mengikuti gravitasi sejauh chainDrop di bawah kait lengan
+      const chainDrop = 74;
+      const leftPanX = leftHookX;
+      const leftPanY = leftHookY + chainDrop;
+
+      const rightPanX = rightHookX;
+      const rightPanY = rightHookY + chainDrop;
+
+      let svg = '';
+
+      // 1. Busur Skala Derajat Kemiringan di Belakang Poros
+      svg += `
+        <g opacity="0.65">
+          <path d="M ${cx - 88} ${pivotY} A 88 88 0 0 1 ${cx + 88} ${pivotY}"
+                fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="5 5" />
+          <line x1="${cx}" y1="${pivotY - 96}" x2="${cx}" y2="${pivotY - 78}" stroke="#10b981" stroke-width="3.5" stroke-linecap="round" />
+          <line x1="${cx - 82}" y1="${pivotY - 34}" x2="${cx - 70}" y2="${pivotY - 28}" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="${cx + 82}" y1="${pivotY - 34}" x2="${cx + 70}" y2="${pivotY - 28}" stroke="#f7630c" stroke-width="2.5" stroke-linecap="round" />
+        </g>
+      `;
+
+      // 2. Alas Penyangga Kokoh & Tiang Tengah Timbangan
+      svg += `
+        <g>
+          <!-- Bayangan Lantai -->
+          <ellipse cx="${cx}" cy="336" rx="195" ry="11" fill="#fed7aa" />
+          <!-- Tiang Tengah -->
+          <rect x="${cx - 14}" y="${pivotY}" width="28" height="190" rx="8" fill="#475569" stroke="#1e293b" stroke-width="3.5" />
+          <rect x="${cx - 5}" y="${pivotY + 12}" width="6" height="170" rx="3" fill="#64748b" />
+          <!-- Alas Bawah Bertingkat -->
+          <rect x="${cx - 115}" y="306" width="230" height="18" rx="9" fill="#334155" stroke="#1e293b" stroke-width="3.5" />
+          <rect x="${cx - 145}" y="320" width="290" height="16" rx="8" fill="#1e293b" />
+        </g>
+      `;
+
+      // 3. Rantai / Tali Gantungan Vertikal (Tetap Tegak Lurus Gravitasi!)
+      const panHalfW = 104;
+      svg += `
+        <g stroke="#334155" stroke-width="3" stroke-linecap="round">
+          <!-- Gantungan Kiri -->
+          <line x1="${leftHookX}" y1="${leftHookY}" x2="${leftPanX - panHalfW + 14}" y2="${leftPanY}" />
+          <line x1="${leftHookX}" y1="${leftHookY}" x2="${leftPanX + panHalfW - 14}" y2="${leftPanY}" />
+          <!-- Gantungan Kanan -->
+          <line x1="${rightHookX}" y1="${rightHookY}" x2="${rightPanX - panHalfW + 14}" y2="${rightPanY}" />
+          <line x1="${rightHookX}" y1="${rightHookY}" x2="${rightPanX + panHalfW - 14}" y2="${rightPanY}" />
+        </g>
+      `;
+
+      // 4. Lengan Neraca Jungkat-Jungkit Utama
+      svg += `
+        <g transform="translate(${cx}, ${pivotY}) rotate(${angleDeg})">
+          <rect x="${-beamHalf - 10}" y="-11" width="${(beamHalf + 10) * 2}" height="22" rx="11"
+                fill="#f8fafc" stroke="#1e293b" stroke-width="3.5" />
+          <!-- Strip Aksen Kiri Biru & Kanan Oranye -->
+          <rect x="${-beamHalf + 18}" y="-4" width="${beamHalf - 54}" height="8" rx="4" fill="#93c5fd" />
+          <rect x="36" y="-4" width="${beamHalf - 54}" height="8" rx="4" fill="#fdba74" />
+          <!-- Kait Ujung Kiri & Kanan -->
+          <circle cx="${-beamHalf}" cy="0" r="8" fill="#2563eb" stroke="#1e293b" stroke-width="2.5" />
+          <circle cx="${beamHalf}" cy="0" r="8" fill="#f7630c" stroke="#1e293b" stroke-width="2.5" />
+        </g>
+      `;
+
+      // 5. Piringan Kiri (Biru #2563eb) & Piringan Kanan (Oranye #f7630c)
+      svg += `
+        <g>
+          <!-- Piringan Kiri -->
+          <path d="M ${leftPanX - panHalfW} ${leftPanY} Q ${leftPanX} ${leftPanY + 22} ${leftPanX + panHalfW} ${leftPanY} Z"
+                fill="#2563eb" stroke="#1e293b" stroke-width="3" />
+          <rect x="${leftPanX - panHalfW}" y="${leftPanY - 5}" width="${panHalfW * 2}" height="9" rx="4.5"
+                fill="#60a5fa" stroke="#1e293b" stroke-width="2.5" />
+
+          <!-- Piringan Kanan -->
+          <path d="M ${rightPanX - panHalfW} ${rightPanY} Q ${rightPanX} ${rightPanY + 22} ${rightPanX + panHalfW} ${rightPanY} Z"
+                fill="#f7630c" stroke="#1e293b" stroke-width="3" />
+          <rect x="${rightPanX - panHalfW}" y="${rightPanY - 5}" width="${panHalfW * 2}" height="9" rx="4.5"
+                fill="#fb923c" stroke="#1e293b" stroke-width="2.5" />
+        </g>
+      `;
+
+      // 6. Tumpukan Balok Beban Visual di Atas Piringan Kiri & Kanan
+      svg += renderWeightStackOnPan(leftWeights, leftPanX, leftPanY - 5, 'left', interactiveSideLeft, sideTag);
+      svg += renderWeightStackOnPan(rightWeights, rightPanX, rightPanY - 5, 'right', interactiveSideRight, sideTag);
+
+      // 7. Lencana Simbol Perbandingan Raksasa di Tengah Poros ('<', '=', '>') + Kilau Bintang
+      const isBalanced = !locked && totalL === totalR;
+      if (isBalanced) {
+        svg += `
+          <g fill="#facc15" stroke="#1e293b" stroke-width="1.8">
+            <polygon points="${cx - 46},${pivotY - 34} ${cx - 42},${pivotY - 24} ${cx - 32},${pivotY - 24} ${cx - 40},${pivotY - 18} ${cx - 37},${pivotY - 8} ${cx - 46},${pivotY - 14} ${cx - 55},${pivotY - 8} ${cx - 52},${pivotY - 18} ${cx - 60},${pivotY - 24} ${cx - 50},${pivotY - 24}" />
+            <polygon points="${cx + 46},${pivotY - 34} ${cx + 50},${pivotY - 24} ${cx + 60},${pivotY - 24} ${cx + 52},${pivotY - 18} ${cx + 55},${pivotY - 8} ${cx + 46},${pivotY - 14} ${cx + 37},${pivotY - 8} ${cx + 40},${pivotY - 18} ${cx + 32},${pivotY - 24} ${cx + 42},${pivotY - 24}" />
+          </g>
+        `;
+      }
+
+      svg += `
+        <g>
+          <circle cx="${cx}" cy="${pivotY}" r="32" fill="${badgeFill}" stroke="#1e293b" stroke-width="4" />
+          <text x="${cx}" y="${pivotY + 2}" text-anchor="middle" dominant-baseline="middle"
+                font-family="Lilita One, sans-serif" font-size="36" fill="${badgeText}"
+                stroke="${badgeText === '#ffffff' ? '#1e293b' : 'none'}" stroke-width="1.5">
+            ${symbolChar}
+          </text>
+          ${locked ? `<text x="${cx}" y="${pivotY + 46}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="11" fill="#854d0e">🔒 TERKUNCI</text>` : ''}
+        </g>
+      `;
+
+      svgEl.innerHTML = svg;
+    }
+
+    /**
+     * Menyusun balok beban secara rapi dalam 2 kolom di atas permukaan piringan
+     */
+    function renderWeightStackOnPan(weights, panCenterX, panTopY, sideName, isInteractive, sideTag) {
+      if (!weights || weights.length === 0) {
+        return `<text x="${panCenterX}" y="${panTopY - 14}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="12" fill="#94a3b8">(Kosong)</text>`;
+      }
+
+      let out = '';
+      // Susun 2 kolom jika beban lebih dari 4 agar tidak keluar dari layar atas
+      const cols = weights.length > 4 ? 2 : 1;
+      const colHeights = [0, 0];
+
+      weights.forEach((val, idx) => {
+        const spec = WEIGHT_SPECS[val] || { fill: '#facc15', text: '#1e293b', w: 50, h: 25 };
+        const col = cols === 1 ? 0 : idx % 2;
+        const xOffset = cols === 1 ? 0 : (col === 0 ? -spec.w * 0.56 : spec.w * 0.56);
+        const bx = panCenterX + xOffset - spec.w / 2;
+        const by = panTopY - colHeights[col] - spec.h;
+        colHeights[col] += spec.h + 2;
+
+        out += `
+          <g class="${isInteractive ? 'weight-block-node' : ''}"
+             data-tag="${sideTag}" data-side="${sideName}" data-idx="${idx}">
+            <rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${spec.w}" height="${spec.h}" rx="7"
+                  fill="${spec.fill}" stroke="#1e293b" stroke-width="2.4" />
+            <!-- Pegangan kecil di puncak balok -->
+            <rect x="${(bx + spec.w / 2 - 7).toFixed(1)}" y="${(by - 4).toFixed(1)}" width="14" height="4" rx="2"
+                  fill="#1e293b" />
+            <text x="${(bx + spec.w / 2).toFixed(1)}" y="${(by + spec.h / 2 + 1).toFixed(1)}"
+                  text-anchor="middle" dominant-baseline="middle"
+                  font-family="Lilita One, sans-serif" font-size="16" fill="${spec.text}">
+              ${val}
+            </text>
+          </g>
+        `;
+      });
+
+      return out;
+    }
+
+    /**
+     * 4. STATE APLIKASI & FISIKA PEGAS TEREDAM (DAMPED SPRING PHYSICS)
+     */
+    const AppState = {
+      mode: 'lab', // 'lab' | 'challenge' | 'quiz'
+
+      // Mode 1: Lab Timbangan Bebas
+      lab: {
+        left: [10, 5],
+        right: [5, 5, 5],
+        locked: false,
+        hideSums: false,
+        tier: 'satuan', // 'satuan' (1,2,5,10) | 'puluhan' (1,5,10,20,50)
+        angle: 0,
+        vel: 0
+      },
+
+      // Mode 2: Tantangan Kelas
+      chal: {
+        level: 'mudah', // 'mudah' | 'sedang' | 'mahir'
+        type: 'balance', // 'balance' | 'compare'
+        stars: 0,
+        left: [10, 5, 2],
+        right: [],
+        locked: true,
+        solved: false,
+        angle: 0,
+        vel: 0
+      },
+
+      // Mode 3: Kuis Kilat (10 Soal)
+      quiz: {
+        idx: 0,
+        score: 0,
+        answered: false
+      }
+    };
+
+    function computeTargetAngle(leftArr, rightArr, locked) {
+      if (locked) return 0;
+      const diff = sumWeights(rightArr) - sumWeights(leftArr);
+      if (diff === 0) return 0;
+      // Kurva tangen hiperbolik halus sehingga miring hingga maksimal ±24 derajat
+      const maxDeg = 24;
+      const sensitivity = Math.max(12, (sumWeights(leftArr) + sumWeights(rightArr)) * 0.45);
+      return maxDeg * Math.tanh(diff / sensitivity);
+    }
+
+    /**
+     * 5. RENDER & LOGIKA MODE 1: LAB TIMBANGAN BEBAS
+     */
+    function renderLabControlsAndTrays() {
+      const lab = AppState.lab;
+      const tierChips = lab.tier === 'satuan' ? [1, 2, 5, 10] : [1, 5, 10, 20, 50];
+
+      document.querySelectorAll('.tool-btn[data-tier]').forEach(btn => {
+        btn.classList.toggle('active-tier', btn.dataset.tier === lab.tier);
+      });
+
+      const lockBtn = document.getElementById('btn-lock-scale');
+      lockBtn.classList.toggle('locked-on', lab.locked);
+      lockBtn.textContent = lab.locked
+        ? '🔒 Timbangan Terkunci (Lepas Sekarang!)'
+        : '🔓 Timbangan Bebas (Kunci Prediksi)';
+
+      const hideBtn = document.getElementById('btn-hide-sums');
+      hideBtn.textContent = lab.hideSums ? '🙈 Tampilkan Jumlah' : '👁️ Sembunyikan Jumlah';
+
+      // Render Baki Kiri & Baki Kanan
+      ['left', 'right'].forEach(side => {
+        const container = document.getElementById(`tray-chips-${side}`);
+        container.innerHTML = '';
+        tierChips.forEach(val => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `weight-chip-btn w-color-${val}`;
+          btn.textContent = `+${val}`;
+          btn.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            addWeightToLab(side, val);
+          });
+          container.appendChild(btn);
+        });
+      });
+
+      updateLabReadouts();
+    }
+
+    function updateLabReadouts() {
+      const lab = AppState.lab;
+      const totalL = sumWeights(lab.left);
+      const totalR = sumWeights(lab.right);
+
+      document.getElementById('lab-expr-left').textContent = formatExpression(lab.left, lab.hideSums);
+      document.getElementById('lab-expr-right').textContent = formatExpression(lab.right, lab.hideSums);
+
+      const relEl = document.getElementById('lab-relation-text');
+      if (lab.locked) {
+        relEl.textContent = '🔒 Terkunci! Prediksi sisi mana yang lebih berat?';
+        relEl.style.background = '#fef9c3';
+      } else if (totalL === totalR) {
+        relEl.textContent = '⚖️ Sama Dengan (Seimbang!)';
+        relEl.style.background = '#dcfce7';
+      } else if (totalL < totalR) {
+        relEl.textContent = '⬅️ Lebih Kecil Dari (<) — Kanan Lebih Berat';
+        relEl.style.background = '#dbeafe';
+      } else {
+        relEl.textContent = '➡️ Lebih Besar Dari (>) — Kiri Lebih Berat';
+        relEl.style.background = '#ffedd5';
+      }
+    }
+
+    function addWeightToLab(side, val) {
+      const lab = AppState.lab;
+      if (lab[side].length >= 10) return;
+      const prevBalanced = !lab.locked && sumWeights(lab.left) === sumWeights(lab.right);
+      lab[side].push(val);
+      ScaleAudio.dropWeight(val);
+
+      const nowBalanced = !lab.locked && sumWeights(lab.left) === sumWeights(lab.right);
+      if (nowBalanced && !prevBalanced) {
+        setTimeout(() => ScaleAudio.balanceHarmony(), 180);
+      }
+      updateLabReadouts();
+    }
+
+    function removeWeightFromLab(side, idx) {
+      const lab = AppState.lab;
+      if (idx < 0 || idx >= lab[side].length) return;
+      lab[side].splice(idx, 1);
+      ScaleAudio.liftWeight();
+      if (!lab.locked && sumWeights(lab.left) === sumWeights(lab.right)) {
+        setTimeout(() => ScaleAudio.balanceHarmony(), 160);
+      }
+      updateLabReadouts();
+    }
+
+    /**
+     * 6. RENDER & LOGIKA MODE 2: TANTANGAN KELAS (SEIMBANGKAN & BANDINGKAN)
+     */
+    const CHAL_POOLS = {
+      mudah: [
+        [5, 2], [5, 5, 1], [10, 2], [10, 5, 2], [5, 5, 5], [10, 2, 2, 1], [10, 5, 1]
+      ],
+      sedang: [
+        [20, 5, 2], [20, 10, 5], [10, 10, 5, 2], [20, 20, 5], [20, 10, 2, 1], [20, 5, 5, 5]
+      ],
+      mahir: [
+        [50, 20, 5], [50, 10, 10, 5], [20, 20, 20, 10, 5], [50, 20, 10, 2], [50, 5, 5, 5, 2], [20, 20, 10, 10, 5, 5]
+      ]
+    };
+
+    function decomposeIntoChips(target) {
+      const denoms = [50, 20, 10, 5, 2, 1];
+      const res = [];
+      let rem = target;
+      for (const d of denoms) {
+        while (rem >= d && res.length < 7) {
+          res.push(d);
+          rem -= d;
+        }
+      }
+      return res;
+    }
+
+    function generateNewChallenge() {
+      const ch = AppState.chal;
+      // Bergantian antara Tipe 1 (Seimbangkan =) dan Tipe 2 (Tebak Simbol <, =, >)
+      ch.type = ch.type === 'balance' ? 'compare' : 'balance';
+      ch.locked = true;
+      ch.solved = false;
+
+      const pool = CHAL_POOLS[ch.level];
+      ch.left = [...pool[Math.floor(Math.random() * pool.length)]];
+
+      const leftSum = sumWeights(ch.left);
+
+      if (ch.type === 'balance') {
+        ch.right = [];
+      } else {
+        // Buat variasi lebih kecil, sama besar, atau lebih besar untuk Piringan Kanan
+        const relationPick = ['<', '=', '>'][Math.floor(Math.random() * 3)];
+        let targetRight = leftSum;
+        if (relationPick === '<') {
+          targetRight = leftSum + (ch.level === 'mudah' ? 3 : 10);
+        } else if (relationPick === '>') {
+          targetRight = Math.max(1, leftSum - (ch.level === 'mudah' ? 3 : 10));
+        }
+        ch.right = decomposeIntoChips(targetRight);
+      }
+
+      renderChallengeUI();
+    }
+
+    function renderChallengeUI() {
+      const ch = AppState.chal;
+      document.querySelectorAll('[data-chal-level]').forEach(b => {
+        b.classList.toggle('active-tier', b.dataset.chalLevel === ch.level);
+      });
+
+      document.getElementById('chal-stars-badge').textContent = `⭐ Bintang Kelas: ${ch.stars}`;
+      document.getElementById('chal-expr-left').textContent = formatExpression(ch.left, false);
+      document.getElementById('chal-expr-right').textContent = formatExpression(ch.right, false);
+
+      const lockEl = document.getElementById('chal-lock-status');
+      lockEl.textContent = ch.locked ? '🔒 Timbangan Terkunci Datar' : '🔓 Kunci Dilepas — Lihat Hasilnya!';
+
+      const fb = document.getElementById('chal-feedback-card');
+      fb.className = 'chal-feedback-card';
+      fb.innerHTML = '';
+      document.getElementById('btn-chal-next').style.display = 'none';
+
+      const balCtrl = document.getElementById('chal-balance-controls');
+      const cmpCtrl = document.getElementById('chal-compare-controls');
+
+      if (ch.type === 'balance') {
+        document.getElementById('chal-type-tag').textContent = 'Jenis 1: Tantangan Seimbangkan (=)';
+        document.getElementById('chal-prompt-title').textContent =
+          'Taruh beban di Piringan Kanan agar sama berat dengan Piringan Kiri!';
+        balCtrl.style.display = 'flex';
+        cmpCtrl.style.display = 'none';
+
+        const chips = ch.level === 'mudah' ? [1, 2, 5, 10] : [1, 2, 5, 10, 20, 50];
+        const tray = document.getElementById('chal-tray-chips');
+        tray.innerHTML = '';
+        chips.forEach(val => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `weight-chip-btn w-color-${val}`;
+          btn.textContent = `+${val}`;
+          btn.disabled = ch.solved;
+          btn.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            if (ch.solved || ch.right.length >= 10) return;
+            ch.right.push(val);
+            ScaleAudio.dropWeight(val);
+            document.getElementById('chal-expr-right').textContent = formatExpression(ch.right, false);
+          });
+          tray.appendChild(btn);
+        });
+      } else {
+        document.getElementById('chal-type-tag').textContent = 'Jenis 2: Tantangan Tebak Simbol (<, =, >)';
+        document.getElementById('chal-prompt-title').textContent =
+          'Manakah simbol perbandingan yang tepat untuk kedua piringan di samping?';
+        balCtrl.style.display = 'none';
+        cmpCtrl.style.display = 'flex';
+        document.querySelectorAll('[data-sym-guess]').forEach(b => (b.disabled = false));
+      }
+    }
+
+    function evaluateBalanceChallenge() {
+      const ch = AppState.chal;
+      if (ch.solved) return;
+      ch.locked = false;
+      ch.solved = true;
+
+      const sumL = sumWeights(ch.left);
+      const sumR = sumWeights(ch.right);
+      const isOk = sumL === sumR;
+
+      const fb = document.getElementById('chal-feedback-card');
+      if (isOk) {
+        ch.stars += 1;
+        ScaleAudio.balanceHarmony();
+        fb.className = 'chal-feedback-card ok';
+        fb.innerHTML = `🎉 <strong>SEIMBANG SEMPURNA! (+1 Bintang)</strong><br/>Piringan Kiri (${sumL}) sama berat dengan Piringan Kanan (${sumR}). Kedua lengan timbangan sejajar lurus!`;
+      } else {
+        ScaleAudio.wrong();
+        fb.className = 'chal-feedback-card no';
+        fb.innerHTML = `⚖️ <strong>BELUM SEIMBANG!</strong><br/>Piringan Kiri bernilai <strong>${sumL}</strong>, sedangkan Piringan Kanan bernilai <strong>${sumR}</strong> (${sumL < sumR ? 'Kanan terlalu berat' : 'Kanan masih kurang berat'}).`;
+      }
+
+      document.getElementById('chal-stars-badge').textContent = `⭐ Bintang Kelas: ${ch.stars}`;
+      document.getElementById('chal-lock-status').textContent = '🔓 Kunci Dilepas — Lihat Hasilnya!';
+      document.getElementById('btn-chal-next').style.display = 'inline-flex';
+    }
+
+    function evaluateCompareChallenge(guessSym) {
+      const ch = AppState.chal;
+      if (ch.solved) return;
+      ch.locked = false;
+      ch.solved = true;
+
+      document.querySelectorAll('[data-sym-guess]').forEach(b => (b.disabled = true));
+
+      const sumL = sumWeights(ch.left);
+      const sumR = sumWeights(ch.right);
+      const actualSym = sumL < sumR ? '<' : (sumL > sumR ? '>' : '=');
+      const isOk = guessSym === actualSym;
+
+      const fb = document.getElementById('chal-feedback-card');
+      if (isOk) {
+        ch.stars += 1;
+        ScaleAudio.balanceHarmony();
+        fb.className = 'chal-feedback-card ok';
+        fb.innerHTML = `🎉 <strong>TEBAKAN TEPAT! (+1 Bintang)</strong><br/>Benar! <strong>${sumL} ${actualSym} ${sumR}</strong>. Lihat bagaimana timbangan berayun membuktikannya!`;
+      } else {
+        ScaleAudio.wrong();
+        fb.className = 'chal-feedback-card no';
+        fb.innerHTML = `💡 <strong>KURANG TEPAT!</strong><br/>Piringan Kiri = <strong>${sumL}</strong> dan Piringan Kanan = <strong>${sumR}</strong>, sehingga tanda yang tepat adalah <strong>"${actualSym}"</strong> (${sumL} ${actualSym} ${sumR}).`;
+      }
+
+      document.getElementById('chal-stars-badge').textContent = `⭐ Bintang Kelas: ${ch.stars}`;
+      document.getElementById('chal-lock-status').textContent = '🔓 Kunci Dilepas — Lihat Hasilnya!';
+      document.getElementById('btn-chal-next').style.display = 'inline-flex';
+    }
+
+    /**
+     * 7. MODE 3: KUIS KILAT (10 SOAL + MINI SVG TIMBANGAN BILANGAN)
+     */
+    function miniBalanceSVG(leftLabel, rightLabel, tiltDeg, sym) {
+      const cx = 84, py = 46, half = 54;
+      const rad = (tiltDeg * Math.PI) / 180;
+      const lx = cx - half * Math.cos(rad);
+      const ly = py - half * Math.sin(rad);
+      const rx = cx + half * Math.cos(rad);
+      const ry = py + half * Math.sin(rad);
+      return `
+        <svg viewBox="0 0 168 118" style="width:100%; height:100%;">
+          <rect x="${cx - 4}" y="${py}" width="8" height="56" rx="3" fill="#475569" stroke="#1e293b" stroke-width="2"/>
+          <rect x="${cx - 34}" y="98" width="68" height="10" rx="5" fill="#1e293b"/>
+          <line x1="${lx}" y1="${ly}" x2="${lx}" y2="${ly + 24}" stroke="#334155" stroke-width="2"/>
+          <line x1="${rx}" y1="${ry}" x2="${rx}" y2="${ry + 24}" stroke="#334155" stroke-width="2"/>
+          <g transform="translate(${cx},${py}) rotate(${tiltDeg})">
+            <rect x="${-half}" y="-4" width="${half * 2}" height="8" rx="4" fill="#f8fafc" stroke="#1e293b" stroke-width="2.2"/>
+          </g>
+          <rect x="${lx - 26}" y="${ly + 14}" width="52" height="20" rx="6" fill="#2563eb" stroke="#1e293b" stroke-width="2"/>
+          <text x="${lx}" y="${ly + 25}" text-anchor="middle" dominant-baseline="middle" font-family="Lilita One" font-size="11" fill="#ffffff">${leftLabel}</text>
+          <rect x="${rx - 26}" y="${ry + 14}" width="52" height="20" rx="6" fill="#f7630c" stroke="#1e293b" stroke-width="2"/>
+          <text x="${rx}" y="${ry + 25}" text-anchor="middle" dominant-baseline="middle" font-family="Lilita One" font-size="11" fill="#ffffff">${rightLabel}</text>
+          <circle cx="${cx}" cy="${py}" r="13" fill="#facc15" stroke="#1e293b" stroke-width="2.2"/>
+          <text x="${cx}" y="${py + 1}" text-anchor="middle" dominant-baseline="middle" font-family="Lilita One" font-size="15" fill="#1e293b">${sym}</text>
+        </svg>
+      `;
+    }
+
+    const SCALE_QUIZ_BANK = [
+      {
+        q: 'Piringan kiri berisi beban 10 + 5, sedangkan piringan kanan berisi beban 10 + 2. Simbol perbandingan yang tepat di poros timbangan adalah...',
+        svg: miniBalanceSVG('10 + 5', '10 + 2', -16, '?'),
+        opts: ['<', '=', '>', '≠'],
+        ans: 2,
+        exp: 'Piringan kiri = 15 dan piringan kanan = 12. Karena 15 lebih besar dari 12, maka tandanya adalah ">".'
+      },
+      {
+        q: 'Agar timbangan menjadi SEIMBANG (=), bilangan berapakah yang melengkapi persamaan berikut:   8 + 7  =  10 + ...',
+        svg: miniBalanceSVG('8 + 7', '10 + ?', 0, '='),
+        opts: ['4', '5', '6', '7'],
+        ans: 1,
+        exp: '8 + 7 = 15. Supaya piringan kanan juga bernilai 15, maka 10 harus ditambah 5 (10 + 5 = 15).'
+      },
+      {
+        q: 'Piringan kiri terangkat ke atas (lebih ringan) dengan beban 20 + 5, sedangkan piringan kanan turun dengan beban 30. Simbol yang tepat adalah...',
+        svg: miniBalanceSVG('20 + 5', '30', 16, '?'),
+        opts: ['<', '>', '=', '≥'],
+        ans: 0,
+        exp: '20 + 5 = 25, sedangkan piringan kanan = 30. Karena 25 lebih kecil dari 30, maka 25 < 30.'
+      },
+      {
+        q: 'Susunan keping beban manakah yang memiliki berat SAMA DENGAN (=) satu keping beban 20?',
+        svg: miniBalanceSVG('20', '?', 0, '='),
+        opts: ['10 + 5 + 2', '10 + 10 + 5', '10 + 5 + 5', '5 + 5 + 5'],
+        ans: 2,
+        exp: '10 + 5 + 5 = 20, sehingga sama berat dengan satu keping beban 20.'
+      },
+      {
+        q: 'Perhatikan nilai tempat: 3 puluhan + 4 satuan ditaruh di kiri, dan 2 puluhan + 14 satuan ditaruh di kanan. Bagaimana posisi timbangan?',
+        svg: miniBalanceSVG('30 + 4', '20 + 14', 0, '?'),
+        opts: [
+          'Miring ke kiri (>)',
+          'Miring ke kanan (<)',
+          'Seimbang datar (=)',
+          'Tidak dapat dibandingkan'
+        ],
+        ans: 2,
+        exp: '30 + 4 = 34 dan 20 + 14 = 34. Keduanya bernilai sama sehingga timbangan seimbang datar (=).'
+      },
+      {
+        q: 'Lengkapi persamaan setara berikut agar kedua piringan seimbang:   25 + 10  =  20 + ...',
+        svg: miniBalanceSVG('25 + 10', '20 + ?', 0, '='),
+        opts: ['10', '15', '20', '5'],
+        ans: 1,
+        exp: 'Piringan kiri bernilai 25 + 10 = 35. Maka piringan kanan membutuhkan 20 + 15 = 35.'
+      },
+      {
+        q: 'Jika piringan kiri berisi 50 + 20 + 5 dan piringan kanan berisi 50 + 20 + 10, tanda perbandingan yang tepat adalah...',
+        svg: miniBalanceSVG('75', '80', 14, '?'),
+        opts: ['>', '=', '<', '≤'],
+        ans: 2,
+        exp: '50 + 20 + 5 = 75 dan 50 + 20 + 10 = 80. Karena 75 lebih kecil dari 80, tandanya adalah "<".'
+      },
+      {
+        q: 'Budi menaruh dua keping beban 20 dan satu keping beban 10 di piringan kiri. Berapa banyak keping beban 10 yang diperlukan di kanan agar seimbang?',
+        svg: miniBalanceSVG('20+20+10', '10 × ?', 0, '='),
+        opts: ['4 keping', '5 keping', '6 keping', '3 keping'],
+        ans: 1,
+        exp: '20 + 20 + 10 = 50. Untuk mencapai 50 dengan keping bernilai 10, diperlukan 5 keping (5 × 10 = 50).'
+      },
+      {
+        q: 'Manakah pernyataan perbandingan berikut yang BENAR?',
+        svg: miniBalanceSVG('40 + 8', '50 − 2', 0, '?'),
+        opts: ['40 + 8 > 50', '40 + 8 = 50 − 2', '40 + 8 < 45', '40 + 8 = 408'],
+        ans: 1,
+        exp: '40 + 8 = 48 dan 50 − 2 = 48. Kedua sisi memiliki nilai yang sama persis (=).'
+      },
+      {
+        q: 'Piringan kiri berisi 50 + 10 + 5 + 2. Bilangan berapakah di piringan kanan yang membuat timbangan miring ke KIRI (>)?',
+        svg: miniBalanceSVG('67', '?', -15, '>'),
+        opts: ['70', '67', '65', '68'],
+        ans: 2,
+        exp: 'Total piringan kiri = 67. Agar miring ke kiri (>), piringan kanan harus lebih kecil dari 67, yaitu 65.'
+      }
+    ];
+
+    function renderQuizMode() {
+      const q = AppState.quiz;
+      const body = document.getElementById('quiz-body-scroll');
+      const prog = document.getElementById('quiz-prog-label');
+      const score = document.getElementById('quiz-score-label');
+
+      score.textContent = `⭐ Skor Kelas: ${q.score * 10} / 100`;
+
+      if (q.idx >= SCALE_QUIZ_BANK.length) {
+        prog.textContent = '🏆 Kuis Timbangan Selesai!';
+        ScaleAudio.balanceHarmony();
+        startConfetti();
+
+        body.innerHTML = `
+          <div style="text-align:center; padding:14px 8px;">
+            <div class="font-display" style="font-size:2.2rem; color:#f7630c;">🎉 HEBAT! AHLI TIMBANGAN BILANGAN!</div>
+            <p style="font-size:1.05rem; font-weight:700; color:#1e293b; margin-top:6px;">
+              Kelas berhasil menjawab benar <strong>${q.score} dari ${SCALE_QUIZ_BANK.length}</strong> soal perbandingan dan kesetaraan!
+            </p>
+            <div class="font-display" style="font-size:2.9rem; color:#2563eb; margin:12px 0;">
+              Skor Akhir: ${q.score * 10}
+            </div>
+            <button type="button" id="btn-quiz-restart" class="neo-btn btn-emerald font-display" style="font-size:1.25rem; padding:11px 28px;">
+              🔄 MAIN LAGI
+            </button>
+          </div>
+        `;
+
+        document.getElementById('btn-quiz-restart').addEventListener('click', () => {
+          ScaleAudio.click();
+          stopConfetti();
+          AppState.quiz = { idx: 0, score: 0, answered: false };
+          renderQuizMode();
+        });
+        return;
+      }
+
+      prog.textContent = `🎯 Soal ${q.idx + 1} dari ${SCALE_QUIZ_BANK.length}`;
+      const item = SCALE_QUIZ_BANK[q.idx];
+      const letters = ['A', 'B', 'C', 'D'];
+
+      body.innerHTML = `
+        <div class="quiz-q-layout">
+          <div class="quiz-q-svg">${item.svg}</div>
+          <div class="quiz-q-text">${item.q}</div>
+        </div>
+        <div class="quiz-options-grid" id="quiz-opts-grid"></div>
+        <div class="quiz-fb-box" id="quiz-fb-box"></div>
+        <div style="display:flex; justify-content:flex-end;">
+          <button type="button" id="btn-quiz-next" class="neo-btn btn-orange" style="display:none; padding:10px 22px; font-size:0.94rem;">
+            ${q.idx + 1 === SCALE_QUIZ_BANK.length ? 'Lihat Hasil Akhir 🏆' : 'Soal Berikutnya ➔'}
+          </button>
+        </div>
+      `;
+
+      const optsGrid = document.getElementById('quiz-opts-grid');
+      item.opts.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'quiz-opt-btn';
+        btn.innerHTML = `
+          <span class="quiz-letter">${letters[idx]}</span>
+          <span>${optText}</span>
+        `;
+        btn.addEventListener('click', () => {
+          if (q.answered) return;
+          q.answered = true;
+          const isOk = idx === item.ans;
+          if (isOk) {
+            q.score++;
+            ScaleAudio.balanceHarmony();
+          } else {
+            ScaleAudio.wrong();
+          }
+
+          score.textContent = `⭐ Skor Kelas: ${q.score * 10} / 100`;
+
+          document.querySelectorAll('.quiz-opt-btn').forEach((b, bIdx) => {
+            b.disabled = true;
+            if (bIdx === item.ans) b.classList.add('correct');
+            if (bIdx === idx && !isOk) b.classList.add('wrong');
+          });
+
+          const fb = document.getElementById('quiz-fb-box');
+          fb.className = 'quiz-fb-box ' + (isOk ? 'ok' : 'no');
+          fb.innerHTML = isOk
+            ? `✅ <strong>BENAR!</strong> 💡 <em>Pembahasan:</em> ${item.exp}`
+            : `❌ <strong>KURANG TEPAT!</strong> Jawaban yang benar adalah <strong>${letters[item.ans]}. ${item.opts[item.ans]}</strong>. 💡 <em>Pembahasan:</em> ${item.exp}`;
+
+          document.getElementById('btn-quiz-next').style.display = 'inline-flex';
+        });
+        optsGrid.appendChild(btn);
+      });
+
+      document.getElementById('btn-quiz-next').addEventListener('click', () => {
+        ScaleAudio.click();
+        q.idx++;
+        q.answered = false;
+        renderQuizMode();
+      });
+    }
+
+    /**
+     * 8. KONFETI PERAYAAN AKHIR KUIS
+     */
+    let confettiAnimId = null;
+    function startConfetti() {
+      const c = document.getElementById('confetti-canvas');
+      const cx = c.getContext('2d');
+      c.width = window.innerWidth;
+      c.height = window.innerHeight;
+
+      const palette = ['#f7630c', '#2563eb', '#10b981', '#a855f7', '#facc15', '#ec4899'];
+      const bits = Array.from({ length: 95 }, () => ({
+        x: Math.random() * c.width,
+        y: Math.random() * -c.height,
+        w: 8 + Math.random() * 8,
+        h: 5 + Math.random() * 6,
+        color: palette[Math.floor(Math.random() * palette.length)],
+        vy: 2.3 + Math.random() * 3,
+        vx: -1.4 + Math.random() * 2.8,
+        rot: Math.random() * Math.PI * 2,
+        vrot: -0.08 + Math.random() * 0.16
+      }));
+
+      function step() {
+        cx.clearRect(0, 0, c.width, c.height);
+        bits.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          if (p.y > c.height + 20) {
+            p.y = -15;
+            p.x = Math.random() * c.width;
+          }
+          cx.save();
+          cx.translate(p.x, p.y);
+          cx.rotate(p.rot);
+          cx.fillStyle = p.color;
+          cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          cx.restore();
+        });
+        confettiAnimId = requestAnimationFrame(step);
+      }
+      cancelAnimationFrame(confettiAnimId);
+      step();
+    }
+
+    function stopConfetti() {
+      cancelAnimationFrame(confettiAnimId);
+      const c = document.getElementById('confetti-canvas');
+      if (c) {
+        const cx = c.getContext('2d');
+        cx.clearRect(0, 0, c.width, c.height);
+      }
+    }
+
+    /**
+     * 9. LOOP FISIKA PEGAS TEREDAM (DAMPED SPRING) 60FPS UNTUK AYUNAN TIMBANGAN
+     */
+    const labSvgEl = document.getElementById('lab-scale-svg');
+    const chalSvgEl = document.getElementById('chal-scale-svg');
+    let lastTs = 0;
+
+    function stepSpring(bodyObj, targetAngle, dt) {
+      const stiffness = 62;
+      const damping = 9.2;
+      const force = (targetAngle - bodyObj.angle) * stiffness;
+      bodyObj.vel = (bodyObj.vel + force * dt) * Math.exp(-damping * dt);
+      bodyObj.angle += bodyObj.vel * dt;
+      if (Math.abs(targetAngle - bodyObj.angle) < 0.02 && Math.abs(bodyObj.vel) < 0.02) {
+        bodyObj.angle = targetAngle;
+        bodyObj.vel = 0;
+      }
+    }
+
+    function physicsAnimationLoop(ts) {
+      if (!lastTs) lastTs = ts;
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+
+      if (AppState.mode === 'lab') {
+        const lab = AppState.lab;
+        const target = computeTargetAngle(lab.left, lab.right, lab.locked);
+        stepSpring(lab, target, dt);
+
+        renderBalanceScaleSVG(labSvgEl, {
+          leftWeights: lab.left,
+          rightWeights: lab.right,
+          angleDeg: lab.angle,
+          locked: lab.locked,
+          interactiveSideLeft: true,
+          interactiveSideRight: true,
+          sideTag: 'lab'
+        });
+      } else if (AppState.mode === 'challenge') {
+        const ch = AppState.chal;
+        const target = computeTargetAngle(ch.left, ch.right, ch.locked);
+        stepSpring(ch, target, dt);
+
+        renderBalanceScaleSVG(chalSvgEl, {
+          leftWeights: ch.left,
+          rightWeights: ch.right,
+          angleDeg: ch.angle,
+          locked: ch.locked,
+          interactiveSideLeft: false,
+          interactiveSideRight: ch.type === 'balance' && !ch.solved,
+          sideTag: 'chal'
+        });
+      }
+
+      requestAnimationFrame(physicsAnimationLoop);
+    }
+
+    /**
+     * 10. PENGIKATAN EVENT SENTUH (POINTERDOWN & CLICK) UNTUK PAPAN TULIS INTERAKTIF (IFP)
+     */
+    function bindAllEvents() {
+      document.addEventListener('contextmenu', e => e.preventDefault());
+
+      // Navigasi 3 Tab Mode Utama
+      document.querySelectorAll('.mode-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          ScaleAudio.click();
+          stopConfetti();
+          document.querySelectorAll('.mode-tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          const target = btn.dataset.mode;
+          AppState.mode = target;
+
+          document.getElementById('panel-lab').classList.toggle('active', target === 'lab');
+          document.getElementById('panel-challenge').classList.toggle('active', target === 'challenge');
+          document.getElementById('panel-quiz').classList.toggle('active', target === 'quiz');
+
+          if (target === 'lab') renderLabControlsAndTrays();
+          if (target === 'challenge') renderChallengeUI();
+          if (target === 'quiz') renderQuizMode();
+        });
+      });
+
+      // Ketuk langsung balok beban di atas piringan SVG untuk melepasnya
+      document.addEventListener('pointerdown', (e) => {
+        const block = e.target.closest('.weight-block-node');
+        if (!block) return;
+        e.preventDefault();
+        const tag = block.dataset.tag;
+        const side = block.dataset.side;
+        const idx = Number(block.dataset.idx);
+
+        if (tag === 'lab') {
+          removeWeightFromLab(side, idx);
+        } else if (tag === 'chal' && side === 'right' && !AppState.chal.solved) {
+          AppState.chal.right.splice(idx, 1);
+          ScaleAudio.liftWeight();
+          document.getElementById('chal-expr-right').textContent = formatExpression(AppState.chal.right, false);
+        }
+      });
+
+      // Kontrol Guru Mode 1
+      document.getElementById('btn-lock-scale').addEventListener('click', () => {
+        const lab = AppState.lab;
+        lab.locked = !lab.locked;
+        ScaleAudio.click();
+        if (!lab.locked && sumWeights(lab.left) === sumWeights(lab.right)) {
+          setTimeout(() => ScaleAudio.balanceHarmony(), 220);
+        }
+        renderLabControlsAndTrays();
+      });
+
+      document.getElementById('btn-swap-sides').addEventListener('click', () => {
+        const lab = AppState.lab;
+        const temp = lab.left;
+        lab.left = lab.right;
+        lab.right = temp;
+        ScaleAudio.click();
+        updateLabReadouts();
+      });
+
+      document.getElementById('btn-clear-all').addEventListener('click', () => {
+        const lab = AppState.lab;
+        lab.left = [];
+        lab.right = [];
+        ScaleAudio.liftWeight();
+        updateLabReadouts();
+      });
+
+      document.getElementById('btn-clear-left').addEventListener('click', () => {
+        AppState.lab.left = [];
+        ScaleAudio.liftWeight();
+        updateLabReadouts();
+      });
+
+      document.getElementById('btn-clear-right').addEventListener('click', () => {
+        AppState.lab.right = [];
+        ScaleAudio.liftWeight();
+        updateLabReadouts();
+      });
+
+      document.getElementById('btn-hide-sums').addEventListener('click', () => {
+        AppState.lab.hideSums = !AppState.lab.hideSums;
+        ScaleAudio.click();
+        renderLabControlsAndTrays();
+      });
+
+      document.querySelectorAll('.tool-btn[data-tier]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          AppState.lab.tier = btn.dataset.tier;
+          ScaleAudio.click();
+          renderLabControlsAndTrays();
+        });
+      });
+
+      // Kontrol Mode 2: Tantangan Kelas
+      document.querySelectorAll('[data-chal-level]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          AppState.chal.level = btn.dataset.chalLevel;
+          ScaleAudio.click();
+          generateNewChallenge();
+        });
+      });
+
+      document.getElementById('btn-new-challenge').addEventListener('click', () => {
+        ScaleAudio.click();
+        generateNewChallenge();
+      });
+
+      document.getElementById('btn-chal-clear-right').addEventListener('click', () => {
+        if (AppState.chal.solved) return;
+        AppState.chal.right = [];
+        ScaleAudio.liftWeight();
+        document.getElementById('chal-expr-right').textContent = '0';
+      });
+
+      document.getElementById('btn-chal-check-balance').addEventListener('click', () => {
+        evaluateBalanceChallenge();
+      });
+
+      document.querySelectorAll('[data-sym-guess]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          evaluateCompareChallenge(btn.dataset.symGuess);
+        });
+      });
+
+      document.getElementById('btn-chal-next').addEventListener('click', () => {
+        ScaleAudio.click();
+        generateNewChallenge();
+      });
+
+      // Suara & Layar Penuh
+      const soundBtn = document.getElementById('btn-sound');
+      soundBtn.addEventListener('click', () => {
+        const isMuted = ScaleAudio.toggleMute();
+        soundBtn.textContent = isMuted ? '🔇 Bisu' : '🔊 Suara';
+      });
+
+      document.getElementById('btn-fullscreen').addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderLabControlsAndTrays();
+      renderChallengeUI();
+      bindAllEvents();
+      requestAnimationFrame(physicsAnimationLoop);
+    });
+  </script>
+</body>
+</html>
