@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>tesss</title>
+  <style>html,body{margin:0;padding:0;width:100%;height:100%;overflow-x:hidden;font-family:sans-serif;}</style>
+</head>
+<body>
+<style>
+  .np-post,
+  .np-post *,
+  .np-post *::before,
+  .np-post *::after {
+    box-sizing: border-box;
+  }
+
+  .np-post {
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--text);
+    background: var(--sky-bottom);
+    border: 2px solid var(--border);
+    border-bottom: 4px solid var(--card-lip);
+    border-radius: 20px;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  .np-header {
+    background-image: var(--texture), linear-gradient(135deg, var(--sky-mid), var(--sky-bottom));
+    background-size: 16px 16px, 100% 100%;
+    border: 2px solid var(--border);
+    border-bottom: 4px solid var(--card-lip);
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 18px;
+  }
+
+  .np-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+    align-items: center;
+  }
+
+  .np-badge-pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.2;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--bg-card-soft);
+    border: 2px solid var(--border);
+    color: var(--text-secondary);
+  }
+
+  .np-post .np-title {
+    font-size: 1.55em;
+    line-height: 1.3;
+    color: var(--text);
+    margin: 0 0 8px 0;
+  }
+
+  .np-post .np-subtitle {
+    font-size: 1em;
+    color: var(--text-secondary);
+    margin: 0;
+  }
+
+  .np-hook {
+    background: var(--bg-card-soft);
+    border: 2px solid var(--border);
+    border-left: 5px solid var(--accent-cyan);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 18px;
+  }
+
+  .np-post .np-section-title {
+    font-size: 1.05em;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0 0 6px 0;
+  }
+
+  .np-post .np-text {
+    color: var(--text);
+    margin: 0;
+  }
+
+  .np-media {
+    margin: 0 0 18px 0;
+  }
+
+  .np-media-placeholder {
+    background: var(--bg-card-soft);
+    border: 2px dashed var(--border);
+    border-radius: 16px;
+    aspect-ratio: 16 / 9;
+    min-height: 170px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 6px;
+  }
+
+  .np-media-label {
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .np-post .np-media-desc {
+    font-size: 0.94em;
+    color: var(--text-secondary);
+    max-width: 460px;
+    margin: 0;
+  }
+
+  .np-post .np-media-note {
+    font-size: 0.85em;
+    color: var(--text-secondary);
+    margin: 0;
+  }
+
+  .np-materials {
+    background: var(--sidebar-bg);
+    border: 2px solid var(--border);
+    border-bottom: 4px solid var(--card-lip);
+    border-radius: 16px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+
+  .np-post .np-materials-list {
+    margin: 8px 0 0 0;
+    padding-left: 20px;
+    color: var(--text);
+  }
+
+  .np-materials-item {
+    margin-bottom: 4px;
+  }
+
+  .np-materials-item:last-child {
+    margin-bottom: 0;
+  }
+
+  .np-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .np-card {
+    background: var(--sidebar-bg);
+    border: 2px solid var(--border);
+    border-bottom: 4px solid var(--card-lip);
+    border-radius: 16px;
+    padding: 16px;
+  }
+
+  .np-step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    background: var(--accent-cyan);
+    border-bottom: 3px solid var(--accent-cyan-lip);
+    color: var(--text-light);
+    font-weight: 700;
+    font-size: 0.92em;
+    margin-bottom: 10px;
+  }
+
+  .np-post .np-card-title {
+    font-size: 1em;
+    line-height: 1.35;
+    color: var(--text);
+    margin: 0 0 8px 0;
+  }
+
+  .np-post .np-card-text {
+    font-size: 0.95em;
+    color: var(--text);
+    margin: 0;
+  }
+
+  .np-funfact {
+    background: var(--bg-card-soft);
+    border: 2px solid var(--accent-yellow);
+    border-bottom: 4px solid var(--accent-yellow-lip);
+    border-radius: 16px;
+    padding: 16px 18px;
+    margin-bottom: 18px;
+  }
+
+  .np-quiz {
+    background: var(--sidebar-bg);
+    border: 2px solid var(--border);
+    border-bottom: 4px solid var(--card-lip);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 18px;
+  }
+
+  .np-post .np-quiz-options {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 12px 0;
+  }
+
+  .np-quiz-option {
+    background: var(--bg-card-soft);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+
+  .np-quiz-option:last-child {
+    margin-bottom: 0;
+  }
+
+  .np-answer {
+    background: var(--bg-card-soft);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 14px;
+  }
+
+  .np-answer-btn {
+    font-weight: 700;
+    color: var(--secondary);
+    cursor: pointer;
+    list-style-position: inside;
+  }
+
+  .np-post .np-answer-text {
+    margin: 8px 0 0 0;
+    color: var(--text);
+  }
+
+  .np-cta {
+    background: var(--sky-mid);
+    border: 2px solid var(--border);
+    border-bottom: 4px solid var(--card-lip);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .np-post .np-cta-text {
+    color: var(--text);
+    margin: 0 0 14px 0;
+  }
+
+  .np-post .np-btn {
+    display: inline-block;
+    background: var(--primary);
+    color: var(--text-light);
+    font-weight: 700;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 14px;
+    border: 0;
+    border-bottom: 4px solid var(--primary-shadow);
+    transition: background 0.15s ease, transform 0.1s ease;
+  }
+
+  .np-post .np-btn:hover {
+    background: var(--primary-hover);
+    color: var(--text-light);
+    text-decoration: none;
+  }
+
+  .np-post .np-btn:active {
+    transform: translateY(2px);
+    border-bottom-width: 2px;
+  }
+
+  @media (max-width: 639px) {
+    .np-post {
+      padding: 14px;
+      border-radius: 16px;
+    }
+
+    .np-header {
+      padding: 16px;
+    }
+
+    .np-post .np-title {
+      font-size: 1.32em;
+    }
+
+    .np-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<article class="np-post">
+  <header class="np-header">
+    <div class="np-badges">
+      <span class="np-badge-pill">Target: Kelas 4–6</span>
+      <span class="np-badge-pill">⏱️ ±2 menit baca</span>
+    </div>
+    <h2 class="np-title">Kok Langit Siang Berwarna Biru, tapi Saat Senja Jadi Jingga?</h2>
+    <p class="np-subtitle">Ternyata cahaya Matahari menyimpan rahasia warna pelangi yang suka dihamburkan udara!</p>
+  </header>
+
+  <section class="np-hook">
+    <h3 class="np-section-title">💡 Tahukah Kamu?</h3>
+    <p class="np-text">Cahaya Matahari tampak putih, padahal berisi gabungan warna pelangi seperti merah hingga ungu. Saat melewati atmosfer, molekul udara menghamburkan warna biru ke segala arah lebih banyak.</p>
+  </section>
+
+  <figure class="np-media">
+    <!--Ganti kotak placeholder ini dengan tag <img> dan <figcaption> jika URL gambar sudah tersedia-->
+    <div class="np-media-placeholder">
+<img alt="" border="0" data-original-height="704" data-original-width="1408" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiqs-TvCznWW8YgG0siEt-k8Se7iXlbNPG9YMv66HMqfcgDrKS3FvdsVoxGdM09C5rOudzpRIZBfAF2-pP_OOGigcltCWIVjCAr8UByMhWHt3OMFXp-O9wcNw6oPmE3wF-j24zWCVWb5v-wFcUTSZzG7Uj81jIIYImzVMbxLlrGiyLKX4TKnmw_jM5zrvI/s600/Gemini_Generated_Image_2e1a34cd78d60832.jpeg" width="600" />
+    </div>
+  </figure>
+
+  <section class="np-content">
+    <div class="np-materials">
+      <h3 class="np-section-title">🧰 Alat &amp; Bahan</h3>
+      <p class="np-text">Ayo buktikan rahasia warna langit lewat percobaan sederhana dan aman bersama orang tua.</p>
+      <ul class="np-materials-list">
+        <li class="np-materials-item">1 gelas kaca bening berisi air bersih</li>
+        <li class="np-materials-item">Setengah sendok teh susu cair putih</li>
+        <li class="np-materials-item">1 senter kecil atau senter ponsel cahaya putih</li>
+        <li class="np-materials-item">1 lembar kertas putih sebagai layar pengamatan</li>
+      </ul>
+    </div>
+
+    <div class="np-grid">
+      <div class="np-card">
+        <span class="np-step-num">1</span>
+        <h3 class="np-card-title">🥛 Campur Air dan Susu</h3>
+        <p class="np-card-text">Tuangkan setengah sendok teh susu ke dalam gelas air, lalu aduk merata. Air keruh ini meniru atmosfer, yaitu lapisan gas pelindung yang menyelimuti Bumi. Partikel kecil susu menyebarkan cahaya, persis seperti molekul udara di langit kita.</p>
+      </div>
+
+      <div class="np-card">
+        <span class="np-step-num">2</span>
+        <h3 class="np-card-title">🔦 Sorot dari Samping Gelas</h3>
+        <p class="np-card-text">Redupkan lampu ruangan, lalu sorotkan senter putih langsung dari sisi samping gelas. Lihat air dari samping, warnanya akan tampak agak kebiruan seperti langit siang. Gelombang cahaya biru berukuran pendek, sehingga paling mudah dihamburkan ke segala arah.</p>
+      </div>
+
+      <div class="np-card">
+        <span class="np-step-num">3</span>
+        <h3 class="np-card-title">🌅 Intip Ujung Cahaya Senja</h3>
+        <p class="np-card-text">Taruh kertas putih di seberang senter untuk menangkap sinar yang menembus gelas. Warna sinar tampak kekuningan atau jingga karena cahaya biru sudah banyak tersebar. Saat senja, sinar Matahari menempuh atmosfer lebih jauh, menyisakan warna jingga.</p>
+      </div>
+    </div>
+  </section>
+
+  <aside class="np-funfact">
+    <h3 class="np-section-title">⭐ Fakta Seru</h3>
+    <p class="np-text">Di Bulan tidak ada atmosfer, sehingga langit siangnya selalu tampak hitam pekat. Coba amati perubahan warna langit sore di dekat rumahmu bersama orang tua!</p>
+  </aside>
+
+  <section class="np-quiz">
+    <h3 class="np-section-title">🧠 Mini-Kuis Cepat</h3>
+    <p class="np-text">Mengapa langit senja tampak berwarna jingga atau kemerahan?</p>
+    <ul class="np-quiz-options">
+      <li class="np-quiz-option">A. Matahari mendingin saat sore sehingga warnanya ikut berubah.</li>
+      <li class="np-quiz-option">B. Cahaya biru tersebar lebih dulu selama perjalanan jauh di atmosfer.</li>
+      <li class="np-quiz-option">C. Awan sore memancarkan cat cahaya jingga dari luar angkasa.</li>
+    </ul>
+    <details class="np-answer">
+      <summary class="np-answer-btn">Lihat Jawaban</summary>
+      <p class="np-answer-text"><strong>Jawaban: B.</strong> Jarak tempuh sinar saat senja lebih jauh, sehingga banyak cahaya biru tersebar.</p>
+    </details>
+  </section>
+
+  <section class="np-cta">
+    <p class="np-cta-text">Sekarang kamu sudah tahu rahasia warna langit, yuk main tangkap warna di Balon Warna!</p>
+    <a class="np-btn" href="https://www.neopedia.my.id/?play=mini%3A-P8cu_ckoE1k0VfdsZBQ" rel="noopener noreferrer">▶ Jelajahi Warna di Game</a>
+  </section>
+</article>
+</body>
+</html>
