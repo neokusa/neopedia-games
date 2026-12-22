@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-22T12:29:15.062Z",
-  "count": 7,
+  "updatedAt": "2026-12-22T12:41:38.765Z",
+  "count": 8,
   "types": [
     {
       "key": "mencari_kata",
@@ -230,6 +230,33 @@
         ]
       ],
       "updatedAt": 1797942552709
+    },
+    {
+      "key": "hitung_cepat",
+      "label": "Hitung Cepat",
+      "icon": "fa-calculator",
+      "color": "#f7630c",
+      "emoji": "🎮",
+      "slug": "hitung-cepat.html",
+      "engineUrl": "",
+      "urutan": 8,
+      "minItems": 3,
+      "validationMode": "generic",
+      "col1Placeholder": "Pertanyaan / Kata Kunci",
+      "col2Placeholder": "Jawaban / Petunjuk",
+      "helpText": "Masukkan item soal yang valid untuk permainan ini.",
+      "aiInstruction": "",
+      "samples": [
+        [
+          "Contoh Item 1",
+          "Keterangan 1"
+        ],
+        [
+          "Contoh Item 2",
+          "Keterangan 2"
+        ]
+      ],
+      "updatedAt": 1797943296436
     }
   ]
 }
