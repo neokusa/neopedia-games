@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-22T14:22:52.807Z",
-  "count": 10,
+  "updatedAt": "2026-12-22T14:29:48.204Z",
+  "count": 11,
   "types": [
     {
       "key": "mencari_kata",
@@ -327,6 +327,33 @@
         ]
       ],
       "updatedAt": 1797949372474
+    },
+    {
+      "key": "benar_salah",
+      "label": "Benar Salah",
+      "icon": "fa-question",
+      "color": "#d49ad5",
+      "emoji": "🎮",
+      "slug": "benar-salah.html",
+      "engineUrl": "",
+      "urutan": 11,
+      "minItems": 2,
+      "validationMode": "pair",
+      "col1Placeholder": "Pernyataan (contoh: Matahari terbit dari timur)",
+      "col2Placeholder": "BENAR atau SALAH",
+      "helpText": "Masukkan item soal yang valid untuk permainan ini.",
+      "aiInstruction": "",
+      "samples": [
+        [
+          "Matahari terbit dari timur",
+          "BENAR"
+        ],
+        [
+          "Ikan bernapas menggunakan paru-paru",
+          "SALAH"
+        ]
+      ],
+      "updatedAt": 1797949787860
     }
   ]
 }
