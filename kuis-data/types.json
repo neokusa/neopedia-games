@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T13:06:23.426Z",
+  "updatedAt": "2026-12-22T13:10:09.040Z",
   "count": 9,
   "types": [
     {
@@ -272,22 +272,26 @@
       "engineUrl": "",
       "urutan": 9,
       "minItems": 2,
-      "validationMode": "generic",
-      "col1Placeholder": "Pertanyaan / Kata Kunci",
-      "col2Placeholder": "Jawaban / Petunjuk",
-      "helpText": "Masukkan item soal yang valid untuk permainan ini.",
-      "aiInstruction": "",
+      "validationMode": "pair",
+      "col1Placeholder": "Pertanyaan / Soal",
+      "col2Placeholder": "Jawaban Opsi dipisah | (kunci di urutan pertama atau beri *)/ Petunjuk",
+      "helpText": "Masukkan minimal 3 soal. Di kolom 2, tulis 4 pilihan jawaban dipisahkan tanda | dengan kunci jawaban di urutan pertama (atau tandai * di awal/akhir kunci). Jika hanya diisi 1 jawaban benar, pengecoh diambil otomatis dari soal lain.",
+      "aiInstruction": "Buat {count} soal Pilihan Ganda yang sesuai untuk {kelas} mata pelajaran {mapel}. Kolom \"col1\" berisi pertanyaan singkat dan jelas (tanpa nomor soal). Kolom \"col2\" berisi tepat 4 pilihan jawaban singkat (tanpa awalan huruf A./B./C./D.) yang dipisahkan tanda \" | \", dengan JAWABAN BENAR SELALU diletakkan pada urutan pertama diikuti 3 pengecoh. Format JSON: {\"items\":[{\"col1\":\"Planet terbesar di tata surya adalah...\",\"col2\":\"Jupiter | Saturnus | Uranus | Neptunus\"}]}",
       "samples": [
         [
-          "Contoh Item 1",
-          "Keterangan 1"
+          "Planet terbesar di tata surya kita adalah...",
+          "Jupiter | Saturnus | Uranus | Neptunus"
         ],
         [
-          "Contoh Item 2",
-          "Keterangan 2"
+          "Hewan pemakan tumbuhan disebut...",
+          "Herbivora | Karnivora | Omnivora | Insektivora"
+        ],
+        [
+          "Ibu kota negara Jepang adalah...",
+          "*Tokyo | Seoul | Bangkok | Beijing"
         ]
       ],
-      "updatedAt": 1797944781039
+      "updatedAt": 1797945006558
     }
   ]
 }
