@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T12:50:27.858Z",
+  "updatedAt": "2026-12-22T12:51:13.312Z",
   "count": 8,
   "types": [
     {
@@ -235,7 +235,7 @@
       "key": "hitung_cepat",
       "label": "Hitung Cepat",
       "icon": "fa-calculator",
-      "color": "#da77cd",
+      "color": "#00b35f",
       "emoji": "🎮",
       "slug": "hitung-cepat.html",
       "engineUrl": "",
@@ -260,7 +260,7 @@
           "49"
         ]
       ],
-      "updatedAt": 1797943825540
+      "updatedAt": 1797943870614
     }
   ]
 }
