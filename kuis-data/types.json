@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-22T14:29:48.204Z",
-  "count": 11,
+  "updatedAt": "2026-12-22T15:43:30.728Z",
+  "count": 12,
   "types": [
     {
       "key": "mencari_kata",
@@ -354,6 +354,37 @@
         ]
       ],
       "updatedAt": 1797949787860
+    },
+    {
+      "key": "tebak_kata",
+      "label": "Tebak Kata",
+      "icon": "fa-apple-alt",
+      "color": "#f7630c",
+      "emoji": "🎮",
+      "slug": "tebak-kata.html",
+      "engineUrl": "",
+      "urutan": 12,
+      "minItems": 2,
+      "validationMode": "word_alpha",
+      "col1Placeholder": "Kata Jawaban (contoh: KOMPUTER)",
+      "col2Placeholder": "Petunjuk / Pertanyaan",
+      "helpText": "Masukkan item soal yang valid untuk permainan ini.",
+      "aiInstruction": "",
+      "samples": [
+        [
+          "KOMPUTER",
+          "Alat elektronik untuk mengolah data dan mengetik"
+        ],
+        [
+          "PELANGI",
+          "Lengkung warna-warni di langit setelah hujan"
+        ],
+        [
+          "KOMODO",
+          "Kadal raksasa langka dari Nusa Tenggara Timur"
+        ]
+      ],
+      "updatedAt": 1797954209945
     }
   ]
 }
