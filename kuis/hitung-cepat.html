@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hitung Cepat - Neopedia</title>
+
+  <!-- Font Fredoka (judul/angka/tombol besar) & Quicksand (teks biasa) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" />
+
+  <style>
+    :root {
+      --primary:#f7630c;
+      --primary-lip:#c2410c;
+      --pane-accent:#f7630c;
+      --pane-accent-lip:#c2410c;
+      --pane-accent-soft:rgba(247,99,12,.1);
+      --pane-accent-border:rgba(247,99,12,.28);
+      --bg:#f8fafc;
+      --card:#fff;
+      --bg-card-soft:#f1f5f9;
+      --border:#e2e8f0;
+      --border-strong:#cbd5e1;
+      --text:#0f172a;
+      --muted:#64748b;
+      --accent-yellow:#ffd43b;
+      --ok:#10b981;
+      --ok-soft:rgba(16,185,129,.12);
+      --bad:#ef4444;
+      --bad-soft:rgba(239,68,68,.12);
+      --font-display:'Fredoka', sans-serif;
+      --font-body:'Quicksand', sans-serif;
+    }
+
+    * { box-sizing:border-box; }
+    html, body { height:100%; }
+    body {
+      margin:0;
+      padding:12px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      overflow:hidden;
+      font-family:var(--font-body);
+      font-weight:600;
+      background:var(--bg);
+      color:var(--text);
+    }
+    button, input, select, textarea { font-family:var(--font-body); }
+
+    /* Topbar sticky + kontrol zoom */
+    .topbar {
+      flex-shrink:0;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:8px;
+      font-size:13px;
+      font-weight:700;
+      color:var(--muted);
+    }
+    #qz-title {
+      font-family:var(--font-display);
+      font-size:17px;
+      font-weight:700;
+      color:var(--text);
+      line-height:1.2;
+    }
+    .topbar-right {
+      display:flex;
+      align-items:center;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    .zoom-controls {
+      display:inline-flex;
+      align-items:center;
+      gap:2px;
+      background:var(--card);
+      border:1.5px solid var(--border);
+      border-radius:999px;
+      padding:2px;
+    }
+    .zoom-btn, .zoom-val {
+      border:0;
+      background:transparent;
+      color:var(--text);
+      font-family:var(--font-body);
+      font-weight:700;
+      cursor:pointer;
+      border-radius:999px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      transition:background .15s, color .15s;
+    }
+    .zoom-btn {
+      width:26px;
+      height:26px;
+      font-size:16px;
+      line-height:1;
+    }
+    .zoom-val {
+      min-width:44px;
+      height:26px;
+      padding:0 6px;
+      font-size:12px;
+      color:var(--primary);
+    }
+    .zoom-btn:hover:not(:disabled),
+    .zoom-val:hover {
+      background:rgba(247,99,12,.12);
+      color:var(--primary);
+    }
+    .zoom-btn:disabled { opacity:.35; cursor:not-allowed; }
+    .timer-pill {
+      display:inline-flex;
+      align-items:center;
+      gap:4px;
+      padding:5px 11px;
+      border-radius:999px;
+      background:var(--card);
+      border:1.5px solid var(--border);
+      font-size:12.5px;
+      font-weight:700;
+      color:var(--muted);
+    }
+    .timer-pill b { color:var(--text); font-weight:700; }
+
+    /* Wadah scroll khusus agar topbar & modal tidak ikut ter-zoom */
+    #stage-wrap {
+      flex:1 1 auto;
+      min-height:0;
+      width:100%;
+      overflow:auto;
+      -webkit-overflow-scrolling:touch;
+    }
+    #stage {
+      width:100%;
+      margin:0 auto;
+    }
+
+    .dual { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .pane {
+      position:relative;
+      background:var(--card);
+      border:2px solid var(--border);
+      border-radius:16px;
+      padding:12px;
+    }
+    .pane.p1 {
+      border-color:#f7630c;
+      --pane-accent:#f7630c;
+      --pane-accent-lip:#c2410c;
+      --pane-accent-soft:rgba(247,99,12,.1);
+      --pane-accent-border:rgba(247,99,12,.28);
+    }
+    .pane.p2 {
+      border-color:#2563eb;
+      --pane-accent:#2563eb;
+      --pane-accent-lip:#1d4ed8;
+      --pane-accent-soft:rgba(37,99,235,.1);
+      --pane-accent-border:rgba(37,99,235,.28);
+    }
+    .pane-head {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      color:#fff;
+      font-family:var(--font-display);
+      font-weight:600;
+      font-size:14px;
+      letter-spacing:.2px;
+      padding:6px 10px;
+      border-radius:10px;
+      margin-bottom:10px;
+      background:var(--pane-accent);
+    }
+
+    .qz-progress-bar {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:var(--bg);
+      border:1.5px solid var(--border);
+      border-radius:12px;
+      padding:8px 12px;
+      margin-bottom:10px;
+      font-family:var(--font-body);
+      font-size:12.5px;
+      font-weight:700;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    .math-score-val { color:var(--pane-accent); }
+
+    /* Bagian Soal Hitungan */
+    .math-panel {
+      width:100%;
+      max-width:440px;
+      margin:0 auto;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .math-question-card {
+      background:linear-gradient(135deg, var(--pane-accent-soft), rgba(56,189,248,.08));
+      border:2px solid var(--pane-accent-border);
+      border-radius:16px;
+      padding:14px 14px 16px;
+      text-align:center;
+    }
+    .math-question-card h4 {
+      margin:0 0 6px;
+      font-family:var(--font-body);
+      font-size:11.5px;
+      font-weight:700;
+      text-transform:uppercase;
+      letter-spacing:.55px;
+      color:var(--pane-accent);
+    }
+    .math-question-text {
+      margin:0;
+      font-family:var(--font-display);
+      font-size:clamp(26px, 5vw, 38px);
+      font-weight:700;
+      line-height:1.25;
+      color:var(--text);
+      word-break:break-word;
+    }
+    .math-question-text.is-medium { font-size:clamp(19px, 3.6vw, 25px); }
+    .math-question-text.is-long { font-size:clamp(15px, 2.8vw, 18.5px); font-family:var(--font-body); font-weight:700; line-height:1.45; }
+
+    /* Kolom Input Angka + Numpad Kalkulator */
+    .math-pad-shell {
+      background:var(--bg);
+      border:2px solid var(--border);
+      border-radius:18px;
+      padding:12px;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+    .math-input-box {
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      min-height:54px;
+      padding:6px 14px;
+      background:var(--card);
+      border:2.5px solid var(--pane-accent-border);
+      border-radius:14px;
+      box-shadow:inset 0 2px 5px rgba(15,23,42,.06);
+      transition:border-color .15s ease, background .15s ease, transform .15s ease;
+    }
+    .math-input-box.is-filled { border-color:var(--pane-accent); }
+    .math-input-box.is-correct {
+      border-color:var(--ok);
+      background:var(--ok-soft);
+      animation:mathPop .3s ease;
+    }
+    .math-input-box.is-wrong {
+      border-color:var(--bad);
+      background:var(--bad-soft);
+      animation:mathShake .32s ease;
+    }
+    @keyframes mathPop {
+      0% { transform:scale(1); }
+      45% { transform:scale(1.03); }
+      100% { transform:scale(1); }
+    }
+    @keyframes mathShake {
+      0%, 100% { transform:translateX(0); }
+      22% { transform:translateX(-7px); }
+      55% { transform:translateX(7px); }
+      80% { transform:translateX(-4px); }
+    }
+    .math-unit {
+      font-family:var(--font-body);
+      font-size:15px;
+      font-weight:700;
+      color:var(--muted);
+      white-space:nowrap;
+      flex-shrink:0;
+    }
+    .math-input-field {
+      flex:1 1 auto;
+      min-width:0;
+      border:0;
+      outline:0;
+      background:transparent;
+      color:var(--text);
+      font-family:var(--font-display);
+      font-size:clamp(24px, 4.4vw, 32px);
+      font-weight:700;
+      letter-spacing:1px;
+      text-align:center;
+      caret-color:var(--pane-accent);
+      width:100%;
+    }
+    .math-input-field::placeholder {
+      color:#94a3b8;
+      letter-spacing:0;
+      font-weight:600;
+    }
+    .math-input-box.is-correct .math-input-field { color:#047857; }
+    .math-input-box.is-wrong .math-input-field { color:#b91c1c; }
+
+    .math-feedback {
+      min-height:20px;
+      font-family:var(--font-body);
+      font-size:12.5px;
+      font-weight:700;
+      text-align:center;
+      color:var(--muted);
+      line-height:1.3;
+    }
+    .math-feedback.ok { color:#059669; }
+    .math-feedback.bad { color:#dc2626; }
+    .math-feedback.warn { color:#b45309; }
+
+    /* Grid Numpad Kalkulator 4x4 */
+    .math-numpad {
+      display:grid;
+      grid-template-columns:repeat(4, minmax(0, 1fr));
+      gap:7px;
+      user-select:none;
+      -webkit-user-select:none;
+    }
+    .calc-btn {
+      height:48px;
+      padding:0 6px;
+      border:2px solid var(--border);
+      border-radius:13px;
+      background:var(--card);
+      color:var(--text);
+      font-family:var(--font-display);
+      font-size:21px;
+      font-weight:700;
+      line-height:1;
+      cursor:pointer;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:2px;
+      touch-action:manipulation;
+      box-shadow:0 3px 0 var(--border-strong);
+      transition:transform .08s ease, box-shadow .08s ease, background .12s ease, border-color .12s ease;
+    }
+    .calc-btn:hover:not(:disabled) {
+      border-color:var(--pane-accent);
+      background:#fff;
+    }
+    .calc-btn:active:not(:disabled),
+    .calc-btn.is-pressed {
+      transform:translateY(2px);
+      box-shadow:0 1px 0 var(--border-strong);
+    }
+    .calc-btn:disabled {
+      opacity:.55;
+      cursor:not-allowed;
+    }
+    .calc-btn:focus-visible {
+      outline:2.5px solid var(--accent-yellow);
+      outline-offset:1px;
+    }
+    .calc-btn.calc-op {
+      background:var(--bg-card-soft);
+      color:var(--text);
+      font-size:19px;
+    }
+    .calc-btn.calc-back {
+      background:#fef3c7;
+      border-color:#fde68a;
+      color:#b45309;
+      box-shadow:0 3px 0 #f59e0b;
+    }
+    .calc-btn.calc-back:hover:not(:disabled) { border-color:#d97706; background:#fde68a; }
+    .calc-btn.calc-clear {
+      background:#fee2e2;
+      border-color:#fecaca;
+      color:#dc2626;
+      box-shadow:0 3px 0 #ef4444;
+    }
+    .calc-btn.calc-clear:hover:not(:disabled) { border-color:#dc2626; background:#fecaca; }
+    .calc-btn.calc-enter {
+      grid-column:4;
+      grid-row:3 / span 2;
+      height:auto;
+      min-height:103px;
+      background:var(--pane-accent);
+      border-color:var(--pane-accent);
+      color:#fff;
+      box-shadow:0 4px 0 var(--pane-accent-lip);
+    }
+    .calc-btn.calc-enter:hover:not(:disabled) {
+      filter:brightness(1.06);
+      background:var(--pane-accent);
+      border-color:var(--pane-accent);
+    }
+    .calc-btn.calc-enter:active:not(:disabled),
+    .calc-btn.calc-enter.is-pressed {
+      transform:translateY(3px);
+      box-shadow:0 1px 0 var(--pane-accent-lip);
+    }
+    .calc-enter-icon { font-size:24px; line-height:1; }
+    .calc-enter-label {
+      font-family:var(--font-body);
+      font-size:12px;
+      font-weight:700;
+      letter-spacing:.3px;
+      text-transform:uppercase;
+    }
+
+    .math-hint-kbd {
+      margin:2px 0 0;
+      text-align:center;
+      font-size:11.5px;
+      font-weight:600;
+      color:var(--muted);
+    }
+
+    .empty-state { text-align:center; padding:24px; color:var(--muted); font-size:14px; font-weight:600; }
+    .done-veil { position:absolute; inset:0; background:rgba(15,23,42,.82); color:#fff; border-radius:14px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:16px; gap:6px; z-index:20; }
+    .done-veil h4 { margin:0; font-family:var(--font-display); font-weight:700; font-size:20px; color:#ffd43b; }
+    .done-veil p { margin:0 0 8px; font-size:13.5px; font-weight:600; }
+    .btn {
+      border:1.5px solid var(--border);
+      background:#fff;
+      color:var(--text);
+      padding:8px 14px;
+      border-radius:10px;
+      font-family:var(--font-body);
+      font-weight:700;
+      cursor:pointer;
+      font-size:13px;
+    }
+    .btn-primary { background:var(--primary); border-color:var(--primary); color:#fff; }
+
+    /* Jendela "Mulai" sebelum game dimulai */
+    .start-overlay {
+      position:fixed;
+      inset:0;
+      z-index:900;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:16px;
+      background:rgba(15,23,42,.58);
+      backdrop-filter:blur(6px);
+      -webkit-backdrop-filter:blur(6px);
+    }
+    .start-overlay.active { display:flex; }
+    .start-card {
+      width:100%;
+      max-width:410px;
+      background:var(--card);
+      border:2.5px solid var(--border);
+      border-radius:26px;
+      padding:26px 22px 22px;
+      text-align:center;
+      box-shadow:0 7px 0 #cbd5e1, 0 22px 48px rgba(15,23,42,.28);
+      animation:qzPopIn .35s cubic-bezier(.34,1.56,.64,1);
+    }
+    @keyframes qzPopIn {
+      from { opacity:0; transform:scale(.88) translateY(12px); }
+      to { opacity:1; transform:scale(1) translateY(0); }
+    }
+    .start-icon {
+      width:68px;
+      height:68px;
+      margin:0 auto 10px;
+      border-radius:20px;
+      background:rgba(247,99,12,.12);
+      border:2px solid rgba(247,99,12,.25);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:34px;
+      line-height:1;
+    }
+    .start-badge {
+      display:inline-flex;
+      align-items:center;
+      gap:5px;
+      padding:4px 12px;
+      border-radius:999px;
+      background:rgba(247,99,12,.12);
+      color:var(--primary);
+      font-family:var(--font-body);
+      font-size:11.5px;
+      font-weight:700;
+      margin-bottom:8px;
+    }
+    .start-card h2 {
+      margin:0 0 6px;
+      font-family:var(--font-display);
+      font-size:24px;
+      font-weight:700;
+      line-height:1.2;
+      color:var(--text);
+    }
+    .start-card p {
+      margin:0 0 14px;
+      font-family:var(--font-body);
+      font-size:13.5px;
+      font-weight:600;
+      line-height:1.45;
+      color:var(--muted);
+    }
+    .start-meta {
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:8px;
+      margin-bottom:18px;
+    }
+    .start-chip {
+      display:inline-flex;
+      align-items:center;
+      gap:5px;
+      padding:5px 11px;
+      border-radius:999px;
+      background:var(--bg-card-soft);
+      border:1.5px solid var(--border);
+      font-family:var(--font-body);
+      font-size:12px;
+      font-weight:700;
+      color:var(--text);
+    }
+    .btn-start-play {
+      width:100%;
+      padding:13px 20px;
+      border:0;
+      border-radius:16px;
+      background:var(--primary);
+      color:#fff;
+      font-family:var(--font-display);
+      font-size:18px;
+      font-weight:700;
+      letter-spacing:.3px;
+      cursor:pointer;
+      box-shadow:0 5px 0 var(--primary-lip);
+      transition:transform .12s ease, box-shadow .12s ease, filter .15s ease;
+    }
+    .btn-start-play:hover { filter:brightness(1.05); transform:translateY(-1px); box-shadow:0 6px 0 var(--primary-lip); }
+    .btn-start-play:active { transform:translateY(3px); box-shadow:0 2px 0 var(--primary-lip); }
+    .btn-start-play:focus-visible { outline:3px solid var(--accent-yellow); outline-offset:2px; }
+
+    /* Kompak otomatis di mode 2 pemain / layar pendek */
+    .dual .pane { padding:10px; }
+    .dual .pane-head { margin-bottom:8px; padding:5px 10px; font-size:13px; }
+    .dual .qz-progress-bar { padding:6px 10px; margin-bottom:8px; font-size:12px; }
+    .dual .math-panel { max-width:100%; gap:8px; }
+    .dual .math-question-card { padding:10px 10px 12px; border-radius:13px; }
+    .dual .math-question-text { font-size:clamp(21px, 3vw, 28px); }
+    .dual .math-question-text.is-medium { font-size:clamp(16px, 2.4vw, 20px); }
+    .dual .math-question-text.is-long { font-size:clamp(13.5px, 2vw, 15.5px); }
+    .dual .math-pad-shell { padding:9px; gap:6px; border-radius:14px; }
+    .dual .math-input-box { min-height:44px; padding:4px 10px; }
+    .dual .math-input-field { font-size:clamp(20px, 2.8vw, 25px); }
+    .dual .calc-btn { height:41px; font-size:18px; border-radius:11px; }
+    .dual .calc-btn.calc-enter { min-height:89px; }
+    .dual .calc-enter-label { font-size:10.5px; }
+    .dual .math-hint-kbd { display:none; }
+
+    @media (max-width:740px) {
+      body { padding:8px; gap:8px; }
+      #qz-title { font-size:15px; }
+      .dual { grid-template-columns:1fr; }
+      .start-card { padding:22px 18px 18px; }
+      .start-card h2 { font-size:21px; }
+      .math-hint-kbd { display:none; }
+    }
+    @media (max-width:480px) {
+      .calc-btn { height:44px; font-size:19px; }
+      .calc-btn.calc-enter { min-height:95px; }
+      .math-question-card { padding:11px 10px 13px; }
+      .math-pad-shell { padding:9px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <span id="qz-title">Memuat Hitung Cepat...</span>
+    <div class="topbar-right">
+      <div class="zoom-controls" role="group" aria-label="Pengaturan Zoom Halaman">
+        <button type="button" class="zoom-btn" id="qz-zoom-out" title="Perkecil halaman" aria-label="Perkecil halaman">−</button>
+        <button type="button" class="zoom-val" id="qz-zoom-reset" title="Reset zoom ke 100%" aria-label="Reset zoom ke 100%">100%</button>
+        <button type="button" class="zoom-btn" id="qz-zoom-in" title="Perbesar halaman" aria-label="Perbesar halaman">+</button>
+      </div>
+      <span class="timer-pill">Waktu: <b id="qz-timer">00:00</b></span>
+    </div>
+  </div>
+
+  <div id="stage-wrap">
+    <div id="stage"></div>
+  </div>
+
+  <!-- Jendela "Mulai" sebelum soal ditampilkan & timer berjalan -->
+  <div class="start-overlay" id="qz-start-overlay" role="dialog" aria-modal="true" aria-labelledby="qz-start-title">
+    <div class="start-card">
+      <div class="start-icon" id="qz-start-icon">🧮</div>
+      <div class="start-badge" id="qz-start-badge">Hitung Cepat</div>
+      <h2 id="qz-start-title">Hitung Cepat</h2>
+      <p id="qz-start-desc">Selesaikan soal hitungan dan masukkan jawabannya lewat papan angka sebelum kesempatanmu habis!</p>
+      <div class="start-meta" id="qz-start-meta"></div>
+      <button type="button" class="btn-start-play" id="qz-start-btn">▶ Mulai</button>
+    </div>
+  </div>
+
+  <!-- Penampung timer dummy agar quiz-bridge.js tidak menggerakkan #qz-timer sebelum klik Mulai -->
+  <span id="qz-bridge-timer" style="display:none;" aria-hidden="true"></span>
+
+  <script src="./quiz-bridge.js"></script>
+  <script>
+    const { escapeHtml, shuffleArray } = window.NeopediaQuizBridge;
+    const root = document.getElementById('stage');
+    let cleanups = [];
+    function addCleanup(fn) { cleanups.push(fn); }
+    function addTimeout(fn, ms) { const id = setTimeout(fn, ms); addCleanup(() => clearTimeout(id)); return id; }
+    function runCleanups() { while (cleanups.length) { try { cleanups.pop()(); } catch (e) {} } }
+
+    // Helper balapan 2 pemain
+    function sendRaceProgress(p1, p2, total) {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({
+          source: 'neopedia-quiz',
+          type: 'PROGRESS',
+          payload: { p1: Number(p1) || 0, p2: Number(p2) || 0, total: Math.max(1, Number(total) || 1) }
+        }, '*');
+      }
+    }
+
+    function sendRaceComplete(winner, p1Score, p2Score) {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({
+          source: 'neopedia-quiz',
+          type: 'COMPLETE',
+          payload: {
+            modePemain: 2,
+            winner: Number(winner) || 0,
+            p1: Number(p1Score) || 0,
+            p2: Number(p2Score) || 0
+          }
+        }, '*');
+      }
+    }
+
+    // Helper Zoom Halaman
+    const ZOOM_STORAGE_KEY = 'neopedia_quiz_zoom';
+    const ZOOM_MIN = 50;
+    const ZOOM_MAX = 150;
+    const ZOOM_STEP = 10;
+    let currentZoom = 100;
+
+    function clampZoom(val) {
+      const n = Math.round(Number(val) / ZOOM_STEP) * ZOOM_STEP;
+      if (!Number.isFinite(n)) return 100;
+      return Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, n));
+    }
+
+    function applyPageZoom(val, persist) {
+      currentZoom = clampZoom(val);
+      const scale = currentZoom / 100;
+      const supportsZoom = (typeof CSS !== 'undefined' && CSS.supports && CSS.supports('zoom', '1')) || ('zoom' in document.documentElement.style);
+
+      if (supportsZoom) {
+        root.style.zoom = String(scale);
+        root.style.transform = '';
+        root.style.transformOrigin = '';
+        root.style.width = '100%';
+      } else {
+        root.style.zoom = '';
+        root.style.transformOrigin = 'top center';
+        root.style.transform = scale === 1 ? '' : `scale(${scale})`;
+        root.style.width = scale < 1 ? `${(100 / scale).toFixed(2)}%` : '100%';
+      }
+
+      const resetBtn = document.getElementById('qz-zoom-reset');
+      const outBtn = document.getElementById('qz-zoom-out');
+      const inBtn = document.getElementById('qz-zoom-in');
+      if (resetBtn) resetBtn.textContent = `${currentZoom}%`;
+      if (outBtn) outBtn.disabled = currentZoom <= ZOOM_MIN;
+      if (inBtn) inBtn.disabled = currentZoom >= ZOOM_MAX;
+
+      if (persist) {
+        try {
+          if (currentZoom === 100) localStorage.removeItem(ZOOM_STORAGE_KEY);
+          else localStorage.setItem(ZOOM_STORAGE_KEY, String(currentZoom));
+        } catch (e) {}
+      }
+    }
+
+    function initZoomControls() {
+      let saved = 100;
+      try {
+        const raw = localStorage.getItem(ZOOM_STORAGE_KEY);
+        if (raw !== null) saved = Number(raw);
+      } catch (e) {}
+      applyPageZoom(saved, false);
+
+      const outBtn = document.getElementById('qz-zoom-out');
+      const inBtn = document.getElementById('qz-zoom-in');
+      const resetBtn = document.getElementById('qz-zoom-reset');
+      if (outBtn) outBtn.onclick = () => applyPageZoom(currentZoom - ZOOM_STEP, true);
+      if (inBtn) inBtn.onclick = () => applyPageZoom(currentZoom + ZOOM_STEP, true);
+      if (resetBtn) resetBtn.onclick = () => applyPageZoom(100, true);
+    }
+
+    // Timer lokal & Jendela "Mulai"
+    const RACE_THEME_LABELS = {
+      balap_roket: '🚀 Balap Roket',
+      balap_mobil: '🏎️ Balap Mobil',
+      balap_lari: '🏃 Balap Lari'
+    };
+    let gameTimerInterval = null;
+    let gameStartMs = 0;
+    let gameElapsedSec = 0;
+
+    function formatTimer(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const mm = String(Math.floor(s / 60)).padStart(2, '0');
+      const ss = String(s % 60).padStart(2, '0');
+      return `${mm}:${ss}`;
+    }
+
+    function stopGameTimer() {
+      if (gameTimerInterval !== null) {
+        clearInterval(gameTimerInterval);
+        gameTimerInterval = null;
+      }
+      if (gameStartMs > 0) {
+        gameElapsedSec = Math.floor((Date.now() - gameStartMs) / 1000);
+        const timerEl = document.getElementById('qz-timer');
+        if (timerEl) timerEl.textContent = formatTimer(gameElapsedSec);
+      }
+    }
+
+    function resetGameTimer() {
+      stopGameTimer();
+      gameStartMs = 0;
+      gameElapsedSec = 0;
+      const timerEl = document.getElementById('qz-timer');
+      if (timerEl) timerEl.textContent = '00:00';
+    }
+
+    function startGameTimer() {
+      resetGameTimer();
+      gameStartMs = Date.now();
+      gameTimerInterval = setInterval(() => {
+        gameElapsedSec = Math.floor((Date.now() - gameStartMs) / 1000);
+        const timerEl = document.getElementById('qz-timer');
+        if (timerEl) timerEl.textContent = formatTimer(gameElapsedSec);
+      }, 500);
+    }
+
+    function showStartOverlay(opts, onStart) {
+      const overlay = document.getElementById('qz-start-overlay');
+      const iconEl = document.getElementById('qz-start-icon');
+      const badgeEl = document.getElementById('qz-start-badge');
+      const titleEl = document.getElementById('qz-start-title');
+      const descEl = document.getElementById('qz-start-desc');
+      const metaEl = document.getElementById('qz-start-meta');
+      const startBtn = document.getElementById('qz-start-btn');
+
+      if (!overlay || !startBtn) {
+        startGameTimer();
+        onStart();
+        return;
+      }
+
+      if (iconEl) iconEl.textContent = opts.icon || '🧮';
+      if (badgeEl) badgeEl.textContent = opts.badge || 'Hitung Cepat';
+      if (titleEl) titleEl.textContent = opts.title || 'Mulai Kuis';
+      if (descEl) descEl.textContent = opts.desc || 'Selesaikan soal hitungan dan tekan Enter!';
+      if (metaEl) {
+        metaEl.innerHTML = (opts.chips || [])
+          .filter(Boolean)
+          .map((txt) => `<span class="start-chip">${escapeHtml(txt)}</span>`)
+          .join('');
+      }
+
+      startBtn.onclick = () => {
+        startBtn.onclick = null;
+        overlay.classList.remove('active');
+        startGameTimer();
+        onStart();
+      };
+
+      overlay.classList.add('active');
+      setTimeout(() => {
+        try { startBtn.focus({ preventScroll: true }); } catch (e) {}
+      }, 60);
+    }
+
+    // Parsing & validasi soal angka (mendukung bilangan bulat, negatif, desimal koma/titik, dan satuan seperti "cm" / "Rp")
+    function parseAnswerSpec(raw) {
+      const text = String(raw || '').trim();
+      if (!text) return null;
+      const m = text.match(/^([^\d\-−.,]*?)\s*([\-−])?\s*(\d+(?:[.,]\d+)*)\s*([^\d]*)$/);
+      if (!m) return null;
+      const prefix = (m[1] || '').trim();
+      const sign = m[2] ? '-' : '';
+      const numCore = (m[3] || '').trim();
+      const rawSuffix = (m[4] || '').trim();
+      const suffix = (rawSuffix === ',-' || rawSuffix === '.') ? '' : rawSuffix;
+      if (!numCore || !/\d/.test(numCore)) return null;
+      return {
+        raw: text,
+        prefix,
+        suffix,
+        numStr: sign + numCore
+      };
+    }
+
+    function normalizeNumberString(raw) {
+      const s = String(raw || '').trim().replace(/\u2212/g, '-').replace(/\s+/g, '');
+      if (!s || s === '-' || s === ',' || s === '.') return null;
+      return s;
+    }
+
+    function isIndonesianThousands(s) {
+      return /^-?[1-9]\d{0,2}(\.\d{3})+$/.test(s);
+    }
+
+    function parseNumericToken(s, dotsAsThousands) {
+      let t = s;
+      if (t.includes('.') && t.includes(',')) {
+        t = t.replace(/\./g, '').replace(',', '.');
+      } else if (t.includes(',')) {
+        t = t.replace(',', '.');
+      } else if (dotsAsThousands && isIndonesianThousands(t)) {
+        t = t.replace(/\./g, '');
+      }
+      if (!/^-?\d+(\.\d+)?$/.test(t)) return NaN;
+      const n = Number(t);
+      return Number.isFinite(n) ? (Object.is(n, -0) ? 0 : n) : NaN;
+    }
+
+    function isIncompleteNumber(raw) {
+      const s = String(raw || '').trim().replace(/\u2212/g, '-').replace(/\s+/g, '');
+      return !s || s === '-' || /[.,]$/.test(s);
+    }
+
+    function isAnswerCorrect(userRaw, targetNumStr) {
+      const u = normalizeNumberString(userRaw);
+      const k = normalizeNumberString(targetNumStr);
+      if (u === null || k === null) return false;
+      const kVal = parseNumericToken(k, isIndonesianThousands(k));
+      const uVal = parseNumericToken(u, isIndonesianThousands(u));
+      if (!Number.isFinite(kVal) || !Number.isFinite(uVal)) return false;
+      return Math.abs(uVal - kVal) < 1e-9;
+    }
+
+    function getValidMathItems(quizObj) {
+      return (quizObj.items || [])
+        .map((it) => {
+          const kata = String((it && it.kata) || '').trim();
+          const spec = parseAnswerSpec(it && it.petunjuk);
+          if (!kata || !spec) return null;
+          return { kata, spec };
+        })
+        .filter(Boolean);
+    }
+
+    function renderMathInputPlayer(quizObj, stage, playerCtx) {
+      const cleanItems = getValidMathItems(quizObj);
+
+      if (!cleanItems.length) {
+        stage.innerHTML = '<div class="empty-state">Belum ada soal Hitung Cepat yang valid (isi soal di kolom 1 & jawaban angka di kolom 2).</div>';
+        return;
+      }
+
+      const items = playerCtx && playerCtx.playerNum === 2 ? shuffleArray(cleanItems) : cleanItems.slice();
+      const MAX_LIVES = 3;
+      const MAX_DIGITS = 14;
+      const isSinglePlayer = !(playerCtx && playerCtx.mode === 2);
+
+      let currentIdx = 0;
+      let score = 0;
+      let solvedCount = 0;
+      let lives = MAX_LIVES;
+      let locked = false;
+      let finished = false;
+      let inputVal = '';
+      let clearOnNextDigit = false;
+
+      let inputEl = null;
+      let inputBoxEl = null;
+      let feedbackEl = null;
+      let heartsEl = null;
+      let scoreEl = null;
+
+      // Sinkronkan total soal awal ke arena balapan
+      if (playerCtx && playerCtx.onProgress) {
+        playerCtx.onProgress(0, items.length);
+      }
+
+      function updateDisplay() {
+        if (inputEl) inputEl.value = inputVal;
+        if (inputBoxEl) inputBoxEl.classList.toggle('is-filled', inputVal.length > 0);
+      }
+
+      function setFeedback(text, kind) {
+        if (!feedbackEl) return;
+        feedbackEl.textContent = text || '';
+        feedbackEl.className = 'math-feedback' + (kind ? ' ' + kind : '');
+      }
+
+      function clearInputState() {
+        if (inputBoxEl) inputBoxEl.classList.remove('is-wrong', 'is-correct');
+      }
+
+      function setButtonsDisabled(disabled) {
+        stage.querySelectorAll('.calc-btn').forEach((btn) => { btn.disabled = disabled; });
+      }
+
+      function flashButton(selector) {
+        const btn = stage.querySelector(selector);
+        if (!btn || btn.disabled) return;
+        btn.classList.add('is-pressed');
+        addTimeout(() => btn.classList.remove('is-pressed'), 120);
+      }
+
+      function handleKeyInput(ch) {
+        if (locked || finished) return;
+        if (clearOnNextDigit) {
+          inputVal = '';
+          clearOnNextDigit = false;
+        }
+        clearInputState();
+        setFeedback('', '');
+
+        if (ch === ',' || ch === '.') {
+          if (inputVal.includes(',') || inputVal.includes('.')) return;
+          if (!inputVal || inputVal === '-') inputVal += '0,';
+          else inputVal += ',';
+          updateDisplay();
+          return;
+        }
+
+        if (!/^[0-9]$/.test(ch)) return;
+        if (inputVal.replace(/\D/g, '').length >= MAX_DIGITS) return;
+
+        if (inputVal === '0') inputVal = ch;
+        else if (inputVal === '-0') inputVal = '-' + ch;
+        else inputVal += ch;
+        updateDisplay();
+      }
+
+      function handleToggleSign() {
+        if (locked || finished) return;
+        if (clearOnNextDigit) {
+          inputVal = '';
+          clearOnNextDigit = false;
+        }
+        clearInputState();
+        setFeedback('', '');
+        if (inputVal.startsWith('-')) inputVal = inputVal.slice(1);
+        else inputVal = '-' + inputVal;
+        updateDisplay();
+      }
+
+      function handleBackspace() {
+        if (locked || finished) return;
+        clearOnNextDigit = false;
+        clearInputState();
+        setFeedback('', '');
+        if (inputVal.length > 0) {
+          inputVal = inputVal.slice(0, -1);
+          updateDisplay();
+        }
+      }
+
+      function handleClear() {
+        if (locked || finished) return;
+        clearOnNextDigit = false;
+        clearInputState();
+        setFeedback('', '');
+        inputVal = '';
+        updateDisplay();
+      }
+
+      function handleSubmit() {
+        if (locked || finished) return;
+        const current = items[currentIdx];
+        if (!current) return;
+
+        if (isIncompleteNumber(inputVal)) {
+          if (inputBoxEl) {
+            inputBoxEl.classList.remove('is-wrong');
+            void inputBoxEl.offsetWidth;
+            inputBoxEl.classList.add('is-wrong');
+          }
+          setFeedback(
+            inputVal === '' ? 'Masukkan angka terlebih dahulu!' : 'Lengkapi angka jawabanmu terlebih dahulu!',
+            'warn'
+          );
+          clearOnNextDigit = false;
+          return;
+        }
+
+        if (isAnswerCorrect(inputVal, current.spec.numStr)) {
+          locked = true;
+          clearOnNextDigit = false;
+          setButtonsDisabled(true);
+          score += 100;
+          solvedCount++;
+
+          if (scoreEl) scoreEl.textContent = `Skor: ${score}`;
+          clearInputState();
+          if (inputBoxEl) inputBoxEl.classList.add('is-correct');
+          setFeedback('Benar! +100 Poin', 'ok');
+
+          // Majukan progres di arena balapan
+          if (playerCtx && playerCtx.onProgress) {
+            playerCtx.onProgress(solvedCount, items.length);
+          }
+
+          addTimeout(() => {
+            currentIdx++;
+            renderRound();
+          }, 620);
+        } else {
+          lives--;
+          if (heartsEl) {
+            heartsEl.textContent = 'Nyawa: ' + '❤️'.repeat(Math.max(0, lives)) + '🖤'.repeat(Math.max(0, MAX_LIVES - lives));
+          }
+          clearInputState();
+          if (inputBoxEl) {
+            void inputBoxEl.offsetWidth;
+            inputBoxEl.classList.add('is-wrong');
+          }
+
+          if (lives <= 0) {
+            locked = true;
+            setButtonsDisabled(true);
+            setFeedback(`Kesempatan habis! Jawaban benar: ${current.spec.raw}`, 'bad');
+            addTimeout(renderRound, 950);
+          } else {
+            clearOnNextDigit = true;
+            setFeedback('Belum tepat, coba hitung lagi!', 'bad');
+          }
+        }
+      }
+
+      // Dukungan keyboard fisik khusus mode 1 pemain (tidak mengganggu tombol numpad/layar sentuh)
+      if (isSinglePlayer) {
+        const onKeyDown = (e) => {
+          if (locked || finished) return;
+          if (e.ctrlKey || e.metaKey || e.altKey) return;
+          const overlay = document.getElementById('qz-start-overlay');
+          if (overlay && overlay.classList.contains('active')) return;
+
+          const activeTag = (document.activeElement && document.activeElement.tagName) || '';
+          const insideNumpad = document.activeElement && document.activeElement.closest && document.activeElement.closest('.math-numpad');
+
+          if (e.key >= '0' && e.key <= '9') {
+            e.preventDefault();
+            handleKeyInput(e.key);
+            flashButton(`.calc-btn[data-key="${e.key}"]`);
+          } else if (e.key === ',' || e.key === '.') {
+            e.preventDefault();
+            handleKeyInput(',');
+            flashButton('.calc-btn[data-key=","]');
+          } else if (e.key === '-') {
+            e.preventDefault();
+            handleToggleSign();
+            flashButton('.calc-btn[data-action="toggle-sign"]');
+          } else if (e.key === 'Backspace') {
+            e.preventDefault();
+            handleBackspace();
+            flashButton('.calc-btn[data-action="backspace"]');
+          } else if (e.key === 'Delete' || e.key === 'Escape' || e.key.toLowerCase() === 'c') {
+            e.preventDefault();
+            handleClear();
+            flashButton('.calc-btn[data-action="clear"]');
+          } else if (e.key === 'Enter') {
+            if (activeTag === 'BUTTON' && !insideNumpad) return;
+            e.preventDefault();
+            handleSubmit();
+            flashButton('.calc-btn[data-action="enter"]');
+          }
+        };
+        window.addEventListener('keydown', onKeyDown);
+        addCleanup(() => window.removeEventListener('keydown', onKeyDown));
+      }
+
+      function renderRound() {
+        if (lives <= 0 || currentIdx >= items.length) {
+          finished = true;
+          const isWin = lives > 0;
+          if (playerCtx && playerCtx.onComplete) {
+            playerCtx.onComplete({
+              icon: isWin ? '🧮' : '💥',
+              title: isWin ? 'Hitung Cepat Selesai!' : 'Kesempatan Habis!',
+              score,
+              isWin
+            });
+          }
+          return;
+        }
+
+        locked = false;
+        inputVal = '';
+        clearOnNextDigit = false;
+
+        const current = items[currentIdx];
+        const heartsHtml = '❤️'.repeat(Math.max(0, lives)) + '🖤'.repeat(Math.max(0, MAX_LIVES - lives));
+        const qLen = current.kata.length;
+        const qSizeCls = qLen > 36 ? ' is-long' : (qLen > 18 ? ' is-medium' : '');
+        const prefixHtml = current.spec.prefix
+          ? `<span class="math-unit">${escapeHtml(current.spec.prefix)}</span>`
+          : '';
+        const suffixHtml = current.spec.suffix
+          ? `<span class="math-unit">${escapeHtml(current.spec.suffix)}</span>`
+          : '';
+
+        stage.innerHTML = `
+          <div class="qz-progress-bar">
+            <span>Soal ${currentIdx + 1} / ${items.length}</span>
+            <span class="math-hearts">Nyawa: ${heartsHtml}</span>
+            <span class="math-score-val">Skor: ${score}</span>
+          </div>
+          <div class="math-panel">
+            <div class="math-question-card">
+              <h4>Hitung dan Masukkan Jawabannya:</h4>
+              <p class="math-question-text${qSizeCls}">${escapeHtml(current.kata)}</p>
+            </div>
+            <div class="math-pad-shell">
+              <div class="math-input-box">
+                ${prefixHtml}
+                <input type="text" class="math-input-field" inputmode="none" readonly value="" placeholder="?" aria-label="Kolom jawaban angka" />
+                ${suffixHtml}
+              </div>
+              <div class="math-feedback" aria-live="polite"></div>
+              <div class="math-numpad" role="group" aria-label="Papan angka kalkulator">
+                <button type="button" class="calc-btn" data-key="7">7</button>
+                <button type="button" class="calc-btn" data-key="8">8</button>
+                <button type="button" class="calc-btn" data-key="9">9</button>
+                <button type="button" class="calc-btn calc-op calc-back" data-action="backspace" aria-label="Hapus satu angka" title="Hapus satu angka">⌫</button>
+
+                <button type="button" class="calc-btn" data-key="4">4</button>
+                <button type="button" class="calc-btn" data-key="5">5</button>
+                <button type="button" class="calc-btn" data-key="6">6</button>
+                <button type="button" class="calc-btn calc-op calc-clear" data-action="clear" aria-label="Kosongkan input" title="Kosongkan semua">C</button>
+
+                <button type="button" class="calc-btn" data-key="1">1</button>
+                <button type="button" class="calc-btn" data-key="2">2</button>
+                <button type="button" class="calc-btn" data-key="3">3</button>
+                <button type="button" class="calc-btn calc-enter" data-action="enter" aria-label="Kirim jawaban" title="Enter">
+                  <span class="calc-enter-icon">↵</span>
+                  <span class="calc-enter-label">Enter</span>
+                </button>
+
+                <button type="button" class="calc-btn calc-op" data-action="toggle-sign" aria-label="Ubah tanda positif atau negatif" title="Positif / Negatif">±</button>
+                <button type="button" class="calc-btn" data-key="0">0</button>
+                <button type="button" class="calc-btn calc-op" data-key="," aria-label="Koma desimal" title="Koma desimal">,</button>
+              </div>
+              ${isSinglePlayer ? '<p class="math-hint-kbd">Bisa juga mengetik angka langsung dari keyboard lalu tekan Enter.</p>' : ''}
+            </div>
+          </div>`;
+
+        inputEl = stage.querySelector('.math-input-field');
+        inputBoxEl = stage.querySelector('.math-input-box');
+        feedbackEl = stage.querySelector('.math-feedback');
+        heartsEl = stage.querySelector('.math-hearts');
+        scoreEl = stage.querySelector('.math-score-val');
+
+        stage.querySelectorAll('.calc-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const key = btn.dataset.key;
+            const action = btn.dataset.action;
+            if (key !== undefined) handleKeyInput(key);
+            else if (action === 'backspace') handleBackspace();
+            else if (action === 'clear') handleClear();
+            else if (action === 'toggle-sign') handleToggleSign();
+            else if (action === 'enter') handleSubmit();
+          });
+        });
+
+        updateDisplay();
+      }
+
+      renderRound();
+    }
+
+    function startQuizBoard(quiz) {
+      if (Number(quiz.playerMode) === 2) {
+        root.innerHTML =
+          `<div class="dual">` +
+            `<div class="pane p1" id="pane-p1"><div class="pane-head"><span>Pemain 1</span><span id="st-p1">Bermain...</span></div><div id="s1"></div></div>` +
+            `<div class="pane p2" id="pane-p2"><div class="pane-head"><span>Pemain 2</span><span id="st-p2">Bermain...</span></div><div id="s2"></div></div>` +
+          `</div>`;
+        const results = {};
+        const finishOrder = [];
+        const raceState = { p1: 0, p2: 0, total: Math.max(1, getValidMathItems(quiz).length) };
+        let finalized = false;
+
+        const updateRace = (p, done, total) => {
+          if (p === 1) raceState.p1 = done;
+          else if (p === 2) raceState.p2 = done;
+          if (Number(total) > 0) raceState.total = Number(total);
+          sendRaceProgress(raceState.p1, raceState.p2, raceState.total);
+        };
+
+        const finalize = () => {
+          if (finalized) return;
+          finalized = true;
+          stopGameTimer();
+          const r1 = results[1] || { score: 0, isWin: false };
+          const r2 = results[2] || { score: 0, isWin: false };
+          let winner = 0;
+          if (r1.score > r2.score) winner = 1;
+          else if (r2.score > r1.score) winner = 2;
+          else if (r1.isWin && !r2.isWin) winner = 1;
+          else if (r2.isWin && !r1.isWin) winner = 2;
+          else if (r1.isWin && r2.isWin && finishOrder.length > 0) winner = finishOrder[0];
+
+          sendRaceComplete(winner, r1.score, r2.score);
+        };
+
+        const finishCheck = (p, res) => {
+          if (results[p] !== undefined || finalized) return;
+          const isWin = !res || res.isWin !== false;
+          const bonus = isWin && finishOrder.length === 0 ? 25 : 0;
+          const total = Number((res && res.score) || 0) + bonus;
+          results[p] = { score: total, isWin };
+          finishOrder.push(p);
+          const stEl = document.getElementById('st-p' + p);
+          if (stEl) stEl.textContent = `Selesai (${total})`;
+          if (results[1] !== undefined && results[2] !== undefined) {
+            addTimeout(finalize, 350);
+          } else {
+            const pane = document.getElementById('pane-p' + p);
+            if (pane && !pane.querySelector('.done-veil')) {
+              const veil = document.createElement('div');
+              veil.className = 'done-veil';
+              const veilTitle = isWin ? `Pemain ${p} Selesai Duluan!` : `Kesempatan Pemain ${p} Habis!`;
+              const bonusText = bonus > 0 ? ` (+${bonus} Bonus Tercepat)` : '';
+              veil.innerHTML = `<div style="font-size:38px;">${isWin ? '🎉' : '💥'}</div><h4>${veilTitle}</h4><p>Skor: <b>${total}</b>${bonusText}</p><button type="button" class="btn btn-primary">Lihat Hasil Sekarang</button>`;
+              veil.querySelector('button').onclick = finalize;
+              pane.appendChild(veil);
+            }
+          }
+        };
+
+        renderMathInputPlayer(quiz, document.getElementById('s1'), {
+          mode: 2, playerNum: 1,
+          onProgress: (done, total) => updateRace(1, done, total),
+          onComplete: (r) => finishCheck(1, r)
+        });
+        renderMathInputPlayer(quiz, document.getElementById('s2'), {
+          mode: 2, playerNum: 2,
+          onProgress: (done, total) => updateRace(2, done, total),
+          onComplete: (r) => finishCheck(2, r)
+        });
+      } else {
+        root.innerHTML = `<div class="pane"><div id="s1"></div></div>`;
+        renderMathInputPlayer(quiz, document.getElementById('s1'), {
+          mode: 1, playerNum: 1,
+          onComplete: (r) => {
+            stopGameTimer();
+            window.NeopediaQuizBridge.complete(Object.assign({}, r, { waktuDetik: gameElapsedSec }));
+          }
+        });
+      }
+    }
+
+    function mountQuiz(quiz) {
+      runCleanups();
+      resetGameTimer();
+      root.innerHTML = '';
+      document.getElementById('qz-title').textContent = quiz.judul || 'Hitung Cepat';
+
+      const isTwoP = Number(quiz.playerMode) === 2;
+      const validCount = getValidMathItems(quiz).length;
+      const chips = [
+        isTwoP ? '👥 2 Pemain' : '👤 1 Pemain',
+        `🧮 ${validCount} Soal`
+      ];
+      if (isTwoP && quiz.raceTheme && RACE_THEME_LABELS[quiz.raceTheme]) {
+        chips.push(RACE_THEME_LABELS[quiz.raceTheme]);
+      }
+
+      showStartOverlay({
+        icon: '🧮',
+        badge: 'Hitung Cepat',
+        title: quiz.judul || 'Hitung Cepat',
+        desc: quiz.deskripsi || 'Selesaikan soal hitungan dan masukkan jawabannya lewat papan angka sebelum kesempatanmu habis!',
+        chips
+      }, () => startQuizBoard(quiz));
+    }
+
+    initZoomControls();
+    window.NeopediaQuizBridge.init({
+      stageEl: root,
+      timerEl: document.getElementById('qz-bridge-timer'),
+      render: mountQuiz
+    });
+  </script>
+</body>
+</html>
