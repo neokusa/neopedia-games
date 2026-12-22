@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T13:10:09.040Z",
+  "updatedAt": "2026-12-22T13:11:37.110Z",
   "count": 9,
   "types": [
     {
@@ -241,26 +241,30 @@
       "engineUrl": "",
       "urutan": 8,
       "minItems": 3,
-      "validationMode": "generic",
-      "col1Placeholder": "Pertanyaan / Kata Kunci",
-      "col2Placeholder": "Jawaban / Petunjuk",
-      "helpText": "Masukkan item soal yang valid untuk permainan ini.",
-      "aiInstruction": "",
+      "validationMode": "pair",
+      "col1Placeholder": "Soal Hitungan (contoh: 12 + 8 = ?)",
+      "col2Placeholder": "Jawaban Angka (contoh: 20)",
+      "helpText": "Masukkan minimal 3 soal hitungan beserta kunci jawaban angkanya (boleh bilangan bulat, negatif, desimal, atau dengan satuan seperti cm/Rp/%).",
+      "aiInstruction": "Buat {count} soal hitungan matematika yang sesuai untuk {kelas} mata pelajaran {mapel}. Kolom \"col1\" berisi ekspresi hitungan atau soal cerita singkat yang jelas, dan kolom \"col2\" HANYA berisi angka kunci jawabannya (boleh bilangan bulat, negatif, desimal koma, atau angka dengan satuan singkat seperti \"20 cm\"). Format JSON: {\"items\":[{\"col1\":\"12 + 8 = ?\",\"col2\":\"20\"}]}",
       "samples": [
         [
-          "8 x 5 =",
-          "40"
+          "12 + 8 = ?",
+          "20"
         ],
         [
-          "6 x 9 =",
-          "54"
+          "25 - 9 = ?",
+          "16"
         ],
         [
-          "7 x 7 =",
-          "49"
+          "6 × 7 = ?",
+          "42"
+        ],
+        [
+          "56 ÷ 8 = ?",
+          "7"
         ]
       ],
-      "updatedAt": 1797943870614
+      "updatedAt": 1797945094582
     },
     {
       "key": "pilihan_ganda",
