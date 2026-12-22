@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T15:43:30.728Z",
+  "updatedAt": "2026-12-22T15:44:05.428Z",
   "count": 12,
   "types": [
     {
@@ -359,7 +359,7 @@
       "key": "tebak_kata",
       "label": "Tebak Kata",
       "icon": "fa-apple-alt",
-      "color": "#f7630c",
+      "color": "#b42727",
       "emoji": "🎮",
       "slug": "tebak-kata.html",
       "engineUrl": "",
@@ -384,7 +384,7 @@
           "Kadal raksasa langka dari Nusa Tenggara Timur"
         ]
       ],
-      "updatedAt": 1797954209945
+      "updatedAt": 1797954244840
     }
   ]
 }
