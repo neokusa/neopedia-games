@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sortir Kategori - Neopedia</title>
+
+  <!-- Impor font Fredoka & Quicksand -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" />
+
+  <style>
+    :root {
+      --primary:#f7630c;
+      --primary-lip:#c2410c;
+      --pane-accent:#f7630c;
+      --pane-accent-lip:#c2410c;
+      --pane-accent-soft:rgba(247,99,12,.14);
+      --bg:#f8fafc;
+      --card:#fff;
+      --bg-card:#fff;
+      --bg-card-soft:#f1f5f9;
+      --border:#e2e8f0;
+      --text:#0f172a;
+      --muted:#64748b;
+      --accent-yellow:#ffd43b;
+      --accent-mint:#10b981;
+      --accent-mint-lip:#059669;
+      --accent-danger:#ef4444;
+      --accent-danger-lip:#b91c1c;
+      --font-display:'Fredoka', sans-serif;
+      --font-body:'Quicksand', sans-serif;
+    }
+
+    * { box-sizing:border-box; }
+    html, body { height:100%; }
+    body {
+      margin:0;
+      padding:12px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      overflow:hidden;
+      font-family:var(--font-body);
+      font-weight:600;
+      background:var(--bg);
+      color:var(--text);
+    }
+    button, input, select, textarea { font-family:var(--font-body); }
+
+    /* Topbar sticky + kontrol zoom */
+    .topbar {
+      flex-shrink:0;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:8px;
+      font-size:13px;
+      font-weight:700;
+      color:var(--muted);
+    }
+    #qz-title {
+      font-family:var(--font-display);
+      font-size:17px;
+      font-weight:700;
+      color:var(--text);
+      line-height:1.2;
+    }
+    .topbar-right {
+      display:flex;
+      align-items:center;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    .zoom-controls {
+      display:inline-flex;
+      align-items:center;
+      gap:2px;
+      background:var(--card);
+      border:1.5px solid var(--border);
+      border-radius:999px;
+      padding:2px;
+    }
+    .zoom-btn, .zoom-val {
+      border:0;
+      background:transparent;
+      color:var(--text);
+      font-family:var(--font-body);
+      font-weight:700;
+      cursor:pointer;
+      border-radius:999px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      transition:background .15s, color .15s;
+    }
+    .zoom-btn { width:26px; height:26px; font-size:16px; line-height:1; }
+    .zoom-val { min-width:44px; height:26px; padding:0 6px; font-size:12px; color:var(--primary); }
+    .zoom-btn:hover:not(:disabled),
+    .zoom-val:hover { background:rgba(247,99,12,.12); color:var(--primary); }
+    .zoom-btn:disabled { opacity:.35; cursor:not-allowed; }
+    .timer-pill {
+      display:inline-flex;
+      align-items:center;
+      gap:4px;
+      padding:5px 11px;
+      border-radius:999px;
+      background:var(--card);
+      border:1.5px solid var(--border);
+      font-size:12.5px;
+      font-weight:700;
+      color:var(--muted);
+    }
+    .timer-pill b { color:var(--text); font-weight:700; }
+
+    /* Wadah scroll terisolasi agar topbar & modal tidak ikut ter-zoom */
+    #stage-wrap {
+      flex:1 1 auto;
+      min-height:0;
+      width:100%;
+      overflow:auto;
+      -webkit-overflow-scrolling:touch;
+    }
+    #stage {
+      width:100%;
+      margin:0 auto;
+    }
+
+    /* Mode 1 & 2 Pemain */
+    .dual { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .pane {
+      position:relative;
+      background:var(--card);
+      border:2px solid var(--border);
+      border-radius:16px;
+      padding:14px;
+    }
+    .pane.p1 {
+      border-color:#f7630c;
+      --pane-accent:#f7630c;
+      --pane-accent-lip:#c2410c;
+      --pane-accent-soft:rgba(247,99,12,.12);
+    }
+    .pane.p2 {
+      border-color:#2563eb;
+      --pane-accent:#2563eb;
+      --pane-accent-lip:#1d4ed8;
+      --pane-accent-soft:rgba(37,99,235,.12);
+    }
+    .pane-head {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      color:#fff;
+      font-family:var(--font-display);
+      font-weight:600;
+      font-size:14px;
+      letter-spacing:.2px;
+      padding:6px 10px;
+      border-radius:10px;
+      margin-bottom:10px;
+    }
+    .p1 .pane-head { background:#f7630c; }
+    .p2 .pane-head { background:#2563eb; }
+
+    /* Area Utama Sortir Kategori */
+    .grp-layout {
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .grp-status-bar {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      gap:8px;
+      background:var(--bg-card-soft);
+      border:1.5px solid var(--border);
+      border-radius:12px;
+      padding:8px 12px;
+    }
+    .grp-progress-wrap {
+      display:flex;
+      align-items:center;
+      gap:8px;
+      flex:1 1 180px;
+      min-width:0;
+    }
+    .grp-progress-track {
+      flex:1 1 auto;
+      height:10px;
+      border-radius:999px;
+      background:#e2e8f0;
+      overflow:hidden;
+    }
+    .grp-progress-fill {
+      height:100%;
+      width:0%;
+      border-radius:999px;
+      background:var(--pane-accent);
+      transition:width .25s ease;
+    }
+    .grp-counter {
+      font-family:var(--font-body);
+      font-size:12.5px;
+      font-weight:700;
+      color:var(--text);
+      white-space:nowrap;
+    }
+    .grp-score-pill {
+      display:inline-flex;
+      align-items:center;
+      gap:4px;
+      padding:3px 10px;
+      border-radius:999px;
+      background:#fff;
+      border:1.5px solid var(--border);
+      font-size:12px;
+      font-weight:700;
+      color:var(--pane-accent);
+      white-space:nowrap;
+    }
+
+    /* Area Kartu Aktif (Deck) */
+    .grp-deck-area {
+      background:var(--pane-accent-soft);
+      border:2px dashed var(--pane-accent);
+      border-radius:16px;
+      padding:16px 14px;
+      text-align:center;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:8px;
+      min-height:118px;
+      justify-content:center;
+    }
+    .grp-deck-label {
+      font-size:11.5px;
+      font-weight:700;
+      text-transform:uppercase;
+      letter-spacing:.5px;
+      color:var(--pane-accent);
+    }
+    .grp-card {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      max-width:100%;
+      min-width:160px;
+      padding:13px 22px;
+      border-radius:16px;
+      background:#fff;
+      border:2.5px solid var(--text);
+      box-shadow:0 5px 0 #cbd5e1;
+      font-family:var(--font-display);
+      font-size:21px;
+      font-weight:600;
+      color:var(--text);
+      line-height:1.25;
+      cursor:grab;
+      user-select:none;
+      -webkit-user-select:none;
+      touch-action:manipulation;
+      transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease, background .15s ease;
+    }
+    .grp-card:active { cursor:grabbing; transform:scale(.98); }
+    .grp-card.card-enter {
+      animation:grpCardPop .28s cubic-bezier(.34,1.56,.64,1);
+    }
+    .grp-card.card-correct {
+      background:rgba(16,185,129,.16);
+      border-color:#059669;
+      color:#065f46;
+      box-shadow:0 5px 0 #059669;
+      transform:scale(1.04);
+    }
+    .grp-card.card-wrong {
+      background:rgba(239,68,68,.14);
+      border-color:#dc2626;
+      color:#991b1b;
+      box-shadow:0 5px 0 #dc2626;
+      animation:grpShake .32s ease;
+    }
+    @keyframes grpCardPop {
+      from { opacity:0; transform:scale(.85) translateY(8px); }
+      to { opacity:1; transform:scale(1) translateY(0); }
+    }
+    @keyframes grpShake {
+      0%, 100% { transform:translateX(0); }
+      22% { transform:translateX(-8px); }
+      44% { transform:translateX(8px); }
+      66% { transform:translateX(-5px); }
+      88% { transform:translateX(5px); }
+    }
+    .grp-feedback {
+      min-height:18px;
+      font-size:12.5px;
+      font-weight:700;
+      color:var(--muted);
+    }
+    .grp-feedback.is-ok { color:#059669; }
+    .grp-feedback.is-err { color:#dc2626; }
+
+    /* Grid Keranjang Kategori */
+    .grp-baskets-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(150px, 1fr));
+      gap:10px;
+    }
+    .grp-basket {
+      --cat-color:#f7630c;
+      --cat-soft:rgba(247,99,12,.1);
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      background:#fff;
+      border:2.5px solid var(--cat-color);
+      border-radius:16px;
+      padding:10px;
+      text-align:left;
+      cursor:pointer;
+      box-shadow:0 4px 0 var(--cat-color);
+      user-select:none;
+      -webkit-user-select:none;
+      -webkit-tap-highlight-color:transparent;
+      touch-action:manipulation;
+      transition:transform .12s ease, box-shadow .12s ease, background .15s ease;
+    }
+    .grp-basket:hover:not(:disabled) {
+      transform:translateY(-2px);
+      background:var(--cat-soft);
+    }
+    .grp-basket:active:not(:disabled) {
+      transform:translateY(2px);
+      box-shadow:0 2px 0 var(--cat-color);
+    }
+    .grp-basket.drag-over {
+      background:var(--cat-soft);
+      transform:scale(1.03);
+      box-shadow:0 0 0 4px var(--cat-soft), 0 4px 0 var(--cat-color);
+    }
+    .grp-basket.basket-ok {
+      animation:grpBasketBounce .32s ease;
+    }
+    .grp-basket.basket-wrong {
+      animation:grpShake .32s ease;
+    }
+    @keyframes grpBasketBounce {
+      0%, 100% { transform:scale(1); }
+      45% { transform:scale(1.05); }
+    }
+    .grp-basket:disabled { cursor:default; opacity:.92; }
+    .grp-basket-head {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:6px;
+      width:100%;
+    }
+    .grp-basket-title {
+      font-family:var(--font-display);
+      font-size:15px;
+      font-weight:700;
+      color:var(--cat-color);
+      line-height:1.2;
+      word-break:break-word;
+    }
+    .grp-basket-count {
+      flex-shrink:0;
+      font-size:11px;
+      font-weight:700;
+      padding:2px 7px;
+      border-radius:999px;
+      background:var(--cat-soft);
+      color:var(--cat-color);
+    }
+    .grp-basket-items {
+      display:flex;
+      flex-wrap:wrap;
+      gap:5px;
+      min-height:28px;
+      align-content:flex-start;
+      width:100%;
+      background:var(--bg-card-soft);
+      border-radius:10px;
+      padding:6px;
+    }
+    .grp-basket-empty {
+      font-size:11px;
+      font-weight:600;
+      color:var(--muted);
+      opacity:.8;
+      margin:auto;
+    }
+    .grp-chip {
+      display:inline-flex;
+      align-items:center;
+      padding:3px 8px;
+      border-radius:8px;
+      background:#fff;
+      border:1.5px solid var(--cat-color);
+      font-size:11.5px;
+      font-weight:700;
+      color:var(--text);
+      line-height:1.2;
+    }
+
+    /* Tombol Umum */
+    .btn {
+      border:1.5px solid var(--border);
+      background:#fff;
+      padding:8px 14px;
+      border-radius:10px;
+      font-family:var(--font-body);
+      font-weight:700;
+      cursor:pointer;
+      font-size:13px;
+      color:var(--text);
+    }
+    .btn-primary { background:var(--primary); border-color:var(--primary); color:#fff; }
+    .empty-state { text-align:center; padding:24px; color:var(--muted); font-size:14px; font-weight:600; }
+    .done-veil {
+      position:absolute;
+      inset:0;
+      background:rgba(15,23,42,.82);
+      color:#fff;
+      border-radius:14px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:16px;
+      gap:6px;
+      z-index:20;
+    }
+    .done-veil h4 { margin:0; font-family:var(--font-display); font-weight:700; font-size:20px; color:#ffd43b; }
+    .done-veil p { margin:0 0 8px; font-size:13.5px; font-weight:600; }
+
+    /* Mode 2 Pemain ringkas agar nyaman di layar terbelah */
+    .dual .pane { padding:10px; }
+    .dual .grp-layout { gap:9px; }
+    .dual .grp-status-bar { padding:6px 9px; }
+    .dual .grp-deck-area { padding:11px 10px; min-height:96px; }
+    .dual .grp-card { font-size:16.5px; padding:10px 15px; min-width:120px; }
+    .dual .grp-baskets-grid { grid-template-columns:repeat(auto-fit, minmax(115px, 1fr)); gap:7px; }
+    .dual .grp-basket { padding:8px; border-radius:13px; }
+    .dual .grp-basket-title { font-size:13px; }
+    .dual .grp-chip { font-size:10.5px; padding:2px 6px; }
+
+    /* Jendela "Mulai" */
+    .start-overlay {
+      position:fixed;
+      inset:0;
+      z-index:900;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:16px;
+      background:rgba(15,23,42,.58);
+      backdrop-filter:blur(6px);
+      -webkit-backdrop-filter:blur(6px);
+    }
+    .start-overlay.active { display:flex; }
+    .start-card {
+      width:100%;
+      max-width:410px;
+      background:var(--card);
+      border:2.5px solid var(--border);
+      border-radius:26px;
+      padding:26px 22px 22px;
+      text-align:center;
+      box-shadow:0 7px 0 #cbd5e1, 0 22px 48px rgba(15,23,42,.28);
+      animation:qzPopIn .35s cubic-bezier(.34,1.56,.64,1);
+    }
+    @keyframes qzPopIn {
+      from { opacity:0; transform:scale(.88) translateY(12px); }
+      to { opacity:1; transform:scale(1) translateY(0); }
+    }
+    .start-icon {
+      width:68px;
+      height:68px;
+      margin:0 auto 10px;
+      border-radius:20px;
+      background:rgba(247,99,12,.12);
+      border:2px solid rgba(247,99,12,.25);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:34px;
+      line-height:1;
+    }
+    .start-badge {
+      display:inline-flex;
+      align-items:center;
+      gap:5px;
+      padding:4px 12px;
+      border-radius:999px;
+      background:rgba(247,99,12,.12);
+      color:var(--primary);
+      font-family:var(--font-body);
+      font-size:11.5px;
+      font-weight:700;
+      margin-bottom:8px;
+    }
+    .start-card h2 {
+      margin:0 0 6px;
+      font-family:var(--font-display);
+      font-size:24px;
+      font-weight:700;
+      line-height:1.2;
+      color:var(--text);
+    }
+    .start-card p {
+      margin:0 0 14px;
+      font-family:var(--font-body);
+      font-size:13.5px;
+      font-weight:600;
+      line-height:1.45;
+      color:var(--muted);
+    }
+    .start-meta {
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:8px;
+      margin-bottom:18px;
+    }
+    .start-chip {
+      display:inline-flex;
+      align-items:center;
+      gap:5px;
+      padding:5px 11px;
+      border-radius:999px;
+      background:var(--bg-card-soft);
+      border:1.5px solid var(--border);
+      font-family:var(--font-body);
+      font-size:12px;
+      font-weight:700;
+      color:var(--text);
+    }
+    .btn-start-play {
+      width:100%;
+      padding:13px 20px;
+      border:0;
+      border-radius:16px;
+      background:var(--primary);
+      color:#fff;
+      font-family:var(--font-display);
+      font-size:18px;
+      font-weight:700;
+      letter-spacing:.3px;
+      cursor:pointer;
+      box-shadow:0 5px 0 var(--primary-lip);
+      transition:transform .12s ease, box-shadow .12s ease, filter .15s ease;
+    }
+    .btn-start-play:hover { filter:brightness(1.05); transform:translateY(-1px); box-shadow:0 6px 0 var(--primary-lip); }
+    .btn-start-play:active { transform:translateY(3px); box-shadow:0 2px 0 var(--primary-lip); }
+    .btn-start-play:focus-visible { outline:3px solid var(--accent-yellow); outline-offset:2px; }
+
+    @media (max-width:780px) {
+      body { padding:8px; gap:8px; }
+      #qz-title { font-size:15px; }
+      .dual { grid-template-columns:1fr; }
+      .grp-card { font-size:18px; padding:11px 16px; }
+      .start-card { padding:22px 18px 18px; }
+      .start-card h2 { font-size:21px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <span id="qz-title">Memuat Kuis Sortir Kategori...</span>
+    <div class="topbar-right">
+      <div class="zoom-controls" role="group" aria-label="Pengaturan Zoom Halaman">
+        <button type="button" class="zoom-btn" id="qz-zoom-out" title="Perkecil halaman" aria-label="Perkecil halaman">−</button>
+        <button type="button" class="zoom-val" id="qz-zoom-reset" title="Reset zoom ke 100%" aria-label="Reset zoom ke 100%">100%</button>
+        <button type="button" class="zoom-btn" id="qz-zoom-in" title="Perbesar halaman" aria-label="Perbesar halaman">+</button>
+      </div>
+      <span class="timer-pill">Waktu: <b id="qz-timer">00:00</b></span>
+    </div>
+  </div>
+
+  <div id="stage-wrap">
+    <div id="stage"></div>
+  </div>
+
+  <!-- Jendela "Mulai" sebelum permainan dimulai -->
+  <div class="start-overlay" id="qz-start-overlay" role="dialog" aria-modal="true" aria-labelledby="qz-start-title">
+    <div class="start-card">
+      <div class="start-icon" id="qz-start-icon">🧺</div>
+      <div class="start-badge" id="qz-start-badge">Sortir Kategori</div>
+      <h2 id="qz-start-title">Sortir Kategori</h2>
+      <p id="qz-start-desc">Ketuk atau seret kartu kata yang muncul ke keranjang kategori yang tepat!</p>
+      <div class="start-meta" id="qz-start-meta"></div>
+      <button type="button" class="btn-start-play" id="qz-start-btn">▶ Mulai</button>
+    </div>
+  </div>
+
+  <!-- Penampung timer dummy agar quiz-bridge.js tidak menjalankan tampilan #qz-timer sebelum klik Mulai -->
+  <span id="qz-bridge-timer" style="display:none;" aria-hidden="true"></span>
+
+  <script src="./quiz-bridge.js"></script>
+  <script>
+    const { escapeHtml } = window.NeopediaQuizBridge;
+    const root = document.getElementById('stage');
+    let cleanups = [];
+    function addCleanup(fn) { cleanups.push(fn); }
+    function addTimeout(fn, ms) { const id = setTimeout(fn, ms); addCleanup(() => clearTimeout(id)); return id; }
+    function runCleanups() { while (cleanups.length) { try { cleanups.pop()(); } catch (e) {} } }
+
+    // Helper balapan 2 pemain
+    function sendRaceProgress(p1, p2, total) {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({
+          source: 'neopedia-quiz',
+          type: 'PROGRESS',
+          payload: { p1: Number(p1) || 0, p2: Number(p2) || 0, total: Math.max(1, Number(total) || 1) }
+        }, '*');
+      }
+    }
+
+    function sendRaceComplete(winner, p1Score, p2Score) {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({
+          source: 'neopedia-quiz',
+          type: 'COMPLETE',
+          payload: {
+            modePemain: 2,
+            winner: Number(winner) || 0,
+            p1: Number(p1Score) || 0,
+            p2: Number(p2Score) || 0
+          }
+        }, '*');
+      }
+    }
+
+    // Helper Zoom Halaman
+    const ZOOM_STORAGE_KEY = 'neopedia_quiz_zoom';
+    const ZOOM_MIN = 50;
+    const ZOOM_MAX = 150;
+    const ZOOM_STEP = 10;
+    let currentZoom = 100;
+
+    function clampZoom(val) {
+      const n = Math.round(Number(val) / ZOOM_STEP) * ZOOM_STEP;
+      if (!Number.isFinite(n)) return 100;
+      return Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, n));
+    }
+
+    function applyPageZoom(val, persist) {
+      currentZoom = clampZoom(val);
+      const scale = currentZoom / 100;
+      const supportsZoom = (typeof CSS !== 'undefined' && CSS.supports && CSS.supports('zoom', '1')) || ('zoom' in document.documentElement.style);
+
+      if (supportsZoom) {
+        root.style.zoom = String(scale);
+        root.style.transform = '';
+        root.style.transformOrigin = '';
+        root.style.width = '100%';
+      } else {
+        root.style.zoom = '';
+        root.style.transformOrigin = 'top center';
+        root.style.transform = scale === 1 ? '' : `scale(${scale})`;
+        root.style.width = scale < 1 ? `${(100 / scale).toFixed(2)}%` : '100%';
+      }
+
+      const resetBtn = document.getElementById('qz-zoom-reset');
+      const outBtn = document.getElementById('qz-zoom-out');
+      const inBtn = document.getElementById('qz-zoom-in');
+      if (resetBtn) resetBtn.textContent = `${currentZoom}%`;
+      if (outBtn) outBtn.disabled = currentZoom <= ZOOM_MIN;
+      if (inBtn) inBtn.disabled = currentZoom >= ZOOM_MAX;
+
+      if (persist) {
+        try {
+          if (currentZoom === 100) localStorage.removeItem(ZOOM_STORAGE_KEY);
+          else localStorage.setItem(ZOOM_STORAGE_KEY, String(currentZoom));
+        } catch (e) {}
+      }
+    }
+
+    function initZoomControls() {
+      let saved = 100;
+      try {
+        const raw = localStorage.getItem(ZOOM_STORAGE_KEY);
+        if (raw !== null) saved = Number(raw);
+      } catch (e) {}
+      applyPageZoom(saved, false);
+
+      const outBtn = document.getElementById('qz-zoom-out');
+      const inBtn = document.getElementById('qz-zoom-in');
+      const resetBtn = document.getElementById('qz-zoom-reset');
+      if (outBtn) outBtn.onclick = () => applyPageZoom(currentZoom - ZOOM_STEP, true);
+      if (inBtn) inBtn.onclick = () => applyPageZoom(currentZoom + ZOOM_STEP, true);
+      if (resetBtn) resetBtn.onclick = () => applyPageZoom(100, true);
+    }
+
+    // Timer lokal & Jendela "Mulai"
+    const RACE_THEME_LABELS = {
+      balap_roket: '🚀 Balap Roket',
+      balap_mobil: '🏎️ Balap Mobil',
+      balap_lari: '🏃 Balap Lari'
+    };
+    let gameTimerInterval = null;
+    let gameStartMs = 0;
+    let gameElapsedSec = 0;
+
+    function formatTimer(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const mm = String(Math.floor(s / 60)).padStart(2, '0');
+      const ss = String(s % 60).padStart(2, '0');
+      return `${mm}:${ss}`;
+    }
+
+    function stopGameTimer() {
+      if (gameTimerInterval !== null) {
+        clearInterval(gameTimerInterval);
+        gameTimerInterval = null;
+      }
+      if (gameStartMs > 0) {
+        gameElapsedSec = Math.floor((Date.now() - gameStartMs) / 1000);
+        const timerEl = document.getElementById('qz-timer');
+        if (timerEl) timerEl.textContent = formatTimer(gameElapsedSec);
+      }
+    }
+
+    function resetGameTimer() {
+      stopGameTimer();
+      gameStartMs = 0;
+      gameElapsedSec = 0;
+      const timerEl = document.getElementById('qz-timer');
+      if (timerEl) timerEl.textContent = '00:00';
+    }
+
+    function startGameTimer() {
+      resetGameTimer();
+      gameStartMs = Date.now();
+      gameTimerInterval = setInterval(() => {
+        gameElapsedSec = Math.floor((Date.now() - gameStartMs) / 1000);
+        const timerEl = document.getElementById('qz-timer');
+        if (timerEl) timerEl.textContent = formatTimer(gameElapsedSec);
+      }, 500);
+    }
+
+    function showStartOverlay(opts, onStart) {
+      const overlay = document.getElementById('qz-start-overlay');
+      const iconEl = document.getElementById('qz-start-icon');
+      const badgeEl = document.getElementById('qz-start-badge');
+      const titleEl = document.getElementById('qz-start-title');
+      const descEl = document.getElementById('qz-start-desc');
+      const metaEl = document.getElementById('qz-start-meta');
+      const startBtn = document.getElementById('qz-start-btn');
+
+      if (!overlay || !startBtn) {
+        startGameTimer();
+        onStart();
+        return;
+      }
+
+      if (iconEl) iconEl.textContent = opts.icon || '🎮';
+      if (badgeEl) badgeEl.textContent = opts.badge || 'Permainan Edukasi';
+      if (titleEl) titleEl.textContent = opts.title || 'Mulai Kuis';
+      if (descEl) descEl.textContent = opts.desc || 'Siap bermain? Tekan tombol Mulai di bawah!';
+      if (metaEl) {
+        metaEl.innerHTML = (opts.chips || [])
+          .filter(Boolean)
+          .map((txt) => `<span class="start-chip">${escapeHtml(txt)}</span>`)
+          .join('');
+      }
+
+      startBtn.onclick = () => {
+        startBtn.onclick = null;
+        overlay.classList.remove('active');
+        startGameTimer();
+        onStart();
+      };
+
+      overlay.classList.add('active');
+      setTimeout(() => {
+        try { startBtn.focus({ preventScroll: true }); } catch (e) {}
+      }, 60);
+    }
+
+    // Palet warna untuk tiap keranjang kategori
+    const BASKET_PALETTE = [
+      { main: '#f7630c', soft: 'rgba(247,99,12,.11)' },
+      { main: '#2563eb', soft: 'rgba(37,99,235,.11)' },
+      { main: '#10b981', soft: 'rgba(16,185,129,.12)' },
+      { main: '#8b5cf6', soft: 'rgba(139,92,246,.12)' },
+      { main: '#ec4899', soft: 'rgba(236,72,153,.11)' },
+      { main: '#f59e0b', soft: 'rgba(245,158,11,.13)' }
+    ];
+
+    function shuffleArray(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+      }
+      return a;
+    }
+
+    // Parse input guru: col1 = Nama Kategori, col2 = Daftar item dipisahkan koma
+    function parseGroupingData(quizObj) {
+      const categories = [];
+      const deck = [];
+      const catIndexByName = {};
+
+      (quizObj.items || []).forEach((it) => {
+        const catName = String((it && (it.kata || it.col1)) || '').trim();
+        const rawWords = String((it && (it.petunjuk || it.col2)) || '').trim();
+        if (!catName || !rawWords) return;
+
+        const normKey = catName.toLowerCase();
+        let catIdx = catIndexByName[normKey];
+        if (catIdx === undefined) {
+          catIdx = categories.length;
+          catIndexByName[normKey] = catIdx;
+          categories.push({ idx: catIdx, name: catName, total: 0 });
+        }
+
+        rawWords
+          .split(/[,;\n]+/)
+          .map((w) => w.trim())
+          .filter(Boolean)
+          .forEach((word) => {
+            categories[catIdx].total++;
+            deck.push({ text: word, catIdx, catName: categories[catIdx].name });
+          });
+      });
+
+      return { categories, deck };
+    }
+
+    function renderGroupingPlayer(quizObj, stage, playerCtx) {
+      const parsed = parseGroupingData(quizObj);
+
+      if (parsed.categories.length < 2 || parsed.deck.length < 2) {
+        stage.innerHTML = '<div class="empty-state">Minimal isi 2 kategori berbeda beserta daftar kata (pisahkan dengan koma) pada kolom kedua.</div>';
+        return;
+      }
+
+      const categories = parsed.categories;
+      const deck = shuffleArray(parsed.deck);
+      const totalCards = deck.length;
+      const placedByCat = categories.map(() => []);
+      let currentIdx = 0;
+      let score = 0;
+      let firstTryWrong = false;
+      let locked = false;
+      let completed = false;
+
+      const basketsHtml = categories.map((cat, idx) => {
+        const color = BASKET_PALETTE[idx % BASKET_PALETTE.length];
+        return (
+          `<button type="button" class="grp-basket" data-cat-idx="${idx}" style="--cat-color:${color.main}; --cat-soft:${color.soft};">` +
+            `<div class="grp-basket-head">` +
+              `<span class="grp-basket-title">🧺 ${escapeHtml(cat.name)}</span>` +
+              `<span class="grp-basket-count" data-count-idx="${idx}">0</span>` +
+            `</div>` +
+            `<div class="grp-basket-items" data-items-idx="${idx}">` +
+              `<span class="grp-basket-empty">Ketuk atau tarik kartu ke sini</span>` +
+            `</div>` +
+          `</button>`
+        );
+      }).join('');
+
+      stage.innerHTML = `
+        <div class="grp-layout">
+          <div class="grp-status-bar">
+            <div class="grp-progress-wrap">
+              <div class="grp-progress-track"><div class="grp-progress-fill"></div></div>
+              <span class="grp-counter">0 / ${totalCards}</span>
+            </div>
+            <span class="grp-score-pill">Skor: <b class="grp-score-val">0</b></span>
+          </div>
+
+          <div class="grp-deck-area">
+            <div class="grp-deck-label">Masukkan kartu ini ke keranjang yang tepat</div>
+            <div class="grp-card card-enter" draggable="true"></div>
+            <div class="grp-feedback">Ketuk keranjang kategori atau seret kartu ke dalamnya</div>
+          </div>
+
+          <div class="grp-baskets-grid">${basketsHtml}</div>
+        </div>`;
+
+      // Sinkronkan total kartu ke arena balapan 2 pemain
+      if (playerCtx && playerCtx.onProgress) {
+        playerCtx.onProgress(0, totalCards);
+      }
+
+      const progressFillEl = stage.querySelector('.grp-progress-fill');
+      const counterEl = stage.querySelector('.grp-counter');
+      const scoreValEl = stage.querySelector('.grp-score-val');
+      const deckAreaEl = stage.querySelector('.grp-deck-area');
+      const cardEl = stage.querySelector('.grp-card');
+      const feedbackEl = stage.querySelector('.grp-feedback');
+      const baskets = Array.from(stage.querySelectorAll('.grp-basket'));
+
+      function updateStatusUI() {
+        const pct = totalCards ? Math.round((currentIdx / totalCards) * 100) : 0;
+        if (progressFillEl) progressFillEl.style.width = `${pct}%`;
+        if (counterEl) counterEl.textContent = `${currentIdx} / ${totalCards}`;
+        if (scoreValEl) scoreValEl.textContent = String(score);
+      }
+
+      function showCurrentCard() {
+        if (currentIdx >= totalCards) {
+          cardEl.style.display = 'none';
+          const lbl = deckAreaEl.querySelector('.grp-deck-label');
+          if (lbl) lbl.textContent = 'Semua kartu sudah tersortir!';
+          feedbackEl.className = 'grp-feedback is-ok';
+          feedbackEl.textContent = '🎉 Hebat! Semua kata masuk ke keranjang yang benar!';
+          baskets.forEach((b) => { b.disabled = true; });
+          return;
+        }
+        const cur = deck[currentIdx];
+        cardEl.className = 'grp-card';
+        cardEl.textContent = cur.text;
+        void cardEl.offsetWidth;
+        cardEl.classList.add('card-enter');
+        feedbackEl.className = 'grp-feedback';
+        feedbackEl.textContent = `Kartu ke-${currentIdx + 1} dari ${totalCards}`;
+        firstTryWrong = false;
+      }
+
+      function handleChooseBasket(catIdx) {
+        if (locked || completed || currentIdx >= totalCards) return;
+        const cur = deck[currentIdx];
+        const basketBtn = stage.querySelector(`.grp-basket[data-cat-idx="${catIdx}"]`);
+
+        if (catIdx === cur.catIdx) {
+          locked = true;
+          const pts = firstTryWrong ? 50 : 100;
+          score += pts;
+
+          cardEl.classList.remove('card-wrong', 'card-enter');
+          cardEl.classList.add('card-correct');
+          if (basketBtn) basketBtn.classList.add('basket-ok');
+
+          feedbackEl.className = 'grp-feedback is-ok';
+          feedbackEl.textContent = `✓ Benar! "${cur.text}" termasuk ${cur.catName} (+${pts})`;
+
+          placedByCat[catIdx].push(cur.text);
+          const countEl = stage.querySelector(`[data-count-idx="${catIdx}"]`);
+          const itemsEl = stage.querySelector(`[data-items-idx="${catIdx}"]`);
+          if (countEl) countEl.textContent = String(placedByCat[catIdx].length);
+          if (itemsEl) {
+            itemsEl.innerHTML = placedByCat[catIdx]
+              .map((w) => `<span class="grp-chip">${escapeHtml(w)}</span>`)
+              .join('');
+          }
+
+          currentIdx++;
+          updateStatusUI();
+
+          if (playerCtx && playerCtx.onProgress) {
+            playerCtx.onProgress(currentIdx, totalCards);
+          }
+
+          addTimeout(() => {
+            if (basketBtn) basketBtn.classList.remove('basket-ok');
+            locked = false;
+            if (currentIdx >= totalCards) {
+              completed = true;
+              showCurrentCard();
+              if (playerCtx && playerCtx.onComplete) {
+                addTimeout(() => {
+                  playerCtx.onComplete({ icon: '🧺', title: 'Sortir Kategori Tuntas!', score });
+                }, 250);
+              }
+            } else {
+              showCurrentCard();
+            }
+          }, 360);
+        } else {
+          locked = true;
+          firstTryWrong = true;
+          cardEl.classList.remove('card-correct', 'card-enter');
+          void cardEl.offsetWidth;
+          cardEl.classList.add('card-wrong');
+          if (basketBtn) basketBtn.classList.add('basket-wrong');
+
+          feedbackEl.className = 'grp-feedback is-err';
+          feedbackEl.textContent = `✗ Belum tepat! Coba masukkan ke keranjang lain.`;
+
+          addTimeout(() => {
+            cardEl.classList.remove('card-wrong');
+            if (basketBtn) basketBtn.classList.remove('basket-wrong');
+            locked = false;
+          }, 380);
+        }
+      }
+
+      // Dukungan Seret & Lepas (Drag and Drop desktop)
+      cardEl.addEventListener('dragstart', (e) => {
+        if (locked || completed) { e.preventDefault(); return; }
+        try { e.dataTransfer.setData('text/plain', String(currentIdx)); } catch (err) {}
+      });
+
+      baskets.forEach((btn) => {
+        const catIdx = Number(btn.dataset.catIdx);
+        btn.addEventListener('click', () => handleChooseBasket(catIdx));
+
+        btn.addEventListener('dragover', (e) => {
+          if (locked || completed) return;
+          e.preventDefault();
+          btn.classList.add('drag-over');
+        });
+        btn.addEventListener('dragleave', () => {
+          btn.classList.remove('drag-over');
+        });
+        btn.addEventListener('drop', (e) => {
+          e.preventDefault();
+          btn.classList.remove('drag-over');
+          handleChooseBasket(catIdx);
+        });
+      });
+
+      updateStatusUI();
+      showCurrentCard();
+    }
+
+    function startQuizBoard(quiz) {
+      if (Number(quiz.playerMode) === 2) {
+        root.innerHTML =
+          `<div class="dual">` +
+            `<div class="pane p1" id="pane-p1"><div class="pane-head"><span>Pemain 1</span><span id="st-p1">Bermain...</span></div><div id="s1"></div></div>` +
+            `<div class="pane p2" id="pane-p2"><div class="pane-head"><span>Pemain 2</span><span id="st-p2">Bermain...</span></div><div id="s2"></div></div>` +
+          `</div>`;
+        const results = {};
+        const finishOrder = [];
+        const initialTotal = Math.max(1, parseGroupingData(quiz).deck.length);
+        const raceState = { p1: 0, p2: 0, total: initialTotal };
+        let finalized = false;
+
+        const updateRace = (p, done, total) => {
+          if (p === 1) raceState.p1 = done;
+          else if (p === 2) raceState.p2 = done;
+          if (Number(total) > 0) raceState.total = Number(total);
+          sendRaceProgress(raceState.p1, raceState.p2, raceState.total);
+        };
+
+        const finalize = () => {
+          if (finalized) return;
+          finalized = true;
+          stopGameTimer();
+          const r1 = results[1] || { score: 0 };
+          const r2 = results[2] || { score: 0 };
+          let winner = 0;
+          if (r1.score > r2.score) winner = 1;
+          else if (r2.score > r1.score) winner = 2;
+          else if (finishOrder.length > 0) winner = finishOrder[0];
+
+          sendRaceComplete(winner, r1.score, r2.score);
+        };
+
+        const finishCheck = (p, res) => {
+          if (results[p] !== undefined || finalized) return;
+          const bonus = finishOrder.length === 0 ? 25 : 0;
+          const total = Number((res && res.score) || 0) + bonus;
+          results[p] = { score: total };
+          finishOrder.push(p);
+          const stEl = document.getElementById('st-p' + p);
+          if (stEl) stEl.textContent = `Selesai (${total})`;
+          if (results[1] !== undefined && results[2] !== undefined) {
+            addTimeout(finalize, 350);
+          } else {
+            const pane = document.getElementById('pane-p' + p);
+            if (pane && !pane.querySelector('.done-veil')) {
+              const veil = document.createElement('div');
+              veil.className = 'done-veil';
+              veil.innerHTML = `<div style="font-size:38px;">🎉</div><h4>Pemain ${p} Selesai Duluan!</h4><p>Skor: <b>${total}</b> (+${bonus} Bonus Tercepat)</p><button type="button" class="btn btn-primary">Lihat Hasil Sekarang</button>`;
+              veil.querySelector('button').onclick = finalize;
+              pane.appendChild(veil);
+            }
+          }
+        };
+
+        renderGroupingPlayer(quiz, document.getElementById('s1'), {
+          mode: 2, playerNum: 1,
+          onProgress: (done, total) => updateRace(1, done, total),
+          onComplete: (r) => finishCheck(1, r)
+        });
+        renderGroupingPlayer(quiz, document.getElementById('s2'), {
+          mode: 2, playerNum: 2,
+          onProgress: (done, total) => updateRace(2, done, total),
+          onComplete: (r) => finishCheck(2, r)
+        });
+      } else {
+        root.innerHTML = `<div class="pane"><div id="s1"></div></div>`;
+        renderGroupingPlayer(quiz, document.getElementById('s1'), {
+          mode: 1, playerNum: 1,
+          onComplete: (r) => {
+            stopGameTimer();
+            window.NeopediaQuizBridge.complete(Object.assign({}, r, { waktuDetik: gameElapsedSec }));
+          }
+        });
+      }
+    }
+
+    function mountQuiz(quiz) {
+      runCleanups();
+      resetGameTimer();
+      root.innerHTML = '';
+      document.getElementById('qz-title').textContent = quiz.judul || 'Sortir Kategori';
+
+      const isTwoP = Number(quiz.playerMode) === 2;
+      const parsed = parseGroupingData(quiz);
+      const chips = [
+        isTwoP ? '👥 2 Pemain' : '👤 1 Pemain',
+        `🧺 ${parsed.categories.length} Kategori`,
+        `🃏 ${parsed.deck.length} Kartu`
+      ];
+      if (isTwoP && quiz.raceTheme && RACE_THEME_LABELS[quiz.raceTheme]) {
+        chips.push(RACE_THEME_LABELS[quiz.raceTheme]);
+      }
+
+      showStartOverlay({
+        icon: '🧺',
+        badge: 'Sortir Kategori',
+        title: quiz.judul || 'Sortir Kategori',
+        desc: quiz.deskripsi || 'Ketuk atau seret kartu kata yang muncul ke keranjang kategori yang tepat!',
+        chips
+      }, () => startQuizBoard(quiz));
+    }
+
+    initZoomControls();
+    window.NeopediaQuizBridge.init({
+      stageEl: root,
+      timerEl: document.getElementById('qz-bridge-timer'),
+      render: mountQuiz
+    });
+  </script>
+</body>
+</html>
