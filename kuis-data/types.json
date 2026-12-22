@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T12:41:38.765Z",
+  "updatedAt": "2026-12-22T12:43:17.826Z",
   "count": 8,
   "types": [
     {
@@ -248,15 +248,19 @@
       "aiInstruction": "",
       "samples": [
         [
-          "Contoh Item 1",
-          "Keterangan 1"
+          "8 x 5 =",
+          "40"
         ],
         [
-          "Contoh Item 2",
-          "Keterangan 2"
+          "6 x 9 =",
+          "54"
+        ],
+        [
+          "7 x 7 =",
+          "49"
         ]
       ],
-      "updatedAt": 1797943296436
+      "updatedAt": 1797943395294
     }
   ]
 }
