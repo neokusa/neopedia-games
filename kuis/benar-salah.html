@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Benar atau Salah - Neopedia</title>
+
+  <!-- Impor font Fredoka & Quicksand -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" />
+
+  <style>
+    :root {
+      --primary:#f7630c;
+      --primary-lip:#c2410c;
+      --pane-accent:#f7630c;
+      --pane-accent-soft:rgba(247,99,12,.12);
+      --bg:#f8fafc;
+      --card:#fff;
+      --bg-card:#fff;
+      --bg-card-soft:#f1f5f9;
+      --border:#e2e8f0;
+      --text:#0f172a;
+      --muted:#64748b;
+      --accent-yellow:#ffd43b;
+      --accent-mint:#10b981;
+      --accent-mint-lip:#059669;
+      --accent-danger:#ef4444;
+      --accent-danger-lip:#b91c1c;
+      --font-display:'Fredoka', sans-serif;
+      --font-body:'Quicksand', sans-serif;
+    }
+
+    * { box-sizing:border-box; }
+    html, body { height:100%; }
+    body {
+      margin:0;
+      padding:12px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      overflow:hidden;
+      font-family:var(--font-body);
+      font-weight:600;
+      background:var(--bg);
+      color:var(--text);
+    }
+    button, input, select, textarea { font-family:var(--font-body); }
+
+    /* Topbar sticky + kontrol zoom */
+    .topbar {
+      flex-shrink:0;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:8px;
+      font-size:13px;
+      font-weight:700;
+      color:var(--muted);
+    }
+    #qz-title {
+      font-family:var(--font-display);
+      font-size:17px;
+      font-weight:700;
+      color:var(--text);
+      line-height:1.2;
+    }
+    .topbar-right {
+      display:flex;
+      align-items:center;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    .zoom-controls {
+      display:inline-flex;
+      align-items:center;
+      gap:2px;
+      background:var(--card);
+      border:1.5px solid var(--border);
+      border-radius:999px;
+      padding:2px;
+    }
+    .zoom-btn, .zoom-val {
+      border:0;
+      background:transparent;
+      color:var(--text);
+      font-family:var(--font-body);
+      font-weight:700;
+      cursor:pointer;
+      border-radius:999px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      transition:background .15s, color .15s;
+    }
+    .zoom-btn { width:26px; height:26px; font-size:16px; line-height:1; }
+    .zoom-val { min-width:44px; height:26px; padding:0 6px; font-size:12px; color:var(--primary); }
+    .zoom-btn:hover:not(:disabled),
+    .zoom-val:hover { background:rgba(247,99,12,.12); color:var(--primary); }
+    .zoom-btn:disabled { opacity:.35; cursor:not-allowed; }
+    .timer-pill {
+      display:inline-flex;
+      align-items:center;
+      gap:4px;
+      padding:5px 11px;
+      border-radius:999px;
+      background:var(--card);
+      border:1.5px solid var(--border);
+      font-size:12.5px;
+      font-weight:700;
+      color:var(--muted);
+    }
+    .timer-pill b { color:var(--text); font-weight:700; }
+
+    /* Wadah scroll terisolasi agar topbar & modal tidak ikut ter-zoom */
+    #stage-wrap {
+      flex:1 1 auto;
+      min-height:0;
+      width:100%;
+      overflow:auto;
+      -webkit-overflow-scrolling:touch;
+    }
+    #stage {
+      width:100%;
+      margin:0 auto;
+    }
+
+    /* Mode 1 & 2 Pemain */
+    .dual { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .pane {
+      position:relative;
+      background:var(--card);
+      border:2px solid var(--border);
+      border-radius:16px;
+      padding:14px;
+    }
+    .pane.p1 {
+      border-color:#f7630c;
+      --pane-accent:#f7630c;
+      --pane-accent-soft:rgba(247,99,12,.12);
+    }
+    .pane.p2 {
+      border-color:#2563eb;
+      --pane-accent:#2563eb;
+      --pane-accent-soft:rgba(37,99,235,.12);
+    }
+    .pane-head {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      color:#fff;
+      font-family:var(--font-display);
+      font-weight:600;
+      font-size:14px;
+      letter-spacing:.2px;
+      padding:6px 10px;
+      border-radius:10px;
+      margin-bottom:10px;
+    }
+    .p1 .pane-head { background:#f7630c; }
+    .p2 .pane-head { background:#2563eb; }
+
+    /* Area Utama Benar / Salah */
+    .tf-layout {
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      max-width:640px;
+      margin:0 auto;
+    }
+    .tf-status-bar {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      gap:8px;
+      background:var(--bg-card-soft);
+      border:1.5px solid var(--border);
+      border-radius:12px;
+      padding:8px 12px;
+    }
+    .tf-progress-wrap {
+      display:flex;
+      align-items:center;
+      gap:8px;
+      flex:1 1 180px;
+      min-width:0;
+    }
+    .tf-progress-track {
+      flex:1 1 auto;
+      height:10px;
+      border-radius:999px;
+      background:#e2e8f0;
+      overflow:hidden;
+    }
+    .tf-progress-fill {
+      height:100%;
+      width:0%;
+      border-radius:999px;
+      background:var(--pane-accent);
+      transition:width .25s ease;
+    }
+    .tf-counter {
+      font-size:12.5px;
+      font-weight:700;
+      color:var(--text);
+      white-space:nowrap;
+    }
+    .tf-score-pill {
+      display:inline-flex;
+      align-items:center;
+      gap:4px;
+      padding:3px 10px;
+      border-radius:999px;
+      background:#fff;
+      border:1.5px solid var(--border);
+      font-size:12px;
+      font-weight:700;
+      color:var(--pane-accent);
+      white-space:nowrap;
+    }
+
+    /* Kartu Pernyataan Swipe */
+    .tf-stage-box {
+      position:relative;
+      background:var(--pane-accent-soft);
+      border:2px dashed var(--pane-accent);
+      border-radius:18px;
+      padding:18px 16px;
+      min-height:175px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      overflow:hidden;
+    }
+    .tf-swipe-hint {
+      width:100%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      font-size:11px;
+      font-weight:700;
+      color:var(--muted);
+      padding:0 4px;
+      pointer-events:none;
+    }
+    .tf-swipe-hint .hint-false { color:var(--accent-danger); }
+    .tf-swipe-hint .hint-true { color:var(--accent-mint-lip); }
+
+    .tf-card {
+      position:relative;
+      width:100%;
+      min-height:122px;
+      background:#fff;
+      border:2.5px solid var(--text);
+      border-radius:18px;
+      box-shadow:0 6px 0 #cbd5e1;
+      padding:18px 20px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      cursor:grab;
+      user-select:none;
+      -webkit-user-select:none;
+      touch-action:pan-y;
+      transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease, background .16s ease, opacity .2s ease;
+    }
+    .tf-card.is-dragging {
+      transition:none;
+      cursor:grabbing;
+    }
+    .tf-card.card-enter {
+      animation:tfCardIn .28s cubic-bezier(.34,1.56,.64,1);
+    }
+    .tf-card.swipe-true-preview {
+      border-color:var(--accent-mint);
+      background:#ecfdf5;
+    }
+    .tf-card.swipe-false-preview {
+      border-color:var(--accent-danger);
+      background:#fef2f2;
+    }
+    .tf-card.card-ok {
+      border-color:var(--accent-mint);
+      background:#d1fae5;
+      box-shadow:0 6px 0 var(--accent-mint-lip);
+    }
+    .tf-card.card-err {
+      border-color:var(--accent-danger);
+      background:#fee2e2;
+      box-shadow:0 6px 0 var(--accent-danger-lip);
+      animation:tfShake .34s ease;
+    }
+    .tf-stamp {
+      position:absolute;
+      top:10px;
+      padding:3px 10px;
+      border-radius:8px;
+      border:2.5px solid currentColor;
+      font-family:var(--font-display);
+      font-size:13px;
+      font-weight:700;
+      letter-spacing:.6px;
+      opacity:0;
+      pointer-events:none;
+      transform:rotate(-8deg);
+      transition:opacity .1s ease;
+    }
+    .tf-stamp.stamp-true {
+      right:12px;
+      color:var(--accent-mint-lip);
+      transform:rotate(10deg);
+    }
+    .tf-stamp.stamp-false {
+      left:12px;
+      color:var(--accent-danger-lip);
+      transform:rotate(-10deg);
+    }
+    .tf-card.swipe-true-preview .tf-stamp.stamp-true,
+    .tf-card.card-ok .tf-stamp.stamp-true { opacity:1; }
+    .tf-card.swipe-false-preview .tf-stamp.stamp-false,
+    .tf-card.card-err .tf-stamp.stamp-false { opacity:1; }
+
+    .tf-q-num {
+      font-size:11.5px;
+      font-weight:700;
+      color:var(--pane-accent);
+      text-transform:uppercase;
+      letter-spacing:.5px;
+      margin-bottom:6px;
+    }
+    .tf-statement {
+      font-family:var(--font-display);
+      font-size:20px;
+      font-weight:600;
+      line-height:1.35;
+      color:var(--text);
+      word-break:break-word;
+    }
+    .tf-feedback {
+      min-height:20px;
+      font-size:12.5px;
+      font-weight:700;
+      color:var(--muted);
+      text-align:center;
+    }
+    .tf-feedback.is-ok { color:var(--accent-mint-lip); }
+    .tf-feedback.is-err { color:var(--accent-danger-lip); }
+
+    @keyframes tfCardIn {
+      from { opacity:0; transform:scale(.9) translateY(10px); }
+      to { opacity:1; transform:scale(1) translateY(0); }
+    }
+    @keyframes tfShake {
+      0%, 100% { transform:translateX(0); }
+      22% { transform:translateX(-9px); }
+      44% { transform:translateX(9px); }
+      66% { transform:translateX(-5px); }
+      88% { transform:translateX(5px); }
+    }
+
+    /* Tombol Besar BENAR & SALAH */
+    .tf-actions {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+    }
+    .tf-btn {
+      border:0;
+      border-radius:16px;
+      padding:13px 16px;
+      font-family:var(--font-display);
+      font-size:18px;
+      font-weight:700;
+      color:#fff;
+      cursor:pointer;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      touch-action:manipulation;
+      -webkit-tap-highlight-color:transparent;
+      transition:transform .12s ease, box-shadow .12s ease, filter .15s ease;
+    }
+    .tf-btn:hover:not(:disabled) { filter:brightness(1.04); transform:translateY(-1px); }
+    .tf-btn:active:not(:disabled) { transform:translateY(3px); }
+    .tf-btn:disabled { opacity:.5; cursor:not-allowed; }
+    .tf-btn-false {
+      background:var(--accent-danger);
+      box-shadow:0 5px 0 var(--accent-danger-lip);
+    }
+    .tf-btn-true {
+      background:var(--accent-mint);
+      box-shadow:0 5px 0 var(--accent-mint-lip);
+    }
+
+    .btn {
+      border:1.5px solid var(--border);
+      background:#fff;
+      padding:8px 14px;
+      border-radius:10px;
+      font-family:var(--font-body);
+      font-weight:700;
+      cursor:pointer;
+      font-size:13px;
+      color:var(--text);
+    }
+    .btn-primary { background:var(--primary); border-color:var(--primary); color:#fff; }
+    .empty-state { text-align:center; padding:24px; color:var(--muted); font-size:14px; font-weight:600; }
+    .done-veil {
+      position:absolute;
+      inset:0;
+      background:rgba(15,23,42,.82);
+      color:#fff;
+      border-radius:14px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:16px;
+      gap:6px;
+      z-index:20;
+    }
+    .done-veil h4 { margin:0; font-family:var(--font-display); font-weight:700; font-size:20px; color:#ffd43b; }
+    .done-veil p { margin:0 0 8px; font-size:13.5px; font-weight:600; }
+
+    /* Mode 2 Pemain ringkas agar nyaman di layar terbelah */
+    .dual .pane { padding:10px; }
+    .dual .tf-layout { gap:9px; }
+    .dual .tf-status-bar { padding:6px 9px; }
+    .dual .tf-stage-box { padding:12px 10px; min-height:135px; }
+    .dual .tf-card { min-height:92px; padding:12px 14px; }
+    .dual .tf-statement { font-size:15.5px; }
+    .dual .tf-btn { padding:10px 12px; font-size:15px; border-radius:13px; }
+
+    /* Jendela "Mulai" */
+    .start-overlay {
+      position:fixed;
+      inset:0;
+      z-index:900;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:16px;
+      background:rgba(15,23,42,.58);
+      backdrop-filter:blur(6px);
+      -webkit-backdrop-filter:blur(6px);
+    }
+    .start-overlay.active { display:flex; }
+    .start-card {
+      width:100%;
+      max-width:410px;
+      background:var(--card);
+      border:2.5px solid var(--border);
+      border-radius:26px;
+      padding:26px 22px 22px;
+      text-align:center;
+      box-shadow:0 7px 0 #cbd5e1, 0 22px 48px rgba(15,23,42,.28);
+      animation:qzPopIn .35s cubic-bezier(.34,1.56,.64,1);
+    }
+    @keyframes qzPopIn {
+      from { opacity:0; transform:scale(.88) translateY(12px); }
+      to { opacity:1; transform:scale(1) translateY(0); }
+    }
+    .start-icon {
+      width:68px;
+      height:68px;
+      margin:0 auto 10px;
+      border-radius:20px;
+      background:rgba(247,99,12,.12);
+      border:2px solid rgba(247,99,12,.25);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:34px;
+      line-height:1;
+    }
+    .start-badge {
+      display:inline-flex;
+      align-items:center;
+      gap:5px;
+      padding:4px 12px;
+      border-radius:999px;
+      background:rgba(247,99,12,.12);
+      color:var(--primary);
+      font-family:var(--font-body);
+      font-size:11.5px;
+      font-weight:700;
+      margin-bottom:8px;
+    }
+    .start-card h2 {
+      margin:0 0 6px;
+      font-family:var(--font-display);
+      font-size:24px;
+      font-weight:700;
+      line-height:1.2;
+      color:var(--text);
+    }
+    .start-card p {
+      margin:0 0 14px;
+      font-family:var(--font-body);
+      font-size:13.5px;
+      font-weight:600;
+      line-height:1.45;
+      color:var(--muted);
+    }
+    .start-meta {
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:8px;
+      margin-bottom:18px;
+    }
+    .start-chip {
+      display:inline-flex;
+      align-items:center;
+      gap:5px;
+      padding:5px 11px;
+      border-radius:999px;
+      background:var(--bg-card-soft);
+      border:1.5px solid var(--border);
+      font-family:var(--font-body);
+      font-size:12px;
+      font-weight:700;
+      color:var(--text);
+    }
+    .btn-start-play {
+      width:100%;
+      padding:13px 20px;
+      border:0;
+      border-radius:16px;
+      background:var(--primary);
+      color:#fff;
+      font-family:var(--font-display);
+      font-size:18px;
+      font-weight:700;
+      letter-spacing:.3px;
+      cursor:pointer;
+      box-shadow:0 5px 0 var(--primary-lip);
+      transition:transform .12s ease, box-shadow .12s ease, filter .15s ease;
+    }
+    .btn-start-play:hover { filter:brightness(1.05); transform:translateY(-1px); box-shadow:0 6px 0 var(--primary-lip); }
+    .btn-start-play:active { transform:translateY(3px); box-shadow:0 2px 0 var(--primary-lip); }
+    .btn-start-play:focus-visible { outline:3px solid var(--accent-yellow); outline-offset:2px; }
+
+    @media (max-width:780px) {
+      body { padding:8px; gap:8px; }
+      #qz-title { font-size:15px; }
+      .dual { grid-template-columns:1fr; }
+      .tf-statement { font-size:17.5px; }
+      .start-card { padding:22px 18px 18px; }
+      .start-card h2 { font-size:21px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <span id="qz-title">Memuat Kuis Benar atau Salah...</span>
+    <div class="topbar-right">
+      <div class="zoom-controls" role="group" aria-label="Pengaturan Zoom Halaman">
+        <button type="button" class="zoom-btn" id="qz-zoom-out" title="Perkecil halaman" aria-label="Perkecil halaman">−</button>
+        <button type="button" class="zoom-val" id="qz-zoom-reset" title="Reset zoom ke 100%" aria-label="Reset zoom ke 100%">100%</button>
+        <button type="button" class="zoom-btn" id="qz-zoom-in" title="Perbesar halaman" aria-label="Perbesar halaman">+</button>
+      </div>
+      <span class="timer-pill">Waktu: <b id="qz-timer">00:00</b></span>
+    </div>
+  </div>
+
+  <div id="stage-wrap">
+    <div id="stage"></div>
+  </div>
+
+  <!-- Jendela "Mulai" sebelum permainan dimulai -->
+  <div class="start-overlay" id="qz-start-overlay" role="dialog" aria-modal="true" aria-labelledby="qz-start-title">
+    <div class="start-card">
+      <div class="start-icon" id="qz-start-icon">⚡</div>
+      <div class="start-badge" id="qz-start-badge">Benar atau Salah</div>
+      <h2 id="qz-start-title">Benar atau Salah</h2>
+      <p id="qz-start-desc">Geser kartu ke kanan/kiri atau tekan tombol BENAR / SALAH secepatnya!</p>
+      <div class="start-meta" id="qz-start-meta"></div>
+      <button type="button" class="btn-start-play" id="qz-start-btn">▶ Mulai</button>
+    </div>
+  </div>
+
+  <!-- Penampung timer dummy agar quiz-bridge.js tidak menjalankan tampilan #qz-timer sebelum klik Mulai -->
+  <span id="qz-bridge-timer" style="display:none;" aria-hidden="true"></span>
+
+  <script src="./quiz-bridge.js"></script>
+  <script>
+    const { escapeHtml } = window.NeopediaQuizBridge;
+    const root = document.getElementById('stage');
+    let cleanups = [];
+    function addCleanup(fn) { cleanups.push(fn); }
+    function addTimeout(fn, ms) { const id = setTimeout(fn, ms); addCleanup(() => clearTimeout(id)); return id; }
+    function runCleanups() { while (cleanups.length) { try { cleanups.pop()(); } catch (e) {} } }
+
+    // Helper balapan 2 pemain
+    function sendRaceProgress(p1, p2, total) {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({
+          source: 'neopedia-quiz',
+          type: 'PROGRESS',
+          payload: { p1: Number(p1) || 0, p2: Number(p2) || 0, total: Math.max(1, Number(total) || 1) }
+        }, '*');
+      }
+    }
+
+    function sendRaceComplete(winner, p1Score, p2Score) {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({
+          source: 'neopedia-quiz',
+          type: 'COMPLETE',
+          payload: {
+            modePemain: 2,
+            winner: Number(winner) || 0,
+            p1: Number(p1Score) || 0,
+            p2: Number(p2Score) || 0
+          }
+        }, '*');
+      }
+    }
+
+    // Helper Zoom Halaman
+    const ZOOM_STORAGE_KEY = 'neopedia_quiz_zoom';
+    const ZOOM_MIN = 50;
+    const ZOOM_MAX = 150;
+    const ZOOM_STEP = 10;
+    let currentZoom = 100;
+
+    function clampZoom(val) {
+      const n = Math.round(Number(val) / ZOOM_STEP) * ZOOM_STEP;
+      if (!Number.isFinite(n)) return 100;
+      return Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, n));
+    }
+
+    function applyPageZoom(val, persist) {
+      currentZoom = clampZoom(val);
+      const scale = currentZoom / 100;
+      const supportsZoom = (typeof CSS !== 'undefined' && CSS.supports && CSS.supports('zoom', '1')) || ('zoom' in document.documentElement.style);
+
+      if (supportsZoom) {
+        root.style.zoom = String(scale);
+        root.style.transform = '';
+        root.style.transformOrigin = '';
+        root.style.width = '100%';
+      } else {
+        root.style.zoom = '';
+        root.style.transformOrigin = 'top center';
+        root.style.transform = scale === 1 ? '' : `scale(${scale})`;
+        root.style.width = scale < 1 ? `${(100 / scale).toFixed(2)}%` : '100%';
+      }
+
+      const resetBtn = document.getElementById('qz-zoom-reset');
+      const outBtn = document.getElementById('qz-zoom-out');
+      const inBtn = document.getElementById('qz-zoom-in');
+      if (resetBtn) resetBtn.textContent = `${currentZoom}%`;
+      if (outBtn) outBtn.disabled = currentZoom <= ZOOM_MIN;
+      if (inBtn) inBtn.disabled = currentZoom >= ZOOM_MAX;
+
+      if (persist) {
+        try {
+          if (currentZoom === 100) localStorage.removeItem(ZOOM_STORAGE_KEY);
+          else localStorage.setItem(ZOOM_STORAGE_KEY, String(currentZoom));
+        } catch (e) {}
+      }
+    }
+
+    function initZoomControls() {
+      let saved = 100;
+      try {
+        const raw = localStorage.getItem(ZOOM_STORAGE_KEY);
+        if (raw !== null) saved = Number(raw);
+      } catch (e) {}
+      applyPageZoom(saved, false);
+
+      const outBtn = document.getElementById('qz-zoom-out');
+      const inBtn = document.getElementById('qz-zoom-in');
+      const resetBtn = document.getElementById('qz-zoom-reset');
+      if (outBtn) outBtn.onclick = () => applyPageZoom(currentZoom - ZOOM_STEP, true);
+      if (inBtn) inBtn.onclick = () => applyPageZoom(currentZoom + ZOOM_STEP, true);
+      if (resetBtn) resetBtn.onclick = () => applyPageZoom(100, true);
+    }
+
+    // Timer lokal & Jendela "Mulai"
+    const RACE_THEME_LABELS = {
+      balap_roket: '🚀 Balap Roket',
+      balap_mobil: '🏎️ Balap Mobil',
+      balap_lari: '🏃 Balap Lari'
+    };
+    let gameTimerInterval = null;
+    let gameStartMs = 0;
+    let gameElapsedSec = 0;
+
+    function formatTimer(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const mm = String(Math.floor(s / 60)).padStart(2, '0');
+      const ss = String(s % 60).padStart(2, '0');
+      return `${mm}:${ss}`;
+    }
+
+    function stopGameTimer() {
+      if (gameTimerInterval !== null) {
+        clearInterval(gameTimerInterval);
+        gameTimerInterval = null;
+      }
+      if (gameStartMs > 0) {
+        gameElapsedSec = Math.floor((Date.now() - gameStartMs) / 1000);
+        const timerEl = document.getElementById('qz-timer');
+        if (timerEl) timerEl.textContent = formatTimer(gameElapsedSec);
+      }
+    }
+
+    function resetGameTimer() {
+      stopGameTimer();
+      gameStartMs = 0;
+      gameElapsedSec = 0;
+      const timerEl = document.getElementById('qz-timer');
+      if (timerEl) timerEl.textContent = '00:00';
+    }
+
+    function startGameTimer() {
+      resetGameTimer();
+      gameStartMs = Date.now();
+      gameTimerInterval = setInterval(() => {
+        gameElapsedSec = Math.floor((Date.now() - gameStartMs) / 1000);
+        const timerEl = document.getElementById('qz-timer');
+        if (timerEl) timerEl.textContent = formatTimer(gameElapsedSec);
+      }, 500);
+    }
+
+    function showStartOverlay(opts, onStart) {
+      const overlay = document.getElementById('qz-start-overlay');
+      const iconEl = document.getElementById('qz-start-icon');
+      const badgeEl = document.getElementById('qz-start-badge');
+      const titleEl = document.getElementById('qz-start-title');
+      const descEl = document.getElementById('qz-start-desc');
+      const metaEl = document.getElementById('qz-start-meta');
+      const startBtn = document.getElementById('qz-start-btn');
+
+      if (!overlay || !startBtn) {
+        startGameTimer();
+        onStart();
+        return;
+      }
+
+      if (iconEl) iconEl.textContent = opts.icon || '🎮';
+      if (badgeEl) badgeEl.textContent = opts.badge || 'Permainan Edukasi';
+      if (titleEl) titleEl.textContent = opts.title || 'Mulai Kuis';
+      if (descEl) descEl.textContent = opts.desc || 'Siap bermain? Tekan tombol Mulai di bawah!';
+      if (metaEl) {
+        metaEl.innerHTML = (opts.chips || [])
+          .filter(Boolean)
+          .map((txt) => `<span class="start-chip">${escapeHtml(txt)}</span>`)
+          .join('');
+      }
+
+      startBtn.onclick = () => {
+        startBtn.onclick = null;
+        overlay.classList.remove('active');
+        startGameTimer();
+        onStart();
+      };
+
+      overlay.classList.add('active');
+      setTimeout(() => {
+        try { startBtn.focus({ preventScroll: true }); } catch (e) {}
+      }, 60);
+    }
+
+    function parseBooleanAnswer(raw) {
+      const v = String(raw || '').trim().toLowerCase();
+      if (['benar', 'true', 'b', 'ya', 'yes', '1', 'betul'].includes(v)) return true;
+      if (['salah', 'false', 's', 'tidak', 'no', '0'].includes(v)) return false;
+      return null;
+    }
+
+    function getValidTrueFalseItems(quizObj) {
+      const list = [];
+      (quizObj.items || []).forEach((it) => {
+        const statement = String((it && (it.kata || it.col1)) || '').trim();
+        const ans = parseBooleanAnswer(it && (it.petunjuk || it.col2));
+        if (statement && ans !== null) {
+          list.push({ statement, answer: ans });
+        }
+      });
+      return list;
+    }
+
+    function renderTrueFalsePlayer(quizObj, stage, playerCtx) {
+      const items = getValidTrueFalseItems(quizObj);
+
+      if (!items.length) {
+        stage.innerHTML = '<div class="empty-state">Soal Benar/Salah belum valid. Isi pernyataan di kolom 1 dan BENAR atau SALAH di kolom 2.</div>';
+        return;
+      }
+
+      const total = items.length;
+      let idx = 0;
+      let score = 0;
+      let streak = 0;
+      let locked = false;
+      let completed = false;
+
+      stage.innerHTML = `
+        <div class="tf-layout">
+          <div class="tf-status-bar">
+            <div class="tf-progress-wrap">
+              <div class="tf-progress-track"><div class="tf-progress-fill"></div></div>
+              <span class="tf-counter">0 / ${total}</span>
+            </div>
+            <span class="tf-score-pill">Skor: <b class="tf-score-val">0</b></span>
+          </div>
+
+          <div class="tf-stage-box">
+            <div class="tf-swipe-hint">
+              <span class="hint-false">← Geser SALAH</span>
+              <span class="hint-true">Geser BENAR →</span>
+            </div>
+            <div class="tf-card card-enter">
+              <span class="tf-stamp stamp-false">SALAH</span>
+              <span class="tf-stamp stamp-true">BENAR</span>
+              <div class="tf-q-num"></div>
+              <div class="tf-statement"></div>
+            </div>
+            <div class="tf-feedback">Geser kartu ke kanan/kiri atau klik tombol di bawah</div>
+          </div>
+
+          <div class="tf-actions">
+            <button type="button" class="tf-btn tf-btn-false" data-answer="false">✕ SALAH</button>
+            <button type="button" class="tf-btn tf-btn-true" data-answer="true">✓ BENAR</button>
+          </div>
+        </div>`;
+
+      if (playerCtx && playerCtx.onProgress) {
+        playerCtx.onProgress(0, total);
+      }
+
+      const fillEl = stage.querySelector('.tf-progress-fill');
+      const counterEl = stage.querySelector('.tf-counter');
+      const scoreEl = stage.querySelector('.tf-score-val');
+      const cardEl = stage.querySelector('.tf-card');
+      const qNumEl = stage.querySelector('.tf-q-num');
+      const stmtEl = stage.querySelector('.tf-statement');
+      const fbEl = stage.querySelector('.tf-feedback');
+      const btnFalse = stage.querySelector('.tf-btn-false');
+      const btnTrue = stage.querySelector('.tf-btn-true');
+
+      function updateHeader() {
+        const pct = total ? Math.round((idx / total) * 100) : 0;
+        if (fillEl) fillEl.style.width = `${pct}%`;
+        if (counterEl) counterEl.textContent = `${idx} / ${total}`;
+        if (scoreEl) scoreEl.textContent = String(score);
+      }
+
+      function showStatement() {
+        if (idx >= total) {
+          cardEl.style.display = 'none';
+          btnFalse.disabled = true;
+          btnTrue.disabled = true;
+          fbEl.className = 'tf-feedback is-ok';
+          fbEl.textContent = '🎉 Semua pernyataan sudah dijawab!';
+          return;
+        }
+        const cur = items[idx];
+        cardEl.style.transform = '';
+        cardEl.className = 'tf-card';
+        qNumEl.textContent = `Pernyataan ${idx + 1} dari ${total}`;
+        stmtEl.textContent = cur.statement;
+        void cardEl.offsetWidth;
+        cardEl.classList.add('card-enter');
+        fbEl.className = 'tf-feedback';
+        fbEl.textContent = streak >= 2 ? `🔥 Beruntun ${streak} jawaban benar!` : 'Geser kartu atau tekan tombol BENAR / SALAH';
+      }
+
+      function submitChoice(userAns, swipeDir) {
+        if (locked || completed || idx >= total) return;
+        locked = true;
+        const cur = items[idx];
+        const isCorrect = userAns === cur.answer;
+        const flyX = swipeDir || (userAns ? 180 : -180);
+
+        cardEl.classList.remove('is-dragging', 'swipe-true-preview', 'swipe-false-preview', 'card-enter');
+        cardEl.style.transform = `translateX(${flyX}px) rotate(${userAns ? 11 : -11}deg)`;
+        cardEl.style.opacity = '0.25';
+
+        if (isCorrect) {
+          streak++;
+          const pts = 100 + Math.min(40, (streak - 1) * 10);
+          score += pts;
+          cardEl.classList.add('card-ok');
+          fbEl.className = 'tf-feedback is-ok';
+          fbEl.textContent = `✓ Benar! Kunci: ${cur.answer ? 'BENAR' : 'SALAH'} (+${pts})`;
+          idx++;
+          updateHeader();
+
+          if (playerCtx && playerCtx.onProgress) {
+            playerCtx.onProgress(idx, total);
+          }
+
+          addTimeout(() => {
+            cardEl.style.opacity = '';
+            cardEl.style.transform = '';
+            locked = false;
+            if (idx >= total) {
+              completed = true;
+              showStatement();
+              if (playerCtx && playerCtx.onComplete) {
+                addTimeout(() => {
+                  playerCtx.onComplete({ icon: '⚡', title: 'Benar atau Salah Tuntas!', score });
+                }, 250);
+              }
+            } else {
+              showStatement();
+            }
+          }, 340);
+        } else {
+          streak = 0;
+          score = Math.max(0, score - 25);
+          cardEl.classList.add('card-err');
+          fbEl.className = 'tf-feedback is-err';
+          fbEl.textContent = `✗ Kurang tepat! Coba geser atau pilih sisi yang lain.`;
+
+          addTimeout(() => {
+            cardEl.style.opacity = '';
+            cardEl.style.transform = '';
+            cardEl.classList.remove('card-err');
+            locked = false;
+          }, 380);
+        }
+      }
+
+      // Swipe gesture pada kartu
+      let dragState = null;
+      cardEl.addEventListener('pointerdown', (e) => {
+        if (locked || completed) return;
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        dragState = { startX: e.clientX, dx: 0, pointerId: e.pointerId };
+        cardEl.classList.add('is-dragging');
+        try { cardEl.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+
+      cardEl.addEventListener('pointermove', (e) => {
+        if (!dragState || dragState.pointerId !== e.pointerId || locked || completed) return;
+        const dx = e.clientX - dragState.startX;
+        dragState.dx = dx;
+        const rot = Math.max(-14, Math.min(14, dx * 0.08));
+        cardEl.style.transform = `translateX(${dx}px) rotate(${rot}deg)`;
+        cardEl.classList.toggle('swipe-true-preview', dx > 32);
+        cardEl.classList.toggle('swipe-false-preview', dx < -32);
+      });
+
+      const endSwipe = (e) => {
+        if (!dragState || dragState.pointerId !== e.pointerId) return;
+        const dx = dragState.dx;
+        dragState = null;
+        cardEl.classList.remove('is-dragging', 'swipe-true-preview', 'swipe-false-preview');
+        try { cardEl.releasePointerCapture(e.pointerId); } catch (err) {}
+        if (locked || completed) return;
+
+        if (dx >= 65) {
+          submitChoice(true, 210);
+        } else if (dx <= -65) {
+          submitChoice(false, -210);
+        } else {
+          cardEl.style.transform = '';
+        }
+      };
+
+      cardEl.addEventListener('pointerup', endSwipe);
+      cardEl.addEventListener('pointercancel', endSwipe);
+
+      btnFalse.addEventListener('click', () => submitChoice(false, -180));
+      btnTrue.addEventListener('click', () => submitChoice(true, 180));
+
+      updateHeader();
+      showStatement();
+    }
+
+    function startQuizBoard(quiz) {
+      if (Number(quiz.playerMode) === 2) {
+        root.innerHTML =
+          `<div class="dual">` +
+            `<div class="pane p1" id="pane-p1"><div class="pane-head"><span>Pemain 1</span><span id="st-p1">Bermain...</span></div><div id="s1"></div></div>` +
+            `<div class="pane p2" id="pane-p2"><div class="pane-head"><span>Pemain 2</span><span id="st-p2">Bermain...</span></div><div id="s2"></div></div>` +
+          `</div>`;
+        const results = {};
+        const finishOrder = [];
+        const initialTotal = Math.max(1, getValidTrueFalseItems(quiz).length);
+        const raceState = { p1: 0, p2: 0, total: initialTotal };
+        let finalized = false;
+
+        const updateRace = (p, done, total) => {
+          if (p === 1) raceState.p1 = done;
+          else if (p === 2) raceState.p2 = done;
+          if (Number(total) > 0) raceState.total = Number(total);
+          sendRaceProgress(raceState.p1, raceState.p2, raceState.total);
+        };
+
+        const finalize = () => {
+          if (finalized) return;
+          finalized = true;
+          stopGameTimer();
+          const r1 = results[1] || { score: 0 };
+          const r2 = results[2] || { score: 0 };
+          let winner = 0;
+          if (r1.score > r2.score) winner = 1;
+          else if (r2.score > r1.score) winner = 2;
+          else if (finishOrder.length > 0) winner = finishOrder[0];
+
+          sendRaceComplete(winner, r1.score, r2.score);
+        };
+
+        const finishCheck = (p, res) => {
+          if (results[p] !== undefined || finalized) return;
+          const bonus = finishOrder.length === 0 ? 25 : 0;
+          const total = Number((res && res.score) || 0) + bonus;
+          results[p] = { score: total };
+          finishOrder.push(p);
+          const stEl = document.getElementById('st-p' + p);
+          if (stEl) stEl.textContent = `Selesai (${total})`;
+          if (results[1] !== undefined && results[2] !== undefined) {
+            addTimeout(finalize, 350);
+          } else {
+            const pane = document.getElementById('pane-p' + p);
+            if (pane && !pane.querySelector('.done-veil')) {
+              const veil = document.createElement('div');
+              veil.className = 'done-veil';
+              veil.innerHTML = `<div style="font-size:38px;">🎉</div><h4>Pemain ${p} Selesai Duluan!</h4><p>Skor: <b>${total}</b> (+${bonus} Bonus Tercepat)</p><button type="button" class="btn btn-primary">Lihat Hasil Sekarang</button>`;
+              veil.querySelector('button').onclick = finalize;
+              pane.appendChild(veil);
+            }
+          }
+        };
+
+        renderTrueFalsePlayer(quiz, document.getElementById('s1'), {
+          mode: 2, playerNum: 1,
+          onProgress: (done, total) => updateRace(1, done, total),
+          onComplete: (r) => finishCheck(1, r)
+        });
+        renderTrueFalsePlayer(quiz, document.getElementById('s2'), {
+          mode: 2, playerNum: 2,
+          onProgress: (done, total) => updateRace(2, done, total),
+          onComplete: (r) => finishCheck(2, r)
+        });
+      } else {
+        root.innerHTML = `<div class="pane"><div id="s1"></div></div>`;
+        renderTrueFalsePlayer(quiz, document.getElementById('s1'), {
+          mode: 1, playerNum: 1,
+          onComplete: (r) => {
+            stopGameTimer();
+            window.NeopediaQuizBridge.complete(Object.assign({}, r, { waktuDetik: gameElapsedSec }));
+          }
+        });
+      }
+    }
+
+    function mountQuiz(quiz) {
+      runCleanups();
+      resetGameTimer();
+      root.innerHTML = '';
+      document.getElementById('qz-title').textContent = quiz.judul || 'Benar atau Salah';
+
+      const isTwoP = Number(quiz.playerMode) === 2;
+      const validCount = getValidTrueFalseItems(quiz).length;
+      const chips = [
+        isTwoP ? '👥 2 Pemain' : '👤 1 Pemain',
+        `⚡ ${validCount} Pernyataan`
+      ];
+      if (isTwoP && quiz.raceTheme && RACE_THEME_LABELS[quiz.raceTheme]) {
+        chips.push(RACE_THEME_LABELS[quiz.raceTheme]);
+      }
+
+      showStartOverlay({
+        icon: '⚡',
+        badge: 'Benar atau Salah',
+        title: quiz.judul || 'Benar atau Salah',
+        desc: quiz.deskripsi || 'Geser kartu ke kanan/kiri atau tekan tombol BENAR / SALAH secepatnya!',
+        chips
+      }, () => startQuizBoard(quiz));
+    }
+
+    initZoomControls();
+    window.NeopediaQuizBridge.init({
+      stageEl: root,
+      timerEl: document.getElementById('qz-bridge-timer'),
+      render: mountQuiz
+    });
+  </script>
+</body>
+</html>
