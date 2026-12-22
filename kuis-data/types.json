@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-22T12:51:13.312Z",
-  "count": 8,
+  "updatedAt": "2026-12-22T13:06:23.426Z",
+  "count": 9,
   "types": [
     {
       "key": "mencari_kata",
@@ -261,6 +261,33 @@
         ]
       ],
       "updatedAt": 1797943870614
+    },
+    {
+      "key": "pilihan_ganda",
+      "label": "Pilihan Ganda",
+      "icon": "fa-x",
+      "color": "#8a8a8a",
+      "emoji": "🎮",
+      "slug": "pilihan-ganda.html",
+      "engineUrl": "",
+      "urutan": 9,
+      "minItems": 2,
+      "validationMode": "generic",
+      "col1Placeholder": "Pertanyaan / Kata Kunci",
+      "col2Placeholder": "Jawaban / Petunjuk",
+      "helpText": "Masukkan item soal yang valid untuk permainan ini.",
+      "aiInstruction": "",
+      "samples": [
+        [
+          "Contoh Item 1",
+          "Keterangan 1"
+        ],
+        [
+          "Contoh Item 2",
+          "Keterangan 2"
+        ]
+      ],
+      "updatedAt": 1797944781039
     }
   ]
 }
