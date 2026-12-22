@@ -4,40 +4,370 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mencari Kata - Neopedia</title>
+
+  <!-- >>> BARU #5a: Impor font Fredoka & Quicksand saja <<< -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" />
+
   <style>
-    :root { --primary:#f7630c; --bg:#f8fafc; --card:#fff; --bg-card:#fff; --bg-card-soft:#f1f5f9; --border:#e2e8f0; --text:#0f172a; --muted:#64748b; --text-secondary:#64748b; --accent-yellow:#ffd43b; --accent-yellow-lip:#eab308; --accent-mint:#10b981; --accent-mint-lip:#059669; }
+    :root {
+      --primary:#f7630c;
+      --primary-lip:#c2410c;
+      --bg:#f8fafc;
+      --card:#fff;
+      --bg-card:#fff;
+      --bg-card-soft:#f1f5f9;
+      --border:#e2e8f0;
+      --text:#0f172a;
+      --muted:#64748b;
+      --text-secondary:#64748b;
+      --accent-yellow:#ffd43b;
+      --accent-yellow-lip:#eab308;
+      --accent-mint:#10b981;
+      --accent-mint-lip:#059669;
+      /* >>> BARU #5b: Variabel font Fredoka (besar) & Quicksand (biasa) <<< */
+      --font-display:'Fredoka', sans-serif;
+      --font-body:'Quicksand', sans-serif;
+    }
+
     * { box-sizing:border-box; }
-    body { margin:0; padding:12px; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); }
-    .topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:13px; font-weight:700; color:var(--muted); }
+    html, body { height:100%; }
+    body {
+      margin:0;
+      padding:12px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      overflow:hidden;
+      font-family:var(--font-body);
+      font-weight:600;
+      background:var(--bg);
+      color:var(--text);
+    }
+    button, input, select, textarea { font-family:var(--font-body); }
+
+    /* >>> BARU #6a: Topbar sticky + kontrol zoom <<< */
+    .topbar {
+      flex-shrink:0;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:8px;
+      font-size:13px;
+      font-weight:700;
+      color:var(--muted);
+    }
+    #qz-title {
+      font-family:var(--font-display);
+      font-size:17px;
+      font-weight:700;
+      color:var(--text);
+      line-height:1.2;
+    }
+    .topbar-right {
+      display:flex;
+      align-items:center;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    .zoom-controls {
+      display:inline-flex;
+      align-items:center;
+      gap:2px;
+      background:var(--card);
+      border:1.5px solid var(--border);
+      border-radius:999px;
+      padding:2px;
+    }
+    .zoom-btn, .zoom-val {
+      border:0;
+      background:transparent;
+      color:var(--text);
+      font-family:var(--font-body);
+      font-weight:700;
+      cursor:pointer;
+      border-radius:999px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      transition:background .15s, color .15s;
+    }
+    .zoom-btn {
+      width:26px;
+      height:26px;
+      font-size:16px;
+      line-height:1;
+    }
+    .zoom-val {
+      min-width:44px;
+      height:26px;
+      padding:0 6px;
+      font-size:12px;
+      color:var(--primary);
+    }
+    .zoom-btn:hover:not(:disabled),
+    .zoom-val:hover {
+      background:rgba(247,99,12,.12);
+      color:var(--primary);
+    }
+    .zoom-btn:disabled { opacity:.35; cursor:not-allowed; }
+    .timer-pill {
+      display:inline-flex;
+      align-items:center;
+      gap:4px;
+      padding:5px 11px;
+      border-radius:999px;
+      background:var(--card);
+      border:1.5px solid var(--border);
+      font-size:12.5px;
+      font-weight:700;
+      color:var(--muted);
+    }
+    .timer-pill b { color:var(--text); font-weight:700; }
+
+    /* >>> BARU #6b: Wadah scroll khusus agar topbar & modal tidak ikut ter-zoom <<< */
+    #stage-wrap {
+      flex:1 1 auto;
+      min-height:0;
+      width:100%;
+      overflow:auto;
+      -webkit-overflow-scrolling:touch;
+    }
+    #stage {
+      width:100%;
+      margin:0 auto;
+    }
+
     .dual { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
     .pane { position:relative; background:var(--card); border:2px solid var(--border); border-radius:16px; padding:12px; }
-    .pane.p1 { border-color:#f7630c; } .pane.p2 { border-color:#2563eb; }
-    .pane-head { display:flex; justify-content:space-between; align-items:center; color:#fff; font-weight:800; font-size:13px; padding:6px 10px; border-radius:10px; margin-bottom:10px; }
-    .p1 .pane-head { background:#f7630c; } .p2 .pane-head { background:#2563eb; }
+    .pane.p1 { border-color:#f7630c; }
+    .pane.p2 { border-color:#2563eb; }
+    .pane-head {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      color:#fff;
+      font-family:var(--font-display);
+      font-weight:600;
+      font-size:14px;
+      letter-spacing:.2px;
+      padding:6px 10px;
+      border-radius:10px;
+      margin-bottom:10px;
+    }
+    .p1 .pane-head { background:#f7630c; }
+    .p2 .pane-head { background:#2563eb; }
+
     .ws-play-layout { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,0.7fr); gap:14px; align-items:start; }
     .ws-grid-board { display:grid; gap:4px; background:var(--bg-card-soft); padding:8px; border-radius:16px; border:2px solid var(--border); user-select:none; -webkit-user-select:none; touch-action:none; justify-content:center; width:100%; }
-    .ws-cell { aspect-ratio:1 / 1; width:100%; border-radius:8px; background:var(--bg-card); border:1.5px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:clamp(11px,2.2vw,16px); font-weight:800; color:var(--text); cursor:pointer; transition:transform .12s, background .15s, color .15s; }
+    .ws-cell {
+      aspect-ratio:1 / 1;
+      width:100%;
+      border-radius:8px;
+      background:var(--bg-card);
+      border:1.5px solid var(--border);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family:var(--font-display);
+      font-size:clamp(12px,2.2vw,17px);
+      font-weight:600;
+      color:var(--text);
+      cursor:pointer;
+      transition:transform .12s, background .15s, color .15s;
+    }
     .ws-cell.selecting { background:var(--accent-yellow); color:#2b2100; border-color:var(--accent-yellow-lip); transform:scale(1.06); }
     .ws-cell.found { background:var(--accent-mint); color:#fff; border-color:var(--accent-mint-lip); }
-    .ws-clues-panel h4 { margin:0 0 8px; color:var(--primary); font-size:14px; }
+    .ws-clues-panel h4 {
+      margin:0 0 8px;
+      font-family:var(--font-display);
+      font-weight:600;
+      color:var(--primary);
+      font-size:16px;
+    }
     .ws-word-list { display:flex; flex-direction:column; gap:8px; max-height:360px; overflow:auto; padding-right:2px; }
-    .ws-word-pill { padding:8px 10px; border-radius:12px; background:var(--bg-card-soft); border:1.5px solid var(--border); font-weight:800; font-size:13px; display:flex; flex-direction:column; gap:2px; }
-    .ws-word-pill small { font-weight:600; font-size:11.5px; color:var(--text-secondary); }
+    .ws-word-pill {
+      padding:8px 10px;
+      border-radius:12px;
+      background:var(--bg-card-soft);
+      border:1.5px solid var(--border);
+      font-family:var(--font-display);
+      font-weight:600;
+      font-size:14px;
+      display:flex;
+      flex-direction:column;
+      gap:2px;
+    }
+    .ws-word-pill small {
+      font-family:var(--font-body);
+      font-weight:600;
+      font-size:12px;
+      color:var(--text-secondary);
+    }
     .ws-word-pill.done { background:rgba(16,185,129,.16); border-color:#10b981; text-decoration:line-through; opacity:.75; }
+
     .empty-state { text-align:center; padding:24px; color:var(--muted); font-size:14px; font-weight:600; }
     .done-veil { position:absolute; inset:0; background:rgba(15,23,42,.82); color:#fff; border-radius:14px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:16px; gap:6px; z-index:20; }
-    .done-veil h4 { margin:0; font-size:18px; color:#ffd43b; } .done-veil p { margin:0 0 8px; font-size:13px; }
-    .btn { border:1.5px solid var(--border); background:#fff; padding:8px 14px; border-radius:10px; font-weight:700; cursor:pointer; font-size:12.5px; }
+    .done-veil h4 { margin:0; font-family:var(--font-display); font-weight:700; font-size:20px; color:#ffd43b; }
+    .done-veil p { margin:0 0 8px; font-size:13.5px; font-weight:600; }
+    .btn { border:1.5px solid var(--border); background:#fff; padding:8px 14px; border-radius:10px; font-family:var(--font-body); font-weight:700; cursor:pointer; font-size:13px; }
     .btn-primary { background:var(--primary); border-color:var(--primary); color:#fff; }
-    @media (max-width:760px) { .dual, .ws-play-layout { grid-template-columns:1fr; } .ws-word-list { max-height:220px; } }
+
+    /* >>> BARU #7a: Gaya jendela "Mulai" <<< */
+    .start-overlay {
+      position:fixed;
+      inset:0;
+      z-index:900;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:16px;
+      background:rgba(15,23,42,.58);
+      backdrop-filter:blur(6px);
+      -webkit-backdrop-filter:blur(6px);
+    }
+    .start-overlay.active { display:flex; }
+    .start-card {
+      width:100%;
+      max-width:410px;
+      background:var(--card);
+      border:2.5px solid var(--border);
+      border-radius:26px;
+      padding:26px 22px 22px;
+      text-align:center;
+      box-shadow:0 7px 0 #cbd5e1, 0 22px 48px rgba(15,23,42,.28);
+      animation:qzPopIn .35s cubic-bezier(.34,1.56,.64,1);
+    }
+    @keyframes qzPopIn {
+      from { opacity:0; transform:scale(.88) translateY(12px); }
+      to { opacity:1; transform:scale(1) translateY(0); }
+    }
+    .start-icon {
+      width:68px;
+      height:68px;
+      margin:0 auto 10px;
+      border-radius:20px;
+      background:rgba(247,99,12,.12);
+      border:2px solid rgba(247,99,12,.25);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:34px;
+      line-height:1;
+    }
+    .start-badge {
+      display:inline-flex;
+      align-items:center;
+      gap:5px;
+      padding:4px 12px;
+      border-radius:999px;
+      background:rgba(247,99,12,.12);
+      color:var(--primary);
+      font-family:var(--font-body);
+      font-size:11.5px;
+      font-weight:700;
+      margin-bottom:8px;
+    }
+    .start-card h2 {
+      margin:0 0 6px;
+      font-family:var(--font-display);
+      font-size:24px;
+      font-weight:700;
+      line-height:1.2;
+      color:var(--text);
+    }
+    .start-card p {
+      margin:0 0 14px;
+      font-family:var(--font-body);
+      font-size:13.5px;
+      font-weight:600;
+      line-height:1.45;
+      color:var(--muted);
+    }
+    .start-meta {
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:8px;
+      margin-bottom:18px;
+    }
+    .start-chip {
+      display:inline-flex;
+      align-items:center;
+      gap:5px;
+      padding:5px 11px;
+      border-radius:999px;
+      background:var(--bg-card-soft);
+      border:1.5px solid var(--border);
+      font-family:var(--font-body);
+      font-size:12px;
+      font-weight:700;
+      color:var(--text);
+    }
+    .btn-start-play {
+      width:100%;
+      padding:13px 20px;
+      border:0;
+      border-radius:16px;
+      background:var(--primary);
+      color:#fff;
+      font-family:var(--font-display);
+      font-size:18px;
+      font-weight:700;
+      letter-spacing:.3px;
+      cursor:pointer;
+      box-shadow:0 5px 0 var(--primary-lip);
+      transition:transform .12s ease, box-shadow .12s ease, filter .15s ease;
+    }
+    .btn-start-play:hover { filter:brightness(1.05); transform:translateY(-1px); box-shadow:0 6px 0 var(--primary-lip); }
+    .btn-start-play:active { transform:translateY(3px); box-shadow:0 2px 0 var(--primary-lip); }
+    .btn-start-play:focus-visible { outline:3px solid var(--accent-yellow); outline-offset:2px; }
+
+    @media (max-width:760px) {
+      body { padding:8px; gap:8px; }
+      #qz-title { font-size:15px; }
+      .dual, .ws-play-layout { grid-template-columns:1fr; }
+      .ws-word-list { max-height:220px; }
+      .start-card { padding:22px 18px 18px; }
+      .start-card h2 { font-size:21px; }
+    }
   </style>
 </head>
 <body>
   <div class="topbar">
     <span id="qz-title">Memuat Kuis Mencari Kata...</span>
-    <span>Waktu: <b id="qz-timer">00:00</b></span>
+    <div class="topbar-right">
+      <!-- >>> BARU #6c: Tombol Zoom Halaman <<< -->
+      <div class="zoom-controls" role="group" aria-label="Pengaturan Zoom Halaman">
+        <button type="button" class="zoom-btn" id="qz-zoom-out" title="Perkecil halaman" aria-label="Perkecil halaman">−</button>
+        <button type="button" class="zoom-val" id="qz-zoom-reset" title="Reset zoom ke 100%" aria-label="Reset zoom ke 100%">100%</button>
+        <button type="button" class="zoom-btn" id="qz-zoom-in" title="Perbesar halaman" aria-label="Perbesar halaman">+</button>
+      </div>
+      <span class="timer-pill">Waktu: <b id="qz-timer">00:00</b></span>
+    </div>
   </div>
-  <div id="stage"></div>
+
+  <!-- >>> BARU #6d: Pembungkus #stage agar scroll terisolasi <<< -->
+  <div id="stage-wrap">
+    <div id="stage"></div>
+  </div>
+
+  <!-- >>> BARU #7b: Jendela "Mulai" sebelum game dimulai <<< -->
+  <div class="start-overlay" id="qz-start-overlay" role="dialog" aria-modal="true" aria-labelledby="qz-start-title">
+    <div class="start-card">
+      <div class="start-icon" id="qz-start-icon">🔍</div>
+      <div class="start-badge" id="qz-start-badge">Mencari Kata</div>
+      <h2 id="qz-start-title">Mencari Kata</h2>
+      <p id="qz-start-desc">Temukan semua kata tersembunyi di dalam kotak huruf.</p>
+      <div class="start-meta" id="qz-start-meta"></div>
+      <button type="button" class="btn-start-play" id="qz-start-btn">▶ Mulai</button>
+    </div>
+  </div>
+
+  <!-- Penampung timer dummy agar quiz-bridge.js tidak menjalankan tampilan #qz-timer sebelum klik Mulai -->
+  <span id="qz-bridge-timer" style="display:none;" aria-hidden="true"></span>
 
   <script src="./quiz-bridge.js"></script>
   <script>
@@ -74,7 +404,154 @@
       }
     }
 
-    function renderWordSearchPlayer(quizObj, stage, playerCtx) {
+    // >>> SCRIPT BARU #6: Helper Zoom Halaman <<<
+    const ZOOM_STORAGE_KEY = 'neopedia_quiz_zoom';
+    const ZOOM_MIN = 50;
+    const ZOOM_MAX = 150;
+    const ZOOM_STEP = 10;
+    let currentZoom = 100;
+
+    function clampZoom(val) {
+      const n = Math.round(Number(val) / ZOOM_STEP) * ZOOM_STEP;
+      if (!Number.isFinite(n)) return 100;
+      return Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, n));
+    }
+
+    function applyPageZoom(val, persist) {
+      currentZoom = clampZoom(val);
+      const scale = currentZoom / 100;
+      const supportsZoom = (typeof CSS !== 'undefined' && CSS.supports && CSS.supports('zoom', '1')) || ('zoom' in document.documentElement.style);
+
+      if (supportsZoom) {
+        root.style.zoom = String(scale);
+        root.style.transform = '';
+        root.style.transformOrigin = '';
+        root.style.width = '100%';
+      } else {
+        root.style.zoom = '';
+        root.style.transformOrigin = 'top center';
+        root.style.transform = scale === 1 ? '' : `scale(${scale})`;
+        root.style.width = scale < 1 ? `${(100 / scale).toFixed(2)}%` : '100%';
+      }
+
+      const resetBtn = document.getElementById('qz-zoom-reset');
+      const outBtn = document.getElementById('qz-zoom-out');
+      const inBtn = document.getElementById('qz-zoom-in');
+      if (resetBtn) resetBtn.textContent = `${currentZoom}%`;
+      if (outBtn) outBtn.disabled = currentZoom <= ZOOM_MIN;
+      if (inBtn) inBtn.disabled = currentZoom >= ZOOM_MAX;
+
+      if (persist) {
+        try {
+          if (currentZoom === 100) localStorage.removeItem(ZOOM_STORAGE_KEY);
+          else localStorage.setItem(ZOOM_STORAGE_KEY, String(currentZoom));
+        } catch (e) {}
+      }
+    }
+
+    function initZoomControls() {
+      let saved = 100;
+      try {
+        const raw = localStorage.getItem(ZOOM_STORAGE_KEY);
+        if (raw !== null) saved = Number(raw);
+      } catch (e) {}
+      applyPageZoom(saved, false);
+
+      const outBtn = document.getElementById('qz-zoom-out');
+      const inBtn = document.getElementById('qz-zoom-in');
+      const resetBtn = document.getElementById('qz-zoom-reset');
+      if (outBtn) outBtn.onclick = () => applyPageZoom(currentZoom - ZOOM_STEP, true);
+      if (inBtn) inBtn.onclick = () => applyPageZoom(currentZoom + ZOOM_STEP, true);
+      if (resetBtn) resetBtn.onclick = () => applyPageZoom(100, true);
+    }
+
+    // >>> SCRIPT BARU #7: Timer lokal & Jendela "Mulai" <<<
+    const RACE_THEME_LABELS = {
+      balap_roket: '🚀 Balap Roket',
+      balap_mobil: '🏎️ Balap Mobil',
+      balap_lari: '🏃 Balap Lari'
+    };
+    let gameTimerInterval = null;
+    let gameStartMs = 0;
+    let gameElapsedSec = 0;
+
+    function formatTimer(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const mm = String(Math.floor(s / 60)).padStart(2, '0');
+      const ss = String(s % 60).padStart(2, '0');
+      return `${mm}:${ss}`;
+    }
+
+    function stopGameTimer() {
+      if (gameTimerInterval !== null) {
+        clearInterval(gameTimerInterval);
+        gameTimerInterval = null;
+      }
+      if (gameStartMs > 0) {
+        gameElapsedSec = Math.floor((Date.now() - gameStartMs) / 1000);
+        const timerEl = document.getElementById('qz-timer');
+        if (timerEl) timerEl.textContent = formatTimer(gameElapsedSec);
+      }
+    }
+
+    function resetGameTimer() {
+      stopGameTimer();
+      gameStartMs = 0;
+      gameElapsedSec = 0;
+      const timerEl = document.getElementById('qz-timer');
+      if (timerEl) timerEl.textContent = '00:00';
+    }
+
+    function startGameTimer() {
+      resetGameTimer();
+      gameStartMs = Date.now();
+      gameTimerInterval = setInterval(() => {
+        gameElapsedSec = Math.floor((Date.now() - gameStartMs) / 1000);
+        const timerEl = document.getElementById('qz-timer');
+        if (timerEl) timerEl.textContent = formatTimer(gameElapsedSec);
+      }, 500);
+    }
+
+    function showStartOverlay(opts, onStart) {
+      const overlay = document.getElementById('qz-start-overlay');
+      const iconEl = document.getElementById('qz-start-icon');
+      const badgeEl = document.getElementById('qz-start-badge');
+      const titleEl = document.getElementById('qz-start-title');
+      const descEl = document.getElementById('qz-start-desc');
+      const metaEl = document.getElementById('qz-start-meta');
+      const startBtn = document.getElementById('qz-start-btn');
+
+      if (!overlay || !startBtn) {
+        startGameTimer();
+        onStart();
+        return;
+      }
+
+      if (iconEl) iconEl.textContent = opts.icon || '🎮';
+      if (badgeEl) badgeEl.textContent = opts.badge || 'Permainan Edukasi';
+      if (titleEl) titleEl.textContent = opts.title || 'Mulai Kuis';
+      if (descEl) descEl.textContent = opts.desc || 'Siap bermain? Tekan tombol Mulai di bawah!';
+      if (metaEl) {
+        metaEl.innerHTML = (opts.chips || [])
+          .filter(Boolean)
+          .map((txt) => `<span class="start-chip">${escapeHtml(txt)}</span>`)
+          .join('');
+      }
+
+      startBtn.onclick = () => {
+        startBtn.onclick = null;
+        overlay.classList.remove('active');
+        startGameTimer();
+        onStart();
+      };
+
+      overlay.classList.add('active');
+      setTimeout(() => {
+        try { startBtn.focus({ preventScroll: true }); } catch (e) {}
+      }, 60);
+    }
+
+    function getValidWordItems(quizObj) {
       const seen = new Set();
       const cleanItems = [];
       (quizObj.items || []).forEach((it) => {
@@ -84,6 +561,11 @@
           cleanItems.push({ kata, petunjuk: String((it && it.petunjuk) || '').trim() });
         }
       });
+      return cleanItems;
+    }
+
+    function renderWordSearchPlayer(quizObj, stage, playerCtx) {
+      const cleanItems = getValidWordItems(quizObj);
 
       if (!cleanItems.length) {
         stage.innerHTML = '<div class="empty-state">Daftar kata kosong atau belum valid (minimal 2 huruf A-Z).</div>';
@@ -261,9 +743,7 @@
       });
     }
 
-    function mountQuiz(quiz) {
-      runCleanups();
-      document.getElementById('qz-title').textContent = quiz.judul || 'Mencari Kata';
+    function startQuizBoard(quiz) {
       if (Number(quiz.playerMode) === 2) {
         root.innerHTML =
           `<div class="dual">` +
@@ -273,7 +753,7 @@
         const results = {};
         const finishOrder = [];
         // >>> SCRIPT BARU #4a: State & updater progres balapan <<<
-        const raceState = { p1: 0, p2: 0, total: Math.max(1, (quiz.items || []).length) };
+        const raceState = { p1: 0, p2: 0, total: Math.max(1, getValidWordItems(quiz).length) };
         let finalized = false;
 
         const updateRace = (p, done, total) => {
@@ -286,6 +766,7 @@
         const finalize = () => {
           if (finalized) return;
           finalized = true;
+          stopGameTimer();
           const r1 = results[1] || { score: 0 };
           const r2 = results[2] || { score: 0 };
           // >>> SCRIPT BARU #4b: Tentukan pemenang & kirim tanpa simpan peringkat <<<
@@ -334,12 +815,46 @@
         root.innerHTML = `<div class="pane"><div id="s1"></div></div>`;
         renderWordSearchPlayer(quiz, document.getElementById('s1'), {
           mode: 1, playerNum: 1,
-          onComplete: (r) => window.NeopediaQuizBridge.complete(r)
+          onComplete: (r) => {
+            stopGameTimer();
+            window.NeopediaQuizBridge.complete(Object.assign({}, r, { waktuDetik: gameElapsedSec }));
+          }
         });
       }
     }
 
-    window.NeopediaQuizBridge.init({ stageEl: root, timerEl: document.getElementById('qz-timer'), render: mountQuiz });
+    function mountQuiz(quiz) {
+      runCleanups();
+      resetGameTimer();
+      root.innerHTML = '';
+      document.getElementById('qz-title').textContent = quiz.judul || 'Mencari Kata';
+
+      const isTwoP = Number(quiz.playerMode) === 2;
+      const validCount = getValidWordItems(quiz).length;
+      const chips = [
+        isTwoP ? '👥 2 Pemain' : '👤 1 Pemain',
+        `🔍 ${validCount} Kata`
+      ];
+      if (isTwoP && quiz.raceTheme && RACE_THEME_LABELS[quiz.raceTheme]) {
+        chips.push(RACE_THEME_LABELS[quiz.raceTheme]);
+      }
+
+      // >>> Tampilkan jendela "Mulai" dulu sebelum papan di-render & timer berjalan <<<
+      showStartOverlay({
+        icon: '🔍',
+        badge: 'Mencari Kata',
+        title: quiz.judul || 'Mencari Kata',
+        desc: quiz.deskripsi || 'Seret huruf mendatar, menurun, atau diagonal untuk menemukan semua kata tersembunyi!',
+        chips
+      }, () => startQuizBoard(quiz));
+    }
+
+    initZoomControls();
+    window.NeopediaQuizBridge.init({
+      stageEl: root,
+      timerEl: document.getElementById('qz-bridge-timer'),
+      render: mountQuiz
+    });
   </script>
 </body>
 </html>
