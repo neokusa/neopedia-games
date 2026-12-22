@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-22T13:31:02.183Z",
-  "count": 9,
+  "updatedAt": "2026-12-22T14:22:52.807Z",
+  "count": 10,
   "types": [
     {
       "key": "mencari_kata",
@@ -296,6 +296,37 @@
         ]
       ],
       "updatedAt": 1797945006558
+    },
+    {
+      "key": "sortir_kategori",
+      "label": "Sortir Kategori",
+      "icon": "fa-layer-group",
+      "color": "#90a6fe",
+      "emoji": "🎮",
+      "slug": "sortir-kategori.html",
+      "engineUrl": "",
+      "urutan": 10,
+      "minItems": 2,
+      "validationMode": "pair",
+      "col1Placeholder": "Nama Kategori (contoh: Benda Padat)",
+      "col2Placeholder": "Daftar kata, pisahkan koma (contoh: Batu, Kayu, Besi)",
+      "helpText": "Masukkan item soal yang valid untuk permainan ini.",
+      "aiInstruction": "",
+      "samples": [
+        [
+          "Benda Padat",
+          "Batu, Kayu, Pensil, Buku"
+        ],
+        [
+          "Benda Cair",
+          "Air, Susu, Minyak, Kecap"
+        ],
+        [
+          "Benda Gas",
+          "Udara, Asap, Uap Air"
+        ]
+      ],
+      "updatedAt": 1797949372474
     }
   ]
 }
