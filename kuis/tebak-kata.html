@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tebak Kata - Neopedia</title>
+
+  <!-- Impor font Fredoka & Quicksand -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" />
+
+  <style>
+    :root {
+      --primary:#f7630c;
+      --primary-lip:#c2410c;
+      --pane-accent:#f7630c;
+      --pane-accent-lip:#c2410c;
+      --pane-accent-soft:rgba(247,99,12,.12);
+      --pane-accent-ring:rgba(247,99,12,.28);
+      --bg:#f8fafc;
+      --card:#fff;
+      --bg-card:#fff;
+      --bg-card-soft:#f1f5f9;
+      --border:#e2e8f0;
+      --text:#0f172a;
+      --muted:#64748b;
+      --accent-yellow:#ffd43b;
+      --accent-mint:#10b981;
+      --accent-mint-lip:#059669;
+      --accent-danger:#ef4444;
+      --accent-danger-lip:#b91c1c;
+      --font-display:'Fredoka', sans-serif;
+      --font-body:'Quicksand', sans-serif;
+    }
+
+    * { box-sizing:border-box; }
+    html, body { height:100%; }
+    body {
+      margin:0;
+      padding:12px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      overflow:hidden;
+      font-family:var(--font-body);
+      font-weight:600;
+      background:var(--bg);
+      color:var(--text);
+    }
+    button, input, select, textarea { font-family:var(--font-body); }
+
+    /* Topbar sticky + kontrol zoom */
+    .topbar {
+      flex-shrink:0;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:8px;
+      font-size:13px;
+      font-weight:700;
+      color:var(--muted);
+    }
+    #qz-title {
+      font-family:var(--font-display);
+      font-size:17px;
+      font-weight:700;
+      color:var(--text);
+      line-height:1.2;
+    }
+    .topbar-right {
+      display:flex;
+      align-items:center;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    .zoom-controls {
+      display:inline-flex;
+      align-items:center;
+      gap:2px;
+      background:var(--card);
+      border:1.5px solid var(--border);
+      border-radius:999px;
+      padding:2px;
+    }
+    .zoom-btn, .zoom-val {
+      border:0;
+      background:transparent;
+      color:var(--text);
+      font-family:var(--font-body);
+      font-weight:700;
+      cursor:pointer;
+      border-radius:999px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      transition:background .15s, color .15s;
+    }
+    .zoom-btn { width:26px; height:26px; font-size:16px; line-height:1; }
+    .zoom-val { min-width:44px; height:26px; padding:0 6px; font-size:12px; color:var(--primary); }
+    .zoom-btn:hover:not(:disabled),
+    .zoom-val:hover { background:rgba(247,99,12,.12); color:var(--primary); }
+    .zoom-btn:disabled { opacity:.35; cursor:not-allowed; }
+    .timer-pill {
+      display:inline-flex;
+      align-items:center;
+      gap:4px;
+      padding:5px 11px;
+      border-radius:999px;
+      background:var(--card);
+      border:1.5px solid var(--border);
+      font-size:12.5px;
+      font-weight:700;
+      color:var(--muted);
+    }
+    .timer-pill b { color:var(--text); font-weight:700; }
+
+    /* Wadah scroll terisolasi agar topbar & modal tidak ikut ter-zoom */
+    #stage-wrap {
+      flex:1 1 auto;
+      min-height:0;
+      width:100%;
+      overflow:auto;
+      -webkit-overflow-scrolling:touch;
+    }
+    #stage {
+      width:100%;
+      margin:0 auto;
+    }
+
+    /* Mode 1 & 2 Pemain */
+    .dual { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .pane {
+      position:relative;
+      background:var(--card);
+      border:2px solid var(--border);
+      border-radius:16px;
+      padding:14px;
+    }
+    .pane.p1 {
+      border-color:#f7630c;
+      --pane-accent:#f7630c;
+      --pane-accent-lip:#c2410c;
+      --pane-accent-soft:rgba(247,99,12,.12);
+      --pane-accent-ring:rgba(247,99,12,.28);
+    }
+    .pane.p2 {
+      border-color:#2563eb;
+      --pane-accent:#2563eb;
+      --pane-accent-lip:#1d4ed8;
+      --pane-accent-soft:rgba(37,99,235,.12);
+      --pane-accent-ring:rgba(37,99,235,.28);
+    }
+    .pane-head {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      color:#fff;
+      font-family:var(--font-display);
+      font-weight:600;
+      font-size:14px;
+      letter-spacing:.2px;
+      padding:6px 10px;
+      border-radius:10px;
+      margin-bottom:10px;
+    }
+    .p1 .pane-head { background:#f7630c; }
+    .p2 .pane-head { background:#2563eb; }
+
+    /* Area Utama Tebak Kata */
+    .hm-layout {
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      max-width:660px;
+      margin:0 auto;
+    }
+    .hm-status-bar {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      gap:8px;
+      background:var(--bg-card-soft);
+      border:1.5px solid var(--border);
+      border-radius:12px;
+      padding:8px 12px;
+    }
+    .hm-progress-wrap {
+      display:flex;
+      align-items:center;
+      gap:8px;
+      flex:1 1 160px;
+      min-width:0;
+    }
+    .hm-progress-track {
+      flex:1 1 auto;
+      height:10px;
+      border-radius:999px;
+      background:#e2e8f0;
+      overflow:hidden;
+    }
+    .hm-progress-fill {
+      height:100%;
+      width:0%;
+      border-radius:999px;
+      background:var(--pane-accent);
+      transition:width .25s ease;
+    }
+    .hm-counter {
+      font-size:12.5px;
+      font-weight:700;
+      color:var(--text);
+      white-space:nowrap;
+    }
+    .hm-score-pill {
+      display:inline-flex;
+      align-items:center;
+      gap:4px;
+      padding:3px 10px;
+      border-radius:999px;
+      background:#fff;
+      border:1.5px solid var(--border);
+      font-size:12px;
+      font-weight:700;
+      color:var(--pane-accent);
+      white-space:nowrap;
+    }
+
+    /* Kartu Pohon Apel & Petunjuk */
+    .hm-hero-box {
+      display:flex;
+      align-items:center;
+      gap:14px;
+      background:var(--pane-accent-soft);
+      border:2px dashed var(--pane-accent);
+      border-radius:16px;
+      padding:12px 14px;
+    }
+    .hm-tree-panel {
+      flex-shrink:0;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:4px;
+      background:#fff;
+      border:1.5px solid var(--pane-accent-ring);
+      border-radius:14px;
+      padding:6px 8px;
+    }
+    .hm-tree-panel.is-shaking {
+      animation:hmShake .34s ease;
+    }
+    .hm-tree-svg {
+      width:86px;
+      height:74px;
+      display:block;
+      overflow:visible;
+    }
+    .hm-apple {
+      transform-box:fill-box;
+      transform-origin:center;
+      transition:transform .45s cubic-bezier(.55,.05,.68,.19), opacity .45s ease;
+    }
+    .hm-apple.is-fallen {
+      transform:translateY(34px) rotate(28deg) scale(.75);
+      opacity:.14;
+    }
+    .hm-lives-row {
+      display:flex;
+      align-items:center;
+      gap:2px;
+      font-size:12px;
+      line-height:1;
+    }
+    .hm-life-dot {
+      display:inline-block;
+      transition:transform .2s ease, opacity .2s ease, filter .2s ease;
+    }
+    .hm-life-dot.is-lost {
+      opacity:.22;
+      filter:grayscale(1);
+      transform:scale(.82);
+    }
+
+    .hm-clue-col {
+      flex:1 1 auto;
+      min-width:0;
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+    .hm-clue-top {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      gap:6px;
+    }
+    .hm-clue-badge {
+      display:inline-flex;
+      align-items:center;
+      gap:4px;
+      font-size:11px;
+      font-weight:700;
+      text-transform:uppercase;
+      letter-spacing:.45px;
+      color:var(--pane-accent);
+    }
+    .hm-mood-chip {
+      display:inline-flex;
+      align-items:center;
+      gap:4px;
+      padding:2px 8px;
+      border-radius:999px;
+      background:#fff;
+      border:1.5px solid var(--border);
+      font-size:11px;
+      font-weight:700;
+      color:var(--text);
+      white-space:nowrap;
+    }
+    .hm-clue-text {
+      font-family:var(--font-body);
+      font-size:14.5px;
+      font-weight:700;
+      line-height:1.38;
+      color:var(--text);
+      word-break:break-word;
+    }
+    .hm-clue-actions {
+      display:flex;
+      align-items:center;
+      gap:8px;
+      flex-wrap:wrap;
+      margin-top:2px;
+    }
+    .hm-hint-btn {
+      display:inline-flex;
+      align-items:center;
+      gap:5px;
+      padding:4px 10px;
+      border-radius:999px;
+      border:1.5px solid #f59e0b;
+      background:#fef3c7;
+      color:#92400e;
+      font-family:var(--font-body);
+      font-size:11.5px;
+      font-weight:700;
+      cursor:pointer;
+      touch-action:manipulation;
+      -webkit-tap-highlight-color:transparent;
+      transition:transform .12s ease, filter .12s ease, opacity .15s ease;
+    }
+    .hm-hint-btn:hover:not(:disabled) { filter:brightness(.97); transform:translateY(-1px); }
+    .hm-hint-btn:disabled { opacity:.45; cursor:not-allowed; transform:none; }
+    .hm-word-meta {
+      font-size:11.5px;
+      font-weight:700;
+      color:var(--muted);
+    }
+
+    /* Slot Huruf Kata (_ _ _ _ _) */
+    .hm-word-area {
+      background:var(--bg-card-soft);
+      border:2px solid var(--border);
+      border-radius:16px;
+      padding:14px 10px 11px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:9px;
+    }
+    .hm-slots-wrap {
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:6px;
+      width:100%;
+    }
+    .hm-slot {
+      width:38px;
+      height:46px;
+      border-radius:10px;
+      background:#fff;
+      border:2px solid #cbd5e1;
+      border-bottom:4px solid var(--text);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family:var(--font-display);
+      font-size:22px;
+      font-weight:700;
+      color:var(--text);
+      text-transform:uppercase;
+      user-select:none;
+      -webkit-user-select:none;
+      transition:border-color .15s ease, background .15s ease, color .15s ease;
+    }
+    .hm-slot.is-revealed {
+      border-color:var(--pane-accent);
+      border-bottom-color:var(--pane-accent-lip);
+      background:#fff;
+      animation:hmPop .24s cubic-bezier(.34,1.56,.64,1);
+    }
+    .hm-slot.is-hinted {
+      border-color:#f59e0b;
+      border-bottom-color:#b45309;
+      background:#fffbeb;
+      color:#92400e;
+      animation:hmPop .24s cubic-bezier(.34,1.56,.64,1);
+    }
+    .hm-slot.is-won {
+      border-color:var(--accent-mint);
+      border-bottom-color:var(--accent-mint-lip);
+      background:#d1fae5;
+      color:#065f46;
+    }
+    .hm-slot.is-missed {
+      border-color:var(--accent-danger);
+      border-bottom-color:var(--accent-danger-lip);
+      background:#fee2e2;
+      color:#991b1b;
+    }
+    .hm-feedback {
+      min-height:18px;
+      font-size:12.5px;
+      font-weight:700;
+      color:var(--muted);
+      text-align:center;
+      line-height:1.3;
+    }
+    .hm-feedback.is-ok { color:var(--accent-mint-lip); }
+    .hm-feedback.is-err { color:var(--accent-danger-lip); }
+    .hm-feedback.is-hint { color:#b45309; }
+
+    @keyframes hmPop {
+      from { opacity:.3; transform:scale(.78); }
+      to { opacity:1; transform:scale(1); }
+    }
+    @keyframes hmShake {
+      0%, 100% { transform:translateX(0); }
+      22% { transform:translateX(-6px); }
+      44% { transform:translateX(6px); }
+      66% { transform:translateX(-4px); }
+      88% { transform:translateX(4px); }
+    }
+
+    /* Keyboard QWERTY bergaya ponsel (20 kolom) */
+    .hm-qwerty-wrap {
+      width:100%;
+      max-width:540px;
+      margin:0 auto;
+      background:#e2e8f0;
+      border:1.5px solid #cbd5e1;
+      border-radius:14px;
+      padding:7px;
+      user-select:none;
+      -webkit-user-select:none;
+    }
+    .hm-qwerty-grid {
+      display:grid;
+      grid-template-columns:repeat(20, minmax(0, 1fr));
+      gap:4px;
+      width:100%;
+    }
+    .qw-spacer {
+      grid-column:span 1;
+      pointer-events:none;
+      visibility:hidden;
+    }
+    .qw-spacer.span-3 { grid-column:span 3; }
+    .qw-key {
+      grid-column:span 2;
+      height:42px;
+      border:1px solid #cbd5e1;
+      border-radius:8px;
+      background:#fff;
+      color:var(--text);
+      font-family:var(--font-display);
+      font-size:16.5px;
+      font-weight:600;
+      line-height:1;
+      padding:0;
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow:0 2px 0 #94a3b8;
+      user-select:none;
+      -webkit-user-select:none;
+      -webkit-tap-highlight-color:transparent;
+      touch-action:manipulation;
+      transition:transform .06s ease, box-shadow .06s ease, background .12s ease, color .12s ease, border-color .12s ease, opacity .15s ease;
+    }
+    .qw-key:hover:not(:disabled) {
+      border-color:var(--pane-accent);
+      background:#f8fafc;
+    }
+    .qw-key:active:not(:disabled),
+    .qw-key.is-pressed {
+      transform:translateY(2px);
+      box-shadow:0 0 0 #94a3b8;
+      background:var(--pane-accent);
+      border-color:var(--pane-accent);
+      color:#fff;
+    }
+    .qw-key:focus-visible {
+      outline:2px solid var(--accent-yellow);
+      outline-offset:1px;
+    }
+    .qw-key.is-correct {
+      background:var(--accent-mint);
+      border-color:var(--accent-mint-lip);
+      color:#fff;
+      box-shadow:0 1px 0 var(--accent-mint-lip);
+      cursor:default;
+    }
+    .qw-key.is-wrong {
+      background:#fee2e2;
+      border-color:#fca5a5;
+      color:#b91c1c;
+      box-shadow:none;
+      opacity:.52;
+      transform:translateY(1px);
+      cursor:default;
+    }
+    .qw-key:disabled:not(.is-correct):not(.is-wrong) {
+      opacity:.48;
+      cursor:not-allowed;
+    }
+
+    /* Tombol Umum & Layar Selesai */
+    .btn {
+      border:1.5px solid var(--border);
+      background:#fff;
+      padding:8px 14px;
+      border-radius:10px;
+      font-family:var(--font-body);
+      font-weight:700;
+      cursor:pointer;
+      font-size:13px;
+      color:var(--text);
+    }
+    .btn-primary { background:var(--primary); border-color:var(--primary); color:#fff; }
+    .empty-state { text-align:center; padding:24px; color:var(--muted); font-size:14px; font-weight:600; }
+    .done-veil {
+      position:absolute;
+      inset:0;
+      background:rgba(15,23,42,.82);
+      color:#fff;
+      border-radius:14px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:16px;
+      gap:6px;
+      z-index:20;
+    }
+    .done-veil h4 { margin:0; font-family:var(--font-display); font-weight:700; font-size:20px; color:#ffd43b; }
+    .done-veil p { margin:0 0 8px; font-size:13.5px; font-weight:600; }
+
+    /* Mode 2 Pemain: ringkas agar muat Pohon Apel + Slot + QWERTY per sisi */
+    .dual .pane { padding:9px; }
+    .dual .pane-head { margin-bottom:7px; padding:5px 9px; font-size:13px; }
+    .dual .hm-layout { gap:7px; max-width:100%; }
+    .dual .hm-status-bar { padding:5px 8px; gap:6px; }
+    .dual .hm-counter { font-size:11.5px; }
+    .dual .hm-score-pill { font-size:11px; padding:2px 8px; }
+    .dual .hm-hero-box { gap:9px; padding:8px 9px; border-radius:13px; }
+    .dual .hm-tree-panel { padding:4px 5px; border-radius:10px; }
+    .dual .hm-tree-svg { width:58px; height:50px; }
+    .dual .hm-lives-row { font-size:10px; gap:1px; }
+    .dual .hm-clue-text { font-size:12.5px; line-height:1.3; }
+    .dual .hm-hint-btn { font-size:10.5px; padding:3px 8px; }
+    .dual .hm-word-meta { font-size:10.5px; }
+    .dual .hm-word-area { padding:9px 7px 8px; gap:6px; border-radius:12px; }
+    .dual .hm-slots-wrap { gap:4px; }
+    .dual .hm-slot { width:27px; height:34px; font-size:16px; border-radius:7px; border-bottom-width:3px; }
+    .dual .hm-feedback { font-size:11.5px; min-height:16px; }
+    .dual .hm-qwerty-wrap { padding:5px; max-width:100%; border-radius:11px; }
+    .dual .hm-qwerty-grid { gap:3px; }
+    .dual .qw-key { height:34px; font-size:13.5px; border-radius:6px; }
+
+    /* Jendela "Mulai" */
+    .start-overlay {
+      position:fixed;
+      inset:0;
+      z-index:900;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:16px;
+      background:rgba(15,23,42,.58);
+      backdrop-filter:blur(6px);
+      -webkit-backdrop-filter:blur(6px);
+    }
+    .start-overlay.active { display:flex; }
+    .start-card {
+      width:100%;
+      max-width:410px;
+      background:var(--card);
+      border:2.5px solid var(--border);
+      border-radius:26px;
+      padding:26px 22px 22px;
+      text-align:center;
+      box-shadow:0 7px 0 #cbd5e1, 0 22px 48px rgba(15,23,42,.28);
+      animation:qzPopIn .35s cubic-bezier(.34,1.56,.64,1);
+    }
+    @keyframes qzPopIn {
+      from { opacity:0; transform:scale(.88) translateY(12px); }
+      to { opacity:1; transform:scale(1) translateY(0); }
+    }
+    .start-icon {
+      width:68px;
+      height:68px;
+      margin:0 auto 10px;
+      border-radius:20px;
+      background:rgba(247,99,12,.12);
+      border:2px solid rgba(247,99,12,.25);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:34px;
+      line-height:1;
+    }
+    .start-badge {
+      display:inline-flex;
+      align-items:center;
+      gap:5px;
+      padding:4px 12px;
+      border-radius:999px;
+      background:rgba(247,99,12,.12);
+      color:var(--primary);
+      font-family:var(--font-body);
+      font-size:11.5px;
+      font-weight:700;
+      margin-bottom:8px;
+    }
+    .start-card h2 {
+      margin:0 0 6px;
+      font-family:var(--font-display);
+      font-size:24px;
+      font-weight:700;
+      line-height:1.2;
+      color:var(--text);
+    }
+    .start-card p {
+      margin:0 0 14px;
+      font-family:var(--font-body);
+      font-size:13.5px;
+      font-weight:600;
+      line-height:1.45;
+      color:var(--muted);
+    }
+    .start-meta {
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:8px;
+      margin-bottom:18px;
+    }
+    .start-chip {
+      display:inline-flex;
+      align-items:center;
+      gap:5px;
+      padding:5px 11px;
+      border-radius:999px;
+      background:var(--bg-card-soft);
+      border:1.5px solid var(--border);
+      font-family:var(--font-body);
+      font-size:12px;
+      font-weight:700;
+      color:var(--text);
+    }
+    .btn-start-play {
+      width:100%;
+      padding:13px 20px;
+      border:0;
+      border-radius:16px;
+      background:var(--primary);
+      color:#fff;
+      font-family:var(--font-display);
+      font-size:18px;
+      font-weight:700;
+      letter-spacing:.3px;
+      cursor:pointer;
+      box-shadow:0 5px 0 var(--primary-lip);
+      transition:transform .12s ease, box-shadow .12s ease, filter .15s ease;
+    }
+    .btn-start-play:hover { filter:brightness(1.05); transform:translateY(-1px); box-shadow:0 6px 0 var(--primary-lip); }
+    .btn-start-play:active { transform:translateY(3px); box-shadow:0 2px 0 var(--primary-lip); }
+    .btn-start-play:focus-visible { outline:3px solid var(--accent-yellow); outline-offset:2px; }
+
+    @media (max-width:780px) {
+      body { padding:8px; gap:8px; }
+      #qz-title { font-size:15px; }
+      .dual { grid-template-columns:1fr; }
+      .start-card { padding:22px 18px 18px; }
+      .start-card h2 { font-size:21px; }
+    }
+    @media (max-width:480px) {
+      .hm-hero-box { gap:10px; padding:10px; }
+      .hm-tree-svg { width:66px; height:58px; }
+      .hm-clue-text { font-size:13px; }
+      .hm-slot { width:30px; height:38px; font-size:18px; border-radius:8px; }
+      .hm-qwerty-wrap { padding:5px; }
+      .hm-qwerty-grid { gap:3px; }
+      .qw-key { height:38px; font-size:14.5px; border-radius:6px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <span id="qz-title">Memuat Kuis Tebak Kata...</span>
+    <div class="topbar-right">
+      <div class="zoom-controls" role="group" aria-label="Pengaturan Zoom Halaman">
+        <button type="button" class="zoom-btn" id="qz-zoom-out" title="Perkecil halaman" aria-label="Perkecil halaman">−</button>
+        <button type="button" class="zoom-val" id="qz-zoom-reset" title="Reset zoom ke 100%" aria-label="Reset zoom ke 100%">100%</button>
+        <button type="button" class="zoom-btn" id="qz-zoom-in" title="Perbesar halaman" aria-label="Perbesar halaman">+</button>
+      </div>
+      <span class="timer-pill">Waktu: <b id="qz-timer">00:00</b></span>
+    </div>
+  </div>
+
+  <div id="stage-wrap">
+    <div id="stage"></div>
+  </div>
+
+  <!-- Jendela "Mulai" sebelum permainan dimulai -->
+  <div class="start-overlay" id="qz-start-overlay" role="dialog" aria-modal="true" aria-labelledby="qz-start-title">
+    <div class="start-card">
+      <div class="start-icon" id="qz-start-icon">🍎</div>
+      <div class="start-badge" id="qz-start-badge">Tebak Kata</div>
+      <h2 id="qz-start-title">Tebak Kata</h2>
+      <p id="qz-start-desc">Tebak huruf tersembunyi berdasarkan petunjuk sebelum 5 apel jatuh dari pohon!</p>
+      <div class="start-meta" id="qz-start-meta"></div>
+      <button type="button" class="btn-start-play" id="qz-start-btn">▶ Mulai</button>
+    </div>
+  </div>
+
+  <!-- Penampung timer dummy agar quiz-bridge.js tidak menjalankan tampilan #qz-timer sebelum klik Mulai -->
+  <span id="qz-bridge-timer" style="display:none;" aria-hidden="true"></span>
+
+  <script src="./quiz-bridge.js"></script>
+  <script>
+    const { escapeHtml } = window.NeopediaQuizBridge;
+    const root = document.getElementById('stage');
+    let cleanups = [];
+    function addCleanup(fn) { cleanups.push(fn); }
+    function addTimeout(fn, ms) { const id = setTimeout(fn, ms); addCleanup(() => clearTimeout(id)); return id; }
+    function runCleanups() { while (cleanups.length) { try { cleanups.pop()(); } catch (e) {} } }
+
+    // Helper balapan 2 pemain
+    function sendRaceProgress(p1, p2, total) {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({
+          source: 'neopedia-quiz',
+          type: 'PROGRESS',
+          payload: { p1: Number(p1) || 0, p2: Number(p2) || 0, total: Math.max(1, Number(total) || 1) }
+        }, '*');
+      }
+    }
+
+    function sendRaceComplete(winner, p1Score, p2Score) {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({
+          source: 'neopedia-quiz',
+          type: 'COMPLETE',
+          payload: {
+            modePemain: 2,
+            winner: Number(winner) || 0,
+            p1: Number(p1Score) || 0,
+            p2: Number(p2Score) || 0
+          }
+        }, '*');
+      }
+    }
+
+    // Helper Zoom Halaman
+    const ZOOM_STORAGE_KEY = 'neopedia_quiz_zoom';
+    const ZOOM_MIN = 50;
+    const ZOOM_MAX = 150;
+    const ZOOM_STEP = 10;
+    let currentZoom = 100;
+
+    function clampZoom(val) {
+      const n = Math.round(Number(val) / ZOOM_STEP) * ZOOM_STEP;
+      if (!Number.isFinite(n)) return 100;
+      return Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, n));
+    }
+
+    function applyPageZoom(val, persist) {
+      currentZoom = clampZoom(val);
+      const scale = currentZoom / 100;
+      const supportsZoom = (typeof CSS !== 'undefined' && CSS.supports && CSS.supports('zoom', '1')) || ('zoom' in document.documentElement.style);
+
+      if (supportsZoom) {
+        root.style.zoom = String(scale);
+        root.style.transform = '';
+        root.style.transformOrigin = '';
+        root.style.width = '100%';
+      } else {
+        root.style.zoom = '';
+        root.style.transformOrigin = 'top center';
+        root.style.transform = scale === 1 ? '' : `scale(${scale})`;
+        root.style.width = scale < 1 ? `${(100 / scale).toFixed(2)}%` : '100%';
+      }
+
+      const resetBtn = document.getElementById('qz-zoom-reset');
+      const outBtn = document.getElementById('qz-zoom-out');
+      const inBtn = document.getElementById('qz-zoom-in');
+      if (resetBtn) resetBtn.textContent = `${currentZoom}%`;
+      if (outBtn) outBtn.disabled = currentZoom <= ZOOM_MIN;
+      if (inBtn) inBtn.disabled = currentZoom >= ZOOM_MAX;
+
+      if (persist) {
+        try {
+          if (currentZoom === 100) localStorage.removeItem(ZOOM_STORAGE_KEY);
+          else localStorage.setItem(ZOOM_STORAGE_KEY, String(currentZoom));
+        } catch (e) {}
+      }
+    }
+
+    function initZoomControls() {
+      let saved = 100;
+      try {
+        const raw = localStorage.getItem(ZOOM_STORAGE_KEY);
+        if (raw !== null) saved = Number(raw);
+      } catch (e) {}
+      applyPageZoom(saved, false);
+
+      const outBtn = document.getElementById('qz-zoom-out');
+      const inBtn = document.getElementById('qz-zoom-in');
+      const resetBtn = document.getElementById('qz-zoom-reset');
+      if (outBtn) outBtn.onclick = () => applyPageZoom(currentZoom - ZOOM_STEP, true);
+      if (inBtn) inBtn.onclick = () => applyPageZoom(currentZoom + ZOOM_STEP, true);
+      if (resetBtn) resetBtn.onclick = () => applyPageZoom(100, true);
+    }
+
+    // Timer lokal & Jendela "Mulai"
+    const RACE_THEME_LABELS = {
+      balap_roket: '🚀 Balap Roket',
+      balap_mobil: '🏎️ Balap Mobil',
+      balap_lari: '🏃 Balap Lari'
+    };
+    let gameTimerInterval = null;
+    let gameStartMs = 0;
+    let gameElapsedSec = 0;
+
+    function formatTimer(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const mm = String(Math.floor(s / 60)).padStart(2, '0');
+      const ss = String(s % 60).padStart(2, '0');
+      return `${mm}:${ss}`;
+    }
+
+    function stopGameTimer() {
+      if (gameTimerInterval !== null) {
+        clearInterval(gameTimerInterval);
+        gameTimerInterval = null;
+      }
+      if (gameStartMs > 0) {
+        gameElapsedSec = Math.floor((Date.now() - gameStartMs) / 1000);
+        const timerEl = document.getElementById('qz-timer');
+        if (timerEl) timerEl.textContent = formatTimer(gameElapsedSec);
+      }
+    }
+
+    function resetGameTimer() {
+      stopGameTimer();
+      gameStartMs = 0;
+      gameElapsedSec = 0;
+      const timerEl = document.getElementById('qz-timer');
+      if (timerEl) timerEl.textContent = '00:00';
+    }
+
+    function startGameTimer() {
+      resetGameTimer();
+      gameStartMs = Date.now();
+      gameTimerInterval = setInterval(() => {
+        gameElapsedSec = Math.floor((Date.now() - gameStartMs) / 1000);
+        const timerEl = document.getElementById('qz-timer');
+        if (timerEl) timerEl.textContent = formatTimer(gameElapsedSec);
+      }, 500);
+    }
+
+    function showStartOverlay(opts, onStart) {
+      const overlay = document.getElementById('qz-start-overlay');
+      const iconEl = document.getElementById('qz-start-icon');
+      const badgeEl = document.getElementById('qz-start-badge');
+      const titleEl = document.getElementById('qz-start-title');
+      const descEl = document.getElementById('qz-start-desc');
+      const metaEl = document.getElementById('qz-start-meta');
+      const startBtn = document.getElementById('qz-start-btn');
+
+      if (!overlay || !startBtn) {
+        startGameTimer();
+        onStart();
+        return;
+      }
+
+      if (iconEl) iconEl.textContent = opts.icon || '🎮';
+      if (badgeEl) badgeEl.textContent = opts.badge || 'Permainan Edukasi';
+      if (titleEl) titleEl.textContent = opts.title || 'Mulai Kuis';
+      if (descEl) descEl.textContent = opts.desc || 'Siap bermain? Tekan tombol Mulai di bawah!';
+      if (metaEl) {
+        metaEl.innerHTML = (opts.chips || [])
+          .filter(Boolean)
+          .map((txt) => `<span class="start-chip">${escapeHtml(txt)}</span>`)
+          .join('');
+      }
+
+      startBtn.onclick = () => {
+        startBtn.onclick = null;
+        overlay.classList.remove('active');
+        startGameTimer();
+        onStart();
+      };
+
+      overlay.classList.add('active');
+      setTimeout(() => {
+        try { startBtn.focus({ preventScroll: true }); } catch (e) {}
+      }, 60);
+    }
+
+    const MAX_LIVES = 5;
+    const MOOD_MAP = {
+      5: '😄 Aman!',
+      4: '🙂 Semangat!',
+      3: '😮 Hati-hati!',
+      2: '😟 Waspada!',
+      1: '😰 1 Apel Lagi!',
+      0: '😵 Apel Habis'
+    };
+
+    function getValidHangmanItems(quizObj) {
+      const seen = new Set();
+      const list = [];
+      (quizObj.items || []).forEach((it) => {
+        const kata = String((it && (it.kata || it.col1)) || '').toUpperCase().replace(/[^A-Z]/g, '');
+        if (kata.length >= 2 && !seen.has(kata)) {
+          seen.add(kata);
+          const petunjuk = String((it && (it.petunjuk || it.col2)) || '').trim() || `Tebak kata (${kata.length} huruf)`;
+          list.push({ kata, petunjuk });
+        }
+      });
+      return list;
+    }
+
+    // SVG Pohon 5 Apel ramah anak (tanpa ID agar aman dipakai ganda di mode 2 pemain)
+    function buildAppleTreeSvgHtml() {
+      return `
+        <svg class="hm-tree-svg" viewBox="0 0 110 92" aria-hidden="true">
+          <!-- Rumput dasar -->
+          <ellipse cx="55" cy="84" rx="44" ry="6" fill="#bbf7d0" />
+          <!-- Batang pohon -->
+          <path d="M47 82 L49 52 L61 52 L63 82 Z" fill="#92400e" />
+          <path d="M51 58 L41 47" stroke="#92400e" stroke-width="4" stroke-linecap="round" />
+          <path d="M59 56 L70 46" stroke="#92400e" stroke-width="4" stroke-linecap="round" />
+          <!-- Dedaunan rimbun -->
+          <circle cx="34" cy="40" r="19" fill="#22c55e" />
+          <circle cx="76" cy="40" r="19" fill="#22c55e" />
+          <circle cx="55" cy="24" r="22" fill="#16a34a" />
+          <circle cx="55" cy="40" r="21" fill="#4ade80" opacity="0.45" />
+          <!-- 5 Apel Segar (data-apple 1..5) -->
+          <g class="hm-apple" data-apple="1">
+            <path d="M31 32 Q32 28 34 29" stroke="#78350f" stroke-width="1.6" fill="none" stroke-linecap="round" />
+            <circle cx="31" cy="37" r="6.5" fill="#ef4444" stroke="#b91c1c" stroke-width="1.2" />
+            <circle cx="28.8" cy="34.8" r="1.8" fill="#fecaca" />
+          </g>
+          <g class="hm-apple" data-apple="2">
+            <path d="M55 15 Q56 11 58 12" stroke="#78350f" stroke-width="1.6" fill="none" stroke-linecap="round" />
+            <circle cx="55" cy="20" r="6.5" fill="#ef4444" stroke="#b91c1c" stroke-width="1.2" />
+            <circle cx="52.8" cy="17.8" r="1.8" fill="#fecaca" />
+          </g>
+          <g class="hm-apple" data-apple="3">
+            <path d="M78 32 Q79 28 81 29" stroke="#78350f" stroke-width="1.6" fill="none" stroke-linecap="round" />
+            <circle cx="78" cy="37" r="6.5" fill="#ef4444" stroke="#b91c1c" stroke-width="1.2" />
+            <circle cx="75.8" cy="34.8" r="1.8" fill="#fecaca" />
+          </g>
+          <g class="hm-apple" data-apple="4">
+            <path d="M44 45 Q45 41 47 42" stroke="#78350f" stroke-width="1.6" fill="none" stroke-linecap="round" />
+            <circle cx="44" cy="50" r="6.5" fill="#ef4444" stroke="#b91c1c" stroke-width="1.2" />
+            <circle cx="41.8" cy="47.8" r="1.8" fill="#fecaca" />
+          </g>
+          <g class="hm-apple" data-apple="5">
+            <path d="M66 44 Q67 40 69 41" stroke="#78350f" stroke-width="1.6" fill="none" stroke-linecap="round" />
+            <circle cx="66" cy="49" r="6.5" fill="#ef4444" stroke="#b91c1c" stroke-width="1.2" />
+            <circle cx="63.8" cy="46.8" r="1.8" fill="#fecaca" />
+          </g>
+        </svg>`;
+    }
+
+    function buildQwertyKeyboardHtml() {
+      const row1 = 'QWERTYUIOP'.split('');
+      const row2 = 'ASDFGHJKL'.split('');
+      const row3 = 'ZXCVBNM'.split('');
+      const keyBtn = (ch) => `<button type="button" class="qw-key" data-key="${ch}" aria-label="Huruf ${ch}">${ch}</button>`;
+      return (
+        `<div class="hm-qwerty-wrap" role="group" aria-label="Keyboard QWERTY">` +
+          `<div class="hm-qwerty-grid">` +
+            row1.map(keyBtn).join('') +
+            `<div class="qw-spacer" aria-hidden="true"></div>` +
+            row2.map(keyBtn).join('') +
+            `<div class="qw-spacer" aria-hidden="true"></div>` +
+            `<div class="qw-spacer span-3" aria-hidden="true"></div>` +
+            row3.map(keyBtn).join('') +
+            `<div class="qw-spacer span-3" aria-hidden="true"></div>` +
+          `</div>` +
+        `</div>`
+      );
+    }
+
+    function renderHangmanPlayer(quizObj, stage, playerCtx) {
+      const items = getValidHangmanItems(quizObj);
+
+      if (!items.length) {
+        stage.innerHTML = '<div class="empty-state">Daftar kata belum valid (minimal 1 kata dengan huruf A-Z minimal 2 huruf).</div>';
+        return;
+      }
+
+      const total = items.length;
+      const isSinglePlayer = !(playerCtx && playerCtx.mode === 2);
+      let idx = 0;
+      let solvedWords = 0;
+      let score = 0;
+      let lives = MAX_LIVES;
+      let guessed = new Set();
+      let hintedLetters = new Set();
+      let hintUsed = false;
+      let locked = false;
+      let completed = false;
+
+      const lifeDotsHtml = Array.from({ length: MAX_LIVES }, (_, i) =>
+        `<span class="hm-life-dot" data-life-dot="${i + 1}" aria-hidden="true">🍎</span>`
+      ).join('');
+
+      stage.innerHTML = `
+        <div class="hm-layout">
+          <div class="hm-status-bar">
+            <div class="hm-progress-wrap">
+              <div class="hm-progress-track"><div class="hm-progress-fill"></div></div>
+              <span class="hm-counter">0 / ${total}</span>
+            </div>
+            <span class="hm-score-pill">Skor: <b class="hm-score-val">0</b></span>
+          </div>
+
+          <div class="hm-hero-box">
+            <div class="hm-tree-panel">
+              ${buildAppleTreeSvgHtml()}
+              <div class="hm-lives-row" aria-label="Sisa nyawa apel">${lifeDotsHtml}</div>
+            </div>
+            <div class="hm-clue-col">
+              <div class="hm-clue-top">
+                <span class="hm-clue-badge"></span>
+                <span class="hm-mood-chip"></span>
+              </div>
+              <div class="hm-clue-text"></div>
+              <div class="hm-clue-actions">
+                <button type="button" class="hm-hint-btn">💡 Bantu 1 Huruf</button>
+                <span class="hm-word-meta"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hm-word-area">
+            <div class="hm-slots-wrap" aria-live="polite"></div>
+            <div class="hm-feedback">Pilih huruf pada keyboard di bawah!</div>
+          </div>
+
+          ${buildQwertyKeyboardHtml()}
+        </div>`;
+
+      if (playerCtx && playerCtx.onProgress) {
+        playerCtx.onProgress(0, total);
+      }
+
+      const progressFillEl = stage.querySelector('.hm-progress-fill');
+      const counterEl = stage.querySelector('.hm-counter');
+      const scoreEl = stage.querySelector('.hm-score-val');
+      const treePanelEl = stage.querySelector('.hm-tree-panel');
+      const clueBadgeEl = stage.querySelector('.hm-clue-badge');
+      const moodChipEl = stage.querySelector('.hm-mood-chip');
+      const clueTextEl = stage.querySelector('.hm-clue-text');
+      const hintBtnEl = stage.querySelector('.hm-hint-btn');
+      const wordMetaEl = stage.querySelector('.hm-word-meta');
+      const slotsWrapEl = stage.querySelector('.hm-slots-wrap');
+      const feedbackEl = stage.querySelector('.hm-feedback');
+      const keyButtons = Array.from(stage.querySelectorAll('.qw-key'));
+
+      function updateStatusUI() {
+        const pct = total ? Math.round((idx / total) * 100) : 0;
+        if (progressFillEl) progressFillEl.style.width = `${pct}%`;
+        if (counterEl) counterEl.textContent = `${idx} / ${total}`;
+        if (scoreEl) scoreEl.textContent = String(score);
+      }
+
+      function updateLivesUI(shakeTree) {
+        for (let i = 1; i <= MAX_LIVES; i++) {
+          const isLost = i > lives;
+          const appleEl = stage.querySelector(`.hm-apple[data-apple="${i}"]`);
+          const dotEl = stage.querySelector(`.hm-life-dot[data-life-dot="${i}"]`);
+          if (appleEl) appleEl.classList.toggle('is-fallen', isLost);
+          if (dotEl) dotEl.classList.toggle('is-lost', isLost);
+        }
+        if (moodChipEl) moodChipEl.textContent = MOOD_MAP[lives] || MOOD_MAP[0];
+        if (shakeTree && treePanelEl) {
+          treePanelEl.classList.remove('is-shaking');
+          void treePanelEl.offsetWidth;
+          treePanelEl.classList.add('is-shaking');
+        }
+      }
+
+      function setAllKeysDisabled(disabled) {
+        keyButtons.forEach((b) => { b.disabled = disabled; });
+        if (hintBtnEl) hintBtnEl.disabled = disabled || hintUsed;
+      }
+
+      function renderSlots(word, stateMode, revealLetter) {
+        const html = word.split('').map((ch) => {
+          const isShown = guessed.has(ch) || stateMode === 'won' || stateMode === 'missed';
+          const cls = ['hm-slot'];
+          if (stateMode === 'won') cls.push('is-won');
+          else if (stateMode === 'missed') {
+            cls.push(guessed.has(ch) ? (hintedLetters.has(ch) ? 'is-hinted' : 'is-revealed') : 'is-missed');
+          } else if (isShown) {
+            cls.push(hintedLetters.has(ch) ? 'is-hinted' : 'is-revealed');
+          }
+          if (revealLetter && ch === revealLetter && stateMode === 'playing') {
+            cls.push(hintedLetters.has(ch) ? 'is-hinted' : 'is-revealed');
+          }
+          return `<div class="${cls.join(' ')}" aria-label="${isShown ? ch : 'kosong'}">${isShown ? ch : ''}</div>`;
+        }).join('');
+        slotsWrapEl.innerHTML = html;
+      }
+
+      function isWordComplete(word) {
+        for (let i = 0; i < word.length; i++) {
+          if (!guessed.has(word[i])) return false;
+        }
+        return true;
+      }
+
+      function loadCurrentWord() {
+        if (idx >= total) {
+          completed = true;
+          setAllKeysDisabled(true);
+          updateStatusUI();
+          feedbackEl.className = 'hm-feedback is-ok';
+          feedbackEl.textContent = `🎉 Selesai! Berhasil menebak ${solvedWords} dari ${total} kata.`;
+          if (playerCtx && playerCtx.onComplete) {
+            addTimeout(() => {
+              playerCtx.onComplete({
+                icon: '🍎',
+                title: solvedWords === total ? 'Tebak Kata Sempurna!' : 'Tebak Kata Tuntas!',
+                score
+              });
+            }, 350);
+          }
+          return;
+        }
+
+        const cur = items[idx];
+        lives = MAX_LIVES;
+        guessed = new Set();
+        hintedLetters = new Set();
+        hintUsed = false;
+        locked = false;
+
+        keyButtons.forEach((b) => {
+          b.disabled = false;
+          b.classList.remove('is-correct', 'is-wrong', 'is-pressed');
+        });
+        if (hintBtnEl) {
+          hintBtnEl.disabled = false;
+          hintBtnEl.textContent = '💡 Bantu 1 Huruf';
+        }
+
+        if (clueBadgeEl) clueBadgeEl.textContent = `Kata ${idx + 1} dari ${total}`;
+        if (clueTextEl) clueTextEl.textContent = cur.petunjuk;
+        if (wordMetaEl) wordMetaEl.textContent = `${cur.kata.length} huruf • ${MAX_LIVES} nyawa`;
+
+        feedbackEl.className = 'hm-feedback';
+        feedbackEl.textContent = 'Pilih huruf pada keyboard QWERTY di bawah!';
+
+        updateStatusUI();
+        updateLivesUI(false);
+        renderSlots(cur.kata, 'playing', '');
+      }
+
+      function finishWord(didWin) {
+        locked = true;
+        const cur = items[idx];
+        setAllKeysDisabled(true);
+
+        if (didWin) {
+          solvedWords++;
+          const wrongCount = MAX_LIVES - lives;
+          const wordPts = Math.max(20, 100 - wrongCount * 15 - (hintUsed ? 20 : 0));
+          score += wordPts;
+          renderSlots(cur.kata, 'won', '');
+          feedbackEl.className = 'hm-feedback is-ok';
+          feedbackEl.textContent = `🎉 Benar! Kata: "${cur.kata}" (+${wordPts} poin)`;
+
+          // Majukan kucing di arena balapan hanya untuk kata yang berhasil ditebak
+          if (playerCtx && playerCtx.onProgress) {
+            playerCtx.onProgress(solvedWords, total);
+          }
+        } else {
+          renderSlots(cur.kata, 'missed', '');
+          feedbackEl.className = 'hm-feedback is-err';
+          feedbackEl.textContent = `😢 Apel habis! Jawabannya: "${cur.kata}"`;
+        }
+
+        idx++;
+        updateStatusUI();
+
+        addTimeout(() => {
+          loadCurrentWord();
+        }, didWin ? 900 : 1400);
+      }
+
+      function guessLetter(ch, fromHint) {
+        if (locked || completed || idx >= total) return;
+        const letter = String(ch || '').toUpperCase().replace(/[^A-Z]/g, '');
+        if (!letter || guessed.has(letter)) return;
+
+        const cur = items[idx];
+        const keyBtn = stage.querySelector(`.qw-key[data-key="${letter}"]`);
+        guessed.add(letter);
+
+        if (cur.kata.indexOf(letter) !== -1) {
+          if (fromHint) hintedLetters.add(letter);
+          if (keyBtn) {
+            keyBtn.classList.add('is-correct');
+            keyBtn.disabled = true;
+          }
+          renderSlots(cur.kata, 'playing', letter);
+          const hitCount = cur.kata.split('').filter((c) => c === letter).length;
+          if (fromHint) {
+            feedbackEl.className = 'hm-feedback is-hint';
+            feedbackEl.textContent = `💡 Bantuan dibuka: huruf "${letter}" (${hitCount} kotak)`;
+          } else {
+            feedbackEl.className = 'hm-feedback is-ok';
+            feedbackEl.textContent = `✓ Mantap! Huruf "${letter}" ada (${hitCount} kotak)`;
+          }
+
+          if (isWordComplete(cur.kata)) {
+            finishWord(true);
+          }
+        } else {
+          lives = Math.max(0, lives - 1);
+          if (keyBtn) {
+            keyBtn.classList.add('is-wrong');
+            keyBtn.disabled = true;
+          }
+          updateLivesUI(true);
+          feedbackEl.className = 'hm-feedback is-err';
+          feedbackEl.textContent = lives > 0
+            ? `✗ Tidak ada huruf "${letter}". Sisa ${lives} apel!`
+            : `✗ Tidak ada huruf "${letter}".`;
+
+          if (lives <= 0) {
+            finishWord(false);
+          }
+        }
+      }
+
+      function triggerHint() {
+        if (locked || completed || hintUsed || idx >= total) return;
+        const cur = items[idx];
+        const remaining = Array.from(new Set(cur.kata.split('').filter((c) => !guessed.has(c))));
+        if (!remaining.length) return;
+        hintUsed = true;
+        if (hintBtnEl) {
+          hintBtnEl.disabled = true;
+          hintBtnEl.textContent = '💡 Bantuan Terpakai';
+        }
+        const pick = remaining[Math.floor(Math.random() * remaining.length)];
+        guessLetter(pick, true);
+      }
+
+      // Tombol Bantuan 1 Huruf
+      hintBtnEl.addEventListener('click', triggerHint);
+
+      // Keyboard QWERTY on-page (pointerdown tanpa delay + dukung multi-touch P1/P2 bersamaan)
+      keyButtons.forEach((btn) => {
+        const ch = btn.dataset.key;
+        btn.addEventListener('pointerdown', (e) => {
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
+          e.preventDefault();
+          if (locked || completed || btn.disabled) return;
+          btn.classList.add('is-pressed');
+          guessLetter(ch, false);
+          addTimeout(() => btn.classList.remove('is-pressed'), 110);
+        });
+        btn.addEventListener('click', (e) => {
+          if (e.detail === 0) guessLetter(ch, false);
+        });
+      });
+
+      // Dukungan keyboard fisik khusus mode 1 pemain di desktop/laptop
+      if (isSinglePlayer) {
+        const onKeyDown = (e) => {
+          if (locked || completed) return;
+          if (e.ctrlKey || e.metaKey || e.altKey) return;
+          const overlay = document.getElementById('qz-start-overlay');
+          if (overlay && overlay.classList.contains('active')) return;
+          if (/^[a-zA-Z]$/.test(e.key)) {
+            const ch = e.key.toUpperCase();
+            e.preventDefault();
+            const btn = stage.querySelector(`.qw-key[data-key="${ch}"]`);
+            if (btn && !btn.disabled) {
+              btn.classList.add('is-pressed');
+              addTimeout(() => btn.classList.remove('is-pressed'), 110);
+              guessLetter(ch, false);
+            }
+          }
+        };
+        window.addEventListener('keydown', onKeyDown);
+        addCleanup(() => window.removeEventListener('keydown', onKeyDown));
+      }
+
+      loadCurrentWord();
+    }
+
+    function startQuizBoard(quiz) {
+      if (Number(quiz.playerMode) === 2) {
+        root.innerHTML =
+          `<div class="dual">` +
+            `<div class="pane p1" id="pane-p1"><div class="pane-head"><span>Pemain 1</span><span id="st-p1">Bermain...</span></div><div id="s1"></div></div>` +
+            `<div class="pane p2" id="pane-p2"><div class="pane-head"><span>Pemain 2</span><span id="st-p2">Bermain...</span></div><div id="s2"></div></div>` +
+          `</div>`;
+        const results = {};
+        const finishOrder = [];
+        const initialTotal = Math.max(1, getValidHangmanItems(quiz).length);
+        const raceState = { p1: 0, p2: 0, total: initialTotal };
+        let finalized = false;
+
+        const updateRace = (p, done, total) => {
+          if (p === 1) raceState.p1 = done;
+          else if (p === 2) raceState.p2 = done;
+          if (Number(total) > 0) raceState.total = Number(total);
+          sendRaceProgress(raceState.p1, raceState.p2, raceState.total);
+        };
+
+        const finalize = () => {
+          if (finalized) return;
+          finalized = true;
+          stopGameTimer();
+          const r1 = results[1] || { score: 0 };
+          const r2 = results[2] || { score: 0 };
+          let winner = 0;
+          if (r1.score > r2.score) winner = 1;
+          else if (r2.score > r1.score) winner = 2;
+          else if (finishOrder.length > 0) winner = finishOrder[0];
+
+          sendRaceComplete(winner, r1.score, r2.score);
+        };
+
+        const finishCheck = (p, res) => {
+          if (results[p] !== undefined || finalized) return;
+          const bonus = finishOrder.length === 0 ? 25 : 0;
+          const total = Number((res && res.score) || 0) + bonus;
+          results[p] = { score: total };
+          finishOrder.push(p);
+          const stEl = document.getElementById('st-p' + p);
+          if (stEl) stEl.textContent = `Selesai (${total})`;
+          if (results[1] !== undefined && results[2] !== undefined) {
+            addTimeout(finalize, 350);
+          } else {
+            const pane = document.getElementById('pane-p' + p);
+            if (pane && !pane.querySelector('.done-veil')) {
+              const veil = document.createElement('div');
+              veil.className = 'done-veil';
+              veil.innerHTML = `<div style="font-size:38px;">🎉</div><h4>Pemain ${p} Selesai Duluan!</h4><p>Skor: <b>${total}</b> (+${bonus} Bonus Tercepat)</p><button type="button" class="btn btn-primary">Lihat Hasil Sekarang</button>`;
+              veil.querySelector('button').onclick = finalize;
+              pane.appendChild(veil);
+            }
+          }
+        };
+
+        renderHangmanPlayer(quiz, document.getElementById('s1'), {
+          mode: 2, playerNum: 1,
+          onProgress: (done, total) => updateRace(1, done, total),
+          onComplete: (r) => finishCheck(1, r)
+        });
+        renderHangmanPlayer(quiz, document.getElementById('s2'), {
+          mode: 2, playerNum: 2,
+          onProgress: (done, total) => updateRace(2, done, total),
+          onComplete: (r) => finishCheck(2, r)
+        });
+      } else {
+        root.innerHTML = `<div class="pane"><div id="s1"></div></div>`;
+        renderHangmanPlayer(quiz, document.getElementById('s1'), {
+          mode: 1, playerNum: 1,
+          onComplete: (r) => {
+            stopGameTimer();
+            window.NeopediaQuizBridge.complete(Object.assign({}, r, { waktuDetik: gameElapsedSec }));
+          }
+        });
+      }
+    }
+
+    function mountQuiz(quiz) {
+      runCleanups();
+      resetGameTimer();
+      root.innerHTML = '';
+      document.getElementById('qz-title').textContent = quiz.judul || 'Tebak Kata';
+
+      const isTwoP = Number(quiz.playerMode) === 2;
+      const validCount = getValidHangmanItems(quiz).length;
+      const chips = [
+        isTwoP ? '👥 2 Pemain' : '👤 1 Pemain',
+        `🔤 ${validCount} Kata`,
+        `🍎 ${MAX_LIVES} Nyawa/Kata`
+      ];
+      if (isTwoP && quiz.raceTheme && RACE_THEME_LABELS[quiz.raceTheme]) {
+        chips.push(RACE_THEME_LABELS[quiz.raceTheme]);
+      }
+
+      showStartOverlay({
+        icon: '🍎',
+        badge: 'Tebak Kata',
+        title: quiz.judul || 'Tebak Kata',
+        desc: quiz.deskripsi || 'Tebak huruf tersembunyi berdasarkan petunjuk sebelum 5 apel jatuh dari pohon!',
+        chips
+      }, () => startQuizBoard(quiz));
+    }
+
+    initZoomControls();
+    window.NeopediaQuizBridge.init({
+      stageEl: root,
+      timerEl: document.getElementById('qz-bridge-timer'),
+      render: mountQuiz
+    });
+  </script>
+</body>
+</html>
