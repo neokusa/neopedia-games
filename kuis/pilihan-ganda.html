@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pilihan Ganda - Neopedia</title>
+
+  <!-- Font Fredoka (judul/badge huruf A-D/tombol besar) & Quicksand (teks biasa) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" />
+
+  <style>
+    :root {
+      --primary:#f7630c;
+      --primary-lip:#c2410c;
+      --pane-accent:#f7630c;
+      --pane-accent-lip:#c2410c;
+      --pane-accent-soft:rgba(247,99,12,.1);
+      --pane-accent-border:rgba(247,99,12,.28);
+      --bg:#f8fafc;
+      --card:#fff;
+      --bg-card-soft:#f1f5f9;
+      --border:#e2e8f0;
+      --border-strong:#cbd5e1;
+      --text:#0f172a;
+      --muted:#64748b;
+      --accent-yellow:#ffd43b;
+      --ok:#10b981;
+      --ok-lip:#047857;
+      --ok-soft:rgba(16,185,129,.12);
+      --bad:#ef4444;
+      --bad-lip:#b91c1c;
+      --bad-soft:rgba(239,68,68,.12);
+      --font-display:'Fredoka', sans-serif;
+      --font-body:'Quicksand', sans-serif;
+    }
+
+    * { box-sizing:border-box; }
+    html, body { height:100%; }
+    body {
+      margin:0;
+      padding:12px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      overflow:hidden;
+      font-family:var(--font-body);
+      font-weight:600;
+      background:var(--bg);
+      color:var(--text);
+    }
+    button, input, select, textarea { font-family:var(--font-body); }
+
+    /* Topbar sticky + kontrol zoom */
+    .topbar {
+      flex-shrink:0;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:8px;
+      font-size:13px;
+      font-weight:700;
+      color:var(--muted);
+    }
+    #qz-title {
+      font-family:var(--font-display);
+      font-size:17px;
+      font-weight:700;
+      color:var(--text);
+      line-height:1.2;
+    }
+    .topbar-right {
+      display:flex;
+      align-items:center;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    .zoom-controls {
+      display:inline-flex;
+      align-items:center;
+      gap:2px;
+      background:var(--card);
+      border:1.5px solid var(--border);
+      border-radius:999px;
+      padding:2px;
+    }
+    .zoom-btn, .zoom-val {
+      border:0;
+      background:transparent;
+      color:var(--text);
+      font-family:var(--font-body);
+      font-weight:700;
+      cursor:pointer;
+      border-radius:999px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      transition:background .15s, color .15s;
+    }
+    .zoom-btn {
+      width:26px;
+      height:26px;
+      font-size:16px;
+      line-height:1;
+    }
+    .zoom-val {
+      min-width:44px;
+      height:26px;
+      padding:0 6px;
+      font-size:12px;
+      color:var(--primary);
+    }
+    .zoom-btn:hover:not(:disabled),
+    .zoom-val:hover {
+      background:rgba(247,99,12,.12);
+      color:var(--primary);
+    }
+    .zoom-btn:disabled { opacity:.35; cursor:not-allowed; }
+    .timer-pill {
+      display:inline-flex;
+      align-items:center;
+      gap:4px;
+      padding:5px 11px;
+      border-radius:999px;
+      background:var(--card);
+      border:1.5px solid var(--border);
+      font-size:12.5px;
+      font-weight:700;
+      color:var(--muted);
+    }
+    .timer-pill b { color:var(--text); font-weight:700; }
+
+    /* Wadah scroll khusus agar topbar & modal tidak ikut ter-zoom */
+    #stage-wrap {
+      flex:1 1 auto;
+      min-height:0;
+      width:100%;
+      overflow:auto;
+      -webkit-overflow-scrolling:touch;
+    }
+    #stage {
+      width:100%;
+      margin:0 auto;
+    }
+
+    .dual { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .pane {
+      position:relative;
+      background:var(--card);
+      border:2px solid var(--border);
+      border-radius:16px;
+      padding:12px;
+    }
+    .pane.p1 {
+      border-color:#f7630c;
+      --pane-accent:#f7630c;
+      --pane-accent-lip:#c2410c;
+      --pane-accent-soft:rgba(247,99,12,.1);
+      --pane-accent-border:rgba(247,99,12,.28);
+    }
+    .pane.p2 {
+      border-color:#2563eb;
+      --pane-accent:#2563eb;
+      --pane-accent-lip:#1d4ed8;
+      --pane-accent-soft:rgba(37,99,235,.1);
+      --pane-accent-border:rgba(37,99,235,.28);
+    }
+    .pane-head {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      color:#fff;
+      font-family:var(--font-display);
+      font-weight:600;
+      font-size:14px;
+      letter-spacing:.2px;
+      padding:6px 10px;
+      border-radius:10px;
+      margin-bottom:10px;
+      background:var(--pane-accent);
+    }
+
+    /* Bar progres & ringkasan Benar/Salah/Skor */
+    .qz-progress-bar {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:var(--bg);
+      border:1.5px solid var(--border);
+      border-radius:12px;
+      padding:8px 12px;
+      margin-bottom:8px;
+      font-family:var(--font-body);
+      font-size:12.5px;
+      font-weight:700;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    .pg-tally {
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      font-size:12px;
+    }
+    .pg-tally .ok-cnt { color:#059669; }
+    .pg-tally .bad-cnt { color:#dc2626; }
+    .pg-score-val { color:var(--pane-accent); }
+
+    .pg-meter {
+      width:100%;
+      height:6px;
+      border-radius:999px;
+      background:var(--border);
+      overflow:hidden;
+      margin-bottom:12px;
+    }
+    .pg-meter-fill {
+      height:100%;
+      width:0%;
+      border-radius:999px;
+      background:var(--pane-accent);
+      transition:width .35s ease;
+    }
+
+    /* Bagian Soal */
+    .pg-panel {
+      width:100%;
+      max-width:680px;
+      margin:0 auto;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      animation:pgEnter .28s ease;
+    }
+    @keyframes pgEnter {
+      from { opacity:0; transform:translateY(8px); }
+      to { opacity:1; transform:translateY(0); }
+    }
+    .pg-question-card {
+      background:linear-gradient(135deg, var(--pane-accent-soft), rgba(56,189,248,.08));
+      border:2px solid var(--pane-accent-border);
+      border-radius:16px;
+      padding:16px 16px 18px;
+      text-align:center;
+    }
+    .pg-question-card h4 {
+      margin:0 0 8px;
+      font-family:var(--font-body);
+      font-size:11.5px;
+      font-weight:700;
+      text-transform:uppercase;
+      letter-spacing:.55px;
+      color:var(--pane-accent);
+    }
+    .pg-question-img {
+      display:block;
+      max-width:100%;
+      max-height:190px;
+      margin:0 auto 10px;
+      border-radius:12px;
+      border:2px solid var(--border);
+      object-fit:contain;
+      background:#fff;
+    }
+    .pg-question-text {
+      margin:0;
+      font-family:var(--font-body);
+      font-size:clamp(17px, 2.8vw, 22px);
+      font-weight:700;
+      line-height:1.45;
+      color:var(--text);
+      word-break:break-word;
+      overflow-wrap:anywhere;
+    }
+    .pg-question-text.is-medium { font-size:clamp(15.5px, 2.3vw, 18.5px); }
+    .pg-question-text.is-long { font-size:clamp(14px, 2vw, 16px); line-height:1.5; text-align:left; }
+
+    /* Bagian Pilihan Jawaban A B C D */
+    .pg-options-grid {
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0, 1fr));
+      gap:10px;
+      user-select:none;
+      -webkit-user-select:none;
+    }
+    .pg-options-grid.is-stacked {
+      grid-template-columns:1fr;
+    }
+    .pg-opt-btn {
+      width:100%;
+      min-height:58px;
+      padding:10px 12px;
+      border:2px solid var(--border);
+      border-radius:15px;
+      background:var(--card);
+      color:var(--text);
+      font-family:var(--font-body);
+      font-size:15px;
+      font-weight:700;
+      line-height:1.35;
+      text-align:left;
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      gap:11px;
+      touch-action:manipulation;
+      box-shadow:0 4px 0 var(--border-strong);
+      transition:transform .1s ease, box-shadow .1s ease, border-color .15s ease, background .15s ease, opacity .18s ease;
+    }
+    .pg-opt-btn:hover:not(:disabled) {
+      border-color:var(--pane-accent);
+      background:var(--pane-accent-soft);
+      transform:translateY(-1px);
+      box-shadow:0 5px 0 var(--pane-accent-border);
+    }
+    .pg-opt-btn:active:not(:disabled),
+    .pg-opt-btn.is-pressed {
+      transform:translateY(2px);
+      box-shadow:0 1px 0 var(--border-strong);
+    }
+    .pg-opt-btn:focus-visible {
+      outline:2.5px solid var(--accent-yellow);
+      outline-offset:2px;
+    }
+    .pg-opt-btn:disabled { cursor:default; }
+    .pg-opt-btn.is-dimmed { opacity:.55; }
+
+    .pg-opt-letter {
+      flex-shrink:0;
+      width:36px;
+      height:36px;
+      border-radius:11px;
+      background:var(--bg-card-soft);
+      border:1.5px solid var(--border-strong);
+      color:var(--pane-accent);
+      font-family:var(--font-display);
+      font-size:17px;
+      font-weight:700;
+      line-height:1;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      transition:background .15s ease, color .15s ease, border-color .15s ease;
+    }
+    .pg-opt-btn:hover:not(:disabled) .pg-opt-letter {
+      background:var(--pane-accent);
+      border-color:var(--pane-accent);
+      color:#fff;
+    }
+    .pg-opt-text {
+      flex:1 1 auto;
+      min-width:0;
+      word-break:break-word;
+      overflow-wrap:anywhere;
+    }
+    .pg-opt-status {
+      flex-shrink:0;
+      font-size:16px;
+      font-weight:700;
+      line-height:1;
+      display:none;
+    }
+
+    /* Status Benar / Salah */
+    .pg-opt-btn.is-correct {
+      background:var(--ok-soft);
+      border-color:var(--ok);
+      color:#065f46;
+      box-shadow:0 4px 0 var(--ok-lip);
+      animation:pgPop .28s ease;
+    }
+    .pg-opt-btn.is-correct .pg-opt-letter {
+      background:var(--ok);
+      border-color:var(--ok);
+      color:#fff;
+    }
+    .pg-opt-btn.is-correct .pg-opt-status {
+      display:inline-flex;
+      color:#059669;
+    }
+
+    .pg-opt-btn.is-wrong {
+      background:var(--bad-soft);
+      border-color:var(--bad);
+      color:#991b1b;
+      box-shadow:0 4px 0 var(--bad-lip);
+      animation:pgShake .32s ease;
+    }
+    .pg-opt-btn.is-wrong .pg-opt-letter {
+      background:var(--bad);
+      border-color:var(--bad);
+      color:#fff;
+    }
+    .pg-opt-btn.is-wrong .pg-opt-status {
+      display:inline-flex;
+      color:#dc2626;
+    }
+
+    @keyframes pgPop {
+      0% { transform:scale(1); }
+      45% { transform:scale(1.025); }
+      100% { transform:scale(1); }
+    }
+    @keyframes pgShake {
+      0%, 100% { transform:translateX(0); }
+      22% { transform:translateX(-6px); }
+      55% { transform:translateX(6px); }
+      80% { transform:translateX(-3px); }
+    }
+
+    /* Bar umpan balik & tombol Lanjut opsional saat salah */
+    .pg-feedback-row {
+      min-height:36px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:10px;
+      padding:6px 10px;
+      border-radius:12px;
+      background:transparent;
+      font-family:var(--font-body);
+      font-size:13px;
+      font-weight:700;
+      text-align:center;
+      color:var(--muted);
+    }
+    .pg-feedback-row.ok {
+      background:var(--ok-soft);
+      color:#047857;
+    }
+    .pg-feedback-row.bad {
+      background:var(--bad-soft);
+      color:#b91c1c;
+    }
+    .pg-feedback-text {
+      min-width:0;
+      word-break:break-word;
+    }
+    .pg-next-btn {
+      display:none;
+      align-items:center;
+      gap:4px;
+      padding:6px 13px;
+      border:0;
+      border-radius:999px;
+      background:var(--pane-accent);
+      color:#fff;
+      font-family:var(--font-body);
+      font-size:12px;
+      font-weight:700;
+      cursor:pointer;
+      box-shadow:0 2px 0 var(--pane-accent-lip);
+    }
+    .pg-next-btn:hover { filter:brightness(1.06); }
+    .pg-next-btn:active { transform:translateY(1px); }
+
+    .pg-hint-kbd {
+      margin:-4px 0 0;
+      text-align:center;
+      font-size:11.5px;
+      font-weight:600;
+      color:var(--muted);
+    }
+
+    .empty-state { text-align:center; padding:24px; color:var(--muted); font-size:14px; font-weight:600; }
+    .done-veil { position:absolute; inset:0; background:rgba(15,23,42,.82); color:#fff; border-radius:14px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:16px; gap:6px; z-index:20; }
+    .done-veil h4 { margin:0; font-family:var(--font-display); font-weight:700; font-size:20px; color:#ffd43b; }
+    .done-veil p { margin:0 0 8px; font-size:13.5px; font-weight:600; }
+    .btn {
+      border:1.5px solid var(--border);
+      background:#fff;
+      color:var(--text);
+      padding:8px 14px;
+      border-radius:10px;
+      font-family:var(--font-body);
+      font-weight:700;
+      cursor:pointer;
+      font-size:13px;
+    }
+    .btn-primary { background:var(--primary); border-color:var(--primary); color:#fff; }
+
+    /* Jendela "Mulai" sebelum game dimulai */
+    .start-overlay {
+      position:fixed;
+      inset:0;
+      z-index:900;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:16px;
+      background:rgba(15,23,42,.58);
+      backdrop-filter:blur(6px);
+      -webkit-backdrop-filter:blur(6px);
+    }
+    .start-overlay.active { display:flex; }
+    .start-card {
+      width:100%;
+      max-width:410px;
+      background:var(--card);
+      border:2.5px solid var(--border);
+      border-radius:26px;
+      padding:26px 22px 22px;
+      text-align:center;
+      box-shadow:0 7px 0 #cbd5e1, 0 22px 48px rgba(15,23,42,.28);
+      animation:qzPopIn .35s cubic-bezier(.34,1.56,.64,1);
+    }
+    @keyframes qzPopIn {
+      from { opacity:0; transform:scale(.88) translateY(12px); }
+      to { opacity:1; transform:scale(1) translateY(0); }
+    }
+    .start-icon {
+      width:68px;
+      height:68px;
+      margin:0 auto 10px;
+      border-radius:20px;
+      background:rgba(247,99,12,.12);
+      border:2px solid rgba(247,99,12,.25);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:34px;
+      line-height:1;
+    }
+    .start-badge {
+      display:inline-flex;
+      align-items:center;
+      gap:5px;
+      padding:4px 12px;
+      border-radius:999px;
+      background:rgba(247,99,12,.12);
+      color:var(--primary);
+      font-family:var(--font-body);
+      font-size:11.5px;
+      font-weight:700;
+      margin-bottom:8px;
+    }
+    .start-card h2 {
+      margin:0 0 6px;
+      font-family:var(--font-display);
+      font-size:24px;
+      font-weight:700;
+      line-height:1.2;
+      color:var(--text);
+    }
+    .start-card p {
+      margin:0 0 14px;
+      font-family:var(--font-body);
+      font-size:13.5px;
+      font-weight:600;
+      line-height:1.45;
+      color:var(--muted);
+    }
+    .start-meta {
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:8px;
+      margin-bottom:18px;
+    }
+    .start-chip {
+      display:inline-flex;
+      align-items:center;
+      gap:5px;
+      padding:5px 11px;
+      border-radius:999px;
+      background:var(--bg-card-soft);
+      border:1.5px solid var(--border);
+      font-family:var(--font-body);
+      font-size:12px;
+      font-weight:700;
+      color:var(--text);
+    }
+    .btn-start-play {
+      width:100%;
+      padding:13px 20px;
+      border:0;
+      border-radius:16px;
+      background:var(--primary);
+      color:#fff;
+      font-family:var(--font-display);
+      font-size:18px;
+      font-weight:700;
+      letter-spacing:.3px;
+      cursor:pointer;
+      box-shadow:0 5px 0 var(--primary-lip);
+      transition:transform .12s ease, box-shadow .12s ease, filter .15s ease;
+    }
+    .btn-start-play:hover { filter:brightness(1.05); transform:translateY(-1px); box-shadow:0 6px 0 var(--primary-lip); }
+    .btn-start-play:active { transform:translateY(3px); box-shadow:0 2px 0 var(--primary-lip); }
+    .btn-start-play:focus-visible { outline:3px solid var(--accent-yellow); outline-offset:2px; }
+
+    /* Kompak otomatis di mode 2 pemain agar pas di split-view 50%-50% */
+    .dual .pane { padding:10px; }
+    .dual .pane-head { margin-bottom:7px; padding:5px 10px; font-size:13px; }
+    .dual .qz-progress-bar { padding:6px 9px; margin-bottom:6px; font-size:11.5px; }
+    .dual .pg-meter { height:5px; margin-bottom:8px; }
+    .dual .pg-panel { max-width:100%; gap:8px; }
+    .dual .pg-question-card { padding:10px 11px 12px; border-radius:13px; }
+    .dual .pg-question-card h4 { margin-bottom:4px; font-size:10.5px; }
+    .dual .pg-question-img { max-height:110px; margin-bottom:7px; }
+    .dual .pg-question-text { font-size:clamp(14.5px, 2vw, 17.5px); line-height:1.35; }
+    .dual .pg-question-text.is-medium { font-size:clamp(13.5px, 1.8vw, 15.5px); }
+    .dual .pg-question-text.is-long { font-size:13px; }
+    .dual .pg-options-grid { gap:7px; }
+    .dual .pg-opt-btn { min-height:46px; padding:7px 9px; border-radius:12px; font-size:13px; gap:8px; box-shadow:0 3px 0 var(--border-strong); }
+    .dual .pg-opt-letter { width:30px; height:30px; border-radius:9px; font-size:14.5px; }
+    .dual .pg-feedback-row { min-height:30px; font-size:12px; padding:4px 8px; }
+    .dual .pg-hint-kbd { display:none; }
+
+    @media (max-width:740px) {
+      body { padding:8px; gap:8px; }
+      #qz-title { font-size:15px; }
+      .dual { grid-template-columns:1fr; }
+      .pg-hint-kbd { display:none; }
+      .start-card { padding:22px 18px 18px; }
+      .start-card h2 { font-size:21px; }
+    }
+    @media (max-width:560px) {
+      .pg-options-grid { grid-template-columns:1fr; gap:8px; }
+      .pg-opt-btn { min-height:52px; font-size:14px; padding:9px 11px; }
+      .pg-opt-letter { width:32px; height:32px; font-size:15.5px; }
+      .pg-question-card { padding:13px 12px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <span id="qz-title">Memuat Pilihan Ganda...</span>
+    <div class="topbar-right">
+      <div class="zoom-controls" role="group" aria-label="Pengaturan Zoom Halaman">
+        <button type="button" class="zoom-btn" id="qz-zoom-out" title="Perkecil halaman" aria-label="Perkecil halaman">−</button>
+        <button type="button" class="zoom-val" id="qz-zoom-reset" title="Reset zoom ke 100%" aria-label="Reset zoom ke 100%">100%</button>
+        <button type="button" class="zoom-btn" id="qz-zoom-in" title="Perbesar halaman" aria-label="Perbesar halaman">+</button>
+      </div>
+      <span class="timer-pill">Waktu: <b id="qz-timer">00:00</b></span>
+    </div>
+  </div>
+
+  <div id="stage-wrap">
+    <div id="stage"></div>
+  </div>
+
+  <!-- Jendela "Mulai" sebelum soal muncul & timer berjalan -->
+  <div class="start-overlay" id="qz-start-overlay" role="dialog" aria-modal="true" aria-labelledby="qz-start-title">
+    <div class="start-card">
+      <div class="start-icon" id="qz-start-icon">✅</div>
+      <div class="start-badge" id="qz-start-badge">Pilihan Ganda</div>
+      <h2 id="qz-start-title">Pilihan Ganda</h2>
+      <p id="qz-start-desc">Baca soal dengan cermat lalu pilih satu jawaban paling tepat antara A, B, C, atau D!</p>
+      <div class="start-meta" id="qz-start-meta"></div>
+      <button type="button" class="btn-start-play" id="qz-start-btn">▶ Mulai</button>
+    </div>
+  </div>
+
+  <!-- Penampung timer dummy agar quiz-bridge.js tidak menggerakkan #qz-timer sebelum klik Mulai -->
+  <span id="qz-bridge-timer" style="display:none;" aria-hidden="true"></span>
+
+  <script src="./quiz-bridge.js"></script>
+  <script>
+    const { escapeHtml, shuffleArray } = window.NeopediaQuizBridge;
+    const root = document.getElementById('stage');
+    let cleanups = [];
+    function addCleanup(fn) { cleanups.push(fn); }
+    function addTimeout(fn, ms) { const id = setTimeout(fn, ms); addCleanup(() => clearTimeout(id)); return id; }
+    function runCleanups() { while (cleanups.length) { try { cleanups.pop()(); } catch (e) {} } }
+
+    // Helper balapan 2 pemain
+    function sendRaceProgress(p1, p2, total) {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({
+          source: 'neopedia-quiz',
+          type: 'PROGRESS',
+          payload: { p1: Number(p1) || 0, p2: Number(p2) || 0, total: Math.max(1, Number(total) || 1) }
+        }, '*');
+      }
+    }
+
+    function sendRaceComplete(winner, p1Score, p2Score) {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({
+          source: 'neopedia-quiz',
+          type: 'COMPLETE',
+          payload: {
+            modePemain: 2,
+            winner: Number(winner) || 0,
+            p1: Number(p1Score) || 0,
+            p2: Number(p2Score) || 0
+          }
+        }, '*');
+      }
+    }
+
+    // Helper Zoom Halaman
+    const ZOOM_STORAGE_KEY = 'neopedia_quiz_zoom';
+    const ZOOM_MIN = 50;
+    const ZOOM_MAX = 150;
+    const ZOOM_STEP = 10;
+    let currentZoom = 100;
+
+    function clampZoom(val) {
+      const n = Math.round(Number(val) / ZOOM_STEP) * ZOOM_STEP;
+      if (!Number.isFinite(n)) return 100;
+      return Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, n));
+    }
+
+    function applyPageZoom(val, persist) {
+      currentZoom = clampZoom(val);
+      const scale = currentZoom / 100;
+      const supportsZoom = (typeof CSS !== 'undefined' && CSS.supports && CSS.supports('zoom', '1')) || ('zoom' in document.documentElement.style);
+
+      if (supportsZoom) {
+        root.style.zoom = String(scale);
+        root.style.transform = '';
+        root.style.transformOrigin = '';
+        root.style.width = '100%';
+      } else {
+        root.style.zoom = '';
+        root.style.transformOrigin = 'top center';
+        root.style.transform = scale === 1 ? '' : `scale(${scale})`;
+        root.style.width = scale < 1 ? `${(100 / scale).toFixed(2)}%` : '100%';
+      }
+
+      const resetBtn = document.getElementById('qz-zoom-reset');
+      const outBtn = document.getElementById('qz-zoom-out');
+      const inBtn = document.getElementById('qz-zoom-in');
+      if (resetBtn) resetBtn.textContent = `${currentZoom}%`;
+      if (outBtn) outBtn.disabled = currentZoom <= ZOOM_MIN;
+      if (inBtn) inBtn.disabled = currentZoom >= ZOOM_MAX;
+
+      if (persist) {
+        try {
+          if (currentZoom === 100) localStorage.removeItem(ZOOM_STORAGE_KEY);
+          else localStorage.setItem(ZOOM_STORAGE_KEY, String(currentZoom));
+        } catch (e) {}
+      }
+    }
+
+    function initZoomControls() {
+      let saved = 100;
+      try {
+        const raw = localStorage.getItem(ZOOM_STORAGE_KEY);
+        if (raw !== null) saved = Number(raw);
+      } catch (e) {}
+      applyPageZoom(saved, false);
+
+      const outBtn = document.getElementById('qz-zoom-out');
+      const inBtn = document.getElementById('qz-zoom-in');
+      const resetBtn = document.getElementById('qz-zoom-reset');
+      if (outBtn) outBtn.onclick = () => applyPageZoom(currentZoom - ZOOM_STEP, true);
+      if (inBtn) inBtn.onclick = () => applyPageZoom(currentZoom + ZOOM_STEP, true);
+      if (resetBtn) resetBtn.onclick = () => applyPageZoom(100, true);
+    }
+
+    // Timer lokal & Jendela "Mulai"
+    const RACE_THEME_LABELS = {
+      balap_roket: '🚀 Balap Roket',
+      balap_mobil: '🏎️ Balap Mobil',
+      balap_lari: '🏃 Balap Lari'
+    };
+    let gameTimerInterval = null;
+    let gameStartMs = 0;
+    let gameElapsedSec = 0;
+
+    function formatTimer(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const mm = String(Math.floor(s / 60)).padStart(2, '0');
+      const ss = String(s % 60).padStart(2, '0');
+      return `${mm}:${ss}`;
+    }
+
+    function stopGameTimer() {
+      if (gameTimerInterval !== null) {
+        clearInterval(gameTimerInterval);
+        gameTimerInterval = null;
+      }
+      if (gameStartMs > 0) {
+        gameElapsedSec = Math.floor((Date.now() - gameStartMs) / 1000);
+        const timerEl = document.getElementById('qz-timer');
+        if (timerEl) timerEl.textContent = formatTimer(gameElapsedSec);
+      }
+    }
+
+    function resetGameTimer() {
+      stopGameTimer();
+      gameStartMs = 0;
+      gameElapsedSec = 0;
+      const timerEl = document.getElementById('qz-timer');
+      if (timerEl) timerEl.textContent = '00:00';
+    }
+
+    function startGameTimer() {
+      resetGameTimer();
+      gameStartMs = Date.now();
+      gameTimerInterval = setInterval(() => {
+        gameElapsedSec = Math.floor((Date.now() - gameStartMs) / 1000);
+        const timerEl = document.getElementById('qz-timer');
+        if (timerEl) timerEl.textContent = formatTimer(gameElapsedSec);
+      }, 500);
+    }
+
+    function showStartOverlay(opts, onStart) {
+      const overlay = document.getElementById('qz-start-overlay');
+      const iconEl = document.getElementById('qz-start-icon');
+      const badgeEl = document.getElementById('qz-start-badge');
+      const titleEl = document.getElementById('qz-start-title');
+      const descEl = document.getElementById('qz-start-desc');
+      const metaEl = document.getElementById('qz-start-meta');
+      const startBtn = document.getElementById('qz-start-btn');
+
+      if (!overlay || !startBtn) {
+        startGameTimer();
+        onStart();
+        return;
+      }
+
+      if (iconEl) iconEl.textContent = opts.icon || '✅';
+      if (badgeEl) badgeEl.textContent = opts.badge || 'Pilihan Ganda';
+      if (titleEl) titleEl.textContent = opts.title || 'Mulai Kuis';
+      if (descEl) descEl.textContent = opts.desc || 'Pilih satu jawaban paling tepat antara A, B, C, atau D!';
+      if (metaEl) {
+        metaEl.innerHTML = (opts.chips || [])
+          .filter(Boolean)
+          .map((txt) => `<span class="start-chip">${escapeHtml(txt)}</span>`)
+          .join('');
+      }
+
+      startBtn.onclick = () => {
+        startBtn.onclick = null;
+        overlay.classList.remove('active');
+        startGameTimer();
+        onStart();
+      };
+
+      overlay.classList.add('active');
+      setTimeout(() => {
+        try { startBtn.focus({ preventScroll: true }); } catch (e) {}
+      }, 60);
+    }
+
+    // Parsing soal Pilihan Ganda dari format 2 kolom Neopedia maupun format array pilihan
+    const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
+    const FALLBACK_DECOYS = ['Tidak ada yang benar', 'Semua benar', 'Bukan keduanya', 'Jawaban lain'];
+
+    function stripOptionPrefix(text) {
+      return String(text || '')
+        .trim()
+        .replace(/^[A-Da-d]\s*(?:[.)]\s*|:\s+|\s+-\s+)(?=\S)/, '')
+        .trim();
+    }
+
+    function extractCorrectMarker(rawOpt) {
+      let t = stripOptionPrefix(rawOpt);
+      let marked = false;
+      if (!t) return { text: '', marked: false };
+
+      if (/^\*\s*(.+)$/.test(t)) {
+        t = t.replace(/^\*\s*/, '').trim();
+        marked = true;
+      } else if (/^(.+?)\s*\*$/.test(t)) {
+        t = t.replace(/\s*\*$/, '').trim();
+        marked = true;
+      } else if (/\s*[\[(]\s*benar\s*[\])]\s*$/i.test(t)) {
+        t = t.replace(/\s*[\[(]\s*benar\s*[\])]\s*$/i, '').trim();
+        marked = true;
+      }
+      return { text: stripOptionPrefix(t), marked };
+    }
+
+    function getSafeImageUrl(raw) {
+      const url = String(raw || '').trim();
+      return /^https?:\/\/\S+$/i.test(url) ? url : '';
+    }
+
+    function dedupeAndCapChoices(choicesList) {
+      const seen = new Set();
+      const unique = [];
+      choicesList.forEach((c) => {
+        const cleanText = String(c.text || '').trim();
+        if (!cleanText) return;
+        const norm = cleanText.toLowerCase();
+        if (seen.has(norm)) {
+          if (c.isCorrect) {
+            const existing = unique.find((u) => u.text.toLowerCase() === norm);
+            if (existing) existing.isCorrect = true;
+          }
+          return;
+        }
+        seen.add(norm);
+        unique.push({ text: cleanText, isCorrect: Boolean(c.isCorrect) });
+      });
+
+      if (!unique.length) return [];
+      if (!unique.some((u) => u.isCorrect)) unique[0].isCorrect = true;
+
+      if (unique.length > 4) {
+        const correct = unique.find((u) => u.isCorrect);
+        const distractors = unique.filter((u) => !u.isCorrect).slice(0, 3);
+        return [correct].concat(distractors);
+      }
+      return unique;
+    }
+
+    function getValidChoiceItems(quizObj) {
+      const rawItems = Array.isArray(quizObj && quizObj.items) ? quizObj.items : [];
+      const parsed = [];
+      const singleAnswerPool = [];
+
+      rawItems.forEach((it) => {
+        if (!it || typeof it !== 'object') return;
+        const question = String(it.pertanyaan || it.kata || it.soal || '').trim();
+        const imgUrl = getSafeImageUrl(it.link_gambar || it.gambar || '');
+        if (!question) return;
+
+        // 1. Jika item sudah berupa objek dengan array "pilihan"
+        if (Array.isArray(it.pilihan) && it.pilihan.length >= 2) {
+          const rawKey = String(it.jawaban || it.kunci || it.petunjuk || '').trim();
+          const rawOpts = it.pilihan.map((o) => String(o || '').trim()).filter(Boolean);
+          let keyClean = stripOptionPrefix(rawKey).toLowerCase();
+          const letterMatch = rawKey.match(/^([A-Da-d])[.)]?$/);
+          if (letterMatch) {
+            const letter = letterMatch[1].toUpperCase();
+            const letterIdx = OPTION_LETTERS.indexOf(letter);
+            const matchedByPrefix = rawOpts.find((o) => new RegExp('^' + letter + '\\s*[.):\\-]', 'i').test(o)) || rawOpts[letterIdx];
+            if (matchedByPrefix) keyClean = stripOptionPrefix(matchedByPrefix).toLowerCase();
+          }
+
+          let hasMatch = false;
+          const mapped = rawOpts.map((o) => {
+            const m = extractCorrectMarker(o);
+            const hit = m.marked || (keyClean && m.text.toLowerCase() === keyClean);
+            if (hit) hasMatch = true;
+            return { text: m.text, isCorrect: hit };
+          });
+          if (!hasMatch && mapped.length) mapped[0].isCorrect = true;
+          const finalChoices = dedupeAndCapChoices(mapped);
+          if (finalChoices.length >= 2) {
+            parsed.push({ question, imgUrl, choices: finalChoices, needsPool: false });
+          }
+          return;
+        }
+
+        // 2. Format standar Neopedia 2 kolom: kolom 2 dipisah "|" (atau ";")
+        const rawCol2 = String(it.petunjuk || it.jawaban || it.kunci || '').trim();
+        if (!rawCol2) return;
+
+        let parts = [];
+        if (rawCol2.includes('|')) {
+          parts = rawCol2.split('|').map((s) => s.trim()).filter(Boolean);
+        } else if (rawCol2.includes(';')) {
+          parts = rawCol2.split(';').map((s) => s.trim()).filter(Boolean);
+        }
+
+        if (parts.length >= 2) {
+          const extracted = parts.map(extractCorrectMarker).filter((o) => o.text.length > 0);
+          const markedCount = extracted.filter((o) => o.marked).length;
+          const choices = extracted.map((o, idx) => ({
+            text: o.text,
+            isCorrect: markedCount === 1 ? o.marked : idx === 0
+          }));
+          const finalChoices = dedupeAndCapChoices(choices);
+          if (finalChoices.length >= 2) {
+            parsed.push({ question, imgUrl, choices: finalChoices, needsPool: false });
+          }
+        } else {
+          // 3. Cadangan: jika kolom 2 hanya 1 jawaban benar, ambil pengecoh dari soal lain
+          const ansText = stripOptionPrefix(rawCol2);
+          if (ansText) {
+            singleAnswerPool.push(ansText);
+            parsed.push({ question, imgUrl, correctText: ansText, choices: [], needsPool: true });
+          }
+        }
+      });
+
+      const uniquePool = Array.from(new Set(singleAnswerPool));
+      return parsed
+        .map((item) => {
+          if (!item.needsPool) return item;
+          const distractorPool = uniquePool.filter((a) => a.toLowerCase() !== item.correctText.toLowerCase());
+          const distractors = shuffleArray(distractorPool).slice(0, 3);
+          let dIdx = 0;
+          while (distractors.length < 3 && dIdx < FALLBACK_DECOYS.length) {
+            if (FALLBACK_DECOYS[dIdx].toLowerCase() !== item.correctText.toLowerCase()) {
+              distractors.push(FALLBACK_DECOYS[dIdx]);
+            }
+            dIdx++;
+          }
+          const finalChoices = dedupeAndCapChoices(
+            [{ text: item.correctText, isCorrect: true }].concat(distractors.map((d) => ({ text: d, isCorrect: false })))
+          );
+          return { question: item.question, imgUrl: item.imgUrl, choices: finalChoices };
+        })
+        .filter((it) => it.choices && it.choices.length >= 2);
+    }
+
+    function renderMultipleChoicePlayer(quizObj, stage, playerCtx) {
+      const cleanItems = getValidChoiceItems(quizObj);
+
+      if (!cleanItems.length) {
+        stage.innerHTML = '<div class="empty-state">Belum ada soal Pilihan Ganda yang valid (isi pertanyaan di kolom 1 & pilihan jawaban dipisah tanda | di kolom 2).</div>';
+        return;
+      }
+
+      const items = playerCtx && playerCtx.playerNum === 2 ? shuffleArray(cleanItems) : cleanItems.slice();
+      const isSinglePlayer = !(playerCtx && playerCtx.mode === 2);
+
+      let currentIdx = 0;
+      let score = 0;
+      let correctCount = 0;
+      let wrongCount = 0;
+      let locked = false;
+      let finished = false;
+      let roundAdvanced = false;
+      let advanceTimerId = null;
+
+      function clearAdvanceTimer() {
+        if (advanceTimerId !== null) {
+          clearTimeout(advanceTimerId);
+          advanceTimerId = null;
+        }
+      }
+      addCleanup(clearAdvanceTimer);
+
+      // Sinkronkan total soal awal ke arena balapan
+      if (playerCtx && playerCtx.onProgress) {
+        playerCtx.onProgress(0, items.length);
+      }
+
+      function advanceNext() {
+        if (roundAdvanced || finished) return;
+        roundAdvanced = true;
+        clearAdvanceTimer();
+        currentIdx++;
+        renderRound();
+      }
+
+      // Pintasan keyboard (khusus mode 1 pemain)
+      if (isSinglePlayer) {
+        const onKeyDown = (e) => {
+          if (finished) return;
+          if (e.ctrlKey || e.metaKey || e.altKey) return;
+          const overlay = document.getElementById('qz-start-overlay');
+          if (overlay && overlay.classList.contains('active')) return;
+
+          if (locked) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              const nextBtn = stage.querySelector('.pg-next-btn');
+              if (nextBtn && nextBtn.style.display !== 'none') {
+                e.preventDefault();
+                advanceNext();
+              }
+            }
+            return;
+          }
+
+          const keyUpper = e.key.toUpperCase();
+          let targetIdx = OPTION_LETTERS.indexOf(keyUpper);
+          if (targetIdx === -1 && /^[1-4]$/.test(e.key)) {
+            targetIdx = Number(e.key) - 1;
+          }
+          if (targetIdx >= 0) {
+            const targetBtn = stage.querySelector(`.pg-opt-btn[data-idx="${targetIdx}"]`);
+            if (targetBtn && !targetBtn.disabled) {
+              e.preventDefault();
+              targetBtn.classList.add('is-pressed');
+              addTimeout(() => targetBtn.classList.remove('is-pressed'), 100);
+              targetBtn.click();
+            }
+          }
+        };
+        window.addEventListener('keydown', onKeyDown);
+        addCleanup(() => window.removeEventListener('keydown', onKeyDown));
+      }
+
+      function renderRound() {
+        clearAdvanceTimer();
+
+        if (currentIdx >= items.length) {
+          finished = true;
+          const pct = Math.round((correctCount / items.length) * 100);
+          if (playerCtx && playerCtx.onComplete) {
+            playerCtx.onComplete({
+              icon: pct >= 75 ? '🏆' : (pct >= 50 ? '👏' : '💪'),
+              title: 'Pilihan Ganda Selesai!',
+              score,
+              correctCount,
+              wrongCount,
+              totalItems: items.length,
+              stats: [
+                { label: 'Benar', value: String(correctCount) },
+                { label: 'Salah', value: String(wrongCount) },
+                { label: 'Nilai', value: `${pct}%` }
+              ]
+            });
+          }
+          return;
+        }
+
+        locked = false;
+        roundAdvanced = false;
+        const current = items[currentIdx];
+        const shuffledChoices = shuffleArray(current.choices);
+        const maxChoiceLen = shuffledChoices.reduce((m, c) => Math.max(m, c.text.length), 0);
+        const stackCls = maxChoiceLen > 34 ? ' is-stacked' : '';
+        const qLen = current.question.length;
+        const qSizeCls = qLen > 120 ? ' is-long' : (qLen > 60 ? ' is-medium' : '');
+        const pctWidth = Math.round((currentIdx / items.length) * 100);
+        const imgHtml = current.imgUrl
+          ? `<img class="pg-question-img" src="${escapeHtml(current.imgUrl)}" alt="Ilustrasi soal" loading="lazy" />`
+          : '';
+
+        const optionsHtml = shuffledChoices.map((opt, idx) => {
+          const letter = OPTION_LETTERS[idx] || String.fromCharCode(65 + idx);
+          return (
+            `<button type="button" class="pg-opt-btn" data-idx="${idx}" data-letter="${letter}" data-correct="${opt.isCorrect ? '1' : '0'}">` +
+              `<span class="pg-opt-letter">${letter}</span>` +
+              `<span class="pg-opt-text">${escapeHtml(opt.text)}</span>` +
+              `<span class="pg-opt-status" aria-hidden="true"></span>` +
+            `</button>`
+          );
+        }).join('');
+
+        stage.innerHTML = `
+          <div class="qz-progress-bar">
+            <span>Soal ${currentIdx + 1} / ${items.length}</span>
+            <span class="pg-tally">
+              <span class="ok-cnt">✓ <b class="pg-ok-val">${correctCount}</b></span>
+              <span class="bad-cnt">✕ <b class="pg-bad-val">${wrongCount}</b></span>
+            </span>
+            <span class="pg-score-val">Skor: ${score}</span>
+          </div>
+          <div class="pg-meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pctWidth}">
+            <div class="pg-meter-fill" style="width:${pctWidth}%;"></div>
+          </div>
+          <div class="pg-panel">
+            <div class="pg-question-card">
+              <h4>Pilih Jawaban yang Paling Tepat:</h4>
+              ${imgHtml}
+              <p class="pg-question-text${qSizeCls}">${escapeHtml(current.question)}</p>
+            </div>
+            <div class="pg-options-grid${stackCls}" role="group" aria-label="Pilihan jawaban A sampai D">
+              ${optionsHtml}
+            </div>
+            <div class="pg-feedback-row" aria-live="polite">
+              <span class="pg-feedback-text"></span>
+              <button type="button" class="pg-next-btn">Lanjut →</button>
+            </div>
+            ${isSinglePlayer ? '<p class="pg-hint-kbd">Tips: Bisa menekan tombol A, B, C, atau D (atau angka 1–4) di keyboard.</p>' : ''}
+          </div>`;
+
+        const allBtns = Array.from(stage.querySelectorAll('.pg-opt-btn'));
+        const feedbackRow = stage.querySelector('.pg-feedback-row');
+        const feedbackText = stage.querySelector('.pg-feedback-text');
+        const nextBtn = stage.querySelector('.pg-next-btn');
+        const okValEl = stage.querySelector('.pg-ok-val');
+        const badValEl = stage.querySelector('.pg-bad-val');
+        const scoreEl = stage.querySelector('.pg-score-val');
+        const meterEl = stage.querySelector('.pg-meter');
+        const meterFillEl = stage.querySelector('.pg-meter-fill');
+
+        if (nextBtn) {
+          nextBtn.addEventListener('click', advanceNext);
+        }
+
+        allBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (locked || finished) return;
+            locked = true;
+
+            const isCorrect = btn.dataset.correct === '1';
+            const correctBtn = allBtns.find((b) => b.dataset.correct === '1');
+            const donePct = Math.round(((currentIdx + 1) / items.length) * 100);
+
+            if (meterFillEl) meterFillEl.style.width = `${donePct}%`;
+            if (meterEl) meterEl.setAttribute('aria-valuenow', String(donePct));
+
+            allBtns.forEach((b) => {
+              b.disabled = true;
+              if (b !== btn && b !== correctBtn) {
+                b.classList.add('is-dimmed');
+              }
+            });
+
+            if (isCorrect) {
+              btn.classList.add('is-correct');
+              const st = btn.querySelector('.pg-opt-status');
+              if (st) st.textContent = '✓';
+
+              score += 100;
+              correctCount++;
+              if (okValEl) okValEl.textContent = String(correctCount);
+              if (scoreEl) scoreEl.textContent = `Skor: ${score}`;
+              if (feedbackRow) feedbackRow.className = 'pg-feedback-row ok';
+              if (feedbackText) feedbackText.textContent = 'Benar! +100 Poin';
+
+              // Majukan progres kucing/roket di arena balapan
+              if (playerCtx && playerCtx.onProgress) {
+                playerCtx.onProgress(correctCount, items.length);
+              }
+
+              advanceTimerId = setTimeout(advanceNext, 700);
+            } else {
+              btn.classList.add('is-wrong');
+              const stWrong = btn.querySelector('.pg-opt-status');
+              if (stWrong) stWrong.textContent = '✕';
+
+              let keyInfo = '';
+              if (correctBtn) {
+                correctBtn.classList.add('is-correct');
+                const stOk = correctBtn.querySelector('.pg-opt-status');
+                if (stOk) stOk.textContent = '✓';
+                const cLetter = correctBtn.dataset.letter || '';
+                const cTextEl = correctBtn.querySelector('.pg-opt-text');
+                const cText = cTextEl ? cTextEl.textContent : '';
+                keyInfo = ` Jawaban benar: ${cLetter}. ${cText}`;
+              }
+
+              wrongCount++;
+              if (badValEl) badValEl.textContent = String(wrongCount);
+              if (feedbackRow) feedbackRow.className = 'pg-feedback-row bad';
+              if (feedbackText) feedbackText.textContent = `Kurang tepat!${keyInfo}`;
+              if (nextBtn) nextBtn.style.display = 'inline-flex';
+
+              advanceTimerId = setTimeout(advanceNext, 1800);
+            }
+          });
+        });
+      }
+
+      renderRound();
+    }
+
+    function startQuizBoard(quiz) {
+      if (Number(quiz.playerMode) === 2) {
+        root.innerHTML =
+          `<div class="dual">` +
+            `<div class="pane p1" id="pane-p1"><div class="pane-head"><span>Pemain 1</span><span id="st-p1">Bermain...</span></div><div id="s1"></div></div>` +
+            `<div class="pane p2" id="pane-p2"><div class="pane-head"><span>Pemain 2</span><span id="st-p2">Bermain...</span></div><div id="s2"></div></div>` +
+          `</div>`;
+        const results = {};
+        const finishOrder = [];
+        const raceState = { p1: 0, p2: 0, total: Math.max(1, getValidChoiceItems(quiz).length) };
+        let finalized = false;
+
+        const updateRace = (p, done, total) => {
+          if (p === 1) raceState.p1 = done;
+          else if (p === 2) raceState.p2 = done;
+          if (Number(total) > 0) raceState.total = Number(total);
+          sendRaceProgress(raceState.p1, raceState.p2, raceState.total);
+        };
+
+        const finalize = () => {
+          if (finalized) return;
+          finalized = true;
+          stopGameTimer();
+          const r1 = results[1] || { score: 0 };
+          const r2 = results[2] || { score: 0 };
+          let winner = 0;
+          if (r1.score > r2.score) winner = 1;
+          else if (r2.score > r1.score) winner = 2;
+          else if ((r1.score > 0 || r2.score > 0) && finishOrder.length > 0) winner = finishOrder[0];
+
+          sendRaceComplete(winner, r1.score, r2.score);
+        };
+
+        const finishCheck = (p, res) => {
+          if (results[p] !== undefined || finalized) return;
+          const correctCount = Number((res && res.correctCount) || 0);
+          const bonus = correctCount > 0 && finishOrder.length === 0 ? 25 : 0;
+          const total = Number((res && res.score) || 0) + bonus;
+          results[p] = { score: total, correctCount };
+          finishOrder.push(p);
+          const stEl = document.getElementById('st-p' + p);
+          if (stEl) stEl.textContent = `Selesai (${total})`;
+          if (results[1] !== undefined && results[2] !== undefined) {
+            addTimeout(finalize, 350);
+          } else {
+            const pane = document.getElementById('pane-p' + p);
+            if (pane && !pane.querySelector('.done-veil')) {
+              const veil = document.createElement('div');
+              veil.className = 'done-veil';
+              const bonusText = bonus > 0 ? ` (+${bonus} Bonus Tercepat)` : '';
+              veil.innerHTML = `<div style="font-size:38px;">🎉</div><h4>Pemain ${p} Selesai Duluan!</h4><p>Benar: <b>${correctCount}/${res.totalItems || 0}</b> &bull; Skor: <b>${total}</b>${bonusText}</p><button type="button" class="btn btn-primary">Lihat Hasil Sekarang</button>`;
+              veil.querySelector('button').onclick = finalize;
+              pane.appendChild(veil);
+            }
+          }
+        };
+
+        renderMultipleChoicePlayer(quiz, document.getElementById('s1'), {
+          mode: 2, playerNum: 1,
+          onProgress: (done, total) => updateRace(1, done, total),
+          onComplete: (r) => finishCheck(1, r)
+        });
+        renderMultipleChoicePlayer(quiz, document.getElementById('s2'), {
+          mode: 2, playerNum: 2,
+          onProgress: (done, total) => updateRace(2, done, total),
+          onComplete: (r) => finishCheck(2, r)
+        });
+      } else {
+        root.innerHTML = `<div class="pane"><div id="s1"></div></div>`;
+        renderMultipleChoicePlayer(quiz, document.getElementById('s1'), {
+          mode: 1, playerNum: 1,
+          onComplete: (r) => {
+            stopGameTimer();
+            window.NeopediaQuizBridge.complete(Object.assign({}, r, { waktuDetik: gameElapsedSec }));
+          }
+        });
+      }
+    }
+
+    function mountQuiz(quiz) {
+      runCleanups();
+      resetGameTimer();
+      root.innerHTML = '';
+      document.getElementById('qz-title').textContent = quiz.judul || 'Pilihan Ganda';
+
+      const isTwoP = Number(quiz.playerMode) === 2;
+      const validCount = getValidChoiceItems(quiz).length;
+      const chips = [
+        isTwoP ? '👥 2 Pemain' : '👤 1 Pemain',
+        `✅ ${validCount} Soal`
+      ];
+      if (isTwoP && quiz.raceTheme && RACE_THEME_LABELS[quiz.raceTheme]) {
+        chips.push(RACE_THEME_LABELS[quiz.raceTheme]);
+      }
+
+      showStartOverlay({
+        icon: '✅',
+        badge: 'Pilihan Ganda',
+        title: quiz.judul || 'Pilihan Ganda',
+        desc: quiz.deskripsi || 'Baca soal dengan cermat lalu pilih satu jawaban paling tepat antara A, B, C, atau D!',
+        chips
+      }, () => startQuizBoard(quiz));
+    }
+
+    initZoomControls();
+    window.NeopediaQuizBridge.init({
+      stageEl: root,
+      timerEl: document.getElementById('qz-bridge-timer'),
+      render: mountQuiz
+    });
+  </script>
+</body>
+</html>
