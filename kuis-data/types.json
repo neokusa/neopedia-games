@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T00:39:37.390Z",
+  "updatedAt": "2026-12-23T00:40:04.251Z",
   "count": 12,
   "types": [
     {
@@ -63,6 +63,41 @@
         ]
       ],
       "updatedAt": 1797986376227
+    },
+    {
+      "key": "hitung_cepat",
+      "label": "Hitung Cepat",
+      "icon": "fa-calculator",
+      "color": "#00eb1b",
+      "emoji": "🎮",
+      "slug": "hitung-cepat.html",
+      "engineUrl": "",
+      "urutan": 2,
+      "minItems": 3,
+      "validationMode": "pair",
+      "col1Placeholder": "Soal Hitungan (contoh: 12 + 8 = ?)",
+      "col2Placeholder": "Jawaban Angka (contoh: 20)",
+      "helpText": "Masukkan minimal 3 soal hitungan beserta kunci jawaban angkanya (boleh bilangan bulat, negatif, desimal, atau dengan satuan seperti cm/Rp/%).",
+      "aiInstruction": "Buat {count} soal hitungan matematika yang sesuai untuk {kelas} mata pelajaran {mapel}. Kolom \"col1\" berisi ekspresi hitungan atau soal cerita singkat yang jelas, dan kolom \"col2\" HANYA berisi angka kunci jawabannya (boleh bilangan bulat, negatif, desimal koma, atau angka dengan satuan singkat seperti \"20 cm\"). Format JSON: {\"items\":[{\"col1\":\"12 + 8 = ?\",\"col2\":\"20\"}]}",
+      "samples": [
+        [
+          "12 + 8 = ?",
+          "20"
+        ],
+        [
+          "25 - 9 = ?",
+          "16"
+        ],
+        [
+          "6 × 7 = ?",
+          "42"
+        ],
+        [
+          "56 ÷ 8 = ?",
+          "7"
+        ]
+      ],
+      "updatedAt": 1797986402577
     },
     {
       "key": "tts",
@@ -261,41 +296,6 @@
         ]
       ],
       "updatedAt": 1797957771558
-    },
-    {
-      "key": "hitung_cepat",
-      "label": "Hitung Cepat",
-      "icon": "fa-calculator",
-      "color": "#00eb1b",
-      "emoji": "🎮",
-      "slug": "hitung-cepat.html",
-      "engineUrl": "",
-      "urutan": 8,
-      "minItems": 3,
-      "validationMode": "pair",
-      "col1Placeholder": "Soal Hitungan (contoh: 12 + 8 = ?)",
-      "col2Placeholder": "Jawaban Angka (contoh: 20)",
-      "helpText": "Masukkan minimal 3 soal hitungan beserta kunci jawaban angkanya (boleh bilangan bulat, negatif, desimal, atau dengan satuan seperti cm/Rp/%).",
-      "aiInstruction": "Buat {count} soal hitungan matematika yang sesuai untuk {kelas} mata pelajaran {mapel}. Kolom \"col1\" berisi ekspresi hitungan atau soal cerita singkat yang jelas, dan kolom \"col2\" HANYA berisi angka kunci jawabannya (boleh bilangan bulat, negatif, desimal koma, atau angka dengan satuan singkat seperti \"20 cm\"). Format JSON: {\"items\":[{\"col1\":\"12 + 8 = ?\",\"col2\":\"20\"}]}",
-      "samples": [
-        [
-          "12 + 8 = ?",
-          "20"
-        ],
-        [
-          "25 - 9 = ?",
-          "16"
-        ],
-        [
-          "6 × 7 = ?",
-          "42"
-        ],
-        [
-          "56 ÷ 8 = ?",
-          "7"
-        ]
-      ],
-      "updatedAt": 1797957792081
     },
     {
       "key": "sortir_kategori",
