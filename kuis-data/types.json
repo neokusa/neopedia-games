@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T16:44:45.509Z",
+  "updatedAt": "2026-12-23T00:39:37.390Z",
   "count": 12,
   "types": [
     {
@@ -32,6 +32,37 @@
         ]
       ],
       "updatedAt": 1797957532834
+    },
+    {
+      "key": "pilihan_ganda",
+      "label": "Pilihan Ganda",
+      "icon": "fa-x",
+      "color": "#8a8a8a",
+      "emoji": "🎮",
+      "slug": "pilihan-ganda.html",
+      "engineUrl": "",
+      "urutan": 1,
+      "minItems": 2,
+      "validationMode": "pair",
+      "col1Placeholder": "Pertanyaan / Soal",
+      "col2Placeholder": "Jawaban Opsi dipisah | (kunci di urutan pertama atau beri *)/ Petunjuk",
+      "helpText": "Masukkan minimal 3 soal. Di kolom 2, tulis 4 pilihan jawaban dipisahkan tanda | dengan kunci jawaban di urutan pertama (atau tandai * di awal/akhir kunci). Jika hanya diisi 1 jawaban benar, pengecoh diambil otomatis dari soal lain.",
+      "aiInstruction": "Buat {count} soal Pilihan Ganda yang sesuai untuk {kelas} mata pelajaran {mapel}. Kolom \"col1\" berisi pertanyaan singkat dan jelas (tanpa nomor soal). Kolom \"col2\" berisi tepat 4 pilihan jawaban singkat (tanpa awalan huruf A./B./C./D.) yang dipisahkan tanda \" | \", dengan JAWABAN BENAR SELALU diletakkan pada urutan pertama diikuti 3 pengecoh. Format JSON: {\"items\":[{\"col1\":\"Planet terbesar di tata surya adalah...\",\"col2\":\"Jupiter | Saturnus | Uranus | Neptunus\"}]}",
+      "samples": [
+        [
+          "Planet terbesar di tata surya kita adalah...",
+          "Jupiter | Saturnus | Uranus | Neptunus"
+        ],
+        [
+          "Hewan pemakan tumbuhan disebut...",
+          "Herbivora | Karnivora | Omnivora | Insektivora"
+        ],
+        [
+          "Ibu kota negara Jepang adalah...",
+          "*Tokyo | Seoul | Bangkok | Beijing"
+        ]
+      ],
+      "updatedAt": 1797986376227
     },
     {
       "key": "tts",
@@ -265,37 +296,6 @@
         ]
       ],
       "updatedAt": 1797957792081
-    },
-    {
-      "key": "pilihan_ganda",
-      "label": "Pilihan Ganda",
-      "icon": "fa-x",
-      "color": "#8a8a8a",
-      "emoji": "🎮",
-      "slug": "pilihan-ganda.html",
-      "engineUrl": "",
-      "urutan": 9,
-      "minItems": 2,
-      "validationMode": "pair",
-      "col1Placeholder": "Pertanyaan / Soal",
-      "col2Placeholder": "Jawaban Opsi dipisah | (kunci di urutan pertama atau beri *)/ Petunjuk",
-      "helpText": "Masukkan minimal 3 soal. Di kolom 2, tulis 4 pilihan jawaban dipisahkan tanda | dengan kunci jawaban di urutan pertama (atau tandai * di awal/akhir kunci). Jika hanya diisi 1 jawaban benar, pengecoh diambil otomatis dari soal lain.",
-      "aiInstruction": "Buat {count} soal Pilihan Ganda yang sesuai untuk {kelas} mata pelajaran {mapel}. Kolom \"col1\" berisi pertanyaan singkat dan jelas (tanpa nomor soal). Kolom \"col2\" berisi tepat 4 pilihan jawaban singkat (tanpa awalan huruf A./B./C./D.) yang dipisahkan tanda \" | \", dengan JAWABAN BENAR SELALU diletakkan pada urutan pertama diikuti 3 pengecoh. Format JSON: {\"items\":[{\"col1\":\"Planet terbesar di tata surya adalah...\",\"col2\":\"Jupiter | Saturnus | Uranus | Neptunus\"}]}",
-      "samples": [
-        [
-          "Planet terbesar di tata surya kita adalah...",
-          "Jupiter | Saturnus | Uranus | Neptunus"
-        ],
-        [
-          "Hewan pemakan tumbuhan disebut...",
-          "Herbivora | Karnivora | Omnivora | Insektivora"
-        ],
-        [
-          "Ibu kota negara Jepang adalah...",
-          "*Tokyo | Seoul | Bangkok | Beijing"
-        ]
-      ],
-      "updatedAt": 1797957816709
     },
     {
       "key": "sortir_kategori",
