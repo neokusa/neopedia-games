@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T00:41:30.656Z",
+  "updatedAt": "2026-12-23T00:42:20.712Z",
   "count": 12,
   "types": [
     {
@@ -67,37 +67,6 @@
         ]
       ],
       "updatedAt": 1797986402577
-    },
-    {
-      "key": "anagram",
-      "label": "Anagram",
-      "icon": "fa-random",
-      "color": "#10b981",
-      "emoji": "🔀",
-      "slug": "anagram.html",
-      "engineUrl": "",
-      "urutan": 3,
-      "minItems": 2,
-      "validationMode": "word_alpha",
-      "col1Placeholder": "Kata Jawaban (contoh: FOTOSINTESIS)",
-      "col2Placeholder": "Petunjuk / Pertanyaan",
-      "helpText": "Masukkan kata jawaban (min. 3 huruf A sampai Z) beserta petunjuknya. Huruf akan diacak untuk disusun kembali oleh pemain.",
-      "aiInstruction": "",
-      "samples": [
-        [
-          "FOTOSINTESIS",
-          "Proses tumbuhan membuat makanan dengan bantuan cahaya matahari"
-        ],
-        [
-          "KLOROFIL",
-          "Zat hijau daun pada tumbuhan"
-        ],
-        [
-          "EKOSISTEM",
-          "Hubungan timbal balik antara makhluk hidup dan lingkungannya"
-        ]
-      ],
-      "updatedAt": 1797957669278
     },
     {
       "key": "mencari_kata",
@@ -296,6 +265,37 @@
         ]
       ],
       "updatedAt": 1797957771558
+    },
+    {
+      "key": "anagram",
+      "label": "Anagram",
+      "icon": "fa-random",
+      "color": "#10b981",
+      "emoji": "🔀",
+      "slug": "anagram.html",
+      "engineUrl": "",
+      "urutan": 8,
+      "minItems": 2,
+      "validationMode": "word_alpha",
+      "col1Placeholder": "Kata Jawaban (contoh: FOTOSINTESIS)",
+      "col2Placeholder": "Petunjuk / Pertanyaan",
+      "helpText": "Masukkan kata jawaban (min. 3 huruf A sampai Z) beserta petunjuknya. Huruf akan diacak untuk disusun kembali oleh pemain.",
+      "aiInstruction": "",
+      "samples": [
+        [
+          "FOTOSINTESIS",
+          "Proses tumbuhan membuat makanan dengan bantuan cahaya matahari"
+        ],
+        [
+          "KLOROFIL",
+          "Zat hijau daun pada tumbuhan"
+        ],
+        [
+          "EKOSISTEM",
+          "Hubungan timbal balik antara makhluk hidup dan lingkungannya"
+        ]
+      ],
+      "updatedAt": 1797986539658
     },
     {
       "key": "sortir_kategori",
