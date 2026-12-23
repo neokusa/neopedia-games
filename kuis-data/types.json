@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T00:43:10.337Z",
+  "updatedAt": "2026-12-23T00:43:24.013Z",
   "count": 12,
   "types": [
     {
@@ -164,6 +164,37 @@
         ]
       ],
       "updatedAt": 1797957727544
+    },
+    {
+      "key": "tebak_kata",
+      "label": "Tebak Kata",
+      "icon": "fa-apple-alt",
+      "color": "#b42727",
+      "emoji": "🎮",
+      "slug": "tebak-kata.html",
+      "engineUrl": "",
+      "urutan": 6,
+      "minItems": 2,
+      "validationMode": "word_alpha",
+      "col1Placeholder": "Kata Jawaban (contoh: KOMPUTER)",
+      "col2Placeholder": "Petunjuk / Pertanyaan",
+      "helpText": "Masukkan item soal yang valid untuk permainan ini.",
+      "aiInstruction": "",
+      "samples": [
+        [
+          "KOMPUTER",
+          "Alat elektronik untuk mengolah data dan mengetik"
+        ],
+        [
+          "PELANGI",
+          "Lengkung warna-warni di langit setelah hujan"
+        ],
+        [
+          "KOMODO",
+          "Kadal raksasa langka dari Nusa Tenggara Timur"
+        ]
+      ],
+      "updatedAt": 1797986603027
     },
     {
       "key": "pecah_balon",
@@ -354,37 +385,6 @@
         ]
       ],
       "updatedAt": 1797986589158
-    },
-    {
-      "key": "tebak_kata",
-      "label": "Tebak Kata",
-      "icon": "fa-apple-alt",
-      "color": "#b42727",
-      "emoji": "🎮",
-      "slug": "tebak-kata.html",
-      "engineUrl": "",
-      "urutan": 12,
-      "minItems": 2,
-      "validationMode": "word_alpha",
-      "col1Placeholder": "Kata Jawaban (contoh: KOMPUTER)",
-      "col2Placeholder": "Petunjuk / Pertanyaan",
-      "helpText": "Masukkan item soal yang valid untuk permainan ini.",
-      "aiInstruction": "",
-      "samples": [
-        [
-          "KOMPUTER",
-          "Alat elektronik untuk mengolah data dan mengetik"
-        ],
-        [
-          "PELANGI",
-          "Lengkung warna-warni di langit setelah hujan"
-        ],
-        [
-          "KOMODO",
-          "Kadal raksasa langka dari Nusa Tenggara Timur"
-        ]
-      ],
-      "updatedAt": 1797957884867
     }
   ]
 }
