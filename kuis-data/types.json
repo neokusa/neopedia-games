@@ -1,38 +1,7 @@
 {
-  "updatedAt": "2026-12-23T00:40:04.251Z",
+  "updatedAt": "2026-12-23T00:40:57.114Z",
   "count": 12,
   "types": [
-    {
-      "key": "mencari_kata",
-      "label": "Mencari Kata",
-      "icon": "fa-search",
-      "color": "#f7630c",
-      "emoji": "🔍",
-      "slug": "mencari-kata.html",
-      "engineUrl": "",
-      "urutan": 1,
-      "minItems": 3,
-      "validationMode": "word_alpha",
-      "col1Placeholder": "Kata Target (contoh: MERDEKA)",
-      "col2Placeholder": "Petunjuk (contoh: Semangat kemerdekaan)",
-      "helpText": "Masukkan minimal 3 kata (hanya huruf A sampai Z, tanpa spasi). Sistem akan menyusun kotak huruf acak secara otomatis.",
-      "aiInstruction": "",
-      "samples": [
-        [
-          "MERDEKA",
-          "Semangat kemerdekaan Indonesia"
-        ],
-        [
-          "BELAJAR",
-          "Kegiatan menuntut ilmu di sekolah"
-        ],
-        [
-          "SEKOLAH",
-          "Tempat siswa menimba ilmu"
-        ]
-      ],
-      "updatedAt": 1797957532834
-    },
     {
       "key": "pilihan_ganda",
       "label": "Pilihan Ganda",
@@ -160,6 +129,37 @@
         ]
       ],
       "updatedAt": 1797957669278
+    },
+    {
+      "key": "mencari_kata",
+      "label": "Mencari Kata",
+      "icon": "fa-search",
+      "color": "#f7630c",
+      "emoji": "🔍",
+      "slug": "mencari-kata.html",
+      "engineUrl": "",
+      "urutan": 3,
+      "minItems": 3,
+      "validationMode": "word_alpha",
+      "col1Placeholder": "Kata Target (contoh: MERDEKA)",
+      "col2Placeholder": "Petunjuk (contoh: Semangat kemerdekaan)",
+      "helpText": "Masukkan minimal 3 kata (hanya huruf A sampai Z, tanpa spasi). Sistem akan menyusun kotak huruf acak secara otomatis.",
+      "aiInstruction": "",
+      "samples": [
+        [
+          "MERDEKA",
+          "Semangat kemerdekaan Indonesia"
+        ],
+        [
+          "BELAJAR",
+          "Kegiatan menuntut ilmu di sekolah"
+        ],
+        [
+          "SEKOLAH",
+          "Tempat siswa menimba ilmu"
+        ]
+      ],
+      "updatedAt": 1797986455493
     },
     {
       "key": "benarkan_kalimat",
