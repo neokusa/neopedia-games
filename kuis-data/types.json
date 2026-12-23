@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T00:42:20.712Z",
+  "updatedAt": "2026-12-23T00:42:33.777Z",
   "count": 12,
   "types": [
     {
@@ -98,37 +98,6 @@
         ]
       ],
       "updatedAt": 1797986455493
-    },
-    {
-      "key": "benarkan_kalimat",
-      "label": "Benarkan Kalimat",
-      "icon": "fa-align-left",
-      "color": "#8b5cf6",
-      "emoji": "📝",
-      "slug": "benarkan-kalimat.html",
-      "engineUrl": "",
-      "urutan": 4,
-      "minItems": 2,
-      "validationMode": "sentence",
-      "col1Placeholder": "Kalimat Benar (min. 3 kata, pisahkan spasi)",
-      "col2Placeholder": "Petunjuk / Konteks (opsional)",
-      "helpText": "Tulis kalimat utuh yang benar (minimal 3 kata). Sistem akan memecah dan mengacak urutan katanya untuk disusun siswa.",
-      "aiInstruction": "",
-      "samples": [
-        [
-          "Ibu pergi ke pasar membeli sayur",
-          "Susun menjadi kalimat berpola S-P-O-K"
-        ],
-        [
-          "Siswa kelas dua rajin membaca buku",
-          "Urutkan kata menjadi kalimat yang padu"
-        ],
-        [
-          "Buanglah sampah pada tempatnya",
-          "Susun kalimat perintah dengan tepat"
-        ]
-      ],
-      "updatedAt": 1797957705668
     },
     {
       "key": "tts",
@@ -296,6 +265,37 @@
         ]
       ],
       "updatedAt": 1797986539658
+    },
+    {
+      "key": "benarkan_kalimat",
+      "label": "Benarkan Kalimat",
+      "icon": "fa-align-left",
+      "color": "#8b5cf6",
+      "emoji": "📝",
+      "slug": "benarkan-kalimat.html",
+      "engineUrl": "",
+      "urutan": 9,
+      "minItems": 2,
+      "validationMode": "sentence",
+      "col1Placeholder": "Kalimat Benar (min. 3 kata, pisahkan spasi)",
+      "col2Placeholder": "Petunjuk / Konteks (opsional)",
+      "helpText": "Tulis kalimat utuh yang benar (minimal 3 kata). Sistem akan memecah dan mengacak urutan katanya untuk disusun siswa.",
+      "aiInstruction": "",
+      "samples": [
+        [
+          "Ibu pergi ke pasar membeli sayur",
+          "Susun menjadi kalimat berpola S-P-O-K"
+        ],
+        [
+          "Siswa kelas dua rajin membaca buku",
+          "Urutkan kata menjadi kalimat yang padu"
+        ],
+        [
+          "Buanglah sampah pada tempatnya",
+          "Susun kalimat perintah dengan tepat"
+        ]
+      ],
+      "updatedAt": 1797986552339
     },
     {
       "key": "sortir_kategori",
