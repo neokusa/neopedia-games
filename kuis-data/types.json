@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T00:42:33.777Z",
+  "updatedAt": "2026-12-23T00:43:10.337Z",
   "count": 12,
   "types": [
     {
@@ -166,41 +166,6 @@
       "updatedAt": 1797957727544
     },
     {
-      "key": "roda_acak",
-      "label": "Roda Acak",
-      "icon": "fa-dharmachakra",
-      "color": "#f59e0b",
-      "emoji": "🎡",
-      "slug": "roda-acak.html",
-      "engineUrl": "",
-      "urutan": 6,
-      "minItems": 2,
-      "validationMode": "generic",
-      "col1Placeholder": "Teks Potongan Roda (Nama / Pertanyaan)",
-      "col2Placeholder": "Keterangan Tambahan (opsional)",
-      "helpText": "Masukkan minimal 2 item untuk mengisi potongan Roda Acak. Cocok untuk mengundi pertanyaan atau giliran siswa.",
-      "aiInstruction": "",
-      "samples": [
-        [
-          "Sebutkan 3 contoh benda padat!",
-          "Pertanyaan IPA"
-        ],
-        [
-          "Sebutkan 3 contoh benda cair!",
-          "Pertanyaan IPA"
-        ],
-        [
-          "Sebutkan bunyi Sila ke-3!",
-          "Pertanyaan Pancasila"
-        ],
-        [
-          "Hitung hasil dari 6 x 7!",
-          "Pertanyaan Matematika"
-        ]
-      ],
-      "updatedAt": 1797957749817
-    },
-    {
       "key": "pecah_balon",
       "label": "Pecah Balon",
       "icon": "fa-bullseye",
@@ -354,6 +319,41 @@
         ]
       ],
       "updatedAt": 1797957858018
+    },
+    {
+      "key": "roda_acak",
+      "label": "Roda Acak",
+      "icon": "fa-dharmachakra",
+      "color": "#f59e0b",
+      "emoji": "🎡",
+      "slug": "roda-acak.html",
+      "engineUrl": "",
+      "urutan": 12,
+      "minItems": 2,
+      "validationMode": "generic",
+      "col1Placeholder": "Teks Potongan Roda (Nama / Pertanyaan)",
+      "col2Placeholder": "Keterangan Tambahan (opsional)",
+      "helpText": "Masukkan minimal 2 item untuk mengisi potongan Roda Acak. Cocok untuk mengundi pertanyaan atau giliran siswa.",
+      "aiInstruction": "",
+      "samples": [
+        [
+          "Sebutkan 3 contoh benda padat!",
+          "Pertanyaan IPA"
+        ],
+        [
+          "Sebutkan 3 contoh benda cair!",
+          "Pertanyaan IPA"
+        ],
+        [
+          "Sebutkan bunyi Sila ke-3!",
+          "Pertanyaan Pancasila"
+        ],
+        [
+          "Hitung hasil dari 6 x 7!",
+          "Pertanyaan Matematika"
+        ]
+      ],
+      "updatedAt": 1797986589158
     },
     {
       "key": "tebak_kata",
