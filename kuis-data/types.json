@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T00:40:57.114Z",
+  "updatedAt": "2026-12-23T00:41:30.656Z",
   "count": 12,
   "types": [
     {
@@ -67,37 +67,6 @@
         ]
       ],
       "updatedAt": 1797986402577
-    },
-    {
-      "key": "tts",
-      "label": "Teka Teki Silang",
-      "icon": "fa-th",
-      "color": "#2563eb",
-      "emoji": "🧩",
-      "slug": "tts.html",
-      "engineUrl": "",
-      "urutan": 2,
-      "minItems": 3,
-      "validationMode": "word_alpha",
-      "col1Placeholder": "Jawaban (contoh: PANCASILA)",
-      "col2Placeholder": "Pertanyaan / Petunjuk",
-      "helpText": "Masukkan minimal 3 pasangan jawaban (huruf A sampai Z) dan pertanyaannya. Kata akan disusun saling berpotongan otomatis.",
-      "aiInstruction": "",
-      "samples": [
-        [
-          "PANCASILA",
-          "Dasar negara Republik Indonesia"
-        ],
-        [
-          "GARUDA",
-          "Lambang negara Indonesia"
-        ],
-        [
-          "JAKARTA",
-          "Ibu kota negara Indonesia"
-        ]
-      ],
-      "updatedAt": 1797957607964
     },
     {
       "key": "anagram",
@@ -191,6 +160,37 @@
         ]
       ],
       "updatedAt": 1797957705668
+    },
+    {
+      "key": "tts",
+      "label": "Teka Teki Silang",
+      "icon": "fa-th",
+      "color": "#2563eb",
+      "emoji": "🧩",
+      "slug": "tts.html",
+      "engineUrl": "",
+      "urutan": 4,
+      "minItems": 3,
+      "validationMode": "word_alpha",
+      "col1Placeholder": "Jawaban (contoh: PANCASILA)",
+      "col2Placeholder": "Pertanyaan / Petunjuk",
+      "helpText": "Masukkan minimal 3 pasangan jawaban (huruf A sampai Z) dan pertanyaannya. Kata akan disusun saling berpotongan otomatis.",
+      "aiInstruction": "",
+      "samples": [
+        [
+          "PANCASILA",
+          "Dasar negara Republik Indonesia"
+        ],
+        [
+          "GARUDA",
+          "Lambang negara Indonesia"
+        ],
+        [
+          "JAKARTA",
+          "Ibu kota negara Indonesia"
+        ]
+      ],
+      "updatedAt": 1797986489473
     },
     {
       "key": "pencocokan",
