@@ -1,0 +1,2358 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pembagi Kelompok — Neopedia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f8fc;
+      --bg-card: #ffffff;
+      --bg-card-soft: #eef7ff;
+      --text: #1c395e;
+      --text-secondary: #486b94;
+      --primary: #f7630c;
+      --primary-hover: #e05200;
+      --primary-shadow: #c24300;
+      --primary-alpha: rgba(247, 99, 12, 0.12);
+      --border: #b7e2fa;
+      --card-lip: #9fd3f2;
+      --accent-yellow: #ffd43b;
+      --accent-yellow-lip: #e6b400;
+      --accent-mint: #10b981;
+      --accent-mint-lip: #047857;
+      --accent-cyan: #0284c7;
+      --accent-cyan-lip: #0369a1;
+      --danger: #e11d48;
+      --danger-lip: #be123c;
+      --font-display: 'Fredoka', cursive;
+      --font-body: 'Quicksand', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-weight: 600;
+      overflow: hidden;
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    /* ================= TOPBAR ================= */
+    .topbar {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      background: var(--bg-card);
+      border-bottom: 2px solid var(--border);
+      box-shadow: 0 3px 0 rgba(159, 211, 242, 0.45);
+      z-index: 20;
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--primary);
+      box-shadow: 0 3px 0 var(--primary-shadow);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .brand-copy {
+      min-width: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(16px, 2.2vw, 20px);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      margin: 1px 0 0;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .zoom-group {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-card-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .zoom-btn {
+      width: 28px;
+      height: 28px;
+      border: none;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--text);
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .zoom-btn:hover {
+      background: var(--primary-alpha);
+      color: var(--primary);
+    }
+
+    .zoom-label {
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 700;
+      min-width: 46px;
+      padding: 4px 6px;
+      border-radius: 999px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .zoom-label:hover {
+      background: var(--primary-alpha);
+      color: var(--primary);
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      border: 2px solid var(--border);
+      background: var(--bg-card);
+      box-shadow: 0 2px 0 var(--card-lip);
+      color: var(--text);
+      font-size: 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .icon-btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 var(--card-lip);
+    }
+
+    /* ================= STAGE WRAP (POLA LUAR ANGKASA NEOPEDIA) ================= */
+    #stage-wrap {
+      flex: 1 1 auto;
+      overflow: auto;
+      padding: 16px;
+      background-color: #f4f8fc;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%23486b94' stroke-opacity='0.14' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='48' cy='52' r='11' fill='%23ffd43b' fill-opacity='0.12'/%3E%3Cellipse cx='48' cy='52' rx='21' ry='5.5' transform='rotate(-22 48 52)'/%3E%3Cg transform='translate(166 28) scale(0.36)'%3E%3Cpath d='M62 18 A34 34 0 1 0 84 66 A26 26 0 1 1 62 18 Z' fill='%23ffd43b' fill-opacity='0.15' stroke-width='3.8'/%3E%3C/g%3E%3Ccircle cx='124' cy='40' r='2.4' fill='%23f7630c' fill-opacity='0.22' stroke='none'/%3E%3Cpath d='M120 44 L110 52 M122 47 L115 53'/%3E%3Cg transform='translate(108 112) rotate(38)'%3E%3Cpath d='M0 -14 C5 -8 6 2 5 9 L-5 9 C-6 2 -5 -8 0 -14 Z' fill='%23f7630c' fill-opacity='0.10'/%3E%3Cpath d='M-5 4 L-10 10 L-5 9 M5 4 L10 10 L5 9'/%3E%3Ccircle cx='0' cy='-2' r='2.3'/%3E%3Cpath d='M-2.5 11 L0 16 L2.5 11'/%3E%3C/g%3E%3Cpath d='M162 108 L176 98 L194 106 L208 94' stroke-dasharray='2 3' stroke-opacity='0.12'/%3E%3Ccircle cx='162' cy='108' r='1.7' fill='%2338bdf8' fill-opacity='0.25' stroke='none'/%3E%3Ccircle cx='176' cy='98' r='1.7' fill='%2338bdf8' fill-opacity='0.25' stroke='none'/%3E%3Ccircle cx='194' cy='106' r='1.7' fill='%2338bdf8' fill-opacity='0.25' stroke='none'/%3E%3Ccircle cx='208' cy='94' r='1.7' fill='%2338bdf8' fill-opacity='0.25' stroke='none'/%3E%3Cpath d='M54 169 L56.6 177.4 L65 180 L56.6 182.6 L54 191 L51.4 182.6 L43 180 L51.4 177.4 Z' fill='%23ffd43b' fill-opacity='0.14'/%3E%3Cpath d='M190 170 l2.2 5.5 5.8.5-4.4 3.8 1.3 5.7-4.9-3-4.9 3 1.3-5.7-4.4-3.8 5.8-.5z' fill='%2338bdf8' fill-opacity='0.14'/%3E%3Ccircle cx='126' cy='206' r='7.5' fill='%2329b6f6' fill-opacity='0.10'/%3E%3Ccircle cx='128' cy='208' r='1.6'/%3E%3Ccircle cx='116' cy='199' r='1.8'/%3E%3Cpath d='M22 12v8M18 16h8M168 129v10M163 134h10M86 208v8M82 212h8'/%3E%3Ccircle cx='88' cy='24' r='1.4' fill='%23486b94' fill-opacity='0.22' stroke='none'/%3E%3Ccircle cx='148' cy='74' r='1.5' fill='%23f7630c' fill-opacity='0.20' stroke='none'/%3E%3Ccircle cx='22' cy='118' r='1.6' fill='%2338bdf8' fill-opacity='0.24' stroke='none'/%3E%3Ccircle cx='68' cy='138' r='1.4' fill='%23ffd43b' fill-opacity='0.26' stroke='none'/%3E%3Ccircle cx='216' cy='118' r='1.4' fill='%23486b94' fill-opacity='0.22' stroke='none'/%3E%3Ccircle cx='28' cy='220' r='1.3' fill='%23f7630c' fill-opacity='0.18' stroke='none'/%3E%3Ccircle cx='164' cy='222' r='1.5' fill='%23ffd43b' fill-opacity='0.24' stroke='none'/%3E%3Ccircle cx='218' cy='214' r='1.2' fill='%2338bdf8' fill-opacity='0.22' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 240px 240px;
+    }
+
+    #stage {
+      background: transparent;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .app-layout {
+      display: grid;
+      grid-template-columns: minmax(290px, 340px) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .app-layout.is-panel-hidden {
+      grid-template-columns: 1fr;
+    }
+
+    .app-layout.is-panel-hidden .input-panel {
+      display: none;
+    }
+
+    /* ================= CARD BASE ================= */
+    .panel-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 4px 0 var(--card-lip);
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .pill-count {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--bg-card-soft);
+      border: 1.5px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .field-group {
+      margin-bottom: 12px;
+    }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+
+    .field-input, .field-textarea, .field-select {
+      width: 100%;
+      border: 2px solid var(--border);
+      border-radius: 13px;
+      background: var(--bg-card-soft);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 9px 12px;
+      outline: none;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .field-input:focus, .field-textarea:focus, .field-select:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .field-textarea {
+      min-height: 158px;
+      max-height: 280px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .quick-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 7px;
+    }
+
+    .mini-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+
+    .mini-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-alpha);
+    }
+
+    .mini-btn.is-warn {
+      border-color: #fda4af;
+      background: #fff1f2;
+      color: #be123c;
+    }
+
+    .mini-btn.is-warn:hover {
+      background: #ffe4e6;
+      border-color: var(--danger);
+    }
+
+    .dup-alert {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 7px;
+      padding: 7px 10px;
+      border-radius: 11px;
+      background: #fff8db;
+      border: 1.5px solid var(--accent-yellow);
+      color: #6b4f00;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .dup-alert.show {
+      display: flex;
+    }
+
+    /* ================= MODE SWITCH & STEPPER ================= */
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      background: var(--bg-card-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 10px;
+    }
+
+    .mode-tab {
+      border: none;
+      border-radius: 10px;
+      padding: 7px 8px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-display);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .mode-tab.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 0 var(--primary-shadow);
+    }
+
+    .stepper-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 13px;
+      background: var(--bg-card-soft);
+      border: 1.5px solid var(--border);
+    }
+
+    .stepper-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .stepper-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .step-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: #fff;
+      box-shadow: 0 2px 0 var(--card-lip);
+      color: var(--text);
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .step-num-input {
+      width: 48px;
+      height: 32px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      text-align: center;
+      outline: none;
+      -moz-appearance: textfield;
+    }
+
+    .step-num-input::-webkit-outer-spin-button,
+    .step-num-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .preview-estimate {
+      margin: 6px 2px 0;
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
+
+    /* ================= PENGATURAN LANJUTAN ================= */
+    .adv-details {
+      border: 1.5px dashed var(--border);
+      border-radius: 13px;
+      background: #fafdff;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .adv-summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 9px 12px;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+
+    .adv-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .adv-details[open] .adv-summary {
+      color: var(--primary);
+      border-bottom: 1.5px dashed var(--border);
+    }
+
+    .adv-body {
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      line-height: 1.35;
+    }
+
+    .check-row input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 1px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-hint {
+      display: block;
+      font-size: 11px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    /* ================= TOMBOL UTAMA ================= */
+    .btn-primary-big {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #f7630c 0%, #ff8533 100%);
+      box-shadow: 0 5px 0 var(--primary-shadow), 0 8px 18px rgba(247, 99, 12, 0.28);
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease;
+    }
+
+    .btn-primary-big:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 var(--primary-shadow), 0 12px 22px rgba(247, 99, 12, 0.34);
+    }
+
+    .btn-primary-big:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--primary-shadow);
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 11px;
+      border: 2px solid var(--border);
+      background: var(--bg-card);
+      box-shadow: 0 2px 0 var(--card-lip);
+      color: var(--text);
+      font-family: var(--font-display);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .btn-action:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .btn-action.is-orange {
+      background: var(--primary);
+      border-color: var(--primary-shadow);
+      box-shadow: 0 2px 0 var(--primary-shadow);
+      color: #fff;
+    }
+
+    .btn-action.is-orange:hover {
+      background: var(--primary-hover);
+      color: #fff;
+    }
+
+    .btn-action.is-yellow {
+      background: var(--accent-yellow);
+      border-color: var(--accent-yellow-lip);
+      box-shadow: 0 2px 0 var(--accent-yellow-lip);
+      color: #1c395e;
+    }
+
+    /* ================= AREA HASIL ================= */
+    .results-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .results-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 11px 14px;
+      box-shadow: 0 4px 0 var(--card-lip);
+    }
+
+    .results-meta {
+      min-width: 0;
+    }
+
+    .results-heading {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .results-sub {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .results-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .swap-hint-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 14px;
+      border-radius: 14px;
+      background: #fff8db;
+      border: 2px solid var(--accent-yellow);
+      color: #5c4300;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .swap-hint-bar.show {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .groups-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 50px 24px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 2.5px dashed var(--border);
+      border-radius: 22px;
+    }
+
+    .empty-emoji {
+      font-size: 54px;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .empty-state h2 {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .empty-state p {
+      margin: 0 auto 18px;
+      max-width: 420px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    /* ================= KARTU KELOMPOK ================= */
+    @keyframes cardPopIn {
+      0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.95);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .group-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 4px 0 var(--card-lip);
+      display: flex;
+      flex-direction: column;
+      animation: cardPopIn 0.34s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .group-card.is-drop-target {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-alpha), 0 4px 0 var(--card-lip);
+    }
+
+    .group-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 13px;
+      color: #fff;
+      background: var(--grp-color, #f7630c);
+      border-bottom: 3px solid var(--grp-lip, #c24300);
+    }
+
+    .group-name-btn {
+      flex: 1 1 auto;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      text-align: left;
+      padding: 2px 4px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow: hidden;
+    }
+
+    .group-name-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .group-name-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .edit-pen {
+      font-size: 12px;
+      opacity: 0.78;
+      flex-shrink: 0;
+    }
+
+    .group-name-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      border: 2px solid #fff;
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+    }
+
+    .group-count-badge {
+      flex-shrink: 0;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.24);
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .member-list {
+      list-style: none;
+      margin: 0;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1 1 auto;
+    }
+
+    .member-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 12px;
+      border: 1.5px solid #e2f1fc;
+      background: #f8fcff;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .member-item:hover {
+      border-color: var(--border);
+      background: #eef7ff;
+      transform: translateX(2px);
+    }
+
+    .member-item.is-leader {
+      background: #fffbeb;
+      border-color: #fcd34d;
+    }
+
+    .member-item.is-selected {
+      background: #fff3bf;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-alpha);
+      transform: scale(1.02);
+    }
+
+    .member-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      background: var(--grp-soft, rgba(247, 99, 12, 0.14));
+      color: var(--grp-color, #f7630c);
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .member-name {
+      flex: 1 1 auto;
+      min-width: 0;
+      word-break: break-word;
+      line-height: 1.25;
+    }
+
+    .gender-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .gender-tag.is-l {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .gender-tag.is-p {
+      background: #fce7f3;
+      color: #be185d;
+    }
+
+    .leader-toggle-btn {
+      width: 26px;
+      height: 26px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      cursor: pointer;
+      font-size: 14px;
+      opacity: 0.25;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.15s ease, transform 0.15s ease, background 0.15s ease;
+    }
+
+    .member-item:hover .leader-toggle-btn {
+      opacity: 0.65;
+    }
+
+    .member-item.is-leader .leader-toggle-btn {
+      opacity: 1;
+      background: rgba(255, 212, 59, 0.35);
+    }
+
+    .leader-toggle-btn:hover {
+      opacity: 1 !important;
+      transform: scale(1.15);
+    }
+
+    .move-here-btn {
+      margin: 0 10px 10px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1.5px dashed var(--primary);
+      background: var(--primary-alpha);
+      color: var(--primary);
+      font-family: var(--font-display);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .move-here-btn:hover {
+      background: rgba(247, 99, 12, 0.2);
+    }
+
+    .group-empty-msg {
+      padding: 14px 8px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .tip-footer {
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-align: center;
+      padding: 2px 6px 8px;
+      font-weight: 600;
+    }
+
+    /* ================= OVERLAY ANIMASI ACAK ================= */
+    .shuffle-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 57, 94, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
+    }
+
+    .shuffle-overlay.show {
+      display: flex;
+    }
+
+    .shuffle-box {
+      width: min(380px, 100%);
+      background: #fff;
+      border: 3px solid var(--border);
+      border-radius: 26px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 8px 0 var(--card-lip), 0 18px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    @keyframes diceSpin {
+      0%, 100% { transform: rotate(-12deg) scale(1); }
+      50% { transform: rotate(12deg) scale(1.12); }
+    }
+
+    .shuffle-dice {
+      font-size: 52px;
+      display: inline-block;
+      animation: diceSpin 0.45s ease-in-out infinite;
+    }
+
+    .shuffle-title {
+      margin: 10px 0 6px;
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .shuffle-name-ticker {
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--bg-card-soft);
+      border: 2px solid var(--border);
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* ================= TOAST ================= */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 10px 26px rgba(28, 57, 94, 0.28);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 80;
+      max-width: calc(100vw - 32px);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+
+    .toast-btn {
+      border: none;
+      background: var(--accent-yellow);
+      color: #1c395e;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* ================= PRINT HEADER (HANYA SAAT CETAK) ================= */
+    .print-header {
+      display: none;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #1c395e;
+    }
+
+    .print-header h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 22px;
+      color: #1c395e;
+    }
+
+    .print-header p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: #486b94;
+    }
+
+    /* ================= RESPONSIF ================= */
+    @media (max-width: 860px) {
+      .app-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .brand-sub {
+        display: none;
+      }
+
+      .groups-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      }
+    }
+
+    @media (max-width: 520px) {
+      .topbar {
+        padding: 8px 10px;
+        gap: 6px;
+      }
+
+      .brand-icon {
+        width: 34px;
+        height: 34px;
+        font-size: 17px;
+      }
+
+      #stage-wrap {
+        padding: 10px;
+      }
+
+      .groups-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ================= MODE CETAK / PDF ================= */
+    @media print {
+      html, body, .app-shell, #stage-wrap, #stage {
+        height: auto !important;
+        overflow: visible !important;
+        background: #fff !important;
+        padding: 0 !important;
+        zoom: 1 !important;
+        transform: none !important;
+        width: 100% !important;
+        max-width: none !important;
+      }
+
+      .topbar, .input-panel, .results-toolbar, .swap-hint-bar,
+      .move-here-btn, .leader-toggle-btn, .edit-pen, .tip-footer,
+      .shuffle-overlay, .toast {
+        display: none !important;
+      }
+
+      .print-header {
+        display: block !important;
+      }
+
+      .app-layout {
+        display: block !important;
+      }
+
+      .groups-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 12px !important;
+      }
+
+      .group-card {
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: 1.5px solid #94a3b8 !important;
+        animation: none !important;
+      }
+
+      .group-card-head {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .member-item {
+        background: #fff !important;
+        border-color: #e2e8f0 !important;
+        padding: 5px 8px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-brand">
+        <div class="brand-icon" aria-hidden="true">👥</div>
+        <div class="brand-copy">
+          <h1 class="brand-title">Pembagi Kelompok</h1>
+          <p class="brand-sub">Toolkit Kelas Interaktif • Acak Adil &amp; Cepat</p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="zoom-group" aria-label="Kontrol zoom area kerja">
+          <button type="button" class="zoom-btn" id="btn-zoom-out" title="Perkecil tampilan">−</button>
+          <button type="button" class="zoom-label" id="btn-zoom-reset" title="Klik untuk reset ke 100%">100%</button>
+          <button type="button" class="zoom-btn" id="btn-zoom-in" title="Perbesar tampilan">+</button>
+        </div>
+        <button type="button" class="icon-btn" id="btn-sound" title="Suara efek aktif">🔊</button>
+        <button type="button" class="icon-btn" id="btn-fullscreen" title="Layar penuh">⛶</button>
+      </div>
+    </header>
+
+    <!-- AREA KERJA UTAMA -->
+    <main id="stage-wrap">
+      <div id="stage">
+        <div class="print-header" id="print-header">
+          <h1 id="print-title">Hasil Pembagian Kelompok</h1>
+          <p id="print-meta"></p>
+        </div>
+
+        <div class="app-layout" id="app-layout">
+          <!-- PANEL INPUT (KIRI) -->
+          <section class="panel-card input-panel" aria-label="Pengaturan dan daftar siswa">
+            <div class="panel-head">
+              <h2 class="panel-title">📝 Daftar Siswa</h2>
+              <span class="pill-count" id="student-count-pill">0 siswa</span>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="class-title">
+                <span>Judul / Kelas (opsional)</span>
+              </label>
+              <input type="text" id="class-title" class="field-input" placeholder="Contoh: Kelas 5A — Diskusi IPAS" maxlength="80" />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="student-input">
+                <span>Nama Siswa (1 per baris / koma)</span>
+              </label>
+              <textarea id="student-input" class="field-textarea" placeholder="Contoh:&#10;Budi Santoso (L)&#10;Siti Aminah (P)&#10;Ahmad Fauzi (L)&#10;Dewi Lestari (P)&#10;&#10;Bisa langsung tempel dari WA atau Excel!"></textarea>
+
+              <div class="quick-row">
+                <button type="button" class="mini-btn" id="btn-load-sample">✨ Isi Contoh (24)</button>
+                <button type="button" class="mini-btn" id="btn-clear-list">🗑️ Bersihkan</button>
+              </div>
+
+              <div class="dup-alert" id="dup-alert">
+                <span id="dup-alert-text">Ada nama ganda</span>
+                <button type="button" class="mini-btn is-warn" id="btn-remove-dups">Hapus Ganda</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="mode-switch" role="tablist" aria-label="Metode pembagian kelompok">
+                <button type="button" class="mode-tab active" id="tab-mode-count" role="tab" aria-selected="true">Jumlah Kelompok</button>
+                <button type="button" class="mode-tab" id="tab-mode-size" role="tab" aria-selected="false">Orang / Kelompok</button>
+              </div>
+
+              <div class="stepper-wrap">
+                <span class="stepper-label" id="stepper-label">Bagi menjadi</span>
+                <div class="stepper-ctrl">
+                  <button type="button" class="step-btn" id="btn-val-minus" aria-label="Kurangi">−</button>
+                  <input type="number" id="split-value" class="step-num-input" min="2" max="20" value="4" aria-label="Angka pembagian" />
+                  <button type="button" class="step-btn" id="btn-val-plus" aria-label="Tambah">+</button>
+                </div>
+              </div>
+              <p class="preview-estimate" id="preview-estimate">Masukkan minimal 2 nama siswa untuk mulai membagi.</p>
+            </div>
+
+            <details class="adv-details">
+              <summary class="adv-summary">
+                <span>⚙️ Pengaturan Lanjutan</span>
+                <span>▾</span>
+              </summary>
+              <div class="adv-body">
+                <div>
+                  <label class="field-label" for="name-preset">Tema Nama Kelompok</label>
+                  <select id="name-preset" class="field-select">
+                    <option value="angka">Angka (Kelompok 1, 2, 3...)</option>
+                    <option value="warna">Warna Ceria (Tim Merah, Biru...)</option>
+                    <option value="hewan">Hewan Nusantara (Tim Komodo, Elang...)</option>
+                    <option value="antariksa">Antariksa (Tim Matahari, Mars...)</option>
+                    <option value="custom">Kustom (ketik sendiri)</option>
+                  </select>
+                </div>
+
+                <div id="custom-names-wrap" style="display:none;">
+                  <label class="field-label" for="custom-names-input">Nama Kustom (pisahkan koma)</label>
+                  <input type="text" id="custom-names-input" class="field-input" placeholder="Rajawali, Merpati, Cendrawasih, Garuda" />
+                </div>
+
+                <label class="check-row">
+                  <input type="checkbox" id="opt-leader" checked />
+                  <span>
+                    Pilih Ketua Otomatis (👑)
+                    <span class="check-hint">1 anggota acak di tiap kelompok diberi mahkota ketua.</span>
+                  </span>
+                </label>
+
+                <label class="check-row">
+                  <input type="checkbox" id="opt-gender" checked />
+                  <span>
+                    Seimbangkan Laki-laki / Perempuan
+                    <span class="check-hint">Otomatis aktif bila nama diakhiri tanda (L) atau (P).</span>
+                  </span>
+                </label>
+
+                <label class="check-row">
+                  <input type="checkbox" id="opt-animate" checked />
+                  <span>
+                    Animasi Pengacakan Dramatis
+                    <span class="check-hint">Tampilkan hitung acak singkat sebelum hasil muncul.</span>
+                  </span>
+                </label>
+              </div>
+            </details>
+
+            <button type="button" class="btn-primary-big" id="btn-generate">
+              <span>🎲</span>
+              <span>Acak &amp; Bagi Kelompok!</span>
+            </button>
+          </section>
+
+          <!-- PANEL HASIL (KANAN) -->
+          <section class="results-panel" aria-label="Hasil pembagian kelompok">
+            <div class="results-toolbar">
+              <div class="results-meta">
+                <h2 class="results-heading" id="results-heading">Belum Ada Kelompok</h2>
+                <p class="results-sub" id="results-sub">Isi daftar siswa lalu klik "Acak &amp; Bagi Kelompok!".</p>
+              </div>
+              <div class="results-actions">
+                <button type="button" class="btn-action" id="btn-toggle-panel" title="Sembunyikan/tampilkan panel input">◀ Fokus Hasil</button>
+                <button type="button" class="btn-action is-yellow" id="btn-reroll-leaders" disabled>👑 Acak Ketua</button>
+                <button type="button" class="btn-action is-orange" id="btn-reshuffle" disabled>🔀 Acak Ulang</button>
+                <button type="button" class="btn-action" id="btn-copy-wa" disabled>📋 Salin WA</button>
+                <button type="button" class="btn-action" id="btn-print" disabled>🖨️ Cetak</button>
+              </div>
+            </div>
+
+            <div class="swap-hint-bar" id="swap-hint-bar">
+              <span id="swap-hint-text">Siswa dipilih. Klik siswa lain untuk bertukar posisi atau klik "Pindah ke sini" di kelompok tujuan.</span>
+              <button type="button" class="mini-btn" id="btn-cancel-swap">Batal</button>
+            </div>
+
+            <div class="groups-grid" id="groups-grid">
+              <div class="empty-state">
+                <div class="empty-emoji">🎯</div>
+                <h2>Siap Membagi Tim Diskusi?</h2>
+                <p>Masukkan daftar siswa di panel kiri (atau langsung coba tombol contoh 24 siswa), pilih jumlah kelompok atau anggota per kelompok, lalu acak secara adil dalam satu klik.</p>
+                <button type="button" class="btn-action is-orange" id="btn-empty-demo" style="padding:10px 18px; font-size:14px;">✨ Coba dengan 24 Nama Contoh</button>
+              </div>
+            </div>
+
+            <div class="tip-footer" id="tip-footer" style="display:none;">
+              💡 Tips layar kelas: Klik nama kelompok untuk mengganti namanya • Klik 2 siswa untuk bertukar tempat • Klik 👑 untuk menunjuk ketua secara manual.
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- OVERLAY ANIMASI PENGACAKAN -->
+  <div class="shuffle-overlay" id="shuffle-overlay" aria-live="polite">
+    <div class="shuffle-box">
+      <div class="shuffle-dice" aria-hidden="true">🎲</div>
+      <h3 class="shuffle-title">Mengacak Kelompok...</h3>
+      <div class="shuffle-name-ticker" id="shuffle-ticker">Mempersiapkan nama...</div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFIKASI -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toast-text"></span>
+    <button type="button" class="toast-btn" id="toast-action" style="display:none;"></button>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEYS = {
+        zoom: 'neopedia_group_zoom',
+        students: 'neopedia_group_students',
+        title: 'neopedia_group_title',
+        opts: 'neopedia_group_opts',
+        sound: 'neopedia_group_sound'
+      };
+
+      var GROUP_PALETTE = [
+        { bg: '#f7630c', lip: '#c24300', soft: 'rgba(247, 99, 12, 0.14)' },
+        { bg: '#0284c7', lip: '#0369a1', soft: 'rgba(2, 132, 199, 0.14)' },
+        { bg: '#059669', lip: '#047857', soft: 'rgba(5, 150, 105, 0.14)' },
+        { bg: '#7c3aed', lip: '#5b21b6', soft: 'rgba(124, 58, 237, 0.14)' },
+        { bg: '#e11d48', lip: '#be123c', soft: 'rgba(225, 29, 72, 0.14)' },
+        { bg: '#d97706', lip: '#b45309', soft: 'rgba(217, 119, 6, 0.14)' },
+        { bg: '#0891b2', lip: '#0e7490', soft: 'rgba(8, 145, 178, 0.14)' },
+        { bg: '#db2777', lip: '#be185d', soft: 'rgba(219, 39, 119, 0.14)' }
+      ];
+
+      var NAME_PRESETS = {
+        warna: ['Tim Merah', 'Tim Biru', 'Tim Hijau', 'Tim Kuning', 'Tim Ungu', 'Tim Oranye', 'Tim Toska', 'Tim Pink', 'Tim Perak', 'Tim Emas'],
+        hewan: ['Tim Komodo', 'Tim Elang', 'Tim Harimau', 'Tim Lumba-lumba', 'Tim Cenderawasih', 'Tim Penyu', 'Tim Badak', 'Tim Rusa', 'Tim Paus', 'Tim Merpati'],
+        antariksa: ['Tim Matahari', 'Tim Bulan', 'Tim Merkurius', 'Tim Venus', 'Tim Mars', 'Tim Jupiter', 'Tim Saturnus', 'Tim Neptunus', 'Tim Komet', 'Tim Galaksi']
+      };
+
+      var SAMPLE_STUDENTS = [
+        'Adit Pratama (L)', 'Alya Putri (P)', 'Bagas Saputra (L)', 'Bunga Citra (P)',
+        'Cahyo Wibowo (L)', 'Dinda Rahma (P)', 'Fajar Nugroho (L)', 'Gita Permata (P)',
+        'Hafiz Ramadhan (L)', 'Intan Safitri (P)', 'Joko Santoso (L)', 'Kayla Azzahra (P)',
+        'Lutfi Hakim (L)', 'Mawar Melati (P)', 'Naufal Akbar (L)', 'Olivia Maharani (P)',
+        'Putra Mahendra (L)', 'Qori Amalia (P)', 'Raka Wijaya (L)', 'Siti Aminah (P)',
+        'Tegar Prasetyo (L)', 'Vina Anggraini (P)', 'Yoga Kurniawan (L)', 'Zahra Nabila (P)'
+      ];
+
+      /* ===== STATE ===== */
+      var state = {
+        mode: 'count', // 'count' | 'size'
+        zoom: 100,
+        soundOn: true,
+        isPanelHidden: false,
+        groups: [],
+        selected: null, // { gIdx, mIdx }
+        dragSource: null,
+        isShuffling: false,
+        editingGroupIdx: -1,
+        audioCtx: null,
+        toastTimer: null,
+        lastUndoText: ''
+      };
+
+      /* ===== DOM ===== */
+      var els = {
+        stage: document.getElementById('stage'),
+        layout: document.getElementById('app-layout'),
+        zoomOut: document.getElementById('btn-zoom-out'),
+        zoomIn: document.getElementById('btn-zoom-in'),
+        zoomReset: document.getElementById('btn-zoom-reset'),
+        soundBtn: document.getElementById('btn-sound'),
+        fsBtn: document.getElementById('btn-fullscreen'),
+        classTitle: document.getElementById('class-title'),
+        studentInput: document.getElementById('student-input'),
+        countPill: document.getElementById('student-count-pill'),
+        loadSample: document.getElementById('btn-load-sample'),
+        clearList: document.getElementById('btn-clear-list'),
+        dupAlert: document.getElementById('dup-alert'),
+        dupAlertText: document.getElementById('dup-alert-text'),
+        removeDups: document.getElementById('btn-remove-dups'),
+        tabCount: document.getElementById('tab-mode-count'),
+        tabSize: document.getElementById('tab-mode-size'),
+        stepperLabel: document.getElementById('stepper-label'),
+        splitValue: document.getElementById('split-value'),
+        valMinus: document.getElementById('btn-val-minus'),
+        valPlus: document.getElementById('btn-val-plus'),
+        previewEst: document.getElementById('preview-estimate'),
+        namePreset: document.getElementById('name-preset'),
+        customNamesWrap: document.getElementById('custom-names-wrap'),
+        customNamesInput: document.getElementById('custom-names-input'),
+        optLeader: document.getElementById('opt-leader'),
+        optGender: document.getElementById('opt-gender'),
+        optAnimate: document.getElementById('opt-animate'),
+        btnGenerate: document.getElementById('btn-generate'),
+        btnTogglePanel: document.getElementById('btn-toggle-panel'),
+        btnRerollLeaders: document.getElementById('btn-reroll-leaders'),
+        btnReshuffle: document.getElementById('btn-reshuffle'),
+        btnCopyWa: document.getElementById('btn-copy-wa'),
+        btnPrint: document.getElementById('btn-print'),
+        resultsHeading: document.getElementById('results-heading'),
+        resultsSub: document.getElementById('results-sub'),
+        swapHintBar: document.getElementById('swap-hint-bar'),
+        swapHintText: document.getElementById('swap-hint-text'),
+        btnCancelSwap: document.getElementById('btn-cancel-swap'),
+        groupsGrid: document.getElementById('groups-grid'),
+        btnEmptyDemo: document.getElementById('btn-empty-demo'),
+        tipFooter: document.getElementById('tip-footer'),
+        shuffleOverlay: document.getElementById('shuffle-overlay'),
+        shuffleTicker: document.getElementById('shuffle-ticker'),
+        toast: document.getElementById('toast'),
+        toastText: document.getElementById('toast-text'),
+        toastAction: document.getElementById('toast-action'),
+        printTitle: document.getElementById('print-title'),
+        printMeta: document.getElementById('print-meta')
+      };
+
+      /* ===== UTIL ===== */
+      function lsGet(key, fallback) {
+        try {
+          var v = localStorage.getItem(key);
+          return v === null ? fallback : v;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function lsSet(key, val) {
+        try {
+          localStorage.setItem(key, val);
+        } catch (e) {}
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function shuffleArray(arr) {
+        var copy = arr.slice();
+        for (var i = copy.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function showToast(msg, actionLabel, actionCb, durationMs) {
+        if (state.toastTimer) clearTimeout(state.toastTimer);
+        els.toastText.textContent = msg;
+        if (actionLabel && typeof actionCb === 'function') {
+          els.toastAction.textContent = actionLabel;
+          els.toastAction.style.display = 'inline-block';
+          els.toastAction.onclick = function () {
+            actionCb();
+            els.toast.classList.remove('show');
+          };
+        } else {
+          els.toastAction.style.display = 'none';
+          els.toastAction.onclick = null;
+        }
+        els.toast.classList.add('show');
+        state.toastTimer = setTimeout(function () {
+          els.toast.classList.remove('show');
+        }, durationMs || 2800);
+      }
+
+      /* ===== AUDIO (WEB AUDIO API) ===== */
+      function ensureAudio() {
+        if (!state.soundOn) return null;
+        if (!state.audioCtx) {
+          var Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return null;
+          state.audioCtx = new Ctx();
+        }
+        if (state.audioCtx.state === 'suspended') {
+          state.audioCtx.resume().catch(function () {});
+        }
+        return state.audioCtx;
+      }
+
+      function playTone(freq, dur, type, vol, delay) {
+        var ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          var start = ctx.currentTime + (delay || 0);
+          var osc = ctx.createOscillator();
+          var gain = ctx.createGain();
+          osc.type = type || 'sine';
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.exponentialRampToValueAtTime(vol || 0.08, start + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + dur + 0.02);
+        } catch (e) {}
+      }
+
+      function playTick() {
+        playTone(420 + Math.random() * 240, 0.07, 'triangle', 0.05, 0);
+      }
+
+      function playPop() {
+        playTone(540, 0.09, 'sine', 0.07, 0);
+      }
+
+      function playFanfare() {
+        playTone(523.25, 0.14, 'triangle', 0.09, 0);
+        playTone(659.25, 0.14, 'triangle', 0.09, 0.09);
+        playTone(783.99, 0.16, 'triangle', 0.09, 0.18);
+        playTone(1046.5, 0.30, 'triangle', 0.10, 0.28);
+      }
+
+      /* ===== ZOOM TERISOLASI PADA #stage ===== */
+      function applyZoom(val) {
+        var clamped = Math.max(50, Math.min(150, Math.round(val / 10) * 10));
+        state.zoom = clamped;
+        els.zoomReset.textContent = clamped + '%';
+        var factor = clamped / 100;
+        if ('zoom' in document.documentElement.style) {
+          els.stage.style.zoom = clamped + '%';
+          els.stage.style.transform = '';
+          els.stage.style.width = '';
+        } else {
+          els.stage.style.transformOrigin = 'top center';
+          els.stage.style.transform = clamped === 100 ? '' : 'scale(' + factor + ')';
+          els.stage.style.width = clamped === 100 ? '' : (100 / factor) + '%';
+        }
+        lsSet(STORAGE_KEYS.zoom, String(clamped));
+      }
+
+      /* ===== PARSING SISWA ===== */
+      function parseStudents(raw) {
+        if (!raw) return [];
+        var parts = String(raw).split(/[\r\n,;]+/);
+        var list = [];
+        var leadRe = /^\s*(?:\d+\s*[.):\-]\s+|\-\s*|•\s*|\*\s*)/;
+        var genderRe = /\s*(?:[([]\s*([LP])\s*[)\]]|\s-\s*([LP]))\s*$/i;
+
+        for (var i = 0; i < parts.length; i++) {
+          var line = parts[i].replace(/\s+/g, ' ').trim();
+          if (!line) continue;
+          line = line.replace(leadRe, '').trim();
+          if (!line) continue;
+
+          var gender = '';
+          var gm = line.match(genderRe);
+          if (gm) {
+            gender = (gm[1] || gm[2] || '').toUpperCase();
+            line = line.slice(0, gm.index).trim();
+          }
+          if (!line) continue;
+          list.push({
+            name: line,
+            gender: gender
+          });
+        }
+        return list;
+      }
+
+      function countDuplicates(students) {
+        var seen = {};
+        var dupCount = 0;
+        for (var i = 0; i < students.length; i++) {
+          var k = students[i].name.toLowerCase();
+          if (seen[k]) dupCount++;
+          else seen[k] = true;
+        }
+        return dupCount;
+      }
+
+      function getEffectiveGroupCount(totalStudents) {
+        var val = parseInt(els.splitValue.value, 10);
+        if (isNaN(val) || val < 1) val = 2;
+        if (state.mode === 'count') {
+          return Math.min(totalStudents, Math.max(2, val));
+        }
+        var g = Math.ceil(totalStudents / val);
+        return Math.min(totalStudents, Math.max(val >= totalStudents ? 1 : 2, g));
+      }
+
+      function refreshInputMeta() {
+        var students = parseStudents(els.studentInput.value);
+        var n = students.length;
+        els.countPill.textContent = n + ' siswa';
+
+        var dups = countDuplicates(students);
+        if (dups > 0) {
+          els.dupAlertText.textContent = 'Ada ' + dups + ' nama sama terdeteksi';
+          els.dupAlert.classList.add('show');
+        } else {
+          els.dupAlert.classList.remove('show');
+        }
+
+        if (n < 2) {
+          els.previewEst.textContent = 'Masukkan minimal 2 nama siswa untuk mulai membagi.';
+        } else {
+          var gc = getEffectiveGroupCount(n);
+          var minSize = Math.floor(n / gc);
+          var maxSize = Math.ceil(n / gc);
+          var sizeLabel = minSize === maxSize ? (minSize + ' siswa/kelompok') : (minSize + '–' + maxSize + ' siswa/kelompok');
+          var genderCount = students.filter(function (s) { return s.gender === 'L' || s.gender === 'P'; }).length;
+          var extra = (els.optGender.checked && genderCount > 0) ? ' • Gender seimbang' : '';
+          els.previewEst.textContent = 'Estimasi: ' + gc + ' kelompok (' + sizeLabel + ')' + extra;
+        }
+
+        saveInputsToStorage();
+      }
+
+      function getGroupName(idx) {
+        var preset = els.namePreset.value;
+        if (preset === 'custom') {
+          var raw = els.customNamesInput.value || '';
+          var names = raw.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+          if (names[idx]) return names[idx];
+          return 'Kelompok ' + (idx + 1);
+        }
+        if (NAME_PRESETS[preset] && NAME_PRESETS[preset][idx]) {
+          return NAME_PRESETS[preset][idx];
+        }
+        return 'Kelompok ' + (idx + 1);
+      }
+
+      /* ===== ALGORITMA PEMBAGIAN ADIL ===== */
+      function buildGroups(students) {
+        var numGroups = getEffectiveGroupCount(students.length);
+        var groups = [];
+        for (var i = 0; i < numGroups; i++) {
+          var pal = GROUP_PALETTE[i % GROUP_PALETTE.length];
+          groups.push({
+            id: 'grp_' + i + '_' + Date.now(),
+            name: getGroupName(i),
+            color: pal.bg,
+            lip: pal.lip,
+            soft: pal.soft,
+            members: [],
+            leaderIdx: -1
+          });
+        }
+
+        var useGender = els.optGender.checked && students.some(function (s) { return s.gender === 'L' || s.gender === 'P'; });
+        if (useGender) {
+          var boys = shuffleArray(students.filter(function (s) { return s.gender === 'L'; }));
+          var girls = shuffleArray(students.filter(function (s) { return s.gender === 'P'; }));
+          var others = shuffleArray(students.filter(function (s) { return s.gender !== 'L' && s.gender !== 'P'; }));
+          var cursor = 0;
+          var pool = [boys, girls, others];
+          for (var p = 0; p < pool.length; p++) {
+            for (var k = 0; k < pool[p].length; k++) {
+              groups[cursor % numGroups].members.push({
+                name: pool[p][k].name,
+                gender: pool[p][k].gender
+              });
+              cursor++;
+            }
+          }
+          for (var g = 0; g < groups.length; g++) {
+            groups[g].members = shuffleArray(groups[g].members);
+          }
+        } else {
+          var shuffled = shuffleArray(students);
+          for (var s = 0; s < shuffled.length; s++) {
+            groups[s % numGroups].members.push({
+              name: shuffled[s].name,
+              gender: shuffled[s].gender
+            });
+          }
+        }
+
+        if (els.optLeader.checked) {
+          for (var x = 0; x < groups.length; x++) {
+            if (groups[x].members.length > 0) {
+              groups[x].leaderIdx = Math.floor(Math.random() * groups[x].members.length);
+            }
+          }
+        }
+
+        return groups;
+      }
+
+      /* ===== RENDER HASIL ===== */
+      function updateActionButtons() {
+        var hasGroups = state.groups.length > 0;
+        els.btnRerollLeaders.disabled = !hasGroups;
+        els.btnReshuffle.disabled = !hasGroups;
+        els.btnCopyWa.disabled = !hasGroups;
+        els.btnPrint.disabled = !hasGroups;
+        els.tipFooter.style.display = hasGroups ? 'block' : 'none';
+      }
+
+      function renderSummary() {
+        if (!state.groups.length) {
+          els.resultsHeading.textContent = 'Belum Ada Kelompok';
+          els.resultsSub.textContent = 'Isi daftar siswa lalu klik "Acak & Bagi Kelompok!".';
+          return;
+        }
+        var total = state.groups.reduce(function (acc, g) { return acc + g.members.length; }, 0);
+        var title = els.classTitle.value.trim();
+        els.resultsHeading.textContent = title ? title : 'Hasil Pembagian Kelompok';
+        var sizes = state.groups.map(function (g) { return g.members.length; });
+        var minS = Math.min.apply(null, sizes);
+        var maxS = Math.max.apply(null, sizes);
+        var perLabel = minS === maxS ? (minS + ' siswa/kelompok') : (minS + '–' + maxS + ' siswa/kelompok');
+        els.resultsSub.textContent = total + ' siswa • ' + state.groups.length + ' kelompok (' + perLabel + ')';
+      }
+
+      function renderSwapHint() {
+        if (state.selected && state.groups[state.selected.gIdx]) {
+          var grp = state.groups[state.selected.gIdx];
+          var mem = grp.members[state.selected.mIdx];
+          if (mem) {
+            els.swapHintText.textContent = 'Dipilih: ' + mem.name + ' (' + grp.name + '). Klik siswa lain untuk tukar tempat, atau klik "Pindah ke sini" di kelompok lain.';
+            els.swapHintBar.classList.add('show');
+            return;
+          }
+        }
+        state.selected = null;
+        els.swapHintBar.classList.remove('show');
+      }
+
+      function renderGroups(animateCards) {
+        updateActionButtons();
+        renderSummary();
+        renderSwapHint();
+
+        if (!state.groups.length) {
+          els.groupsGrid.innerHTML =
+            '<div class="empty-state">' +
+              '<div class="empty-emoji">🎯</div>' +
+              '<h2>Siap Membagi Tim Diskusi?</h2>' +
+              '<p>Masukkan daftar siswa di panel kiri (atau langsung coba tombol contoh 24 siswa), pilih jumlah kelompok atau anggota per kelompok, lalu acak secara adil dalam satu klik.</p>' +
+              '<button type="button" class="btn-action is-orange" id="btn-empty-demo-dyn" style="padding:10px 18px; font-size:14px;">✨ Coba dengan 24 Nama Contoh</button>' +
+            '</div>';
+          var dynBtn = document.getElementById('btn-empty-demo-dyn');
+          if (dynBtn) {
+            dynBtn.addEventListener('click', loadSampleAndGenerate);
+          }
+          return;
+        }
+
+        var html = '';
+        for (var gi = 0; gi < state.groups.length; gi++) {
+          var g = state.groups[gi];
+          var delay = animateCards ? 'animation-delay:' + (gi * 65) + 'ms;' : 'animation:none;';
+          html += '<article class="group-card" data-gidx="' + gi + '" style="--grp-color:' + g.color + ';--grp-lip:' + g.lip + ';--grp-soft:' + g.soft + ';' + delay + '">';
+          html += '<div class="group-card-head">';
+
+          if (state.editingGroupIdx === gi) {
+            html += '<input type="text" class="group-name-input" data-edit-gidx="' + gi + '" value="' + escapeHtml(g.name) + '" maxlength="40" />';
+          } else {
+            html += '<button type="button" class="group-name-btn" data-rename-gidx="' + gi + '" title="Klik untuk ganti nama kelompok">' +
+              '<span class="group-name-text">' + escapeHtml(g.name) + '</span>' +
+              '<span class="edit-pen" aria-hidden="true">✏️</span>' +
+            '</button>';
+          }
+
+          html += '<span class="group-count-badge">' + g.members.length + ' org</span>';
+          html += '</div>';
+
+          html += '<ul class="member-list">';
+          if (g.members.length === 0) {
+            html += '<li class="group-empty-msg">Belum ada anggota</li>';
+          } else {
+            for (var mi = 0; mi < g.members.length; mi++) {
+              var m = g.members[mi];
+              var isLeader = g.leaderIdx === mi;
+              var isSelected = state.selected && state.selected.gIdx === gi && state.selected.mIdx === mi;
+              var cls = 'member-item' + (isLeader ? ' is-leader' : '') + (isSelected ? ' is-selected' : '');
+              html += '<li class="' + cls + '" draggable="true" data-gidx="' + gi + '" data-midx="' + mi + '" title="Klik untuk tukar/pindah anggota">';
+              html += '<span class="member-num">' + (mi + 1) + '</span>';
+              html += '<span class="member-name">' + escapeHtml(m.name) + '</span>';
+              if (m.gender === 'L') {
+                html += '<span class="gender-tag is-l" title="Laki-laki">L</span>';
+              } else if (m.gender === 'P') {
+                html += '<span class="gender-tag is-p" title="Perempuan">P</span>';
+              }
+              html += '<button type="button" class="leader-toggle-btn" data-leader-gidx="' + gi + '" data-leader-midx="' + mi + '" title="' + (isLeader ? 'Ketua kelompok (klik untuk lepas)' : 'Jadikan ketua kelompok') + '">👑</button>';
+              html += '</li>';
+            }
+          }
+          html += '</ul>';
+
+          if (state.selected && state.selected.gIdx !== gi) {
+            html += '<button type="button" class="move-here-btn" data-move-to="' + gi + '">↳ Pindah ke ' + escapeHtml(g.name) + '</button>';
+          }
+
+          html += '</article>';
+        }
+
+        els.groupsGrid.innerHTML = html;
+
+        if (state.editingGroupIdx >= 0) {
+          var editEl = els.groupsGrid.querySelector('.group-name-input');
+          if (editEl) {
+            editEl.focus();
+            editEl.select();
+            var saveRename = function () {
+              var v = editEl.value.trim();
+              if (v && state.groups[state.editingGroupIdx]) {
+                state.groups[state.editingGroupIdx].name = v;
+              }
+              state.editingGroupIdx = -1;
+              renderGroups(false);
+            };
+            editEl.addEventListener('blur', saveRename);
+            editEl.addEventListener('keydown', function (ev) {
+              if (ev.key === 'Enter') {
+                ev.preventDefault();
+                editEl.blur();
+              } else if (ev.key === 'Escape') {
+                state.editingGroupIdx = -1;
+                renderGroups(false);
+              }
+            });
+          }
+        }
+      }
+
+      /* ===== AKSI INTERAKTIF: TUKAR, PINDAH, KETUA ===== */
+      function swapMembers(a, b) {
+        var ga = state.groups[a.gIdx];
+        var gb = state.groups[b.gIdx];
+        if (!ga || !gb || !ga.members[a.mIdx] || !gb.members[b.mIdx]) return;
+        var tmp = ga.members[a.mIdx];
+        ga.members[a.mIdx] = gb.members[b.mIdx];
+        gb.members[b.mIdx] = tmp;
+        state.selected = null;
+        playPop();
+        renderGroups(false);
+        showToast('Posisi siswa ditukar!');
+      }
+
+      function moveMemberToGroup(from, toGIdx) {
+        if (from.gIdx === toGIdx) return;
+        var src = state.groups[from.gIdx];
+        var dst = state.groups[toGIdx];
+        if (!src || !dst || !src.members[from.mIdx]) return;
+
+        var moved = src.members.splice(from.mIdx, 1)[0];
+        if (src.leaderIdx === from.mIdx) {
+          src.leaderIdx = (els.optLeader.checked && src.members.length > 0) ? 0 : -1;
+        } else if (src.leaderIdx > from.mIdx) {
+          src.leaderIdx--;
+        }
+
+        dst.members.push(moved);
+        if (dst.members.length === 1 && els.optLeader.checked) {
+          dst.leaderIdx = 0;
+        }
+
+        state.selected = null;
+        playPop();
+        renderGroups(false);
+        showToast(moved.name + ' dipindah ke ' + dst.name);
+      }
+
+      function generateGroupsNow() {
+        if (state.isShuffling) return;
+        var students = parseStudents(els.studentInput.value);
+        if (students.length < 2) {
+          showToast('Masukkan minimal 2 nama siswa dulu ya.');
+          els.studentInput.focus();
+          return;
+        }
+
+        state.selected = null;
+        state.editingGroupIdx = -1;
+        var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var shouldAnimate = els.optAnimate.checked && !reducedMotion;
+
+        if (!shouldAnimate) {
+          state.groups = buildGroups(students);
+          playFanfare();
+          renderGroups(true);
+          return;
+        }
+
+        state.isShuffling = true;
+        els.shuffleOverlay.classList.add('show');
+        var ticks = 0;
+        var maxTicks = 12;
+        var timer = setInterval(function () {
+          var randStudent = students[Math.floor(Math.random() * students.length)];
+          els.shuffleTicker.textContent = randStudent.name;
+          playTick();
+          ticks++;
+          if (ticks >= maxTicks) {
+            clearInterval(timer);
+            state.groups = buildGroups(students);
+            els.shuffleOverlay.classList.remove('show');
+            state.isShuffling = false;
+            playFanfare();
+            renderGroups(true);
+            showToast(state.groups.length + ' kelompok berhasil dibentuk!');
+          }
+        }, 95);
+      }
+
+      function loadSampleAndGenerate() {
+        els.studentInput.value = SAMPLE_STUDENTS.join('\n');
+        if (!els.classTitle.value.trim()) {
+          els.classTitle.value = 'Kelas 5A — Diskusi Kelompok';
+        }
+        refreshInputMeta();
+        generateGroupsNow();
+      }
+
+      /* ===== SALIN KE WHATSAPP ===== */
+      function buildWhatsAppText() {
+        var title = els.classTitle.value.trim() || 'Pembagian Kelompok';
+        var total = state.groups.reduce(function (a, g) { return a + g.members.length; }, 0);
+        var dateStr = new Date().toLocaleDateString('id-ID', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        });
+        var dots = ['🟠', '🔵', '🟢', '🟣', '🔴', '🟡', '🔷', '💗'];
+        var lines = [
+          '📋 *' + title.toUpperCase() + '*',
+          'Tanggal: ' + dateStr,
+          'Total: ' + total + ' siswa • ' + state.groups.length + ' kelompok',
+          ''
+        ];
+        for (var i = 0; i < state.groups.length; i++) {
+          var g = state.groups[i];
+          lines.push(dots[i % dots.length] + ' *' + g.name + '* (' + g.members.length + ' siswa)');
+          for (var j = 0; j < g.members.length; j++) {
+            var m = g.members[j];
+            var crown = (g.leaderIdx === j) ? ' 👑 (Ketua)' : '';
+            lines.push((j + 1) + '. ' + m.name + crown);
+          }
+          lines.push('');
+        }
+        return lines.join('\n').trim();
+      }
+
+      function copyToClipboard(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('Hasil disalin! Siap ditempel ke WhatsApp.');
+          }).catch(function () {
+            fallbackCopy(text);
+          });
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Hasil disalin! Siap ditempel ke WhatsApp.');
+        } catch (e) {
+          showToast('Gagal menyalin otomatis. Gunakan fitur Cetak.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      /* ===== PENYIMPANAN LOKAL ===== */
+      function saveInputsToStorage() {
+        lsSet(STORAGE_KEYS.students, els.studentInput.value);
+        lsSet(STORAGE_KEYS.title, els.classTitle.value);
+        lsSet(STORAGE_KEYS.opts, JSON.stringify({
+          mode: state.mode,
+          splitValue: els.splitValue.value,
+          namePreset: els.namePreset.value,
+          customNames: els.customNamesInput.value,
+          leader: els.optLeader.checked,
+          gender: els.optGender.checked,
+          animate: els.optAnimate.checked
+        }));
+      }
+
+      function loadFromStorage() {
+        var savedZoom = parseInt(lsGet(STORAGE_KEYS.zoom, '100'), 10);
+        if (!isNaN(savedZoom)) applyZoom(savedZoom);
+
+        var savedSound = lsGet(STORAGE_KEYS.sound, '1');
+        state.soundOn = savedSound !== '0';
+        els.soundBtn.textContent = state.soundOn ? '🔊' : '🔇';
+        els.soundBtn.title = state.soundOn ? 'Suara efek aktif' : 'Suara efek mati';
+
+        var savedTitle = lsGet(STORAGE_KEYS.title, '');
+        if (savedTitle) els.classTitle.value = savedTitle;
+
+        var savedStudents = lsGet(STORAGE_KEYS.students, '');
+        if (savedStudents) els.studentInput.value = savedStudents;
+
+        var rawOpts = lsGet(STORAGE_KEYS.opts, '');
+        if (rawOpts) {
+          try {
+            var o = JSON.parse(rawOpts);
+            if (o.mode === 'size' || o.mode === 'count') state.mode = o.mode;
+            if (o.splitValue) els.splitValue.value = o.splitValue;
+            if (o.namePreset) els.namePreset.value = o.namePreset;
+            if (typeof o.customNames === 'string') els.customNamesInput.value = o.customNames;
+            if (typeof o.leader === 'boolean') els.optLeader.checked = o.leader;
+            if (typeof o.gender === 'boolean') els.optGender.checked = o.gender;
+            if (typeof o.animate === 'boolean') els.optAnimate.checked = o.animate;
+          } catch (e) {}
+        }
+
+        syncModeUI();
+        els.customNamesWrap.style.display = els.namePreset.value === 'custom' ? 'block' : 'none';
+        refreshInputMeta();
+      }
+
+      function syncModeUI() {
+        var isCount = state.mode === 'count';
+        els.tabCount.classList.toggle('active', isCount);
+        els.tabSize.classList.toggle('active', !isCount);
+        els.tabCount.setAttribute('aria-selected', isCount ? 'true' : 'false');
+        els.tabSize.setAttribute('aria-selected', !isCount ? 'true' : 'false');
+        els.stepperLabel.textContent = isCount ? 'Bagi menjadi' : 'Anggota per klp';
+      }
+
+      /* ===== EVENT BINDINGS ===== */
+      els.zoomOut.addEventListener('click', function () { applyZoom(state.zoom - 10); });
+      els.zoomIn.addEventListener('click', function () { applyZoom(state.zoom + 10); });
+      els.zoomReset.addEventListener('click', function () { applyZoom(100); });
+
+      els.soundBtn.addEventListener('click', function () {
+        state.soundOn = !state.soundOn;
+        els.soundBtn.textContent = state.soundOn ? '🔊' : '🔇';
+        els.soundBtn.title = state.soundOn ? 'Suara efek aktif' : 'Suara efek mati';
+        lsSet(STORAGE_KEYS.sound, state.soundOn ? '1' : '0');
+        if (state.soundOn) playPop();
+      });
+
+      els.fsBtn.addEventListener('click', function () {
+        var doc = document;
+        if (!doc.fullscreenElement && !doc.webkitFullscreenElement) {
+          var root = doc.documentElement;
+          if (root.requestFullscreen) root.requestFullscreen().catch(function () {});
+          else if (root.webkitRequestFullscreen) root.webkitRequestFullscreen();
+        } else {
+          if (doc.exitFullscreen) doc.exitFullscreen().catch(function () {});
+          else if (doc.webkitExitFullscreen) doc.webkitExitFullscreen();
+        }
+      });
+
+      els.studentInput.addEventListener('input', refreshInputMeta);
+      els.classTitle.addEventListener('input', function () {
+        saveInputsToStorage();
+        renderSummary();
+      });
+
+      els.loadSample.addEventListener('click', function () {
+        els.studentInput.value = SAMPLE_STUDENTS.join('\n');
+        refreshInputMeta();
+        playPop();
+        showToast('24 nama contoh dimuat!');
+      });
+
+      els.clearList.addEventListener('click', function () {
+        var prev = els.studentInput.value;
+        if (!prev.trim()) return;
+        state.lastUndoText = prev;
+        els.studentInput.value = '';
+        refreshInputMeta();
+        showToast('Daftar nama dikosongkan.', 'Urungkan', function () {
+          els.studentInput.value = state.lastUndoText;
+          refreshInputMeta();
+        }, 5000);
+      });
+
+      els.removeDups.addEventListener('click', function () {
+        var list = parseStudents(els.studentInput.value);
+        var seen = {};
+        var unique = [];
+        for (var i = 0; i < list.length; i++) {
+          var k = list[i].name.toLowerCase();
+          if (!seen[k]) {
+            seen[k] = true;
+            unique.push(list[i].gender ? (list[i].name + ' (' + list[i].gender + ')') : list[i].name);
+          }
+        }
+        els.studentInput.value = unique.join('\n');
+        refreshInputMeta();
+        playPop();
+        showToast('Nama ganda berhasil dibersihkan.');
+      });
+
+      els.tabCount.addEventListener('click', function () {
+        state.mode = 'count';
+        syncModeUI();
+        refreshInputMeta();
+      });
+
+      els.tabSize.addEventListener('click', function () {
+        state.mode = 'size';
+        syncModeUI();
+        refreshInputMeta();
+      });
+
+      els.valMinus.addEventListener('click', function () {
+        var v = parseInt(els.splitValue.value, 10) || 2;
+        els.splitValue.value = Math.max(2, v - 1);
+        refreshInputMeta();
+      });
+
+      els.valPlus.addEventListener('click', function () {
+        var v = parseInt(els.splitValue.value, 10) || 2;
+        els.splitValue.value = Math.min(20, v + 1);
+        refreshInputMeta();
+      });
+
+      els.splitValue.addEventListener('input', refreshInputMeta);
+      els.namePreset.addEventListener('change', function () {
+        els.customNamesWrap.style.display = els.namePreset.value === 'custom' ? 'block' : 'none';
+        saveInputsToStorage();
+      });
+      els.customNamesInput.addEventListener('input', saveInputsToStorage);
+      els.optLeader.addEventListener('change', saveInputsToStorage);
+      els.optGender.addEventListener('change', refreshInputMeta);
+      els.optAnimate.addEventListener('change', saveInputsToStorage);
+
+      els.btnGenerate.addEventListener('click', generateGroupsNow);
+      els.btnReshuffle.addEventListener('click', generateGroupsNow);
+      if (els.btnEmptyDemo) {
+        els.btnEmptyDemo.addEventListener('click', loadSampleAndGenerate);
+      }
+
+      els.btnTogglePanel.addEventListener('click', function () {
+        state.isPanelHidden = !state.isPanelHidden;
+        els.layout.classList.toggle('is-panel-hidden', state.isPanelHidden);
+        els.btnTogglePanel.textContent = state.isPanelHidden ? '▶ Tampilkan Input' : '◀ Fokus Hasil';
+      });
+
+      els.btnRerollLeaders.addEventListener('click', function () {
+        if (!state.groups.length) return;
+        for (var i = 0; i < state.groups.length; i++) {
+          var g = state.groups[i];
+          g.leaderIdx = g.members.length > 0 ? Math.floor(Math.random() * g.members.length) : -1;
+        }
+        playPop();
+        renderGroups(false);
+        showToast('Ketua kelompok berhasil diacak ulang! 👑');
+      });
+
+      els.btnCopyWa.addEventListener('click', function () {
+        if (!state.groups.length) return;
+        copyToClipboard(buildWhatsAppText());
+      });
+
+      els.btnPrint.addEventListener('click', function () {
+        if (!state.groups.length) return;
+        var title = els.classTitle.value.trim() || 'Hasil Pembagian Kelompok';
+        var total = state.groups.reduce(function (a, g) { return a + g.members.length; }, 0);
+        var dateStr = new Date().toLocaleDateString('id-ID', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        });
+        els.printTitle.textContent = title;
+        els.printMeta.textContent = dateStr + ' • ' + total + ' siswa • ' + state.groups.length + ' kelompok';
+        window.print();
+      });
+
+      els.btnCancelSwap.addEventListener('click', function () {
+        state.selected = null;
+        renderGroups(false);
+      });
+
+      /* Delegasi klik & drag-drop pada grid kelompok */
+      els.groupsGrid.addEventListener('click', function (ev) {
+        var leaderBtn = ev.target.closest('[data-leader-gidx]');
+        if (leaderBtn) {
+          ev.stopPropagation();
+          var lg = parseInt(leaderBtn.getAttribute('data-leader-gidx'), 10);
+          var lm = parseInt(leaderBtn.getAttribute('data-leader-midx'), 10);
+          if (state.groups[lg]) {
+            state.groups[lg].leaderIdx = (state.groups[lg].leaderIdx === lm) ? -1 : lm;
+            playPop();
+            renderGroups(false);
+          }
+          return;
+        }
+
+        var renameBtn = ev.target.closest('[data-rename-gidx]');
+        if (renameBtn) {
+          state.editingGroupIdx = parseInt(renameBtn.getAttribute('data-rename-gidx'), 10);
+          renderGroups(false);
+          return;
+        }
+
+        var moveBtn = ev.target.closest('[data-move-to]');
+        if (moveBtn && state.selected) {
+          var targetG = parseInt(moveBtn.getAttribute('data-move-to'), 10);
+          moveMemberToGroup(state.selected, targetG);
+          return;
+        }
+
+        var item = ev.target.closest('.member-item');
+        if (item) {
+          var gi = parseInt(item.getAttribute('data-gidx'), 10);
+          var mi = parseInt(item.getAttribute('data-midx'), 10);
+          if (!state.selected) {
+            state.selected = { gIdx: gi, mIdx: mi };
+            playPop();
+            renderGroups(false);
+          } else if (state.selected.gIdx === gi && state.selected.mIdx === mi) {
+            state.selected = null;
+            renderGroups(false);
+          } else {
+            swapMembers(state.selected, { gIdx: gi, mIdx: mi });
+          }
+        }
+      });
+
+      els.groupsGrid.addEventListener('dragstart', function (ev) {
+        var item = ev.target.closest('.member-item');
+        if (!item) return;
+        state.dragSource = {
+          gIdx: parseInt(item.getAttribute('data-gidx'), 10),
+          mIdx: parseInt(item.getAttribute('data-midx'), 10)
+        };
+        if (ev.dataTransfer) {
+          ev.dataTransfer.effectAllowed = 'move';
+          ev.dataTransfer.setData('text/plain', 'move');
+        }
+      });
+
+      els.groupsGrid.addEventListener('dragover', function (ev) {
+        var card = ev.target.closest('.group-card');
+        if (!card || !state.dragSource) return;
+        ev.preventDefault();
+        var prev = els.groupsGrid.querySelectorAll('.group-card.is-drop-target');
+        for (var i = 0; i < prev.length; i++) {
+          if (prev[i] !== card) prev[i].classList.remove('is-drop-target');
+        }
+        card.classList.add('is-drop-target');
+      });
+
+      els.groupsGrid.addEventListener('dragleave', function (ev) {
+        var card = ev.target.closest('.group-card');
+        if (card && !card.contains(ev.relatedTarget)) {
+          card.classList.remove('is-drop-target');
+        }
+      });
+
+      els.groupsGrid.addEventListener('drop', function (ev) {
+        if (!state.dragSource) return;
+        ev.preventDefault();
+        var all = els.groupsGrid.querySelectorAll('.group-card.is-drop-target');
+        for (var i = 0; i < all.length; i++) all[i].classList.remove('is-drop-target');
+
+        var targetItem = ev.target.closest('.member-item');
+        if (targetItem) {
+          var tgi = parseInt(targetItem.getAttribute('data-gidx'), 10);
+          var tmi = parseInt(targetItem.getAttribute('data-midx'), 10);
+          if (tgi !== state.dragSource.gIdx || tmi !== state.dragSource.mIdx) {
+            swapMembers(state.dragSource, { gIdx: tgi, mIdx: tmi });
+          }
+          state.dragSource = null;
+          return;
+        }
+
+        var targetCard = ev.target.closest('.group-card');
+        if (targetCard) {
+          var cgi = parseInt(targetCard.getAttribute('data-gidx'), 10);
+          if (cgi !== state.dragSource.gIdx) {
+            moveMemberToGroup(state.dragSource, cgi);
+          }
+        }
+        state.dragSource = null;
+      });
+
+      els.groupsGrid.addEventListener('dragend', function () {
+        state.dragSource = null;
+        var all = els.groupsGrid.querySelectorAll('.group-card.is-drop-target');
+        for (var i = 0; i < all.length; i++) all[i].classList.remove('is-drop-target');
+      });
+
+      loadFromStorage();
+      renderGroups(false);
+    })();
+  </script>
+</body>
+</html>
