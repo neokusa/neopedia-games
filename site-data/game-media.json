@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T17:21:00.000Z",
+  "updatedAt": "2026-12-28T07:26:21.868Z",
   "mini": {
     "-P8crDNgPqL_RWK2c2Jp": {
       "createdAt": 1797055637179,
@@ -492,6 +492,14 @@
       "kategori": "Kuis Kelas",
       "thumbUrl": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhbZNCBE3jMnub17_A7rSEalQ5poV12xz6iAj9JbPLyF8Kr1LFf3tm0Xc2hvhPFII5ic8srVQwH9Ad9keqoRuzghUgSzqHb7adXz3VP1qLaCOAEQmSWa8WZqnSFo6fpSjTqPidZTQrX4Axp2qPT543N3_st7U2nhzzp9-MUWTZcU3CwtGc_8kWm97meVnw/s1600/Gemini_Generated_Image_vcr35xvcr35xvcr3.jpg",
       "updatedAt": 1797089084995
+    },
+    "gm_1798442775188_lega": {
+      "judul": "Pembagi Kelompok",
+      "kategori": "Alat Kelas",
+      "thumbUrl": "",
+      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neokusa.github.io/neopedia-games/tools/pembagi-kelompok.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
+      "createdAt": 1798442775188,
+      "updatedAt": 1798442775188
     }
   }
 }
