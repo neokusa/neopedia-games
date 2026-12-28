@@ -1,0 +1,2596 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pembagi Kelompok Seru • NEOPEDIA</title>
+
+  <!-- Font sama persis dengan template blog NEOPEDIA -->
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Fredoka:wght@500;600;700&family=Inter:wght@400;600;700&family=Lilita+One&family=Quicksand:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       VARIABEL WARNA NEOPEDIA (CERAH & MALAM)
+    ============================================================ */
+    :root {
+      --bg-top: #cbeeff;
+      --bg-mid: #eef9ff;
+      --bg-bot: #fff6e8;
+      --dot-color: rgba(72, 107, 148, 0.13);
+
+      --card: #fffef9;
+      --card-soft: #f4fbff;
+      --card-input: #ffffff;
+      --text: #1c395e;
+      --text-sec: #486b94;
+      --border: #b7e2fa;
+      --card-lip: #9fd3f2;
+      --shadow: rgba(28, 57, 94, 0.12);
+
+      --primary: #f7630c;
+      --primary-hover: #e05200;
+      --primary-lip: #c24300;
+      --primary-soft: rgba(247, 99, 12, 0.13);
+
+      --yellow: #ffd43b;
+      --yellow-lip: #e0a800;
+      --cyan: #29b6f6;
+      --cyan-lip: #0288d1;
+      --mint: #2ecc71;
+      --mint-lip: #1fa858;
+      --pink: #ff6b9d;
+      --pink-lip: #d9467a;
+      --purple: #8b5cf6;
+      --purple-lip: #6d28d9;
+
+      --cloud-fill: rgba(255, 255, 255, 0.86);
+      --star-fill: #ffd43b;
+      --warn-bg: #fff5db;
+      --warn-border: #f3ce5a;
+      --warn-text: #7c4a03;
+    }
+
+    html[data-theme="dark"] {
+      --bg-top: #0b1633;
+      --bg-mid: #12234a;
+      --bg-bot: #1a2146;
+      --dot-color: rgba(168, 195, 236, 0.12);
+
+      --card: #182b54;
+      --card-soft: #102040;
+      --card-input: #0e1c38;
+      --text: #f0f6ff;
+      --text-sec: #a8c3ec;
+      --border: #2a4885;
+      --card-lip: #0b1732;
+      --shadow: rgba(0, 0, 0, 0.4);
+
+      --primary: #ff7a29;
+      --primary-hover: #ff6a10;
+      --primary-lip: #b84200;
+      --primary-soft: rgba(255, 122, 41, 0.2);
+
+      --cloud-fill: rgba(148, 185, 245, 0.08);
+      --star-fill: #ffe066;
+      --warn-bg: rgba(255, 212, 59, 0.12);
+      --warn-border: rgba(255, 212, 59, 0.45);
+      --warn-text: #ffe58a;
+    }
+
+    /* Reset & Tipografi persis NEOPEDIA */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Quicksand', 'Inter', sans-serif;
+      font-weight: 600;
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-color: var(--bg-mid);
+      background-image:
+        radial-gradient(var(--dot-color) 1.6px, transparent 1.6px),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+      background-size: 24px 24px, 100% 100%;
+      background-attachment: fixed;
+      padding: 18px 14px 48px;
+      transition: background-color 0.35s ease, color 0.3s ease;
+    }
+
+    h1, h2, h3, h4, button, .font-title, .badge, .pill-tab, .group-card-title {
+      font-family: 'Fredoka', 'Baloo 2', 'Lilita One', cursive;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid rgba(41, 182, 246, 0.55);
+      outline-offset: 2px;
+    }
+
+    /* ============================================================
+       DEKORASI BACKGROUND LUCU (AWAN, BINTANG, SPARKLE, PELANGI)
+    ============================================================ */
+    .bg-deco-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .deco-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(42px);
+      opacity: 0.45;
+      animation: blobFloat 14s ease-in-out infinite;
+    }
+    .deco-blob.b1 {
+      width: 280px; height: 280px;
+      top: -80px; left: -70px;
+      background: #ff9ec4;
+    }
+    .deco-blob.b2 {
+      width: 260px; height: 260px;
+      bottom: -80px; right: -50px;
+      background: #ffe073;
+      animation-delay: -5s;
+    }
+    .deco-blob.b3 {
+      width: 220px; height: 220px;
+      top: 42%; right: -60px;
+      background: #87e8be;
+      animation-delay: -9s;
+    }
+    html[data-theme="dark"] .deco-blob {
+      opacity: 0.14;
+    }
+
+    .deco-cloud {
+      position: absolute;
+      color: var(--cloud-fill);
+      animation: cloudDrift 28s linear infinite;
+    }
+    .deco-cloud.c1 { top: 44px; left: -120px; width: 120px; animation-duration: 36s; }
+    .deco-cloud.c2 { top: 18%; left: -140px; width: 92px; animation-duration: 46s; animation-delay: -18s; }
+    .deco-cloud.c3 { bottom: 10%; left: -160px; width: 145px; animation-duration: 42s; animation-delay: -9s; }
+
+    .deco-sparkle {
+      position: absolute;
+      color: var(--star-fill);
+      opacity: 0.85;
+      animation: twinkle 3.2s ease-in-out infinite;
+    }
+    .deco-sparkle.s1 { top: 11%; left: 8%; font-size: 20px; }
+    .deco-sparkle.s2 { top: 16%; right: 10%; font-size: 24px; color: var(--pink); animation-delay: -1.1s; }
+    .deco-sparkle.s3 { top: 55%; left: 4%; font-size: 18px; color: var(--cyan); animation-delay: -0.6s; }
+    .deco-sparkle.s4 { bottom: 20%; right: 6%; font-size: 22px; animation-delay: -2s; }
+    .deco-sparkle.s5 { top: 76%; left: 11%; font-size: 19px; color: var(--mint); animation-delay: -1.5s; }
+    .deco-sparkle.s6 { top: 34%; right: 15%; font-size: 15px; color: var(--purple); animation-delay: -2.4s; }
+
+    /* ============================================================
+       LAYOUT UTAMA
+    ============================================================ */
+    .app-wrap {
+      position: relative;
+      z-index: 2;
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* TOP BAR LUCU */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 2.5px solid var(--border);
+      border-bottom: 4px solid var(--card-lip);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-family: 'Fredoka', cursive;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary);
+      box-shadow: 0 6px 16px var(--shadow);
+    }
+
+    .brand-dot {
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: var(--mint);
+      animation: pulseDot 2s ease-in-out infinite;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 2.5px solid var(--border);
+      border-bottom: 4px solid var(--card-lip);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 4px 12px var(--shadow);
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s;
+    }
+    .icon-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+    .icon-btn:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
+    /* HERO HEADER */
+    .hero-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      text-align: left;
+      background: var(--card);
+      border: 3px solid var(--border);
+      border-bottom: 6px solid var(--card-lip);
+      border-radius: 26px;
+      padding: 18px 24px;
+      box-shadow: 0 12px 28px var(--shadow);
+      overflow: hidden;
+    }
+
+    /* Washi tape lucu di atas hero */
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      width: 110px;
+      height: 18px;
+      border-radius: 4px;
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 212, 59, 0.65) 0,
+        rgba(255, 212, 59, 0.65) 7px,
+        rgba(255, 255, 255, 0.65) 7px,
+        rgba(255, 255, 255, 0.65) 14px
+      );
+      pointer-events: none;
+    }
+
+    .mascot-box {
+      width: 72px;
+      height: 72px;
+      flex-shrink: 0;
+      animation: floatBob 3.4s ease-in-out infinite;
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(24px, 4vw, 32px);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--primary);
+      letter-spacing: 0.3px;
+      margin-bottom: 4px;
+    }
+
+    .hero-copy p {
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--text-sec);
+      font-weight: 700;
+      max-width: 560px;
+    }
+
+    /* KARTU PANEL UTAMA */
+    .sticker-card {
+      background: var(--card);
+      border: 3px solid var(--border);
+      border-bottom: 6px solid var(--card-lip);
+      border-radius: 26px;
+      padding: 20px;
+      box-shadow: 0 12px 28px var(--shadow);
+    }
+
+    /* TAB SUMBER DATA */
+    .source-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      background: var(--card-soft);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 6px;
+      margin-bottom: 18px;
+    }
+
+    .pill-tab {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-sec);
+      background: transparent;
+      border: 2px solid transparent;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .pill-tab:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.45);
+    }
+    html[data-theme="dark"] .pill-tab:hover {
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .pill-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      border-bottom: 4px solid var(--primary-lip);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(247, 99, 12, 0.26);
+    }
+
+    .tab-panel {
+      display: none;
+      animation: popIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* LABEL & HELPER */
+    .section-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .field-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: 'Fredoka', cursive;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .count-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-family: 'Fredoka', cursive;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .mini-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .mini-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--card-soft);
+      border: 2px solid var(--border);
+      border-bottom: 3px solid var(--card-lip);
+      color: var(--text);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .mini-btn:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .mini-btn:active {
+      transform: translateY(1px);
+      border-bottom-width: 2px;
+    }
+    .mini-btn.danger:hover {
+      border-color: var(--pink);
+      color: var(--pink-lip);
+    }
+    .mini-btn.mint {
+      background: rgba(46, 204, 113, 0.14);
+      border-color: var(--mint);
+      border-bottom-color: var(--mint-lip);
+      color: #137a3d;
+    }
+    html[data-theme="dark"] .mini-btn.mint {
+      color: #6ee7a8;
+    }
+
+    /* INPUT MANUAL */
+    .manual-textarea {
+      width: 100%;
+      min-height: 118px;
+      padding: 13px 15px;
+      border-radius: 18px;
+      border: 2.5px solid var(--border);
+      background: var(--card-input);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.55;
+      resize: vertical;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .manual-textarea:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 4px rgba(41, 182, 246, 0.18);
+      outline: none;
+    }
+    .manual-textarea::placeholder {
+      color: var(--text-sec);
+      opacity: 0.65;
+      font-weight: 600;
+    }
+
+    .helper-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 9px;
+      font-size: 12.5px;
+      color: var(--text-sec);
+    }
+
+    .cute-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+    }
+    .cute-check input {
+      width: 18px; height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* CHIP PRATINJAU NAMA */
+    .chips-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 12px;
+      max-height: 185px;
+      overflow-y: auto;
+      padding: 10px;
+      border-radius: 16px;
+      background: var(--card-soft);
+      border: 2px dashed var(--border);
+    }
+    .chips-box:empty {
+      display: none;
+    }
+
+    .name-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px 4px 12px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-bottom: 3px solid var(--card-lip);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      animation: popIn 0.2s ease both;
+    }
+    .name-chip button {
+      width: 19px; height: 19px;
+      border-radius: 50%;
+      background: rgba(255, 107, 157, 0.16);
+      color: var(--pink-lip);
+      font-size: 13px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+    }
+    .name-chip button:hover {
+      background: var(--pink);
+      color: #ffffff;
+    }
+
+    /* ============================================================
+       PANEL PORTAL KELAS (TANPA FORM LOGIN)
+    ============================================================ */
+    .auth-notice {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      padding: 24px 18px;
+      border-radius: 20px;
+      background: var(--warn-bg);
+      border: 2.5px dashed var(--warn-border);
+      color: var(--warn-text);
+    }
+    .auth-notice-icon {
+      font-size: 40px;
+      animation: floatBob 2.6s ease-in-out infinite;
+    }
+    .auth-notice h3 {
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .auth-notice p {
+      font-size: 13.5px;
+      max-width: 480px;
+      line-height: 1.5;
+      font-weight: 700;
+    }
+    .auth-notice-btns {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 4px;
+    }
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      font-family: 'Fredoka', cursive;
+      font-size: 14px;
+      font-weight: 600;
+      border-bottom: 4px solid var(--primary-lip);
+      transition: transform 0.16s ease;
+    }
+    .link-btn:hover { transform: translateY(-2px); }
+
+    .loading-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--text-sec);
+      font-weight: 700;
+    }
+    .spinner-cute {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      border: 4px solid var(--border);
+      border-top-color: var(--primary);
+      animation: spin 0.8s linear infinite;
+    }
+
+    .guru-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 11px 14px;
+      border-radius: 16px;
+      background: rgba(46, 204, 113, 0.14);
+      border: 2px solid var(--mint);
+      margin-bottom: 14px;
+    }
+    .guru-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .guru-avatar {
+      width: 40px; height: 40px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--mint), #20bf6b);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      border-bottom: 3px solid var(--mint-lip);
+    }
+    .guru-text strong {
+      display: block;
+      font-family: 'Fredoka', cursive;
+      font-size: 15px;
+      color: var(--text);
+    }
+    .guru-text span {
+      font-size: 12.5px;
+      color: var(--text-sec);
+      font-weight: 700;
+    }
+
+    .portal-controls-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .cute-select, .cute-input {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 14px;
+      border: 2.5px solid var(--border);
+      background: var(--card-input);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      transition: border-color 0.2s;
+    }
+    .cute-select:focus, .cute-input:focus {
+      border-color: var(--cyan);
+      outline: none;
+    }
+
+    .student-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 8px;
+      max-height: 235px;
+      overflow-y: auto;
+      padding: 10px;
+      border-radius: 16px;
+      background: var(--card-soft);
+      border: 2px solid var(--border);
+    }
+
+    .student-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 13px;
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-bottom: 3px solid var(--card-lip);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.16s ease;
+      text-align: left;
+    }
+    .student-pill:hover {
+      border-color: var(--cyan);
+      transform: translateY(-1px);
+    }
+    .student-pill.is-selected {
+      background: rgba(41, 182, 246, 0.14);
+      border-color: var(--cyan);
+      border-bottom-color: var(--cyan-lip);
+    }
+    .student-pill .chk-box {
+      width: 20px; height: 20px;
+      border-radius: 7px;
+      border: 2px solid var(--border);
+      background: var(--card-input);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: transparent;
+      flex-shrink: 0;
+    }
+    .student-pill.is-selected .chk-box {
+      background: var(--cyan);
+      border-color: var(--cyan-lip);
+      color: #ffffff;
+    }
+    .student-pill-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .student-pill-meta {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-sec);
+    }
+
+    .empty-portal {
+      text-align: center;
+      padding: 20px 12px;
+      color: var(--text-sec);
+      font-size: 13.5px;
+      font-weight: 700;
+      grid-column: 1 / -1;
+    }
+
+    /* ============================================================
+       PENGATURAN PEMBAGIAN KELOMPOK
+    ============================================================ */
+    .divider-doodle {
+      text-align: center;
+      color: var(--primary);
+      opacity: 0.65;
+      letter-spacing: 6px;
+      font-size: 13px;
+      margin: 18px 0 16px;
+      user-select: none;
+    }
+
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .setting-box {
+      background: var(--card-soft);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 9px;
+    }
+
+    .setting-title {
+      font-family: 'Fredoka', cursive;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-sec);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .mode-btn {
+      padding: 8px 6px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-bottom: 3px solid var(--card-lip);
+      color: var(--text-sec);
+      transition: all 0.16s ease;
+    }
+    .mode-btn.active {
+      background: var(--purple);
+      border-color: var(--purple);
+      border-bottom-color: var(--purple-lip);
+      color: #ffffff;
+    }
+
+    .stepper-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .step-btn {
+      width: 40px; height: 40px;
+      border-radius: 13px;
+      background: var(--yellow);
+      border: 2px solid var(--yellow-lip);
+      border-bottom: 4px solid var(--yellow-lip);
+      color: #1c395e;
+      font-size: 20px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.12s ease;
+    }
+    .step-btn:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+    .step-input {
+      width: 100%;
+      height: 40px;
+      text-align: center;
+      border-radius: 13px;
+      border: 2.5px solid var(--border);
+      background: var(--card-input);
+      font-family: 'Fredoka', cursive;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .estimate-pill {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      text-align: center;
+      background: var(--primary-soft);
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+
+    /* TOMBOL UTAMA BAGI KELOMPOK */
+    .cta-row {
+      margin-top: 18px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .btn-shuffle-main {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 380px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff7e29 0%, #f7630c 100%);
+      color: #ffffff;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-bottom: 6px solid var(--primary-lip);
+      box-shadow: 0 10px 22px rgba(247, 99, 12, 0.32);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s;
+    }
+    .btn-shuffle-main:hover {
+      transform: translateY(-3px) scale(1.02);
+      filter: brightness(1.04);
+    }
+    .btn-shuffle-main:active {
+      transform: translateY(3px) scale(0.99);
+      border-bottom-width: 3px;
+    }
+
+    /* ============================================================
+       HASIL KELOMPOK
+    ============================================================ */
+    #results-section {
+      display: none;
+    }
+    #results-section.is-visible {
+      display: block;
+      animation: popIn 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    .results-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .results-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .stats-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--card-soft);
+      border: 2px solid var(--border);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .swap-tip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 13px;
+      border-radius: 14px;
+      background: rgba(255, 212, 59, 0.22);
+      border: 2px dashed var(--yellow-lip);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .swap-tip.is-active {
+      background: rgba(247, 99, 12, 0.16);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .groups-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 14px;
+    }
+
+    /* Variasi warna sticker per kelompok */
+    .group-card {
+      --g-main: #ff6b9d;
+      --g-lip: #d9467a;
+      --g-soft: rgba(255, 107, 157, 0.13);
+
+      background: var(--card);
+      border: 2.5px solid var(--g-main);
+      border-bottom: 6px solid var(--g-lip);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 10px 20px var(--shadow);
+      animation: cardPop 0.44s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .group-card:hover {
+      transform: translateY(-4px) rotate(-0.6deg);
+    }
+    .group-card:nth-child(even):hover {
+      transform: translateY(-4px) rotate(0.6deg);
+    }
+
+    .group-card[data-tone="pink"]   { --g-main: #ff6b9d; --g-lip: #d9467a; --g-soft: rgba(255, 107, 157, 0.14); }
+    .group-card[data-tone="cyan"]   { --g-main: #29b6f6; --g-lip: #0288d1; --g-soft: rgba(41, 182, 246, 0.14); }
+    .group-card[data-tone="yellow"] { --g-main: #f5c018; --g-lip: #d09400; --g-soft: rgba(255, 212, 59, 0.19); }
+    .group-card[data-tone="mint"]   { --g-main: #2ecc71; --g-lip: #1fa858; --g-soft: rgba(46, 204, 113, 0.15); }
+    .group-card[data-tone="purple"] { --g-main: #8b5cf6; --g-lip: #6d28d9; --g-soft: rgba(139, 92, 246, 0.14); }
+    .group-card[data-tone="orange"] { --g-main: #f7630c; --g-lip: #c24300; --g-soft: rgba(247, 99, 12, 0.14); }
+
+    .group-card-head {
+      background: var(--g-main);
+      color: #ffffff;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .group-card[data-tone="yellow"] .group-card-head {
+      color: #1c395e;
+    }
+
+    .group-card-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 16.5px;
+      font-weight: 700;
+      min-width: 0;
+    }
+    .group-emoji {
+      font-size: 20px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .group-count {
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.28);
+      flex-shrink: 0;
+    }
+    .group-card[data-tone="yellow"] .group-count {
+      background: rgba(28, 57, 94, 0.14);
+    }
+
+    .group-members {
+      list-style: none;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .member-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+      text-align: left;
+      padding: 8px 11px;
+      border-radius: 13px;
+      background: var(--g-soft);
+      border: 2px solid transparent;
+      color: var(--text);
+      font-family: 'Quicksand', 'Inter', sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.16s ease, background-color 0.16s ease;
+    }
+    .member-item:hover {
+      border-color: var(--g-main);
+      transform: translateX(2px);
+    }
+    .member-item.is-picked {
+      border-color: var(--primary);
+      border-style: dashed;
+      background: var(--primary-soft);
+      transform: scale(1.03);
+      animation: wiggleMini 0.6s ease-in-out infinite;
+    }
+    .member-item.is-swapped {
+      animation: jellyPop 0.45s ease;
+    }
+
+    .member-num {
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      background: var(--card);
+      border: 2px solid var(--g-main);
+      color: var(--text);
+      font-family: 'Fredoka', cursive;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .member-name {
+      flex: 1;
+      min-width: 0;
+      word-break: break-word;
+    }
+    .leader-tag {
+      font-size: 11px;
+      font-family: 'Fredoka', cursive;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--yellow);
+      color: #1c395e;
+      border: 1.5px solid var(--yellow-lip);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .result-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .act-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      border: 2px solid var(--border);
+      border-bottom: 4px solid var(--card-lip);
+      background: var(--card);
+      color: var(--text);
+      transition: transform 0.15s ease;
+    }
+    .act-btn:hover { transform: translateY(-2px); }
+    .act-btn:active { transform: translateY(2px); border-bottom-width: 2px; }
+    .act-btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      border-bottom-color: var(--primary-lip);
+      color: #ffffff;
+    }
+    .act-btn.mint {
+      background: var(--mint);
+      border-color: var(--mint);
+      border-bottom-color: var(--mint-lip);
+      color: #ffffff;
+    }
+    .act-btn.cyan {
+      background: var(--cyan);
+      border-color: var(--cyan);
+      border-bottom-color: var(--cyan-lip);
+      color: #ffffff;
+    }
+
+    /* ============================================================
+       OVERLAY ACAK & CONFETTI & TOAST
+    ============================================================ */
+    .shuffle-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(11, 22, 51, 0.48);
+      backdrop-filter: blur(5px);
+      padding: 16px;
+    }
+    .shuffle-overlay.is-open {
+      display: flex;
+    }
+    .shuffle-box {
+      background: var(--card);
+      border: 4px solid var(--yellow);
+      border-bottom: 8px solid var(--yellow-lip);
+      border-radius: 28px;
+      padding: 28px 34px;
+      text-align: center;
+      max-width: 340px;
+      width: 100%;
+      box-shadow: 0 20px 46px rgba(0, 0, 0, 0.25);
+      animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .shuffle-dice {
+      font-size: 56px;
+      display: inline-block;
+      animation: diceSpin 0.55s ease-in-out infinite;
+    }
+    .shuffle-box h3 {
+      font-size: 21px;
+      color: var(--primary);
+      margin: 8px 0 4px;
+    }
+    .shuffle-rolling-name {
+      font-family: 'Fredoka', cursive;
+      font-size: 16px;
+      color: var(--text);
+      background: var(--card-soft);
+      border: 2px dashed var(--border);
+      border-radius: 999px;
+      padding: 5px 14px;
+      display: inline-block;
+      margin-top: 8px;
+      min-width: 170px;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 950;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      z-index: 999;
+      background: #1c395e;
+      color: #ffffff;
+      font-family: 'Fredoka', cursive;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border-bottom: 4px solid #0d1f38;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-sec);
+      font-weight: 700;
+      opacity: 0.85;
+      margin-top: 6px;
+    }
+
+    /* ============================================================
+       ANIMASI
+    ============================================================ */
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-7px) rotate(2deg); }
+    }
+    @keyframes blobFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(18px, -14px) scale(1.06); }
+    }
+    @keyframes cloudDrift {
+      from { transform: translateX(0); }
+      to { transform: translateX(calc(100vw + 260px)); }
+    }
+    @keyframes twinkle {
+      0%, 100% { transform: scale(0.85) rotate(0deg); opacity: 0.55; }
+      50% { transform: scale(1.2) rotate(18deg); opacity: 1; }
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.7; }
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes cardPop {
+      from { opacity: 0; transform: translateY(18px) scale(0.9); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes diceSpin {
+      0% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-18deg) scale(1.12); }
+      50% { transform: rotate(18deg) scale(0.96); }
+      75% { transform: rotate(-12deg) scale(1.1); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+    @keyframes wiggleMini {
+      0%, 100% { transform: scale(1.03) rotate(-1deg); }
+      50% { transform: scale(1.03) rotate(1deg); }
+    }
+    @keyframes jellyPop {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.08, 0.92); }
+      70% { transform: scale(0.96, 1.04); }
+      100% { transform: scale(1); }
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* ============================================================
+       RESPONSIF HP & TABLET
+    ============================================================ */
+    @media (max-width: 760px) {
+      .settings-grid {
+        grid-template-columns: 1fr;
+      }
+      .portal-controls-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 18px 16px;
+      }
+      .source-tabs {
+        grid-template-columns: 1fr;
+      }
+      .sticker-card {
+        padding: 15px;
+        border-radius: 22px;
+      }
+    }
+
+    @media (max-width: 460px) {
+      body { padding: 12px 10px 42px; }
+      .mascot-box { width: 60px; height: 60px; }
+      .student-grid { grid-template-columns: 1fr 1fr; }
+      .groups-grid { grid-template-columns: 1fr; }
+      .icon-btn .btn-txt { display: none; }
+    }
+
+    /* ============================================================
+       CETAK / PDF RAPI UNTUK KELAS
+    ============================================================ */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #1c395e !important;
+        padding: 0 !important;
+      }
+      .bg-deco-layer, .top-bar, #input-card, .result-actions, .swap-tip, #confetti-canvas, .shuffle-overlay, .toast, .footer-note {
+        display: none !important;
+      }
+      .hero-card {
+        box-shadow: none !important;
+        border: 2px solid #cbd5e1 !important;
+        border-radius: 14px !important;
+        padding: 12px 16px !important;
+        margin-bottom: 12px !important;
+      }
+      .hero-card::before { display: none !important; }
+      #results-section {
+        display: block !important;
+        box-shadow: none !important;
+        border: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+      }
+      .groups-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 12px !important;
+      }
+      .group-card {
+        break-inside: avoid;
+        box-shadow: none !important;
+        animation: none !important;
+      }
+      .group-card-head {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Dekorasi Background Lucu -->
+  <div class="bg-deco-layer" aria-hidden="true">
+    <div class="deco-blob b1"></div>
+    <div class="deco-blob b2"></div>
+    <div class="deco-blob b3"></div>
+
+    <svg class="deco-cloud c1" viewBox="0 0 120 60" fill="currentColor">
+      <path d="M24 52h70a18 18 0 0 0 4-35.5A24 24 0 0 0 52 12a18 18 0 0 0-28 15.5A13 13 0 0 0 24 52z"/>
+    </svg>
+    <svg class="deco-cloud c2" viewBox="0 0 120 60" fill="currentColor">
+      <path d="M24 52h70a18 18 0 0 0 4-35.5A24 24 0 0 0 52 12a18 18 0 0 0-28 15.5A13 13 0 0 0 24 52z"/>
+    </svg>
+    <svg class="deco-cloud c3" viewBox="0 0 120 60" fill="currentColor">
+      <path d="M24 52h70a18 18 0 0 0 4-35.5A24 24 0 0 0 52 12a18 18 0 0 0-28 15.5A13 13 0 0 0 24 52z"/>
+    </svg>
+
+    <span class="deco-sparkle s1">✦</span>
+    <span class="deco-sparkle s2">★</span>
+    <span class="deco-sparkle s3">✿</span>
+    <span class="deco-sparkle s4">✦</span>
+    <span class="deco-sparkle s5">★</span>
+    <span class="deco-sparkle s6">◆</span>
+  </div>
+
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <main class="app-wrap">
+    <!-- Bar Atas -->
+    <div class="top-bar">
+      <div class="brand-chip">
+        <span class="brand-dot"></span>
+        <span>NEOPEDIA • Toolkit Kelas</span>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="icon-btn" id="btn-sound" title="Suara Efek">
+          <span id="ico-sound">🔊</span>
+          <span class="btn-txt" id="txt-sound">Suara</span>
+        </button>
+        <button type="button" class="icon-btn" id="btn-theme" title="Ganti Mode Cerah / Malam">
+          <span id="ico-theme">🌙</span>
+          <span class="btn-txt" id="txt-theme">Malam</span>
+        </button>
+        <button type="button" class="icon-btn" id="btn-fullscreen" title="Layar Penuh">
+          <span>⛶</span>
+          <span class="btn-txt">Layar Penuh</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Header Hero Lucu -->
+    <header class="hero-card">
+      <div class="mascot-box" aria-hidden="true">
+        <svg viewBox="0 0 96 96" width="100%" height="100%">
+          <!-- Bintang Maskot Lucu -->
+          <path d="M48 6l12.2 24.7L87.5 34.7 67.7 54l4.7 27.2L48 68.3 23.6 81.2 28.3 54 8.5 34.7l27.3-4z"
+                fill="#ffd43b" stroke="#e0a800" stroke-width="4" stroke-linejoin="round"/>
+          <!-- Pipi merah -->
+          <ellipse cx="33" cy="53" rx="5.5" ry="3.4" fill="#ff85ad" opacity="0.75"/>
+          <ellipse cx="63" cy="53" rx="5.5" ry="3.4" fill="#ff85ad" opacity="0.75"/>
+          <!-- Mata -->
+          <circle cx="38" cy="46" r="4.2" fill="#1c395e"/>
+          <circle cx="58" cy="46" r="4.2" fill="#1c395e"/>
+          <circle cx="39.5" cy="44.5" r="1.4" fill="#ffffff"/>
+          <circle cx="59.5" cy="44.5" r="1.4" fill="#ffffff"/>
+          <!-- Senyum -->
+          <path d="M41 55c2.2 4 11.8 4 14 0" fill="none" stroke="#1c395e" stroke-width="3.2" stroke-linecap="round"/>
+          <!-- Sparkle kecil -->
+          <circle cx="16" cy="18" r="3" fill="#29b6f6"/>
+          <circle cx="80" cy="20" r="3.5" fill="#ff6b9d"/>
+          <path d="M82 72l2.2 4.5 4.8.7-3.5 3.4.8 4.8-4.3-2.2-4.3 2.2.8-4.8-3.5-3.4 4.8-.7z" fill="#2ecc71"/>
+        </svg>
+      </div>
+      <div class="hero-copy">
+        <h1>Pembagi Kelompok Seru!</h1>
+        <p>Bagi kelompok belajar adil, cepat, dan menyenangkan! Ketik nama manual atau tarik langsung dari daftar siswa Portal Kelas NEOPEDIA.</p>
+      </div>
+    </header>
+
+    <!-- KARTU INPUT & PENGATURAN -->
+    <section class="sticker-card" id="input-card">
+      <!-- Tab Sumber Nama -->
+      <div class="source-tabs" role="tablist" aria-label="Pilih sumber data siswa">
+        <button type="button" role="tab" aria-selected="true" class="pill-tab active" id="tab-manual">
+          <span>✍️</span><span>Input Manual (Koma)</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="pill-tab" id="tab-portal">
+          <span>🏫</span><span>Data Portal Kelas</span>
+        </button>
+      </div>
+
+      <!-- PANEL 1: INPUT MANUAL -->
+      <div class="tab-panel active" id="panel-manual" role="tabpanel">
+        <div class="section-row">
+          <label class="field-label" for="manual-names">
+            <span>📝 Daftar Nama (pisahkan dengan koma)</span>
+          </label>
+          <span class="count-badge" id="manual-count-badge">0 nama</span>
+        </div>
+
+        <textarea id="manual-names" class="manual-textarea"
+          placeholder="Contoh: Budi, Siti, Andi, Rara, Dika, Nadia, Bagas, Citra, Fajar, Gina, Hadi, Intan"></textarea>
+
+        <div class="helper-bar">
+          <label class="cute-check">
+            <input type="checkbox" id="chk-dedup" checked />
+            <span>Hapus nama ganda otomatis</span>
+          </label>
+          <div class="mini-actions">
+            <button type="button" class="mini-btn mint" id="btn-sample">✨ Isi Contoh</button>
+            <button type="button" class="mini-btn danger" id="btn-clear-manual">🧹 Bersihkan</button>
+          </div>
+        </div>
+
+        <div class="chips-box" id="manual-chips" aria-live="polite"></div>
+      </div>
+
+      <!-- PANEL 2: PORTAL KELAS (TANPA FORM LOGIN, VIA JEMBATAN POSTMESSAGE) -->
+      <div class="tab-panel" id="panel-portal" role="tabpanel">
+        <div id="portal-loading" class="loading-state">
+          <div class="spinner-cute"></div>
+          <div>Memeriksa sesi Guru dari Portal Kelas NEOPEDIA...</div>
+        </div>
+
+        <div id="portal-locked" class="auth-notice" style="display:none;">
+          <div class="auth-notice-icon">🔐</div>
+          <h3>Khusus Guru yang Sudah Login</h3>
+          <p id="portal-locked-msg">
+            Untuk menarik data siswa otomatis, silakan masuk sebagai Guru di Portal Kelas NEOPEDIA lalu buka kembali Pembagi Kelompok ini dari dalam web NEOPEDIA.
+          </p>
+          <div class="auth-notice-btns">
+            <a href="https://www.neopedia.my.id/#kelas" target="_top" class="link-btn">🏫 Buka Portal Kelas</a>
+            <button type="button" class="mini-btn" id="btn-retry-auth">🔄 Cek Sesi Lagi</button>
+          </div>
+        </div>
+
+        <div id="portal-ready" style="display:none;">
+          <div class="guru-banner">
+            <div class="guru-info">
+              <div class="guru-avatar">👩‍🏫</div>
+              <div class="guru-text">
+                <strong id="guru-name-display">Guru</strong>
+                <span id="guru-school-display">Portal Kelas NEOPEDIA</span>
+              </div>
+            </div>
+            <div class="mini-actions">
+              <button type="button" class="mini-btn" id="btn-refresh-portal">🔄 Muat Ulang</button>
+              <button type="button" class="mini-btn mint" id="btn-copy-to-manual">📋 Salin ke Manual</button>
+            </div>
+          </div>
+
+          <div class="portal-controls-grid">
+            <div>
+              <label class="field-label" for="select-angkatan" style="margin-bottom:6px;">🎓 Pilih Angkatan</label>
+              <select id="select-angkatan" class="cute-select"></select>
+            </div>
+            <div>
+              <label class="field-label" for="portal-search" style="margin-bottom:6px;">🔎 Cari Nama Siswa</label>
+              <input type="text" id="portal-search" class="cute-input" placeholder="Ketik nama untuk menyaring..." />
+            </div>
+          </div>
+
+          <div class="section-row">
+            <span class="count-badge" id="portal-count-badge">0 siswa dipilih</span>
+            <div class="mini-actions">
+              <button type="button" class="mini-btn" id="btn-portal-all">✅ Pilih Semua</button>
+              <button type="button" class="mini-btn danger" id="btn-portal-none">⬜ Kosongkan</button>
+            </div>
+          </div>
+
+          <div class="student-grid" id="portal-student-grid" aria-live="polite"></div>
+          <div style="font-size:12px; color:var(--text-sec); margin-top:7px;">
+            💡 Klik kartu nama siswa untuk mencentang/melepas jika ada siswa yang tidak masuk hari ini.
+          </div>
+        </div>
+      </div>
+
+      <div class="divider-doodle">· · ✦ · ·</div>
+
+      <!-- PENGATURAN KELOMPOK -->
+      <div class="settings-grid">
+        <div class="setting-box">
+          <div class="setting-title">⚙️ Mode Pembagian</div>
+          <div class="mode-switch">
+            <button type="button" class="mode-btn active" id="mode-count" data-mode="count">Jumlah Kelompok</button>
+            <button type="button" class="mode-btn" id="mode-size" data-mode="size">Per Kelompok</button>
+          </div>
+        </div>
+
+        <div class="setting-box">
+          <div class="setting-title" id="stepper-label">🧩 Mau Berapa Kelompok?</div>
+          <div class="stepper-row">
+            <button type="button" class="step-btn" id="btn-step-minus" aria-label="Kurangi">−</button>
+            <input type="number" id="input-split-val" class="step-input" min="1" max="50" value="4" />
+            <button type="button" class="step-btn" id="btn-step-plus" aria-label="Tambah">+</button>
+          </div>
+          <div class="estimate-pill" id="estimate-pill">Masukkan daftar nama dulu ya!</div>
+        </div>
+
+        <div class="setting-box">
+          <div class="setting-title">🎨 Tema Nama &amp; Opsi</div>
+          <select id="select-theme" class="cute-select" style="padding:8px 11px;">
+            <option value="animals">🐾 Hewan Lucu</option>
+            <option value="numbers">🔢 Angka Ceria</option>
+            <option value="colors">🌈 Tim Warna</option>
+            <option value="space">🚀 Antariksa</option>
+            <option value="fruits">🍓 Buah Segar</option>
+          </select>
+          <label class="cute-check">
+            <input type="checkbox" id="chk-leader" checked />
+            <span>👑 Pilih Ketua otomatis</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="cta-row">
+        <button type="button" class="btn-shuffle-main" id="btn-generate">
+          <span>🎲</span><span>Acak &amp; Bagi Kelompok!</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- HASIL PEMBAGIAN KELOMPOK -->
+    <section class="sticker-card" id="results-section" aria-live="polite">
+      <div class="results-header">
+        <h2 class="results-title">
+          <span>🎉</span>
+          <span>Hasil Kelompok</span>
+        </h2>
+        <div class="result-actions">
+          <button type="button" class="act-btn primary" id="btn-reshuffle">🔄 Acak Ulang</button>
+          <button type="button" class="act-btn mint" id="btn-copy-result">📋 Salin (WA)</button>
+          <button type="button" class="act-btn cyan" id="btn-print">🖨️ Cetak / PDF</button>
+        </div>
+      </div>
+
+      <div class="stats-strip" id="stats-strip"></div>
+
+      <div class="swap-tip" id="swap-tip">
+        <span>✨</span>
+        <span id="swap-tip-text">Tips: Ketuk 2 nama siswa berbeda untuk menukar mereka antarkelompok secara manual!</span>
+      </div>
+
+      <div class="groups-grid" id="groups-grid"></div>
+    </section>
+
+    <div class="footer-note">
+      Dibuat ceria untuk guru &amp; siswa • NEOPEDIA (neopedia.my.id)
+    </div>
+  </main>
+
+  <!-- Overlay Animasi Acak -->
+  <div class="shuffle-overlay" id="shuffle-overlay" aria-hidden="true">
+    <div class="shuffle-box">
+      <div class="shuffle-dice">🎲</div>
+      <h3>Mengacak Kelompok...</h3>
+      <div style="font-size:13.5px; color:var(--text-sec); font-weight:700;">Sebentar ya, lagi nyari tim paling kompak!</div>
+      <div class="shuffle-rolling-name" id="rolling-name">✨ Siap-siap! ✨</div>
+    </div>
+  </div>
+
+  <!-- Notifikasi Toast -->
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ============================================================
+         KONFIGURASI JEMBATAN PORTAL KELAS NEOPEDIA (TANPA LOGIN FORM)
+      ============================================================ */
+      const BRIDGE_SOURCE = 'neopedia-student-bridge';
+      const ALLOWED_PARENT_ORIGINS = [
+        'https://www.neopedia.my.id',
+        'https://neopedia.my.id'
+      ];
+
+      const GROUP_THEMES = {
+        animals: {
+          label: 'Kelompok',
+          items: [
+            { name: 'Kucing', emoji: '🐱' }, { name: 'Kelinci', emoji: '🐰' },
+            { name: 'Panda', emoji: '🐼' }, { name: 'Pinguin', emoji: '🐧' },
+            { name: 'Rubah', emoji: '🦊' }, { name: 'Beruang', emoji: '🐻' },
+            { name: 'Koala', emoji: '🐨' }, { name: 'Tupai', emoji: '🐿️' },
+            { name: 'Lebah', emoji: '🐝' }, { name: 'Lumba-lumba', emoji: '🐬' },
+            { name: 'Katak', emoji: '🐸' }, { name: 'Hamster', emoji: '🐹' }
+          ]
+        },
+        numbers: {
+          label: 'Kelompok',
+          items: [
+            { name: '1', emoji: '1️⃣' }, { name: '2', emoji: '2️⃣' },
+            { name: '3', emoji: '3️⃣' }, { name: '4', emoji: '4️⃣' },
+            { name: '5', emoji: '5️⃣' }, { name: '6', emoji: '6️⃣' },
+            { name: '7', emoji: '7️⃣' }, { name: '8', emoji: '8️⃣' },
+            { name: '9', emoji: '9️⃣' }, { name: '10', emoji: '🔟' }
+          ]
+        },
+        colors: {
+          label: 'Tim',
+          items: [
+            { name: 'Merah', emoji: '❤️' }, { name: 'Biru', emoji: '💙' },
+            { name: 'Kuning', emoji: '💛' }, { name: 'Hijau', emoji: '💚' },
+            { name: 'Ungu', emoji: '💜' }, { name: 'Oranye', emoji: '🧡' },
+            { name: 'Pink', emoji: '🩷' }, { name: 'Toska', emoji: '🩵' }
+          ]
+        },
+        space: {
+          label: 'Tim',
+          items: [
+            { name: 'Roket', emoji: '🚀' }, { name: 'Bulan', emoji: '🌙' },
+            { name: 'Bintang', emoji: '⭐' }, { name: 'Saturnus', emoji: '🪐' },
+            { name: 'Komet', emoji: '☄️' }, { name: 'Matahari', emoji: '☀️' },
+            { name: 'Bumi', emoji: '🌍' }, { name: 'Astronot', emoji: '👨‍🚀' },
+            { name: 'Galaksi', emoji: '🌌' }, { name: 'Pelangi', emoji: '🌈' }
+          ]
+        },
+        fruits: {
+          label: 'Tim',
+          items: [
+            { name: 'Apel', emoji: '🍎' }, { name: 'Jeruk', emoji: '🍊' },
+            { name: 'Stroberi', emoji: '🍓' }, { name: 'Semangka', emoji: '🍉' },
+            { name: 'Mangga', emoji: '🥭' }, { name: 'Pisang', emoji: '🍌' },
+            { name: 'Anggur', emoji: '🍇' }, { name: 'Nanas', emoji: '🍍' },
+            { name: 'Ceri', emoji: '🍒' }, { name: 'Melon', emoji: '🍈' }
+          ]
+        }
+      };
+
+      const CARD_TONES = ['pink', 'cyan', 'yellow', 'mint', 'purple', 'orange'];
+
+      const SAMPLE_NAMES = [
+        'Alya', 'Bagas', 'Citra', 'Dika', 'Eka', 'Fajar',
+        'Gina', 'Hadi', 'Intan', 'Joko', 'Kirana', 'Lutfi',
+        'Mira', 'Nadia', 'Omar', 'Putri', 'Rafi', 'Siti',
+        'Tegar', 'Zahra'
+      ];
+
+      /* ============================================================
+         STATE APLIKASI
+      ============================================================ */
+      const state = {
+        activeTab: 'manual',
+        splitMode: 'count', // 'count' | 'size'
+        soundOn: true,
+        groups: [],
+        lastSourceLabel: '',
+        swapPick: null,
+        portal: {
+          status: 'idle', // 'idle' | 'loading' | 'ready' | 'locked'
+          guru: null,
+          students: [],
+          angkatan: '__ALL__',
+          selectedIds: new Set(),
+          search: '',
+          pendingTimer: null
+        }
+      };
+
+      /* ============================================================
+         UTILITAS UMUM & AUDIO LUCU (WEB AUDIO API)
+      ============================================================ */
+      const $ = (id) => document.getElementById(id);
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = $('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+      }
+
+      let audioCtx = null;
+      function getAudio() {
+        if (!state.soundOn) return null;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          return audioCtx;
+        } catch (e) { return null; }
+      }
+
+      function playTone(freq, dur, type, startDelay, vol) {
+        const ctx = getAudio();
+        if (!ctx) return;
+        const t = ctx.currentTime + (startDelay || 0);
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type || 'triangle';
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(vol || 0.12, t + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + dur + 0.02);
+      }
+
+      function playSfx(kind) {
+        if (!state.soundOn) return;
+        if (kind === 'pop') playTone(520, 0.09, 'sine', 0, 0.09);
+        if (kind === 'tick') playTone(400 + Math.random() * 240, 0.06, 'triangle', 0, 0.07);
+        if (kind === 'swap') {
+          playTone(460, 0.09, 'triangle', 0, 0.1);
+          playTone(680, 0.11, 'triangle', 0.07, 0.1);
+        }
+        if (kind === 'tada') {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+            playTone(f, 0.22, 'triangle', i * 0.075, 0.13);
+          });
+        }
+      }
+
+      /* ============================================================
+         PREFERENSI TEMA, SUARA & FULLSCREEN
+      ============================================================ */
+      function applyTheme(theme) {
+        const t = theme === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+        $('ico-theme').textContent = t === 'dark' ? '☀️' : '🌙';
+        $('txt-theme').textContent = t === 'dark' ? 'Cerah' : 'Malam';
+        try { localStorage.setItem('neo_grp_theme', t); } catch (e) {}
+      }
+
+      try {
+        const savedTheme = localStorage.getItem('neo_grp_theme');
+        if (savedTheme === 'dark' || savedTheme === 'light') applyTheme(savedTheme);
+        const savedSound = localStorage.getItem('neo_grp_sound');
+        if (savedSound === '0') {
+          state.soundOn = false;
+          $('ico-sound').textContent = '🔇';
+          $('txt-sound').textContent = 'Bisu';
+        }
+      } catch (e) {}
+
+      $('btn-theme').addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme');
+        applyTheme(cur === 'dark' ? 'light' : 'dark');
+        playSfx('pop');
+      });
+
+      $('btn-sound').addEventListener('click', () => {
+        state.soundOn = !state.soundOn;
+        $('ico-sound').textContent = state.soundOn ? '🔊' : '🔇';
+        $('txt-sound').textContent = state.soundOn ? 'Suara' : 'Bisu';
+        try { localStorage.setItem('neo_grp_sound', state.soundOn ? '1' : '0'); } catch (e) {}
+        if (state.soundOn) playSfx('pop');
+      });
+
+      $('btn-fullscreen').addEventListener('click', () => {
+        try {
+          if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+            const req = document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen;
+            if (req) req.call(document.documentElement);
+          } else {
+            const exit = document.exitFullscreen || document.webkitExitFullscreen;
+            if (exit) exit.call(document);
+          }
+        } catch (e) {
+          showToast('Layar penuh tidak didukung di jendela ini.');
+        }
+      });
+
+      /* ============================================================
+         PARSING INPUT MANUAL (DIPISAH KOMA / BARIS BARU / TITIK KOMA)
+      ============================================================ */
+      function parseManualNames() {
+        const raw = $('manual-names').value || '';
+        const dedup = $('chk-dedup').checked;
+        const parts = raw.split(/[,\n\r;]+/);
+        const seen = new Set();
+        const result = [];
+        parts.forEach((p) => {
+          const clean = p.replace(/\s+/g, ' ').trim();
+          if (!clean) return;
+          const key = clean.toLowerCase();
+          if (dedup && seen.has(key)) return;
+          seen.add(key);
+          result.push(clean);
+        });
+        return result;
+      }
+
+      function renderManualPreview() {
+        const names = parseManualNames();
+        $('manual-count-badge').textContent = names.length + ' nama';
+        const box = $('manual-chips');
+        box.innerHTML = names.map((nm, idx) =>
+          '<span class="name-chip">' +
+            '<span>' + esc(nm) + '</span>' +
+            '<button type="button" data-remove-idx="' + idx + '" aria-label="Hapus ' + esc(nm) + '">×</button>' +
+          '</span>'
+        ).join('');
+        updateEstimate();
+      }
+
+      $('manual-chips').addEventListener('click', (ev) => {
+        const btn = ev.target.closest('button[data-remove-idx]');
+        if (!btn) return;
+        const idx = Number(btn.getAttribute('data-remove-idx'));
+        const names = parseManualNames();
+        if (idx >= 0 && idx < names.length) {
+          names.splice(idx, 1);
+          $('manual-names').value = names.join(', ');
+          renderManualPreview();
+          playSfx('pop');
+        }
+      });
+
+      $('manual-names').addEventListener('input', renderManualPreview);
+      $('chk-dedup').addEventListener('change', renderManualPreview);
+
+      $('btn-sample').addEventListener('click', () => {
+        $('manual-names').value = SAMPLE_NAMES.join(', ');
+        renderManualPreview();
+        playSfx('pop');
+        showToast('20 contoh nama siswa ditambahkan!');
+      });
+
+      $('btn-clear-manual').addEventListener('click', () => {
+        $('manual-names').value = '';
+        renderManualPreview();
+        playSfx('pop');
+      });
+
+      /* ============================================================
+         JEMBATAN PORTAL KELAS NEOPEDIA (POSTMESSAGE KE PARENT/TOP/OPENER)
+      ============================================================ */
+      function getNeopediaHostWindows() {
+        const list = [];
+        try { if (window.top && window.top !== window) list.push(window.top); } catch (e) {}
+        try {
+          if (window.parent && window.parent !== window && !list.includes(window.parent)) {
+            list.push(window.parent);
+          }
+        } catch (e) {}
+        try {
+          if (window.opener && !window.opener.closed && !list.includes(window.opener)) {
+            list.push(window.opener);
+          }
+        } catch (e) {}
+        return list;
+      }
+
+      function showPortalView(view, lockedMsg) {
+        state.portal.status = view;
+        $('portal-loading').style.display = view === 'loading' ? 'flex' : 'none';
+        $('portal-locked').style.display = view === 'locked' ? 'flex' : 'none';
+        $('portal-ready').style.display = view === 'ready' ? 'block' : 'none';
+        if (view === 'locked' && lockedMsg) {
+          $('portal-locked-msg').textContent = lockedMsg;
+        }
+        updateEstimate();
+      }
+
+      function requestStudentsFromNeopedia(silentIfLocked) {
+        const hosts = getNeopediaHostWindows();
+        if (!hosts.length) {
+          showPortalView(
+            'locked',
+            'Halaman ini dibuka langsung di luar NEOPEDIA. Untuk menarik data siswa, buka melalui web NEOPEDIA (neopedia.my.id) dalam kondisi sudah login sebagai Guru.'
+          );
+          return;
+        }
+
+        if (!silentIfLocked || state.portal.status !== 'ready') {
+          showPortalView('loading');
+        }
+
+        if (state.portal.pendingTimer) clearTimeout(state.portal.pendingTimer);
+        state.portal.pendingTimer = setTimeout(() => {
+          if (state.portal.status === 'loading') {
+            showPortalView(
+              'locked',
+              'Sesi Guru NEOPEDIA belum terdeteksi. Pastikan Anda sudah login sebagai Guru di Portal Kelas NEOPEDIA, lalu muat ulang halaman.'
+            );
+          }
+        }, 4500);
+
+        hosts.forEach((win) => {
+          ALLOWED_PARENT_ORIGINS.forEach((origin) => {
+            try {
+              win.postMessage({ source: BRIDGE_SOURCE, type: 'REQUEST_STUDENTS' }, origin);
+            } catch (e) {}
+          });
+        });
+      }
+
+      function getAngkatanKey(s) {
+        const v = String((s && s.angkatan) || '').trim();
+        return v || '__EMPTY__';
+      }
+
+      function getAngkatanLabel(key) {
+        if (key === '__ALL__') return 'Semua Angkatan';
+        if (key === '__EMPTY__') return 'Tanpa Angkatan';
+        return 'Angkatan ' + key;
+      }
+
+      function getStudentsInCurrentAngkatan() {
+        const key = state.portal.angkatan;
+        if (key === '__ALL__') return state.portal.students;
+        return state.portal.students.filter((s) => getAngkatanKey(s) === key);
+      }
+
+      function selectAllInCurrentAngkatan() {
+        state.portal.selectedIds = new Set(getStudentsInCurrentAngkatan().map((s) => s.id));
+      }
+
+      function onPortalStudentsReceived(guru, students) {
+        state.portal.guru = guru || { nama: 'Guru', namaSekolah: 'Portal Kelas NEOPEDIA' };
+        state.portal.students = Array.isArray(students)
+          ? students.filter((s) => s && String(s.nama || '').trim())
+          : [];
+
+        const gNama = state.portal.guru.nama || 'Guru';
+        const gSekolah = state.portal.guru.namaSekolah || 'NEOPEDIA';
+        const gKelas = state.portal.guru.kelas ? (' • Kelas ' + state.portal.guru.kelas) : '';
+        $('guru-name-display').textContent = 'Halo, ' + gNama + '!';
+        $('guru-school-display').textContent = gSekolah + gKelas + ' • ' + state.portal.students.length + ' total siswa';
+
+        // Bangun daftar angkatan unik (urutan tahun terbaru dulu)
+        const countMap = new Map();
+        state.portal.students.forEach((s) => {
+          const k = getAngkatanKey(s);
+          countMap.set(k, (countMap.get(k) || 0) + 1);
+        });
+
+        const keys = Array.from(countMap.keys()).sort((a, b) => {
+          if (a === '__EMPTY__') return 1;
+          if (b === '__EMPTY__') return -1;
+          return b.localeCompare(a, 'id', { numeric: true });
+        });
+
+        const sel = $('select-angkatan');
+        const options = [];
+        if (keys.length > 0) {
+          keys.forEach((k) => {
+            options.push('<option value="' + esc(k) + '">' + esc(getAngkatanLabel(k)) + ' (' + countMap.get(k) + ' siswa)</option>');
+          });
+          if (keys.length > 1) {
+            options.push('<option value="__ALL__">Semua Angkatan (' + state.portal.students.length + ' siswa)</option>');
+          }
+        } else {
+          options.push('<option value="__ALL__">Belum ada data siswa (0)</option>');
+        }
+        sel.innerHTML = options.join('');
+
+        // Default angkatan: pakai tahun terbaru / yang sebelumnya dipilih jika masih ada
+        if (keys.includes(state.portal.angkatan)) {
+          sel.value = state.portal.angkatan;
+        } else if (keys.length > 0) {
+          state.portal.angkatan = keys[0];
+          sel.value = keys[0];
+        } else {
+          state.portal.angkatan = '__ALL__';
+          sel.value = '__ALL__';
+        }
+
+        selectAllInCurrentAngkatan();
+        showPortalView('ready');
+        renderPortalStudentGrid();
+      }
+
+      function renderPortalStudentGrid() {
+        const listInAngk = getStudentsInCurrentAngkatan();
+        const q = (state.portal.search || '').trim().toLowerCase();
+        const filtered = q
+          ? listInAngk.filter((s) => String(s.nama || '').toLowerCase().includes(q))
+          : listInAngk;
+
+        const grid = $('portal-student-grid');
+        if (!filtered.length) {
+          grid.innerHTML = '<div class="empty-portal">' +
+            (listInAngk.length ? 'Tidak ada nama yang cocok dengan pencarian.' : 'Belum ada siswa di angkatan ini. Tambahkan siswa di Portal Kelas NEOPEDIA dulu ya!') +
+            '</div>';
+        } else {
+          grid.innerHTML = filtered.map((s) => {
+            const isSel = state.portal.selectedIds.has(s.id);
+            const sub = state.portal.angkatan === '__ALL__'
+              ? getAngkatanLabel(getAngkatanKey(s))
+              : (s.nisn ? 'NISN ' + s.nisn : '');
+            return '<button type="button" class="student-pill' + (isSel ? ' is-selected' : '') + '" data-sid="' + esc(s.id) + '">' +
+              '<span class="chk-box">✓</span>' +
+              '<span style="min-width:0; overflow:hidden;">' +
+                '<span class="student-pill-name">' + esc(s.nama) + '</span>' +
+                (sub ? '<span class="student-pill-meta">' + esc(sub) + '</span>' : '') +
+              '</span>' +
+            '</button>';
+          }).join('');
+        }
+
+        const chosenCount = listInAngk.filter((s) => state.portal.selectedIds.has(s.id)).length;
+        $('portal-count-badge').textContent = chosenCount + ' dari ' + listInAngk.length + ' siswa dipilih';
+        updateEstimate();
+      }
+
+      window.addEventListener('message', (ev) => {
+        if (!ALLOWED_PARENT_ORIGINS.includes(ev.origin)) return;
+        const hosts = getNeopediaHostWindows();
+        if (!hosts.includes(ev.source)) return;
+
+        const msg = ev.data || {};
+        if (msg.source !== BRIDGE_SOURCE || msg.type !== 'STUDENTS_RESPONSE') return;
+
+        if (state.portal.pendingTimer) {
+          clearTimeout(state.portal.pendingTimer);
+          state.portal.pendingTimer = null;
+        }
+
+        if (!msg.authorized) {
+          showPortalView('locked', msg.reason || 'Hanya Guru yang sudah login di NEOPEDIA yang dapat mengakses daftar siswa.');
+          return;
+        }
+
+        onPortalStudentsReceived(msg.guru, msg.students);
+      });
+
+      $('select-angkatan').addEventListener('change', (ev) => {
+        state.portal.angkatan = ev.target.value;
+        state.portal.search = '';
+        $('portal-search').value = '';
+        selectAllInCurrentAngkatan();
+        renderPortalStudentGrid();
+        playSfx('pop');
+      });
+
+      $('portal-search').addEventListener('input', (ev) => {
+        state.portal.search = ev.target.value || '';
+        renderPortalStudentGrid();
+      });
+
+      $('portal-student-grid').addEventListener('click', (ev) => {
+        const pill = ev.target.closest('.student-pill[data-sid]');
+        if (!pill) return;
+        const sid = pill.getAttribute('data-sid');
+        if (state.portal.selectedIds.has(sid)) state.portal.selectedIds.delete(sid);
+        else state.portal.selectedIds.add(sid);
+        renderPortalStudentGrid();
+        playSfx('pop');
+      });
+
+      $('btn-portal-all').addEventListener('click', () => {
+        selectAllInCurrentAngkatan();
+        renderPortalStudentGrid();
+        playSfx('pop');
+      });
+
+      $('btn-portal-none').addEventListener('click', () => {
+        state.portal.selectedIds.clear();
+        renderPortalStudentGrid();
+        playSfx('pop');
+      });
+
+      $('btn-retry-auth').addEventListener('click', () => requestStudentsFromNeopedia(false));
+      $('btn-refresh-portal').addEventListener('click', () => requestStudentsFromNeopedia(false));
+
+      $('btn-copy-to-manual').addEventListener('click', () => {
+        const chosen = getStudentsInCurrentAngkatan()
+          .filter((s) => state.portal.selectedIds.has(s.id))
+          .map((s) => String(s.nama || '').trim())
+          .filter(Boolean);
+        if (!chosen.length) {
+          showToast('Pilih minimal 1 siswa dulu ya!');
+          return;
+        }
+        $('manual-names').value = chosen.join(', ');
+        switchTab('manual');
+        renderManualPreview();
+        playSfx('pop');
+        showToast(chosen.length + ' nama disalin ke Input Manual!');
+      });
+
+      /* ============================================================
+         TAB & PENGATURAN
+      ============================================================ */
+      function switchTab(tab) {
+        state.activeTab = tab === 'portal' ? 'portal' : 'manual';
+        const isManual = state.activeTab === 'manual';
+        $('tab-manual').classList.toggle('active', isManual);
+        $('tab-manual').setAttribute('aria-selected', String(isManual));
+        $('tab-portal').classList.toggle('active', !isManual);
+        $('tab-portal').setAttribute('aria-selected', String(!isManual));
+        $('panel-manual').classList.toggle('active', isManual);
+        $('panel-portal').classList.toggle('active', !isManual);
+        if (!isManual && state.portal.status !== 'ready') {
+          requestStudentsFromNeopedia(false);
+        }
+        updateEstimate();
+      }
+
+      $('tab-manual').addEventListener('click', () => { switchTab('manual'); playSfx('pop'); });
+      $('tab-portal').addEventListener('click', () => { switchTab('portal'); playSfx('pop'); });
+
+      function getActiveParticipantNames() {
+        if (state.activeTab === 'portal') {
+          if (state.portal.status !== 'ready') return [];
+          return getStudentsInCurrentAngkatan()
+            .filter((s) => state.portal.selectedIds.has(s.id))
+            .map((s) => String(s.nama || '').trim())
+            .filter(Boolean);
+        }
+        return parseManualNames();
+      }
+
+      function setSplitMode(mode) {
+        state.splitMode = mode === 'size' ? 'size' : 'count';
+        $('mode-count').classList.toggle('active', state.splitMode === 'count');
+        $('mode-size').classList.toggle('active', state.splitMode === 'size');
+        $('stepper-label').textContent = state.splitMode === 'count'
+          ? '🧩 Mau Berapa Kelompok?'
+          : '👧 Maks. Anggota per Kelompok?';
+        updateEstimate();
+      }
+
+      $('mode-count').addEventListener('click', () => { setSplitMode('count'); playSfx('pop'); });
+      $('mode-size').addEventListener('click', () => { setSplitMode('size'); playSfx('pop'); });
+
+      $('btn-step-minus').addEventListener('click', () => {
+        const inp = $('input-split-val');
+        const v = Math.max(1, (parseInt(inp.value, 10) || 1) - 1);
+        inp.value = v;
+        updateEstimate();
+        playSfx('pop');
+      });
+
+      $('btn-step-plus').addEventListener('click', () => {
+        const inp = $('input-split-val');
+        const v = Math.min(50, (parseInt(inp.value, 10) || 1) + 1);
+        inp.value = v;
+        updateEstimate();
+        playSfx('pop');
+      });
+
+      $('input-split-val').addEventListener('input', updateEstimate);
+
+      function computeGroupCount(total, mode, val) {
+        const safeVal = Math.max(1, Math.min(50, val || 1));
+        if (total <= 0) return 0;
+        if (mode === 'count') return Math.min(total, safeVal);
+        return Math.max(1, Math.ceil(total / safeVal));
+      }
+
+      function updateEstimate() {
+        const pill = $('estimate-pill');
+        const names = getActiveParticipantNames();
+        const val = parseInt($('input-split-val').value, 10) || 1;
+        if (!names.length) {
+          pill.textContent = 'Masukkan atau pilih nama siswa dulu ya!';
+          return;
+        }
+        const gCount = computeGroupCount(names.length, state.splitMode, val);
+        const minSize = Math.floor(names.length / gCount);
+        const maxSize = Math.ceil(names.length / gCount);
+        const sizeText = minSize === maxSize ? (minSize + ' siswa') : (minSize + '–' + maxSize + ' siswa');
+        pill.textContent = gCount + ' kelompok • ' + sizeText + ' / kelompok';
+      }
+
+      /* ============================================================
+         ALGORITMA ACAK ADIL (FISHER-YATES + ROUND-ROBIN)
+      ============================================================ */
+      function shuffleArray(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = a[i];
+          a[i] = a[j];
+          a[j] = tmp;
+        }
+        return a;
+      }
+
+      function buildGroupTitle(themeKey, idx) {
+        const theme = GROUP_THEMES[themeKey] || GROUP_THEMES.animals;
+        const base = theme.items[idx % theme.items.length];
+        const cycle = Math.floor(idx / theme.items.length);
+        const name = themeKey === 'numbers'
+          ? (theme.label + ' ' + (idx + 1))
+          : (theme.label + ' ' + base.name + (cycle > 0 ? ' ' + (cycle + 1) : ''));
+        const emoji = themeKey === 'numbers' && idx >= 10 ? '🔢' : base.emoji;
+        return { name, emoji };
+      }
+
+      function generateGroups() {
+        const names = getActiveParticipantNames();
+        if (names.length < 2) {
+          showToast('Minimal butuh 2 nama siswa untuk dibagi kelompok ya! 😊');
+          return;
+        }
+
+        const rawVal = Math.max(1, parseInt($('input-split-val').value, 10) || 1);
+        const numGroups = computeGroupCount(names.length, state.splitMode, rawVal);
+        const themeKey = $('select-theme').value || 'animals';
+
+        if (state.splitMode === 'count' && rawVal > names.length) {
+          showToast('Jumlah kelompok disesuaikan menjadi ' + numGroups + ' (sesuai jumlah siswa).');
+        }
+
+        state.lastSourceLabel = state.activeTab === 'portal'
+          ? (getAngkatanLabel(state.portal.angkatan) + (state.portal.guru && state.portal.guru.namaSekolah ? ' — ' + state.portal.guru.namaSekolah : ''))
+          : 'Input Manual';
+
+        // Animasi acak singkat sebelum tampil
+        const overlay = $('shuffle-overlay');
+        const rollEl = $('rolling-name');
+        overlay.classList.add('is-open');
+        overlay.setAttribute('aria-hidden', 'false');
+
+        let ticks = 0;
+        const rollTimer = setInterval(() => {
+          rollEl.textContent = names[Math.floor(Math.random() * names.length)];
+          playSfx('tick');
+          ticks++;
+        }, 90);
+
+        setTimeout(() => {
+          clearInterval(rollTimer);
+          overlay.classList.remove('is-open');
+          overlay.setAttribute('aria-hidden', 'true');
+
+          const shuffled = shuffleArray(names);
+          const groups = [];
+          for (let g = 0; g < numGroups; g++) {
+            const meta = buildGroupTitle(themeKey, g);
+            groups.push({
+              name: meta.name,
+              emoji: meta.emoji,
+              tone: CARD_TONES[g % CARD_TONES.length],
+              members: []
+            });
+          }
+
+          shuffled.forEach((person, i) => {
+            groups[i % numGroups].members.push(person);
+          });
+
+          state.groups = groups;
+          state.swapPick = null;
+          renderGroups(true);
+          playSfx('tada');
+          launchConfetti();
+
+          const resEl = $('results-section');
+          setTimeout(() => {
+            resEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 90);
+        }, 950);
+      }
+
+      function renderGroups(animateEntrance) {
+        const sec = $('results-section');
+        sec.classList.add('is-visible');
+
+        const showLeader = $('chk-leader').checked;
+        const total = state.groups.reduce((acc, g) => acc + g.members.length, 0);
+        const avg = state.groups.length ? (total / state.groups.length).toFixed(1).replace(/\.0$/, '') : '0';
+        const today = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+
+        $('stats-strip').innerHTML =
+          '<span class="stat-pill">👥 ' + total + ' siswa</span>' +
+          '<span class="stat-pill">🧩 ' + state.groups.length + ' kelompok</span>' +
+          '<span class="stat-pill">⚖️ Rata-rata ' + avg + ' / kelompok</span>' +
+          '<span class="stat-pill">📅 ' + esc(today) + '</span>' +
+          (state.lastSourceLabel ? '<span class="stat-pill">🏷️ ' + esc(state.lastSourceLabel) + '</span>' : '');
+
+        const tip = $('swap-tip');
+        const tipTxt = $('swap-tip-text');
+        if (state.swapPick) {
+          const pickedName = state.groups[state.swapPick.gIdx].members[state.swapPick.mIdx];
+          tip.classList.add('is-active');
+          tipTxt.textContent = 'Menukar "' + pickedName + '" — sekarang ketuk nama siswa lain untuk bertukar posisi (atau ketuk lagi untuk batal).';
+        } else {
+          tip.classList.remove('is-active');
+          tipTxt.textContent = 'Tips: Ketuk 2 nama siswa berbeda untuk menukar mereka antarkelompok secara manual!';
+        }
+
+        const grid = $('groups-grid');
+        grid.innerHTML = state.groups.map((g, gIdx) => {
+          const delay = animateEntrance ? (gIdx * 70) + 'ms' : '0ms';
+          const animStyle = animateEntrance ? ('animation-delay:' + delay + ';') : 'animation:none;';
+          const membersHtml = g.members.map((m, mIdx) => {
+            const isPicked = state.swapPick && state.swapPick.gIdx === gIdx && state.swapPick.mIdx === mIdx;
+            const isLeader = showLeader && mIdx === 0;
+            return '<li>' +
+              '<button type="button" class="member-item' + (isPicked ? ' is-picked' : '') + '" data-g="' + gIdx + '" data-m="' + mIdx + '">' +
+                '<span class="member-num">' + (mIdx + 1) + '</span>' +
+                '<span class="member-name">' + esc(m) + '</span>' +
+                (isLeader ? '<span class="leader-tag">👑 Ketua</span>' : '') +
+              '</button>' +
+            '</li>';
+          }).join('');
+
+          return '<article class="group-card" data-tone="' + g.tone + '" style="' + animStyle + '">' +
+            '<div class="group-card-head">' +
+              '<div class="group-card-title">' +
+                '<span class="group-emoji">' + g.emoji + '</span>' +
+                '<span>' + esc(g.name) + '</span>' +
+              '</div>' +
+              '<span class="group-count">' + g.members.length + '</span>' +
+            '</div>' +
+            '<ul class="group-members">' + membersHtml + '</ul>' +
+          '</article>';
+        }).join('');
+      }
+
+      // Tukar 2 anggota antarkelompok dengan sekali ketuk
+      $('groups-grid').addEventListener('click', (ev) => {
+        const btn = ev.target.closest('.member-item[data-g][data-m]');
+        if (!btn) return;
+        const gIdx = Number(btn.getAttribute('data-g'));
+        const mIdx = Number(btn.getAttribute('data-m'));
+
+        if (!state.swapPick) {
+          state.swapPick = { gIdx, mIdx };
+          renderGroups(false);
+          playSfx('pop');
+          return;
+        }
+
+        if (state.swapPick.gIdx === gIdx && state.swapPick.mIdx === mIdx) {
+          state.swapPick = null;
+          renderGroups(false);
+          playSfx('pop');
+          return;
+        }
+
+        const p1 = state.swapPick;
+        const tmp = state.groups[p1.gIdx].members[p1.mIdx];
+        state.groups[p1.gIdx].members[p1.mIdx] = state.groups[gIdx].members[mIdx];
+        state.groups[gIdx].members[mIdx] = tmp;
+        state.swapPick = null;
+
+        renderGroups(false);
+        playSfx('swap');
+
+        // Efek jelly pop pada kedua slot yang baru ditukar
+        [
+          $('groups-grid').querySelector('.member-item[data-g="' + p1.gIdx + '"][data-m="' + p1.mIdx + '"]'),
+          $('groups-grid').querySelector('.member-item[data-g="' + gIdx + '"][data-m="' + mIdx + '"]')
+        ].forEach((el) => { if (el) el.classList.add('is-swapped'); });
+
+        showToast('Berhasil ditukar! ✨');
+      });
+
+      $('chk-leader').addEventListener('change', () => {
+        if (state.groups.length) renderGroups(false);
+      });
+
+      $('select-theme').addEventListener('change', () => {
+        if (!state.groups.length) return;
+        const themeKey = $('select-theme').value;
+        state.groups.forEach((g, idx) => {
+          const meta = buildGroupTitle(themeKey, idx);
+          g.name = meta.name;
+          g.emoji = meta.emoji;
+        });
+        renderGroups(false);
+        playSfx('pop');
+      });
+
+      $('btn-generate').addEventListener('click', generateGroups);
+      $('btn-reshuffle').addEventListener('click', generateGroups);
+
+      /* ============================================================
+         SALIN FORMAT WHATSAPP & CETAK
+      ============================================================ */
+      function formatGroupsAsText() {
+        const showLeader = $('chk-leader').checked;
+        const total = state.groups.reduce((acc, g) => acc + g.members.length, 0);
+        const today = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+        const lines = [
+          '🎲 *PEMBAGIAN KELOMPOK NEOPEDIA*',
+          '📅 ' + today + ' • ' + total + ' siswa • ' + state.groups.length + ' kelompok'
+        ];
+        if (state.lastSourceLabel) lines.push('🏷️ Sumber: ' + state.lastSourceLabel);
+        lines.push('');
+        state.groups.forEach((g) => {
+          lines.push(g.emoji + ' *' + g.name + '* (' + g.members.length + ' siswa)');
+          g.members.forEach((m, i) => {
+            const crown = (showLeader && i === 0) ? ' 👑 _(Ketua)_' : '';
+            lines.push((i + 1) + '. ' + m + crown);
+          });
+          lines.push('');
+        });
+        return lines.join('\n').trim();
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) {}
+        ta.remove();
+        return ok;
+      }
+
+      $('btn-copy-result').addEventListener('click', async () => {
+        if (!state.groups.length) return;
+        const text = formatGroupsAsText();
+        let copied = false;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            copied = true;
+          }
+        } catch (e) {}
+        if (!copied) copied = fallbackCopy(text);
+        showToast(copied ? 'Daftar kelompok berhasil disalin! Siap ditempel ke WA 📋' : 'Gagal menyalin otomatis. Coba cetak atau salin manual.');
+        playSfx('pop');
+      });
+
+      $('btn-print').addEventListener('click', () => {
+        try { window.print(); } catch (e) { showToast('Cetak tidak didukung di jendela ini.'); }
+      });
+
+      /* ============================================================
+         CONFETTI LUCU RINGAN (CANVAS MURNI)
+      ============================================================ */
+      function launchConfetti() {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const canvas = $('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        const w = canvas.width = window.innerWidth;
+        const h = canvas.height = window.innerHeight;
+        const colors = ['#f7630c', '#ffd43b', '#ff6b9d', '#29b6f6', '#2ecc71', '#8b5cf6'];
+        const pieces = Array.from({ length: 75 }, () => ({
+          x: w * (0.2 + Math.random() * 0.6),
+          y: -15 - Math.random() * 140,
+          size: 7 + Math.random() * 7,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 6,
+          vy: 2.5 + Math.random() * 4.5,
+          rot: Math.random() * Math.PI * 2,
+          vr: (Math.random() - 0.5) * 0.25,
+          shape: Math.random() > 0.5 ? 'rect' : 'circle'
+        }));
+
+        let frames = 0;
+        function draw() {
+          ctx.clearRect(0, 0, w, h);
+          let alive = false;
+          pieces.forEach((p) => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.08;
+            p.rot += p.vr;
+            if (p.y < h + 30) alive = true;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            if (p.shape === 'rect') {
+              ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.66);
+            } else {
+              ctx.beginPath();
+              ctx.arc(0, 0, p.size / 2.4, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.restore();
+          });
+          frames++;
+          if (alive && frames < 165) requestAnimationFrame(draw);
+          else ctx.clearRect(0, 0, w, h);
+        }
+        requestAnimationFrame(draw);
+      }
+
+      /* ============================================================
+         INISIALISASI AWAL
+      ============================================================ */
+      renderManualPreview();
+      // Cek sesi Guru di latar belakang agar saat pindah tab Portal Kelas langsung siap
+      requestStudentsFromNeopedia(true);
+    })();
+  </script>
+</body>
+</html>
