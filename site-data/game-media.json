@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T07:29:29.748Z",
+  "updatedAt": "2026-12-28T07:38:55.191Z",
   "mini": {
     "-P8crDNgPqL_RWK2c2Jp": {
       "createdAt": 1797055637179,
@@ -508,6 +508,14 @@
       "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neokusa.github.io/neopedia-games/tools/roda-nama.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
       "createdAt": 1798442963358,
       "updatedAt": 1798442963358
+    },
+    "gm_1798443528843_vz1n": {
+      "judul": "Timer dan Stopwatch",
+      "kategori": "Alat Kelas",
+      "thumbUrl": "",
+      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neokusa.github.io/neopedia-games/tools/timer.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
+      "createdAt": 1798443528843,
+      "updatedAt": 1798443528843
     }
   }
 }
