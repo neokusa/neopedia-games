@@ -1,626 +1,682 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pembagi Kelompok — Neopedia</title>
+  <title>Pembagi Kelompok • NEOPEDIA</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
+    /* ============================================================
+       NEOPEDIA PLAYFUL SKY — STARRY NIGHT THEME
+    ============================================================ */
     :root {
-      --bg: #f4f8fc;
-      --bg-card: #ffffff;
-      --bg-card-soft: #eef7ff;
+      --bg: #d9f2ff;
+      --sky-top: #9ad9ff;
+      --sky-mid: #cdeeff;
+      --sky-bottom: #eef9ff;
+      --bg-card: rgba(255, 255, 255, 0.90);
+      --bg-card-solid: #ffffff;
+      --bg-card-soft: #f0f9ff;
       --text: #1c395e;
       --text-secondary: #486b94;
       --primary: #f7630c;
       --primary-hover: #e05200;
       --primary-shadow: #c24300;
-      --primary-alpha: rgba(247, 99, 12, 0.12);
+      --primary-alpha: rgba(247, 99, 12, 0.14);
       --border: #b7e2fa;
       --card-lip: #9fd3f2;
       --accent-yellow: #ffd43b;
-      --accent-yellow-lip: #e6b400;
+      --accent-yellow-lip: #d9a400;
+      --accent-cyan: #0ea5e9;
+      --accent-cyan-lip: #0284c7;
       --accent-mint: #10b981;
-      --accent-mint-lip: #047857;
-      --accent-cyan: #0284c7;
-      --accent-cyan-lip: #0369a1;
-      --danger: #e11d48;
-      --danger-lip: #be123c;
-      --font-display: 'Fredoka', cursive;
-      --font-body: 'Quicksand', sans-serif;
+      --accent-mint-lip: #059669;
+      --accent-pink: #ec4899;
+      --accent-pink-lip: #be185d;
+      --accent-purple: #8b5cf6;
+      --accent-purple-lip: #6d28d9;
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.12);
+      --shadow-soft: 0 10px 26px rgba(28, 57, 94, 0.10);
+      --dot-color: rgba(41, 182, 246, 0.22);
+      --radius-lg: 22px;
+      --radius-md: 15px;
+      --radius-sm: 11px;
     }
 
-    *, *::before, *::after {
+    html[data-theme="dark"] {
+      --bg: #101c36;
+      --sky-top: #0b152b;
+      --sky-mid: #162442;
+      --sky-bottom: #213863;
+      --bg-card: rgba(28, 46, 82, 0.90);
+      --bg-card-solid: #1e335c;
+      --bg-card-soft: #263f6f;
+      --text: #f4f8ff;
+      --text-secondary: #b9cee9;
+      --primary: #f7630c;
+      --primary-hover: #ff7a2b;
+      --primary-shadow: #a93f00;
+      --primary-alpha: rgba(247, 99, 12, 0.22);
+      --border: #3a5a91;
+      --card-lip: #101d37;
+      --danger: #fb7185;
+      --danger-soft: rgba(251, 113, 133, 0.16);
+      --shadow-soft: 0 12px 30px rgba(4, 10, 26, 0.42);
+      --dot-color: rgba(255, 212, 59, 0.16);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
       box-sizing: border-box;
     }
 
     html, body {
-      margin: 0;
-      padding: 0;
-      height: 100%;
-      width: 100%;
-      background: var(--bg);
+      min-height: 100%;
+      font-family: 'Quicksand', system-ui, -apple-system, sans-serif;
       color: var(--text);
-      font-family: var(--font-body);
-      font-weight: 600;
-      overflow: hidden;
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 50%, var(--sky-bottom) 100%) fixed;
+      -webkit-font-smoothing: antialiased;
     }
 
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image: radial-gradient(var(--dot-color) 1.7px, transparent 1.7px);
+      background-size: 26px 26px;
+    }
+
+    h1, h2, h3, h4, .fredoka, button, .badge-pill {
+      font-family: 'Fredoka', 'Quicksand', sans-serif;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+      font-size: inherit;
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    input, select, textarea {
+      font-family: 'Quicksand', sans-serif;
+      color: var(--text);
+      background: var(--bg-card-solid);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+      width: 100%;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-alpha);
+    }
+
+    /* Confetti Layer */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1200;
+    }
+
+    /* App Wrapper & Isolated Zoom Stage */
     .app-shell {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
-      height: 100vh;
-      height: 100dvh;
-      width: 100%;
-      overflow: hidden;
     }
 
-    /* ================= TOPBAR ================= */
     .topbar {
-      flex: 0 0 auto;
+      position: sticky;
+      top: 0;
+      z-index: 50;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 10px 16px;
+      flex-wrap: wrap;
+      padding: 10px 18px;
       background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 2px solid var(--border);
-      box-shadow: 0 3px 0 rgba(159, 211, 242, 0.45);
-      z-index: 20;
+      box-shadow: 0 4px 16px rgba(28, 57, 94, 0.08);
     }
 
-    .topbar-brand {
+    .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       min-width: 0;
     }
 
     .brand-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: var(--primary);
-      box-shadow: 0 3px 0 var(--primary-shadow);
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #ff8533, #f7630c);
+      border-bottom: 4px solid var(--primary-shadow);
       color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
+      display: grid;
+      place-items: center;
+      font-size: 21px;
       flex-shrink: 0;
     }
 
-    .brand-copy {
-      min-width: 0;
-    }
-
-    .brand-title {
-      margin: 0;
-      font-family: var(--font-display);
-      font-size: clamp(16px, 2.2vw, 20px);
-      font-weight: 700;
+    .brand-text h1 {
+      font-size: 19px;
       line-height: 1.15;
       color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-weight: 700;
     }
 
-    .brand-sub {
-      margin: 1px 0 0;
-      font-size: 11.5px;
+    .brand-text p {
+      font-size: 12px;
       font-weight: 700;
       color: var(--text-secondary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      line-height: 1.2;
     }
 
     .topbar-controls {
       display: flex;
       align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
+      gap: 7px;
+      flex-wrap: wrap;
     }
 
     .zoom-group {
       display: inline-flex;
       align-items: center;
       background: var(--bg-card-soft);
-      border: 1.5px solid var(--border);
-      border-radius: 999px;
+      border: 2px solid var(--border);
+      border-bottom-width: 3px;
+      border-radius: 12px;
       padding: 2px;
       gap: 2px;
     }
 
-    .zoom-btn {
+    .zoom-group button {
       width: 28px;
       height: 28px;
-      border: none;
-      border-radius: 50%;
-      background: transparent;
-      color: var(--text);
-      font-family: var(--font-display);
-      font-size: 16px;
+      border-radius: 8px;
       font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.15s ease, color 0.15s ease;
+      font-size: 15px;
+      display: grid;
+      place-items: center;
+      transition: background 0.15s;
     }
 
-    .zoom-btn:hover {
+    .zoom-group button:hover {
       background: var(--primary-alpha);
       color: var(--primary);
     }
 
-    .zoom-label {
-      border: none;
-      background: transparent;
-      color: var(--text);
-      font-family: var(--font-body);
-      font-size: 12px;
-      font-weight: 700;
-      min-width: 46px;
-      padding: 4px 6px;
-      border-radius: 999px;
-      cursor: pointer;
+    #zoom-label {
+      min-width: 44px;
       text-align: center;
-    }
-
-    .zoom-label:hover {
-      background: var(--primary-alpha);
-      color: var(--primary);
-    }
-
-    .icon-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
-      border: 2px solid var(--border);
-      background: var(--bg-card);
-      box-shadow: 0 2px 0 var(--card-lip);
+      font-size: 12.5px;
+      font-weight: 700;
+      font-family: 'Fredoka', sans-serif;
       color: var(--text);
-      font-size: 16px;
       cursor: pointer;
+    }
+
+    .ctrl-btn {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      gap: 6px;
+      padding: 7px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border-radius: 12px;
+      background: var(--bg-card-soft);
+      border: 2px solid var(--border);
+      border-bottom: 3px solid var(--card-lip);
+      color: var(--text);
+      transition: transform 0.12s, border-color 0.15s, background 0.15s;
+      white-space: nowrap;
     }
 
-    .icon-btn:hover {
+    .ctrl-btn:hover {
       border-color: var(--primary);
       transform: translateY(-1px);
     }
 
-    .icon-btn:active {
+    .ctrl-btn:active {
       transform: translateY(1px);
-      box-shadow: 0 1px 0 var(--card-lip);
     }
 
-    /* ================= STAGE WRAP (POLA LUAR ANGKASA NEOPEDIA) ================= */
+    .ctrl-btn.is-active {
+      background: var(--primary);
+      border-color: var(--primary);
+      border-bottom-color: var(--primary-shadow);
+      color: #fff;
+    }
+
+    .ctrl-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* Main Stage (Zoom Applied Here) */
     #stage-wrap {
-      flex: 1 1 auto;
-      overflow: auto;
-      padding: 16px;
-      background-color: #f4f8fc;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%23486b94' stroke-opacity='0.14' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='48' cy='52' r='11' fill='%23ffd43b' fill-opacity='0.12'/%3E%3Cellipse cx='48' cy='52' rx='21' ry='5.5' transform='rotate(-22 48 52)'/%3E%3Cg transform='translate(166 28) scale(0.36)'%3E%3Cpath d='M62 18 A34 34 0 1 0 84 66 A26 26 0 1 1 62 18 Z' fill='%23ffd43b' fill-opacity='0.15' stroke-width='3.8'/%3E%3C/g%3E%3Ccircle cx='124' cy='40' r='2.4' fill='%23f7630c' fill-opacity='0.22' stroke='none'/%3E%3Cpath d='M120 44 L110 52 M122 47 L115 53'/%3E%3Cg transform='translate(108 112) rotate(38)'%3E%3Cpath d='M0 -14 C5 -8 6 2 5 9 L-5 9 C-6 2 -5 -8 0 -14 Z' fill='%23f7630c' fill-opacity='0.10'/%3E%3Cpath d='M-5 4 L-10 10 L-5 9 M5 4 L10 10 L5 9'/%3E%3Ccircle cx='0' cy='-2' r='2.3'/%3E%3Cpath d='M-2.5 11 L0 16 L2.5 11'/%3E%3C/g%3E%3Cpath d='M162 108 L176 98 L194 106 L208 94' stroke-dasharray='2 3' stroke-opacity='0.12'/%3E%3Ccircle cx='162' cy='108' r='1.7' fill='%2338bdf8' fill-opacity='0.25' stroke='none'/%3E%3Ccircle cx='176' cy='98' r='1.7' fill='%2338bdf8' fill-opacity='0.25' stroke='none'/%3E%3Ccircle cx='194' cy='106' r='1.7' fill='%2338bdf8' fill-opacity='0.25' stroke='none'/%3E%3Ccircle cx='208' cy='94' r='1.7' fill='%2338bdf8' fill-opacity='0.25' stroke='none'/%3E%3Cpath d='M54 169 L56.6 177.4 L65 180 L56.6 182.6 L54 191 L51.4 182.6 L43 180 L51.4 177.4 Z' fill='%23ffd43b' fill-opacity='0.14'/%3E%3Cpath d='M190 170 l2.2 5.5 5.8.5-4.4 3.8 1.3 5.7-4.9-3-4.9 3 1.3-5.7-4.4-3.8 5.8-.5z' fill='%2338bdf8' fill-opacity='0.14'/%3E%3Ccircle cx='126' cy='206' r='7.5' fill='%2329b6f6' fill-opacity='0.10'/%3E%3Ccircle cx='128' cy='208' r='1.6'/%3E%3Ccircle cx='116' cy='199' r='1.8'/%3E%3Cpath d='M22 12v8M18 16h8M168 129v10M163 134h10M86 208v8M82 212h8'/%3E%3Ccircle cx='88' cy='24' r='1.4' fill='%23486b94' fill-opacity='0.22' stroke='none'/%3E%3Ccircle cx='148' cy='74' r='1.5' fill='%23f7630c' fill-opacity='0.20' stroke='none'/%3E%3Ccircle cx='22' cy='118' r='1.6' fill='%2338bdf8' fill-opacity='0.24' stroke='none'/%3E%3Ccircle cx='68' cy='138' r='1.4' fill='%23ffd43b' fill-opacity='0.26' stroke='none'/%3E%3Ccircle cx='216' cy='118' r='1.4' fill='%23486b94' fill-opacity='0.22' stroke='none'/%3E%3Ccircle cx='28' cy='220' r='1.3' fill='%23f7630c' fill-opacity='0.18' stroke='none'/%3E%3Ccircle cx='164' cy='222' r='1.5' fill='%23ffd43b' fill-opacity='0.24' stroke='none'/%3E%3Ccircle cx='218' cy='214' r='1.2' fill='%2338bdf8' fill-opacity='0.22' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
-      background-repeat: repeat;
-      background-size: 240px 240px;
+      flex: 1;
+      width: 100%;
+      overflow-x: auto;
+      padding: 18px 16px 32px;
     }
 
     #stage {
-      background: transparent;
       max-width: 1280px;
       margin: 0 auto;
     }
 
-    .app-layout {
+    .layout {
       display: grid;
-      grid-template-columns: minmax(290px, 340px) minmax(0, 1fr);
-      gap: 16px;
+      grid-template-columns: 350px minmax(0, 1fr);
+      gap: 18px;
       align-items: start;
     }
 
-    .app-layout.is-panel-hidden {
+    body.focus-mode .layout {
       grid-template-columns: 1fr;
     }
 
-    .app-layout.is-panel-hidden .input-panel {
+    body.focus-mode .sidebar {
       display: none;
     }
 
-    /* ================= CARD BASE ================= */
     .panel-card {
       background: var(--bg-card);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border: 2px solid var(--border);
-      border-radius: 20px;
+      border-bottom: 5px solid var(--card-lip);
+      border-radius: var(--radius-lg);
       padding: 16px;
-      box-shadow: 0 4px 0 var(--card-lip);
+      box-shadow: var(--shadow-soft);
     }
 
-    .panel-head {
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .section-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
-    .panel-title {
-      margin: 0;
-      font-family: var(--font-display);
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text);
+    .section-head h2 {
+      font-size: 15.5px;
       display: flex;
       align-items: center;
       gap: 7px;
     }
 
-    .pill-count {
+    .section-head h2 .step-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: var(--primary-alpha);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      width: 100%;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: var(--bg-card-soft);
-      border: 1.5px solid var(--border);
-      font-size: 12px;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-radius: 15px;
+      background: linear-gradient(180deg, #ff7c29 0%, #f7630c 100%);
+      border-bottom: 4px solid var(--primary-shadow);
+      color: #fff;
+      font-size: 15.5px;
       font-weight: 700;
-      color: var(--text);
-      white-space: nowrap;
+      letter-spacing: 0.2px;
+      box-shadow: 0 8px 18px rgba(247, 99, 12, 0.26);
+      transition: transform 0.12s, filter 0.15s;
     }
 
-    .field-group {
-      margin-bottom: 12px;
+    .btn-primary:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
     }
 
-    .field-label {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 5px;
+    .btn-primary:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
     }
 
-    .field-input, .field-textarea, .field-select {
+    .btn-portal {
       width: 100%;
-      border: 2px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 13px;
+      margin-bottom: 10px;
       border-radius: 13px;
-      background: var(--bg-card-soft);
-      color: var(--text);
-      font-family: var(--font-body);
+      background: linear-gradient(180deg, #38bdf8 0%, #0ea5e9 100%);
+      border-bottom: 4px solid #0284c7;
+      color: #fff;
       font-size: 13.5px;
-      font-weight: 600;
-      padding: 9px 12px;
-      outline: none;
-      transition: border-color 0.16s ease, background 0.16s ease;
+      font-weight: 700;
+      transition: transform 0.12s, filter 0.15s;
     }
 
-    .field-input:focus, .field-textarea:focus, .field-select:focus {
-      border-color: var(--primary);
-      background: #fff;
+    .btn-portal:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
     }
 
-    .field-textarea {
-      min-height: 158px;
-      max-height: 280px;
-      resize: vertical;
-      line-height: 1.5;
+    .btn-portal:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
     }
 
-    .quick-row {
-      display: flex;
-      flex-wrap: wrap;
+    .btn-mint {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       gap: 6px;
-      margin-top: 7px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #34d399 0%, #10b981 100%);
+      border-bottom: 3px solid #059669;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
     }
 
-    .mini-btn {
+    .btn-mini-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .btn-soft {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 5px 10px;
+      padding: 6px 10px;
       border-radius: 10px;
-      border: 1.5px solid var(--border);
-      background: var(--bg-card);
-      color: var(--text);
-      font-family: var(--font-body);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
-    }
-
-    .mini-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-      background: var(--primary-alpha);
-    }
-
-    .mini-btn.is-warn {
-      border-color: #fda4af;
-      background: #fff1f2;
-      color: #be123c;
-    }
-
-    .mini-btn.is-warn:hover {
-      background: #ffe4e6;
-      border-color: var(--danger);
-    }
-
-    .dup-alert {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 7px;
-      padding: 7px 10px;
-      border-radius: 11px;
-      background: #fff8db;
-      border: 1.5px solid var(--accent-yellow);
-      color: #6b4f00;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .dup-alert.show {
-      display: flex;
-    }
-
-    /* ================= MODE SWITCH & STEPPER ================= */
-    .mode-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      padding: 4px;
       background: var(--bg-card-soft);
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      margin-bottom: 10px;
-    }
-
-    .mode-tab {
-      border: none;
-      border-radius: 10px;
-      padding: 7px 8px;
-      background: transparent;
-      color: var(--text-secondary);
-      font-family: var(--font-display);
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .mode-tab.active {
-      background: var(--primary);
-      color: #fff;
-      box-shadow: 0 2px 0 var(--primary-shadow);
-    }
-
-    .stepper-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 8px 10px;
-      border-radius: 13px;
-      background: var(--bg-card-soft);
-      border: 1.5px solid var(--border);
-    }
-
-    .stepper-label {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .stepper-ctrl {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .step-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
       border: 2px solid var(--border);
-      background: #fff;
-      box-shadow: 0 2px 0 var(--card-lip);
+      border-bottom: 3px solid var(--card-lip);
       color: var(--text);
-      font-family: var(--font-display);
-      font-size: 18px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .step-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    .step-num-input {
-      width: 48px;
-      height: 32px;
-      border-radius: 10px;
-      border: 2px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      font-family: var(--font-display);
-      font-size: 16px;
-      font-weight: 700;
-      text-align: center;
-      outline: none;
-      -moz-appearance: textfield;
-    }
-
-    .step-num-input::-webkit-outer-spin-button,
-    .step-num-input::-webkit-inner-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
-    }
-
-    .preview-estimate {
-      margin: 6px 2px 0;
       font-size: 12px;
-      color: var(--text-secondary);
       font-weight: 700;
+      transition: transform 0.12s, border-color 0.15s;
     }
 
-    /* ================= PENGATURAN LANJUTAN ================= */
-    .adv-details {
-      border: 1.5px dashed var(--border);
-      border-radius: 13px;
-      background: #fafdff;
-      margin-bottom: 12px;
-      overflow: hidden;
-    }
-
-    .adv-summary {
-      list-style: none;
-      cursor: pointer;
-      padding: 9px 12px;
-      font-family: var(--font-display);
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      user-select: none;
-    }
-
-    .adv-summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .adv-details[open] .adv-summary {
-      color: var(--primary);
-      border-bottom: 1.5px dashed var(--border);
-    }
-
-    .adv-body {
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .check-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--text);
-      cursor: pointer;
-      line-height: 1.35;
-    }
-
-    .check-row input[type="checkbox"] {
-      width: 17px;
-      height: 17px;
-      margin-top: 1px;
-      accent-color: var(--primary);
-      flex-shrink: 0;
-      cursor: pointer;
-    }
-
-    .check-hint {
-      display: block;
-      font-size: 11px;
-      color: var(--text-secondary);
-      font-weight: 600;
-    }
-
-    /* ================= TOMBOL UTAMA ================= */
-    .btn-primary-big {
-      width: 100%;
-      padding: 13px 16px;
-      border: none;
-      border-radius: 15px;
-      background: linear-gradient(135deg, #f7630c 0%, #ff8533 100%);
-      box-shadow: 0 5px 0 var(--primary-shadow), 0 8px 18px rgba(247, 99, 12, 0.28);
-      color: #fff;
-      font-family: var(--font-display);
-      font-size: 16.5px;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease;
-    }
-
-    .btn-primary-big:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 7px 0 var(--primary-shadow), 0 12px 22px rgba(247, 99, 12, 0.34);
-    }
-
-    .btn-primary-big:active {
-      transform: translateY(3px);
-      box-shadow: 0 2px 0 var(--primary-shadow);
-    }
-
-    .btn-action {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 12px;
-      border-radius: 11px;
-      border: 2px solid var(--border);
-      background: var(--bg-card);
-      box-shadow: 0 2px 0 var(--card-lip);
-      color: var(--text);
-      font-family: var(--font-display);
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: transform 0.14s ease, border-color 0.14s ease, color 0.14s ease;
-    }
-
-    .btn-action:hover {
+    .btn-soft:hover {
       border-color: var(--primary);
       color: var(--primary);
       transform: translateY(-1px);
     }
 
-    .btn-action.is-orange {
+    .btn-soft.danger:hover {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    /* Student Textarea & Counters */
+    #student-input {
+      min-height: 155px;
+      resize: vertical;
+      line-height: 1.5;
+      font-size: 13.5px;
+    }
+
+    .helper-text {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+
+    .stats-strip {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 9px;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--bg-card-soft);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+    }
+
+    .badge-pill.ok {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: #047857;
+    }
+
+    html[data-theme="dark"] .badge-pill.ok { color: #6ee7b7; }
+
+    .badge-pill.warn {
+      background: var(--danger-soft);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: var(--danger);
+    }
+
+    /* Collapsible Attendance Chips */
+    details.sub-box {
+      margin-top: 10px;
+      background: var(--bg-card-soft);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+    }
+
+    details.sub-box summary {
+      cursor: pointer;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      user-select: none;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.sub-box summary::after {
+      content: "▾";
+      font-size: 13px;
+      color: var(--text-secondary);
+      transition: transform 0.2s;
+    }
+
+    details.sub-box[open] summary::after {
+      transform: rotate(180deg);
+    }
+
+    .chip-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px;
+      max-height: 150px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .att-chip {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: 'Quicksand', sans-serif;
+      background: var(--bg-card-solid);
+      border: 1.5px solid var(--accent-mint);
+      color: var(--text);
+      transition: opacity 0.15s, background 0.15s;
+    }
+
+    .att-chip.is-absent {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+      text-decoration: line-through;
+      opacity: 0.78;
+    }
+
+    /* Settings Controls */
+    .seg-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg-card-soft);
+      padding: 4px;
+      border-radius: 13px;
+      border: 2px solid var(--border);
+      margin-bottom: 11px;
+    }
+
+    .seg-toggle button {
+      padding: 7px 6px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: background 0.18s, color 0.18s;
+    }
+
+    .seg-toggle button.is-active {
       background: var(--primary);
-      border-color: var(--primary-shadow);
+      color: #fff;
       box-shadow: 0 2px 0 var(--primary-shadow);
-      color: #fff;
     }
 
-    .btn-action.is-orange:hover {
-      background: var(--primary-hover);
-      color: #fff;
+    .stepper-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-card-soft);
+      border: 2px solid var(--border);
+      border-radius: 13px;
+      padding: 6px 8px;
     }
 
-    .btn-action.is-yellow {
-      background: var(--accent-yellow);
-      border-color: var(--accent-yellow-lip);
-      box-shadow: 0 2px 0 var(--accent-yellow-lip);
-      color: #1c395e;
+    .stepper-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--bg-card-solid);
+      border: 2px solid var(--border);
+      border-bottom: 3px solid var(--card-lip);
+      font-size: 19px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
     }
 
-    /* ================= AREA HASIL ================= */
+    .stepper-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    #group-param-val {
+      width: 68px;
+      text-align: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      padding: 4px 6px;
+    }
+
+    .preview-estimate {
+      margin-top: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      text-align: center;
+      background: var(--primary-alpha);
+      padding: 5px 8px;
+      border-radius: 9px;
+    }
+
+    .field-block {
+      margin-top: 11px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-row input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Results Area */
     .results-panel {
       display: flex;
       flex-direction: column;
@@ -630,267 +686,261 @@
 
     .results-toolbar {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: var(--bg-card);
-      border: 2px solid var(--border);
-      border-radius: 18px;
-      padding: 11px 14px;
-      box-shadow: 0 4px 0 var(--card-lip);
+      flex-wrap: wrap;
     }
 
-    .results-meta {
-      min-width: 0;
+    .results-meta h2 {
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .results-heading {
-      margin: 0;
-      font-family: var(--font-display);
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.2;
-    }
-
-    .results-sub {
-      margin: 2px 0 0;
+    .results-meta p {
       font-size: 12.5px;
       font-weight: 700;
       color: var(--text-secondary);
+      margin-top: 2px;
     }
 
     .results-actions {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
       gap: 7px;
+      flex-wrap: wrap;
     }
 
-    .swap-hint-bar {
+    .alert-inline {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 13px;
+      border-radius: 13px;
+      background: rgba(255, 212, 59, 0.22);
+      border: 2px solid rgba(217, 164, 0, 0.45);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .alert-inline.show { display: flex; }
+
+    .move-banner {
       display: none;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 9px 14px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
       border-radius: 14px;
-      background: #fff8db;
-      border: 2px solid var(--accent-yellow);
-      color: #5c4300;
+      background: var(--primary-alpha);
+      border: 2px dashed var(--primary);
       font-size: 13px;
       font-weight: 700;
     }
 
-    .swap-hint-bar.show {
-      display: flex;
-      flex-wrap: wrap;
-    }
+    .move-banner.show { display: flex; }
 
-    .groups-grid {
+    /* Groups Grid */
+    #groups-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
       gap: 14px;
     }
 
-    .empty-state {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 50px 24px;
-      background: rgba(255, 255, 255, 0.9);
-      border: 2.5px dashed var(--border);
-      border-radius: 22px;
-    }
-
-    .empty-emoji {
-      font-size: 54px;
-      line-height: 1;
-      margin-bottom: 12px;
-    }
-
-    .empty-state h2 {
-      margin: 0 0 6px;
-      font-family: var(--font-display);
-      font-size: 21px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .empty-state p {
-      margin: 0 auto 18px;
-      max-width: 420px;
-      font-size: 13.5px;
-      line-height: 1.5;
-      color: var(--text-secondary);
-    }
-
-    /* ================= KARTU KELOMPOK ================= */
-    @keyframes cardPopIn {
-      0% {
-        opacity: 0;
-        transform: translateY(14px) scale(0.95);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+    body.focus-mode #groups-grid {
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 16px;
     }
 
     .group-card {
+      --g-color: #f7630c;
+      --g-soft: rgba(247, 99, 12, 0.12);
       background: var(--bg-card);
       border: 2px solid var(--border);
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 4px 0 var(--card-lip);
+      border-top: 6px solid var(--g-color);
+      border-bottom: 5px solid var(--card-lip);
+      border-radius: 20px;
+      padding: 13px 13px 14px;
       display: flex;
       flex-direction: column;
-      animation: cardPopIn 0.34s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+      gap: 10px;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s;
+    }
+
+    .group-card.is-rolling {
+      animation: cardBounce 0.28s ease infinite alternate;
+    }
+
+    @keyframes cardBounce {
+      from { transform: translateY(0) scale(0.99); }
+      to { transform: translateY(-4px) scale(1.01); }
     }
 
     .group-card.is-drop-target {
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px var(--primary-alpha), 0 4px 0 var(--card-lip);
+      border-style: dashed;
+      background: var(--bg-card-soft);
+      transform: scale(1.02);
     }
 
-    .group-card-head {
+    .group-card.is-move-ready {
+      border-color: var(--g-color);
+      box-shadow: 0 0 0 3px var(--g-soft), var(--shadow-soft);
+    }
+
+    .group-header {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 8px;
-      padding: 10px 13px;
-      color: #fff;
-      background: var(--grp-color, #f7630c);
-      border-bottom: 3px solid var(--grp-lip, #c24300);
     }
 
-    .group-name-btn {
-      flex: 1 1 auto;
-      min-width: 0;
-      border: none;
-      background: transparent;
-      color: #fff;
-      font-family: var(--font-display);
-      font-size: 16px;
-      font-weight: 700;
-      text-align: left;
-      padding: 2px 4px;
-      border-radius: 7px;
-      cursor: pointer;
+    .group-title-wrap {
       display: flex;
       align-items: center;
-      gap: 5px;
-      overflow: hidden;
+      gap: 7px;
+      min-width: 0;
+      flex: 1;
     }
 
-    .group-name-btn:hover {
-      background: rgba(255, 255, 255, 0.18);
-    }
-
-    .group-name-text {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .edit-pen {
-      font-size: 12px;
-      opacity: 0.78;
+    .group-num-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: var(--g-color);
+      color: #fff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
       flex-shrink: 0;
     }
 
-    .group-name-input {
-      flex: 1 1 auto;
-      min-width: 0;
-      border: 2px solid #fff;
-      border-radius: 8px;
-      padding: 3px 8px;
-      font-family: var(--font-display);
-      font-size: 15px;
+    .group-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 16.5px;
       font-weight: 700;
+      line-height: 1.2;
       color: var(--text);
-      background: #fff;
+      padding: 2px 5px;
+      border-radius: 7px;
+      cursor: text;
+      word-break: break-word;
       outline: none;
     }
 
-    .group-count-badge {
+    .group-title:focus {
+      background: var(--bg-card-solid);
+      box-shadow: 0 0 0 2px var(--g-color);
+    }
+
+    .group-tools {
+      display: flex;
+      align-items: center;
+      gap: 5px;
       flex-shrink: 0;
-      padding: 2px 9px;
+    }
+
+    .group-count {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.24);
-      font-family: var(--font-display);
-      font-size: 12px;
-      font-weight: 600;
-      white-space: nowrap;
+      background: var(--g-soft);
+      color: var(--text);
+    }
+
+    .icon-mini-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--bg-card-soft);
+      border: 1.5px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      transition: transform 0.12s, border-color 0.15s;
+    }
+
+    .icon-mini-btn:hover {
+      border-color: var(--g-color);
+      transform: scale(1.08);
     }
 
     .member-list {
       list-style: none;
-      margin: 0;
-      padding: 10px;
       display: flex;
       flex-direction: column;
       gap: 6px;
-      flex: 1 1 auto;
+      min-height: 46px;
     }
 
     .member-item {
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 7px 9px;
+      padding: 7px 10px;
       border-radius: 12px;
-      border: 1.5px solid #e2f1fc;
-      background: #f8fcff;
-      color: var(--text);
+      background: var(--bg-card-solid);
+      border: 1.5px solid var(--border);
       font-size: 14px;
       font-weight: 700;
-      cursor: pointer;
+      color: var(--text);
+      cursor: grab;
       user-select: none;
-      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+      transition: transform 0.12s, border-color 0.15s, background 0.15s;
+    }
+
+    body.focus-mode .member-item {
+      font-size: 16.5px;
+      padding: 9px 12px;
     }
 
     .member-item:hover {
-      border-color: var(--border);
-      background: #eef7ff;
+      border-color: var(--g-color);
       transform: translateX(2px);
     }
 
-    .member-item.is-leader {
-      background: #fffbeb;
-      border-color: #fcd34d;
-    }
-
     .member-item.is-selected {
-      background: #fff3bf;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 2px var(--primary-alpha);
+      border: 2px dashed var(--primary);
+      background: var(--primary-alpha);
       transform: scale(1.02);
     }
 
-    .member-num {
+    .member-item.is-leader {
+      background: linear-gradient(90deg, rgba(255, 212, 59, 0.24), var(--bg-card-solid) 65%);
+      border-color: #eab308;
+    }
+
+    .member-item.is-dragging { opacity: 0.45; }
+
+    .member-idx {
       width: 22px;
       height: 22px;
       border-radius: 7px;
-      background: var(--grp-soft, rgba(247, 99, 12, 0.14));
-      color: var(--grp-color, #f7630c);
-      font-family: var(--font-display);
-      font-size: 12px;
+      background: var(--g-soft);
+      color: var(--text);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 11.5px;
       font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      display: grid;
+      place-items: center;
       flex-shrink: 0;
     }
 
     .member-name {
-      flex: 1 1 auto;
+      flex: 1;
       min-width: 0;
       word-break: break-word;
-      line-height: 1.25;
     }
 
-    .gender-tag {
+    .member-tag {
       font-size: 10.5px;
       font-weight: 700;
       padding: 1px 6px;
@@ -898,601 +948,720 @@
       flex-shrink: 0;
     }
 
-    .gender-tag.is-l {
-      background: #e0f2fe;
+    .member-tag.l {
+      background: rgba(14, 165, 233, 0.18);
       color: #0369a1;
     }
 
-    .gender-tag.is-p {
-      background: #fce7f3;
+    .member-tag.p {
+      background: rgba(236, 72, 153, 0.18);
       color: #be185d;
     }
 
-    .leader-toggle-btn {
-      width: 26px;
-      height: 26px;
-      border: none;
-      border-radius: 8px;
-      background: transparent;
-      cursor: pointer;
-      font-size: 14px;
-      opacity: 0.25;
+    html[data-theme="dark"] .member-tag.l { color: #7dd3fc; }
+    html[data-theme="dark"] .member-tag.p { color: #f9a8d4; }
+
+    .leader-crown {
+      font-size: 15px;
       flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: opacity 0.15s ease, transform 0.15s ease, background 0.15s ease;
+      title: "Ketua Kelompok";
     }
 
-    .member-item:hover .leader-toggle-btn {
-      opacity: 0.65;
-    }
-
-    .member-item.is-leader .leader-toggle-btn {
-      opacity: 1;
-      background: rgba(255, 212, 59, 0.35);
-    }
-
-    .leader-toggle-btn:hover {
-      opacity: 1 !important;
-      transform: scale(1.15);
-    }
-
-    .move-here-btn {
-      margin: 0 10px 10px;
-      padding: 6px 10px;
-      border-radius: 10px;
-      border: 1.5px dashed var(--primary);
-      background: var(--primary-alpha);
-      color: var(--primary);
-      font-family: var(--font-display);
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.15s ease;
-    }
-
-    .move-here-btn:hover {
-      background: rgba(247, 99, 12, 0.2);
-    }
-
-    .group-empty-msg {
-      padding: 14px 8px;
+    .empty-state {
       text-align: center;
-      font-size: 12.5px;
-      color: var(--text-secondary);
+      padding: 46px 22px;
+      border: 2.5px dashed var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--bg-card);
     }
 
-    .tip-footer {
-      font-size: 12px;
-      color: var(--text-secondary);
-      text-align: center;
-      padding: 2px 6px 8px;
+    .empty-state .empty-emoji {
+      font-size: 48px;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .empty-state h3 {
+      font-size: 19px;
+      margin-bottom: 6px;
+    }
+
+    .empty-state p {
+      font-size: 13.5px;
       font-weight: 600;
+      color: var(--text-secondary);
+      max-width: 420px;
+      margin: 0 auto 14px;
+      line-height: 1.5;
     }
 
-    /* ================= OVERLAY ANIMASI ACAK ================= */
-    .shuffle-overlay {
+    /* Portal Kelas Modal */
+    .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(28, 57, 94, 0.45);
-      backdrop-filter: blur(4px);
+      z-index: 1000;
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      z-index: 60;
+      padding: 14px;
+      background: rgba(10, 22, 44, 0.62);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
     }
 
-    .shuffle-overlay.show {
+    .modal-overlay.is-open { display: flex; }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 580px;
+      max-height: 88vh;
       display: flex;
-    }
-
-    .shuffle-box {
-      width: min(380px, 100%);
-      background: #fff;
-      border: 3px solid var(--border);
-      border-radius: 26px;
-      padding: 28px 22px;
-      text-align: center;
-      box-shadow: 0 8px 0 var(--card-lip), 0 18px 40px rgba(0, 0, 0, 0.2);
-    }
-
-    @keyframes diceSpin {
-      0%, 100% { transform: rotate(-12deg) scale(1); }
-      50% { transform: rotate(12deg) scale(1.12); }
-    }
-
-    .shuffle-dice {
-      font-size: 52px;
-      display: inline-block;
-      animation: diceSpin 0.45s ease-in-out infinite;
-    }
-
-    .shuffle-title {
-      margin: 10px 0 6px;
-      font-family: var(--font-display);
-      font-size: 21px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .shuffle-name-ticker {
-      min-height: 36px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--bg-card-soft);
+      flex-direction: column;
+      background: var(--bg-card-solid);
       border: 2px solid var(--border);
-      font-family: var(--font-display);
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--primary);
+      border-bottom: 6px solid var(--card-lip);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.36);
     }
 
-    /* ================= TOAST ================= */
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: var(--text);
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      box-shadow: 0 10px 26px rgba(28, 57, 94, 0.28);
+    .modal-header {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
+      padding: 14px 18px;
+      background: var(--bg-card-soft);
+      border-bottom: 2px solid var(--border);
+    }
+
+    .modal-header h3 {
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--bg-card-solid);
+      border: 2px solid var(--border);
+      font-size: 18px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-close:hover {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--bg-card-soft);
+      padding: 4px;
+      border-radius: 13px;
+      border: 2px solid var(--border);
+    }
+
+    .modal-tabs button {
+      padding: 8px 6px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      line-height: 1.25;
+    }
+
+    .modal-tabs button.is-active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 0 var(--primary-shadow);
+    }
+
+    .tab-pane { display: none; flex-direction: column; gap: 10px; }
+    .tab-pane.is-active { display: flex; }
+
+    .portal-note {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg-card-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 8px 11px;
+      line-height: 1.45;
+    }
+
+    .portal-status {
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 11px;
+      border-radius: 11px;
+      display: none;
+    }
+
+    .portal-status.show { display: block; }
+    .portal-status.err {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1.5px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .portal-status.ok {
+      background: rgba(16, 185, 129, 0.14);
+      color: #047857;
+      border: 1.5px solid rgba(16, 185, 129, 0.35);
+    }
+
+    html[data-theme="dark"] .portal-status.ok { color: #6ee7b7; }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .student-preview-box {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      background: var(--bg-card-soft);
+      padding: 10px;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .student-preview-box.show { display: flex; }
+
+    .preview-list {
+      max-height: 210px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 6px;
+      padding-right: 2px;
+    }
+
+    .preview-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      background: var(--bg-card-solid);
+      border: 1.5px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .preview-row input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .preview-row span.sub {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 12px 18px;
+      background: var(--bg-card-soft);
+      border-top: 2px solid var(--border);
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(20px);
+      background: #1c395e;
+      color: #fff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.22s ease;
-      z-index: 80;
-      max-width: calc(100vw - 32px);
+      transition: opacity 0.22s, transform 0.22s;
+      z-index: 1500;
+      max-width: 90vw;
+      text-align: center;
     }
 
-    .toast.show {
+    html[data-theme="dark"] #toast {
+      background: #f7630c;
+    }
+
+    #toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
-      pointer-events: auto;
     }
 
-    .toast-btn {
-      border: none;
-      background: var(--accent-yellow);
-      color: #1c395e;
-      font-family: var(--font-display);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-      white-space: nowrap;
+    /* Responsive */
+    @media (max-width: 920px) {
+      .layout { grid-template-columns: 1fr; }
     }
 
-    /* ================= PRINT HEADER (HANYA SAAT CETAK) ================= */
-    .print-header {
-      display: none;
-      margin-bottom: 16px;
-      padding-bottom: 10px;
-      border-bottom: 2px solid #1c395e;
+    @media (max-width: 560px) {
+      .topbar { padding: 9px 12px; }
+      .brand-text h1 { font-size: 16.5px; }
+      .ctrl-label { display: none; }
+      .form-grid-2 { grid-template-columns: 1fr; }
+      .modal-tabs { grid-template-columns: 1fr; }
+      #stage-wrap { padding: 12px 10px 26px; }
     }
 
-    .print-header h1 {
-      margin: 0;
-      font-family: var(--font-display);
-      font-size: 22px;
-      color: #1c395e;
-    }
-
-    .print-header p {
-      margin: 4px 0 0;
-      font-size: 13px;
-      color: #486b94;
-    }
-
-    /* ================= RESPONSIF ================= */
-    @media (max-width: 860px) {
-      .app-layout {
-        grid-template-columns: 1fr;
-      }
-
-      .brand-sub {
-        display: none;
-      }
-
-      .groups-grid {
-        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      }
-    }
-
-    @media (max-width: 520px) {
-      .topbar {
-        padding: 8px 10px;
-        gap: 6px;
-      }
-
-      .brand-icon {
-        width: 34px;
-        height: 34px;
-        font-size: 17px;
-      }
-
-      #stage-wrap {
-        padding: 10px;
-      }
-
-      .groups-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* ================= MODE CETAK / PDF ================= */
+    /* Print Stylesheet */
     @media print {
-      html, body, .app-shell, #stage-wrap, #stage {
-        height: auto !important;
-        overflow: visible !important;
+      @page { margin: 14mm; }
+      html, body {
         background: #fff !important;
-        padding: 0 !important;
-        zoom: 1 !important;
-        transform: none !important;
-        width: 100% !important;
-        max-width: none !important;
+        color: #111 !important;
       }
-
-      .topbar, .input-panel, .results-toolbar, .swap-hint-bar,
-      .move-here-btn, .leader-toggle-btn, .edit-pen, .tip-footer,
-      .shuffle-overlay, .toast {
+      body::before,
+      .topbar,
+      .sidebar,
+      .results-actions,
+      .move-banner,
+      .icon-mini-btn,
+      .modal-overlay,
+      #confetti-canvas,
+      #toast {
         display: none !important;
       }
-
-      .print-header {
-        display: block !important;
+      #stage-wrap { padding: 0 !important; overflow: visible !important; }
+      #stage { zoom: 1 !important; max-width: 100% !important; }
+      .layout { display: block !important; }
+      .panel-card {
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        background: #fff !important;
       }
-
-      .app-layout {
-        display: block !important;
-      }
-
-      .groups-grid {
-        display: grid !important;
+      #groups-grid {
         grid-template-columns: repeat(2, 1fr) !important;
         gap: 12px !important;
       }
-
       .group-card {
         break-inside: avoid;
+        page-break-inside: avoid;
         box-shadow: none !important;
         border: 1.5px solid #94a3b8 !important;
-        animation: none !important;
-      }
-
-      .group-card-head {
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-
-      .member-item {
+        border-top: 5px solid var(--g-color) !important;
         background: #fff !important;
-        border-color: #e2e8f0 !important;
-        padding: 5px 8px !important;
+      }
+      .member-item {
+        background: #f8fafc !important;
+        border: 1px solid #cbd5e1 !important;
+        color: #111 !important;
+      }
+      .results-meta h2, .results-meta p, .group-title, .member-name {
+        color: #111 !important;
       }
     }
   </style>
 </head>
 <body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
   <div class="app-shell">
     <!-- TOPBAR -->
     <header class="topbar">
-      <div class="topbar-brand">
+      <div class="brand">
         <div class="brand-icon" aria-hidden="true">👥</div>
-        <div class="brand-copy">
-          <h1 class="brand-title">Pembagi Kelompok</h1>
-          <p class="brand-sub">Toolkit Kelas Interaktif • Acak Adil &amp; Cepat</p>
+        <div class="brand-text">
+          <h1>Pembagi Kelompok</h1>
+          <p>Alat Bantu Kelas Interaktif • NEOPEDIA</p>
         </div>
       </div>
 
       <div class="topbar-controls">
-        <div class="zoom-group" aria-label="Kontrol zoom area kerja">
-          <button type="button" class="zoom-btn" id="btn-zoom-out" title="Perkecil tampilan">−</button>
-          <button type="button" class="zoom-label" id="btn-zoom-reset" title="Klik untuk reset ke 100%">100%</button>
-          <button type="button" class="zoom-btn" id="btn-zoom-in" title="Perbesar tampilan">+</button>
+        <div class="zoom-group" title="Atur skala tampilan (PID / Proyektor)">
+          <button type="button" id="btn-zoom-out" aria-label="Perkecil">−</button>
+          <span id="zoom-label" title="Klik untuk reset 100%">100%</span>
+          <button type="button" id="btn-zoom-in" aria-label="Perbesar">+</button>
         </div>
-        <button type="button" class="icon-btn" id="btn-sound" title="Suara efek aktif">🔊</button>
-        <button type="button" class="icon-btn" id="btn-fullscreen" title="Layar penuh">⛶</button>
+
+        <button type="button" class="ctrl-btn" id="btn-focus-mode" title="Sembunyikan panel input agar hasil terlihat besar di kelas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18"/></svg>
+          <span class="ctrl-label">Mode Fokus</span>
+        </button>
+
+        <button type="button" class="ctrl-btn" id="btn-sound" title="Suara efek">
+          <span id="sound-icon">🔊</span>
+          <span class="ctrl-label">Suara</span>
+        </button>
+
+        <button type="button" class="ctrl-btn" id="btn-theme" title="Ganti mode terang / gelap">
+          <span id="theme-icon">🌙</span>
+        </button>
+
+        <button type="button" class="ctrl-btn" id="btn-fullscreen" title="Layar penuh">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+        </button>
       </div>
     </header>
 
-    <!-- AREA KERJA UTAMA -->
+    <!-- ISOLATED ZOOM STAGE -->
     <main id="stage-wrap">
       <div id="stage">
-        <div class="print-header" id="print-header">
-          <h1 id="print-title">Hasil Pembagian Kelompok</h1>
-          <p id="print-meta"></p>
-        </div>
+        <div class="layout">
+          <!-- SIDEBAR INPUT & SETTINGS -->
+          <aside class="sidebar">
+            <!-- 1. Daftar Siswa -->
+            <section class="panel-card">
+              <div class="section-head">
+                <h2><span class="step-dot">1</span> Daftar Siswa</h2>
+                <span class="badge-pill" id="source-badge" style="display:none;">Portal</span>
+              </div>
 
-        <div class="app-layout" id="app-layout">
-          <!-- PANEL INPUT (KIRI) -->
-          <section class="panel-card input-panel" aria-label="Pengaturan dan daftar siswa">
-            <div class="panel-head">
-              <h2 class="panel-title">📝 Daftar Siswa</h2>
-              <span class="pill-count" id="student-count-pill">0 siswa</span>
-            </div>
+              <button type="button" class="btn-portal" id="btn-open-portal">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                Ambil dari Portal Kelas
+              </button>
 
-            <div class="field-group">
-              <label class="field-label" for="class-title">
-                <span>Judul / Kelas (opsional)</span>
+              <textarea id="student-input" placeholder="Tulis satu nama per baris (atau pisahkan dengan koma)&#10;Contoh:&#10;Alya Putri (P)&#10;Budi Santoso (L)&#10;Citra Dewi"></textarea>
+
+              <p class="helper-text">
+                Tambahkan <b>(L)</b> atau <b>(P)</b> di akhir nama bila ingin menyeimbangkan jumlah laki-laki &amp; perempuan.
+              </p>
+
+              <div class="btn-mini-row">
+                <button type="button" class="btn-soft" id="btn-load-sample">✨ Contoh</button>
+                <button type="button" class="btn-soft" id="btn-mark-all-present">✅ Hadir Semua</button>
+                <button type="button" class="btn-soft danger" id="btn-clear-names">🗑 Kosongkan</button>
+              </div>
+
+              <div class="stats-strip" id="student-stats">
+                <span class="badge-pill">Total: 0</span>
+                <span class="badge-pill ok">Hadir: 0</span>
+              </div>
+
+              <details class="sub-box" id="attendance-box">
+                <summary>Cek Kehadiran Cepat (klik siswa tidak hadir)</summary>
+                <div class="chip-pool" id="attendance-chips"></div>
+              </details>
+            </section>
+
+            <!-- 2. Pengaturan Pembagian -->
+            <section class="panel-card">
+              <div class="section-head">
+                <h2><span class="step-dot">2</span> Pengaturan Kelompok</h2>
+              </div>
+
+              <div class="seg-toggle" role="tablist" aria-label="Metode pembagian">
+                <button type="button" class="is-active" data-mode="count" role="tab" aria-selected="true">Jumlah Kelompok</button>
+                <button type="button" data-mode="size" role="tab" aria-selected="false">Anggota / Kelompok</button>
+              </div>
+
+              <div class="stepper-row">
+                <button type="button" class="stepper-btn" id="btn-param-minus" aria-label="Kurangi">−</button>
+                <input type="number" id="group-param-val" min="1" max="30" value="4" />
+                <button type="button" class="stepper-btn" id="btn-param-plus" aria-label="Tambah">+</button>
+              </div>
+              <div class="preview-estimate" id="preview-estimate">Tambahkan minimal 2 siswa hadir</div>
+
+              <div class="field-block">
+                <label class="field-label" for="select-balance-mode">Jika ada sisa siswa</label>
+                <select id="select-balance-mode">
+                  <option value="even">Ratakan ke semua kelompok (adil)</option>
+                  <option value="fill">Penuhi kelompok awal terlebih dahulu</option>
+                </select>
+              </div>
+
+              <div class="field-block">
+                <label class="field-label" for="select-name-theme">Gaya nama kelompok</label>
+                <select id="select-name-theme">
+                  <option value="angka">Angka (Kelompok 1, 2, 3...)</option>
+                  <option value="huruf">Huruf (Kelompok A, B, C...)</option>
+                  <option value="warna">Warna (Tim Merah, Biru, Hijau...)</option>
+                  <option value="hewan">Hewan (Tim Singa, Panda, Elang...)</option>
+                  <option value="buah">Buah &amp; Alam (Tim Mangga, Bintang...)</option>
+                  <option value="custom">Kustom (tulis sendiri)</option>
+                </select>
+              </div>
+
+              <div class="field-block" id="custom-names-wrap" style="display:none;">
+                <label class="field-label" for="custom-names-input">Nama kelompok kustom (pisahkan koma)</label>
+                <input type="text" id="custom-names-input" placeholder="Merdeka, Pancasila, Nusantara, Bhinneka" />
+              </div>
+
+              <label class="check-row">
+                <input type="checkbox" id="opt-leader" checked />
+                <span>👑 Tunjuk ketua otomatis tiap kelompok</span>
               </label>
-              <input type="text" id="class-title" class="field-input" placeholder="Contoh: Kelas 5A — Diskusi IPAS" maxlength="80" />
-            </div>
 
-            <div class="field-group">
-              <label class="field-label" for="student-input">
-                <span>Nama Siswa (1 per baris / koma)</span>
+              <label class="check-row">
+                <input type="checkbox" id="opt-gender" checked />
+                <span>⚖️ Seimbangkan (L) &amp; (P) jika terdeteksi</span>
               </label>
-              <textarea id="student-input" class="field-textarea" placeholder="Contoh:&#10;Budi Santoso (L)&#10;Siti Aminah (P)&#10;Ahmad Fauzi (L)&#10;Dewi Lestari (P)&#10;&#10;Bisa langsung tempel dari WA atau Excel!"></textarea>
 
-              <div class="quick-row">
-                <button type="button" class="mini-btn" id="btn-load-sample">✨ Isi Contoh (24)</button>
-                <button type="button" class="mini-btn" id="btn-clear-list">🗑️ Bersihkan</button>
+              <details class="sub-box">
+                <summary>Aturan Pisah Pasangan (opsional)</summary>
+                <textarea id="avoid-pairs-input" style="margin-top:8px; min-height:74px; font-size:12.5px;" placeholder="Satu pasangan per baris, contoh:&#10;Budi Santoso - Andi Pratama&#10;Siti Aminah - Dewi Lestari"></textarea>
+                <p class="helper-text">Siswa yang dipasangkan akan diusahakan tidak berada di satu kelompok.</p>
+              </details>
+
+              <div style="margin-top:14px;">
+                <button type="button" class="btn-primary" id="btn-generate">
+                  <span>🎲</span> <span>Bagi Kelompok Sekarang!</span>
+                </button>
               </div>
+            </section>
+          </aside>
 
-              <div class="dup-alert" id="dup-alert">
-                <span id="dup-alert-text">Ada nama ganda</span>
-                <button type="button" class="mini-btn is-warn" id="btn-remove-dups">Hapus Ganda</button>
-              </div>
-            </div>
-
-            <div class="field-group">
-              <div class="mode-switch" role="tablist" aria-label="Metode pembagian kelompok">
-                <button type="button" class="mode-tab active" id="tab-mode-count" role="tab" aria-selected="true">Jumlah Kelompok</button>
-                <button type="button" class="mode-tab" id="tab-mode-size" role="tab" aria-selected="false">Orang / Kelompok</button>
-              </div>
-
-              <div class="stepper-wrap">
-                <span class="stepper-label" id="stepper-label">Bagi menjadi</span>
-                <div class="stepper-ctrl">
-                  <button type="button" class="step-btn" id="btn-val-minus" aria-label="Kurangi">−</button>
-                  <input type="number" id="split-value" class="step-num-input" min="2" max="20" value="4" aria-label="Angka pembagian" />
-                  <button type="button" class="step-btn" id="btn-val-plus" aria-label="Tambah">+</button>
-                </div>
-              </div>
-              <p class="preview-estimate" id="preview-estimate">Masukkan minimal 2 nama siswa untuk mulai membagi.</p>
-            </div>
-
-            <details class="adv-details">
-              <summary class="adv-summary">
-                <span>⚙️ Pengaturan Lanjutan</span>
-                <span>▾</span>
-              </summary>
-              <div class="adv-body">
-                <div>
-                  <label class="field-label" for="name-preset">Tema Nama Kelompok</label>
-                  <select id="name-preset" class="field-select">
-                    <option value="angka">Angka (Kelompok 1, 2, 3...)</option>
-                    <option value="warna">Warna Ceria (Tim Merah, Biru...)</option>
-                    <option value="hewan">Hewan Nusantara (Tim Komodo, Elang...)</option>
-                    <option value="antariksa">Antariksa (Tim Matahari, Mars...)</option>
-                    <option value="custom">Kustom (ketik sendiri)</option>
-                  </select>
-                </div>
-
-                <div id="custom-names-wrap" style="display:none;">
-                  <label class="field-label" for="custom-names-input">Nama Kustom (pisahkan koma)</label>
-                  <input type="text" id="custom-names-input" class="field-input" placeholder="Rajawali, Merpati, Cendrawasih, Garuda" />
-                </div>
-
-                <label class="check-row">
-                  <input type="checkbox" id="opt-leader" checked />
-                  <span>
-                    Pilih Ketua Otomatis (👑)
-                    <span class="check-hint">1 anggota acak di tiap kelompok diberi mahkota ketua.</span>
-                  </span>
-                </label>
-
-                <label class="check-row">
-                  <input type="checkbox" id="opt-gender" checked />
-                  <span>
-                    Seimbangkan Laki-laki / Perempuan
-                    <span class="check-hint">Otomatis aktif bila nama diakhiri tanda (L) atau (P).</span>
-                  </span>
-                </label>
-
-                <label class="check-row">
-                  <input type="checkbox" id="opt-animate" checked />
-                  <span>
-                    Animasi Pengacakan Dramatis
-                    <span class="check-hint">Tampilkan hitung acak singkat sebelum hasil muncul.</span>
-                  </span>
-                </label>
-              </div>
-            </details>
-
-            <button type="button" class="btn-primary-big" id="btn-generate">
-              <span>🎲</span>
-              <span>Acak &amp; Bagi Kelompok!</span>
-            </button>
-          </section>
-
-          <!-- PANEL HASIL (KANAN) -->
-          <section class="results-panel" aria-label="Hasil pembagian kelompok">
-            <div class="results-toolbar">
+          <!-- RESULTS AREA -->
+          <section class="results-panel">
+            <div class="panel-card results-toolbar">
               <div class="results-meta">
-                <h2 class="results-heading" id="results-heading">Belum Ada Kelompok</h2>
-                <p class="results-sub" id="results-sub">Isi daftar siswa lalu klik "Acak &amp; Bagi Kelompok!".</p>
+                <h2 id="results-title">Hasil Pembagian Kelompok</h2>
+                <p id="results-subtitle">Siapkan daftar siswa lalu klik "Bagi Kelompok Sekarang!"</p>
               </div>
               <div class="results-actions">
-                <button type="button" class="btn-action" id="btn-toggle-panel" title="Sembunyikan/tampilkan panel input">◀ Fokus Hasil</button>
-                <button type="button" class="btn-action is-yellow" id="btn-reroll-leaders" disabled>👑 Acak Ketua</button>
-                <button type="button" class="btn-action is-orange" id="btn-reshuffle" disabled>🔀 Acak Ulang</button>
-                <button type="button" class="btn-action" id="btn-copy-wa" disabled>📋 Salin WA</button>
-                <button type="button" class="btn-action" id="btn-print" disabled>🖨️ Cetak</button>
+                <button type="button" class="btn-soft" id="btn-reshuffle" disabled>🔄 Acak Ulang</button>
+                <button type="button" class="btn-soft" id="btn-reroll-leaders" disabled>👑 Acak Ketua</button>
+                <button type="button" class="btn-soft" id="btn-copy-wa" disabled>📋 Salin (WA)</button>
+                <button type="button" class="btn-soft" id="btn-export-png" disabled>🖼️ Simpan PNG</button>
+                <button type="button" class="btn-soft" id="btn-print" disabled>🖨️ Cetak</button>
               </div>
             </div>
 
-            <div class="swap-hint-bar" id="swap-hint-bar">
-              <span id="swap-hint-text">Siswa dipilih. Klik siswa lain untuk bertukar posisi atau klik "Pindah ke sini" di kelompok tujuan.</span>
-              <button type="button" class="mini-btn" id="btn-cancel-swap">Batal</button>
+            <div class="alert-inline" id="conflict-alert" role="status"></div>
+
+            <div class="move-banner" id="move-banner">
+              <span id="move-banner-text">Ketuk kelompok tujuan untuk memindahkan siswa.</span>
+              <button type="button" class="btn-soft danger" id="btn-cancel-move">Batal</button>
             </div>
 
-            <div class="groups-grid" id="groups-grid">
-              <div class="empty-state">
-                <div class="empty-emoji">🎯</div>
-                <h2>Siap Membagi Tim Diskusi?</h2>
-                <p>Masukkan daftar siswa di panel kiri (atau langsung coba tombol contoh 24 siswa), pilih jumlah kelompok atau anggota per kelompok, lalu acak secara adil dalam satu klik.</p>
-                <button type="button" class="btn-action is-orange" id="btn-empty-demo" style="padding:10px 18px; font-size:14px;">✨ Coba dengan 24 Nama Contoh</button>
-              </div>
+            <div id="results-empty" class="empty-state">
+              <span class="empty-emoji">🎒</span>
+              <h3>Belum Ada Kelompok Dibentuk</h3>
+              <p>
+                Ambil daftar siswa langsung dari <b>Portal Kelas</b>, tempel daftar nama di panel kiri, atau coba daftar contoh untuk melihat pembagian acak yang adil.
+              </p>
+              <button type="button" class="btn-mint" id="btn-empty-sample">✨ Isi Contoh 20 Siswa</button>
             </div>
 
-            <div class="tip-footer" id="tip-footer" style="display:none;">
-              💡 Tips layar kelas: Klik nama kelompok untuk mengganti namanya • Klik 2 siswa untuk bertukar tempat • Klik 👑 untuk menunjuk ketua secara manual.
-            </div>
+            <div id="groups-grid" aria-live="polite"></div>
           </section>
         </div>
       </div>
     </main>
   </div>
 
-  <!-- OVERLAY ANIMASI PENGACAKAN -->
-  <div class="shuffle-overlay" id="shuffle-overlay" aria-live="polite">
-    <div class="shuffle-box">
-      <div class="shuffle-dice" aria-hidden="true">🎲</div>
-      <h3 class="shuffle-title">Mengacak Kelompok...</h3>
-      <div class="shuffle-name-ticker" id="shuffle-ticker">Mempersiapkan nama...</div>
+  <!-- MODAL AMBIL DATA SISWA PORTAL KELAS -->
+  <div class="modal-overlay" id="portal-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="portal-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="portal-modal-title">🎓 Ambil Data Siswa Portal Kelas</h3>
+        <button type="button" class="modal-close" id="btn-close-portal" aria-label="Tutup">×</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-tabs" role="tablist">
+          <button type="button" class="is-active" data-tab="login">Login Guru</button>
+          <button type="button" data-tab="school">Pilih Sekolah / Kelas</button>
+          <button type="button" data-tab="session">Sesi Otomatis</button>
+        </div>
+
+        <!-- Tab 1: Login Guru -->
+        <div class="tab-pane is-active" id="pane-login">
+          <p class="portal-note">
+            Gunakan <b>Username / Email &amp; Password</b> akun Guru Portal Kelas. Hanya nama, kelas, dan angkatan siswa yang dimuat (NISN dan password tidak ditampilkan).
+          </p>
+          <div class="form-grid-2">
+            <div>
+              <label class="field-label" for="portal-user">Username / Email Guru</label>
+              <input type="text" id="portal-user" placeholder="contoh: sitiaminah" autocomplete="username" />
+            </div>
+            <div>
+              <label class="field-label" for="portal-pass">Password</label>
+              <input type="password" id="portal-pass" placeholder="Masukkan password" autocomplete="current-password" />
+            </div>
+          </div>
+          <button type="button" class="btn-portal" id="btn-login-fetch" style="margin-bottom:0;">
+            🔐 Masuk &amp; Tarik Daftar Siswa
+          </button>
+        </div>
+
+        <!-- Tab 2: Pilih Sekolah / Kelas -->
+        <div class="tab-pane" id="pane-school">
+          <p class="portal-note">
+            Cocok untuk akun <b>Admin / Pak Kus</b> (login Google) atau penarikan cepat per nama sekolah &amp; angkatan di Portal Kelas.
+          </p>
+          <button type="button" class="btn-soft" id="btn-load-schools" style="justify-content:center; padding:8px 12px;">
+            🔄 Muat Daftar Sekolah dari Portal Kelas
+          </button>
+          <div class="form-grid-2">
+            <div>
+              <label class="field-label" for="portal-school-select">Nama Sekolah</label>
+              <select id="portal-school-select" disabled>
+                <option value="">Klik "Muat Daftar Sekolah" dulu</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="portal-angkatan-select">Angkatan / Tahun</label>
+              <select id="portal-angkatan-select" disabled>
+                <option value="ALL">Semua Angkatan</option>
+              </select>
+            </div>
+          </div>
+          <button type="button" class="btn-portal" id="btn-school-fetch" disabled style="margin-bottom:0;">
+            📥 Tampilkan Siswa Kelas Ini
+          </button>
+        </div>
+
+        <!-- Tab 3: Sesi Otomatis -->
+        <div class="tab-pane" id="pane-session">
+          <div class="portal-note" id="session-info-text">
+            Mengecek sesi Portal Kelas aktif...
+          </div>
+          <button type="button" class="btn-portal" id="btn-session-fetch" style="display:none; margin-bottom:0;">
+            ⚡ Muat Siswa dari Sesi Aktif
+          </button>
+        </div>
+
+        <div class="portal-status" id="portal-status"></div>
+
+        <!-- Preview Siswa Hasil Tarikan -->
+        <div class="student-preview-box" id="student-preview-box">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <strong class="fredoka" style="font-size:13.5px;" id="preview-title">Daftar Siswa</strong>
+            <span class="badge-pill ok" id="preview-count-badge">0 dipilih</span>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            <input type="text" id="preview-search" placeholder="Cari nama siswa..." style="flex:1; min-width:140px; padding:6px 10px; font-size:12.5px;" />
+            <button type="button" class="btn-soft" id="btn-prev-all">Pilih Semua</button>
+            <button type="button" class="btn-soft" id="btn-prev-none">Kosongkan</button>
+          </div>
+          <div class="preview-list" id="preview-list"></div>
+          <label class="check-row" style="margin-top:2px; font-size:12px;">
+            <input type="checkbox" id="opt-import-unchecked-absent" checked />
+            <span>Siswa yang tidak dicentang tetap dimasukkan sebagai "Tidak Hadir"</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-soft" id="btn-portal-cancel">Tutup</button>
+        <div style="display:flex; gap:7px; flex-wrap:wrap;">
+          <button type="button" class="btn-soft" id="btn-import-merge" disabled>+ Gabungkan</button>
+          <button type="button" class="btn-mint" id="btn-import-replace" disabled>Ganti Daftar Siswa</button>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- TOAST NOTIFIKASI -->
-  <div class="toast" id="toast" role="status" aria-live="polite">
-    <span id="toast-text"></span>
-    <button type="button" class="toast-btn" id="toast-action" style="display:none;"></button>
-  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
 
   <script>
     (function () {
       'use strict';
 
-      var STORAGE_KEYS = {
-        zoom: 'neopedia_group_zoom',
-        students: 'neopedia_group_students',
-        title: 'neopedia_group_title',
-        opts: 'neopedia_group_opts',
-        sound: 'neopedia_group_sound'
+      /* ============================================================
+         KONFIGURASI PORTAL KELAS (FIREBASE RTDB NEOPEDIA)
+      ============================================================ */
+      const RTDB_BASE = 'https://portal-kelas-9f5c0-default-rtdb.asia-southeast1.firebasedatabase.app';
+      const DEFAULT_SCHOOL = 'SDN Andir';
+      const TRIAL_MS = 7 * 24 * 60 * 60 * 1000;
+
+      const STORAGE_KEYS = {
+        names: 'neopedia_kelompok_names_v1',
+        absent: 'neopedia_kelompok_absent_v1',
+        theme: 'neopedia_kelompok_theme_v1',
+        sound: 'neopedia_kelompok_sound_v1',
+        zoom: 'neopedia_kelompok_zoom_v1',
+        prefs: 'neopedia_kelompok_prefs_v1'
       };
 
-      var GROUP_PALETTE = [
-        { bg: '#f7630c', lip: '#c24300', soft: 'rgba(247, 99, 12, 0.14)' },
-        { bg: '#0284c7', lip: '#0369a1', soft: 'rgba(2, 132, 199, 0.14)' },
-        { bg: '#059669', lip: '#047857', soft: 'rgba(5, 150, 105, 0.14)' },
-        { bg: '#7c3aed', lip: '#5b21b6', soft: 'rgba(124, 58, 237, 0.14)' },
-        { bg: '#e11d48', lip: '#be123c', soft: 'rgba(225, 29, 72, 0.14)' },
-        { bg: '#d97706', lip: '#b45309', soft: 'rgba(217, 119, 6, 0.14)' },
-        { bg: '#0891b2', lip: '#0e7490', soft: 'rgba(8, 145, 178, 0.14)' },
-        { bg: '#db2777', lip: '#be185d', soft: 'rgba(219, 39, 119, 0.14)' }
+      const GROUP_PALETTES = [
+        { color: '#f7630c', soft: 'rgba(247, 99, 12, 0.14)' },
+        { color: '#0ea5e9', soft: 'rgba(14, 165, 233, 0.14)' },
+        { color: '#10b981', soft: 'rgba(16, 185, 129, 0.14)' },
+        { color: '#ec4899', soft: 'rgba(236, 72, 153, 0.14)' },
+        { color: '#8b5cf6', soft: 'rgba(139, 92, 246, 0.14)' },
+        { color: '#eab308', soft: 'rgba(234, 179, 8, 0.18)' },
+        { color: '#14b8a6', soft: 'rgba(20, 184, 166, 0.14)' },
+        { color: '#6366f1', soft: 'rgba(99, 102, 241, 0.14)' }
       ];
 
-      var NAME_PRESETS = {
-        warna: ['Tim Merah', 'Tim Biru', 'Tim Hijau', 'Tim Kuning', 'Tim Ungu', 'Tim Oranye', 'Tim Toska', 'Tim Pink', 'Tim Perak', 'Tim Emas'],
-        hewan: ['Tim Komodo', 'Tim Elang', 'Tim Harimau', 'Tim Lumba-lumba', 'Tim Cenderawasih', 'Tim Penyu', 'Tim Badak', 'Tim Rusa', 'Tim Paus', 'Tim Merpati'],
-        antariksa: ['Tim Matahari', 'Tim Bulan', 'Tim Merkurius', 'Tim Venus', 'Tim Mars', 'Tim Jupiter', 'Tim Saturnus', 'Tim Neptunus', 'Tim Komet', 'Tim Galaksi']
+      const THEME_NAMES = {
+        warna: ['Tim Merah', 'Tim Biru', 'Tim Hijau', 'Tim Kuning', 'Tim Ungu', 'Tim Oranye', 'Tim Tosca', 'Tim Pink', 'Tim Emas', 'Tim Perak', 'Tim Cokelat', 'Tim Langit'],
+        hewan: ['Tim Singa', 'Tim Panda', 'Tim Elang', 'Tim Lumba', 'Tim Rusa', 'Tim Kucing', 'Tim Kelinci', 'Tim Koala', 'Tim Pinguin', 'Tim Harimau', 'Tim Lebah', 'Tim Kupu'],
+        buah: ['Tim Mangga', 'Tim Apel', 'Tim Jeruk', 'Tim Melati', 'Tim Bintang', 'Tim Pelangi', 'Tim Mentari', 'Tim Anggur', 'Tim Stroberi', 'Tim Semangka', 'Tim Kelapa', 'Tim Teratai']
       };
 
-      var SAMPLE_STUDENTS = [
-        'Adit Pratama (L)', 'Alya Putri (P)', 'Bagas Saputra (L)', 'Bunga Citra (P)',
-        'Cahyo Wibowo (L)', 'Dinda Rahma (P)', 'Fajar Nugroho (L)', 'Gita Permata (P)',
-        'Hafiz Ramadhan (L)', 'Intan Safitri (P)', 'Joko Santoso (L)', 'Kayla Azzahra (P)',
-        'Lutfi Hakim (L)', 'Mawar Melati (P)', 'Naufal Akbar (L)', 'Olivia Maharani (P)',
-        'Putra Mahendra (L)', 'Qori Amalia (P)', 'Raka Wijaya (L)', 'Siti Aminah (P)',
-        'Tegar Prasetyo (L)', 'Vina Anggraini (P)', 'Yoga Kurniawan (L)', 'Zahra Nabila (P)'
+      const SAMPLE_STUDENTS = [
+        'Alya Putri (P)', 'Budi Santoso (L)', 'Citra Dewi (P)', 'Damar Pratama (L)',
+        'Eka Rahmawati (P)', 'Fajar Nugroho (L)', 'Gita Permata (P)', 'Hadi Wijaya (L)',
+        'Indah Sari (P)', 'Jaka Saputra (L)', 'Kirana Laras (P)', 'Luthfi Hakim (L)',
+        'Mira Anjani (P)', 'Naufal Rizki (L)', 'Olivia Nanda (P)', 'Putra Mahendra (L)',
+        'Qori Aulia (P)', 'Raka Firmansyah (L)', 'Siti Aminah (P)', 'Taufik Hidayat (L)'
       ];
 
-      /* ===== STATE ===== */
-      var state = {
+      /* ============================================================
+         STATE GLOBAL
+      ============================================================ */
+      const state = {
         mode: 'count', // 'count' | 'size'
+        absentKeys: new Set(),
+        groups: [],    // [{ id, name, members: [{ id, raw, name, gender }], leaderId }]
+        lastSourceLabel: '',
         zoom: 100,
         soundOn: true,
-        isPanelHidden: false,
-        groups: [],
-        selected: null, // { gIdx, mIdx }
-        dragSource: null,
-        isShuffling: false,
-        editingGroupIdx: -1,
-        audioCtx: null,
-        toastTimer: null,
-        lastUndoText: ''
+        isRolling: false,
+        selectedMember: null, // { groupIdx, memberId }
+        dragPayload: null,    // { groupIdx, memberId }
+        portalFetchedStudents: [],
+        portalSelectedIds: new Set(),
+        portalSchoolCache: null,
+        portalSourceTitle: '',
+        activeSession: null
       };
 
-      /* ===== DOM ===== */
-      var els = {
-        stage: document.getElementById('stage'),
-        layout: document.getElementById('app-layout'),
-        zoomOut: document.getElementById('btn-zoom-out'),
-        zoomIn: document.getElementById('btn-zoom-in'),
-        zoomReset: document.getElementById('btn-zoom-reset'),
-        soundBtn: document.getElementById('btn-sound'),
-        fsBtn: document.getElementById('btn-fullscreen'),
-        classTitle: document.getElementById('class-title'),
-        studentInput: document.getElementById('student-input'),
-        countPill: document.getElementById('student-count-pill'),
-        loadSample: document.getElementById('btn-load-sample'),
-        clearList: document.getElementById('btn-clear-list'),
-        dupAlert: document.getElementById('dup-alert'),
-        dupAlertText: document.getElementById('dup-alert-text'),
-        removeDups: document.getElementById('btn-remove-dups'),
-        tabCount: document.getElementById('tab-mode-count'),
-        tabSize: document.getElementById('tab-mode-size'),
-        stepperLabel: document.getElementById('stepper-label'),
-        splitValue: document.getElementById('split-value'),
-        valMinus: document.getElementById('btn-val-minus'),
-        valPlus: document.getElementById('btn-val-plus'),
-        previewEst: document.getElementById('preview-estimate'),
-        namePreset: document.getElementById('name-preset'),
-        customNamesWrap: document.getElementById('custom-names-wrap'),
-        customNamesInput: document.getElementById('custom-names-input'),
-        optLeader: document.getElementById('opt-leader'),
-        optGender: document.getElementById('opt-gender'),
-        optAnimate: document.getElementById('opt-animate'),
-        btnGenerate: document.getElementById('btn-generate'),
-        btnTogglePanel: document.getElementById('btn-toggle-panel'),
-        btnRerollLeaders: document.getElementById('btn-reroll-leaders'),
-        btnReshuffle: document.getElementById('btn-reshuffle'),
-        btnCopyWa: document.getElementById('btn-copy-wa'),
-        btnPrint: document.getElementById('btn-print'),
-        resultsHeading: document.getElementById('results-heading'),
-        resultsSub: document.getElementById('results-sub'),
-        swapHintBar: document.getElementById('swap-hint-bar'),
-        swapHintText: document.getElementById('swap-hint-text'),
-        btnCancelSwap: document.getElementById('btn-cancel-swap'),
-        groupsGrid: document.getElementById('groups-grid'),
-        btnEmptyDemo: document.getElementById('btn-empty-demo'),
-        tipFooter: document.getElementById('tip-footer'),
-        shuffleOverlay: document.getElementById('shuffle-overlay'),
-        shuffleTicker: document.getElementById('shuffle-ticker'),
-        toast: document.getElementById('toast'),
-        toastText: document.getElementById('toast-text'),
-        toastAction: document.getElementById('toast-action'),
-        printTitle: document.getElementById('print-title'),
-        printMeta: document.getElementById('print-meta')
-      };
+      const $ = (id) => document.getElementById(id);
 
-      /* ===== UTIL ===== */
+      /* ============================================================
+         UTILITAS AMAN
+      ============================================================ */
       function lsGet(key, fallback) {
         try {
-          var v = localStorage.getItem(key);
-          return v === null ? fallback : v;
+          const val = localStorage.getItem(key);
+          return val !== null ? val : fallback;
         } catch (e) {
           return fallback;
         }
       }
 
       function lsSet(key, val) {
-        try {
-          localStorage.setItem(key, val);
-        } catch (e) {}
+        try { localStorage.setItem(key, val); } catch (e) {}
       }
 
       function escapeHtml(str) {
@@ -1504,522 +1673,647 @@
           .replace(/'/g, '&#39;');
       }
 
+      function normalizeKey(str) {
+        return String(str || '').trim().toLowerCase().replace(/\s+/g, ' ');
+      }
+
+      function makeId(prefix) {
+        return (prefix || 'id') + '_' + Math.random().toString(36).slice(2, 9);
+      }
+
       function shuffleArray(arr) {
-        var copy = arr.slice();
-        for (var i = copy.length - 1; i > 0; i--) {
-          var j = Math.floor(Math.random() * (i + 1));
-          var tmp = copy[i];
-          copy[i] = copy[j];
-          copy[j] = tmp;
+        const out = arr.slice();
+        for (let i = out.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = out[i];
+          out[i] = out[j];
+          out[j] = tmp;
         }
-        return copy;
+        return out;
       }
 
-      function showToast(msg, actionLabel, actionCb, durationMs) {
-        if (state.toastTimer) clearTimeout(state.toastTimer);
-        els.toastText.textContent = msg;
-        if (actionLabel && typeof actionCb === 'function') {
-          els.toastAction.textContent = actionLabel;
-          els.toastAction.style.display = 'inline-block';
-          els.toastAction.onclick = function () {
-            actionCb();
-            els.toast.classList.remove('show');
-          };
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+      }
+
+      function parseStudentLine(rawLine) {
+        let txt = String(rawLine || '').trim();
+        if (!txt) return null;
+        // Hapus nomor urut awal jika copy-paste dari daftar (mis. "1. Budi")
+        txt = txt.replace(/^\d+[\.\)\-]\s+/, '').trim();
+        if (!txt) return null;
+
+        let gender = '';
+        let name = txt;
+        const mParen = txt.match(/\s*[\(\[]\s*(laki-laki|perempuan|lk|pr|l|p)\s*[\)\]]\s*$/i);
+        if (mParen) {
+          const g = mParen[1].toLowerCase();
+          gender = (g === 'l' || g === 'lk' || g === 'laki-laki') ? 'L' : 'P';
+          name = txt.slice(0, mParen.index).trim();
         } else {
-          els.toastAction.style.display = 'none';
-          els.toastAction.onclick = null;
-        }
-        els.toast.classList.add('show');
-        state.toastTimer = setTimeout(function () {
-          els.toast.classList.remove('show');
-        }, durationMs || 2800);
-      }
-
-      /* ===== AUDIO (WEB AUDIO API) ===== */
-      function ensureAudio() {
-        if (!state.soundOn) return null;
-        if (!state.audioCtx) {
-          var Ctx = window.AudioContext || window.webkitAudioContext;
-          if (!Ctx) return null;
-          state.audioCtx = new Ctx();
-        }
-        if (state.audioCtx.state === 'suspended') {
-          state.audioCtx.resume().catch(function () {});
-        }
-        return state.audioCtx;
-      }
-
-      function playTone(freq, dur, type, vol, delay) {
-        var ctx = ensureAudio();
-        if (!ctx) return;
-        try {
-          var start = ctx.currentTime + (delay || 0);
-          var osc = ctx.createOscillator();
-          var gain = ctx.createGain();
-          osc.type = type || 'sine';
-          osc.frequency.setValueAtTime(freq, start);
-          gain.gain.setValueAtTime(0.001, start);
-          gain.gain.exponentialRampToValueAtTime(vol || 0.08, start + 0.015);
-          gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(start);
-          osc.stop(start + dur + 0.02);
-        } catch (e) {}
-      }
-
-      function playTick() {
-        playTone(420 + Math.random() * 240, 0.07, 'triangle', 0.05, 0);
-      }
-
-      function playPop() {
-        playTone(540, 0.09, 'sine', 0.07, 0);
-      }
-
-      function playFanfare() {
-        playTone(523.25, 0.14, 'triangle', 0.09, 0);
-        playTone(659.25, 0.14, 'triangle', 0.09, 0.09);
-        playTone(783.99, 0.16, 'triangle', 0.09, 0.18);
-        playTone(1046.5, 0.30, 'triangle', 0.10, 0.28);
-      }
-
-      /* ===== ZOOM TERISOLASI PADA #stage ===== */
-      function applyZoom(val) {
-        var clamped = Math.max(50, Math.min(150, Math.round(val / 10) * 10));
-        state.zoom = clamped;
-        els.zoomReset.textContent = clamped + '%';
-        var factor = clamped / 100;
-        if ('zoom' in document.documentElement.style) {
-          els.stage.style.zoom = clamped + '%';
-          els.stage.style.transform = '';
-          els.stage.style.width = '';
-        } else {
-          els.stage.style.transformOrigin = 'top center';
-          els.stage.style.transform = clamped === 100 ? '' : 'scale(' + factor + ')';
-          els.stage.style.width = clamped === 100 ? '' : (100 / factor) + '%';
-        }
-        lsSet(STORAGE_KEYS.zoom, String(clamped));
-      }
-
-      /* ===== PARSING SISWA ===== */
-      function parseStudents(raw) {
-        if (!raw) return [];
-        var parts = String(raw).split(/[\r\n,;]+/);
-        var list = [];
-        var leadRe = /^\s*(?:\d+\s*[.):\-]\s+|\-\s*|•\s*|\*\s*)/;
-        var genderRe = /\s*(?:[([]\s*([LP])\s*[)\]]|\s-\s*([LP]))\s*$/i;
-
-        for (var i = 0; i < parts.length; i++) {
-          var line = parts[i].replace(/\s+/g, ' ').trim();
-          if (!line) continue;
-          line = line.replace(leadRe, '').trim();
-          if (!line) continue;
-
-          var gender = '';
-          var gm = line.match(genderRe);
-          if (gm) {
-            gender = (gm[1] || gm[2] || '').toUpperCase();
-            line = line.slice(0, gm.index).trim();
+          const mDash = txt.match(/\s+[-\/]\s+(laki-laki|perempuan|l|p)\s*$/i);
+          if (mDash) {
+            const g = mDash[1].toLowerCase();
+            gender = (g === 'l' || g === 'laki-laki') ? 'L' : 'P';
+            name = txt.slice(0, mDash.index).trim();
           }
-          if (!line) continue;
-          list.push({
-            name: line,
-            gender: gender
-          });
         }
-        return list;
+        if (!name) return null;
+        return {
+          id: makeId('s'),
+          raw: gender ? `${name} (${gender})` : name,
+          name,
+          gender,
+          key: normalizeKey(name)
+        };
       }
 
-      function countDuplicates(students) {
-        var seen = {};
-        var dupCount = 0;
-        for (var i = 0; i < students.length; i++) {
-          var k = students[i].name.toLowerCase();
-          if (seen[k]) dupCount++;
-          else seen[k] = true;
-        }
-        return dupCount;
+      function getAllParsedStudents() {
+        const raw = $('student-input').value || '';
+        const chunks = raw.split(/[\r\n;]+|,(?!\s*(?:L|P|LK|PR|Laki-laki|Perempuan)\s*$)/i);
+        const result = [];
+        chunks.forEach((chunk) => {
+          const p = parseStudentLine(chunk);
+          if (p) result.push(p);
+        });
+        return result;
       }
 
-      function getEffectiveGroupCount(totalStudents) {
-        var val = parseInt(els.splitValue.value, 10);
-        if (isNaN(val) || val < 1) val = 2;
-        if (state.mode === 'count') {
-          return Math.min(totalStudents, Math.max(2, val));
-        }
-        var g = Math.ceil(totalStudents / val);
-        return Math.min(totalStudents, Math.max(val >= totalStudents ? 1 : 2, g));
+      function getPresentStudents() {
+        return getAllParsedStudents().filter((s) => !state.absentKeys.has(s.key));
       }
 
-      function refreshInputMeta() {
-        var students = parseStudents(els.studentInput.value);
-        var n = students.length;
-        els.countPill.textContent = n + ' siswa';
-
-        var dups = countDuplicates(students);
-        if (dups > 0) {
-          els.dupAlertText.textContent = 'Ada ' + dups + ' nama sama terdeteksi';
-          els.dupAlert.classList.add('show');
-        } else {
-          els.dupAlert.classList.remove('show');
-        }
-
-        if (n < 2) {
-          els.previewEst.textContent = 'Masukkan minimal 2 nama siswa untuk mulai membagi.';
-        } else {
-          var gc = getEffectiveGroupCount(n);
-          var minSize = Math.floor(n / gc);
-          var maxSize = Math.ceil(n / gc);
-          var sizeLabel = minSize === maxSize ? (minSize + ' siswa/kelompok') : (minSize + '–' + maxSize + ' siswa/kelompok');
-          var genderCount = students.filter(function (s) { return s.gender === 'L' || s.gender === 'P'; }).length;
-          var extra = (els.optGender.checked && genderCount > 0) ? ' • Gender seimbang' : '';
-          els.previewEst.textContent = 'Estimasi: ' + gc + ' kelompok (' + sizeLabel + ')' + extra;
-        }
-
-        saveInputsToStorage();
+      function parseAvoidPairs() {
+        const raw = ($('avoid-pairs-input').value || '').trim();
+        if (!raw) return [];
+        const pairs = [];
+        raw.split(/\r?\n/).forEach((line) => {
+          const parts = line.split(/\s*(?:-|–|—|\||\/|,)\s*/).map(normalizeKey).filter(Boolean);
+          if (parts.length >= 2) {
+            for (let i = 0; i < parts.length; i++) {
+              for (let j = i + 1; j < parts.length; j++) {
+                if (parts[i] !== parts[j]) pairs.push([parts[i], parts[j]]);
+              }
+            }
+          }
+        });
+        return pairs;
       }
 
-      function getGroupName(idx) {
-        var preset = els.namePreset.value;
-        if (preset === 'custom') {
-          var raw = els.customNamesInput.value || '';
-          var names = raw.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
-          if (names[idx]) return names[idx];
-          return 'Kelompok ' + (idx + 1);
+      function buildGroupName(idx, theme, customList) {
+        if (theme === 'huruf') {
+          let label = '';
+          let n = idx;
+          do {
+            label = String.fromCharCode(65 + (n % 26)) + label;
+            n = Math.floor(n / 26) - 1;
+          } while (n >= 0);
+          return 'Kelompok ' + label;
         }
-        if (NAME_PRESETS[preset] && NAME_PRESETS[preset][idx]) {
-          return NAME_PRESETS[preset][idx];
+        if (theme === 'custom' && customList.length > 0) {
+          return customList[idx] || ('Kelompok ' + (idx + 1));
+        }
+        if (THEME_NAMES[theme]) {
+          return THEME_NAMES[theme][idx] || ('Tim ' + (idx + 1));
         }
         return 'Kelompok ' + (idx + 1);
       }
 
-      /* ===== ALGORITMA PEMBAGIAN ADIL ===== */
-      function buildGroups(students) {
-        var numGroups = getEffectiveGroupCount(students.length);
-        var groups = [];
-        for (var i = 0; i < numGroups; i++) {
-          var pal = GROUP_PALETTE[i % GROUP_PALETTE.length];
-          groups.push({
-            id: 'grp_' + i + '_' + Date.now(),
-            name: getGroupName(i),
-            color: pal.bg,
-            lip: pal.lip,
-            soft: pal.soft,
-            members: [],
-            leaderIdx: -1
+      /* ============================================================
+         AUDIO & CONFETTI
+      ============================================================ */
+      let audioCtx = null;
+      function ensureAudio() {
+        if (!state.soundOn) return null;
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return null;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playTick(pitch = 480) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(pitch, ctx.currentTime);
+        gain.gain.setValueAtTime(0.06, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.055);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.06);
+      }
+
+      function playFanfare() {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const start = ctx.currentTime + i * 0.075;
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.08, start);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.28);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.3);
+        });
+      }
+
+      function fireConfetti() {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const canvas = $('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const colors = ['#f7630c', '#0ea5e9', '#10b981', '#ffd43b', '#ec4899', '#8b5cf6'];
+        const pieces = Array.from({ length: 75 }, () => ({
+          x: Math.random() * canvas.width,
+          y: -15 - Math.random() * 140,
+          w: 7 + Math.random() * 6,
+          h: 5 + Math.random() * 5,
+          vx: (Math.random() - 0.5) * 4,
+          vy: 3 + Math.random() * 4.5,
+          rot: Math.random() * Math.PI * 2,
+          vr: (Math.random() - 0.5) * 0.22,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        }));
+
+        let frames = 0;
+        function draw() {
+          frames++;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          let alive = false;
+          pieces.forEach((p) => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.09;
+            p.rot += p.vr;
+            if (p.y < canvas.height + 30) alive = true;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
           });
+          if (alive && frames < 150) {
+            requestAnimationFrame(draw);
+          } else {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+          }
         }
+        requestAnimationFrame(draw);
+      }
 
-        var useGender = els.optGender.checked && students.some(function (s) { return s.gender === 'L' || s.gender === 'P'; });
-        if (useGender) {
-          var boys = shuffleArray(students.filter(function (s) { return s.gender === 'L'; }));
-          var girls = shuffleArray(students.filter(function (s) { return s.gender === 'P'; }));
-          var others = shuffleArray(students.filter(function (s) { return s.gender !== 'L' && s.gender !== 'P'; }));
-          var cursor = 0;
-          var pool = [boys, girls, others];
-          for (var p = 0; p < pool.length; p++) {
-            for (var k = 0; k < pool[p].length; k++) {
-              groups[cursor % numGroups].members.push({
-                name: pool[p][k].name,
-                gender: pool[p][k].gender
-              });
-              cursor++;
-            }
-          }
-          for (var g = 0; g < groups.length; g++) {
-            groups[g].members = shuffleArray(groups[g].members);
-          }
+      /* ============================================================
+         UI: STATISTIK, KEHADIRAN, & ESTIMASI
+      ============================================================ */
+      function updateStudentUI() {
+        const all = getAllParsedStudents();
+        const present = all.filter((s) => !state.absentKeys.has(s.key));
+        const absentCount = all.length - present.length;
+        const countL = present.filter((s) => s.gender === 'L').length;
+        const countP = present.filter((s) => s.gender === 'P').length;
+
+        let statsHtml = `
+          <span class="badge-pill">Total: ${all.length}</span>
+          <span class="badge-pill ok">Hadir: ${present.length}</span>
+        `;
+        if (absentCount > 0) {
+          statsHtml += `<span class="badge-pill warn">Tidak Hadir: ${absentCount}</span>`;
+        }
+        if (countL > 0 || countP > 0) {
+          statsHtml += `<span class="badge-pill">L: ${countL} • P: ${countP}</span>`;
+        }
+        $('student-stats').innerHTML = statsHtml;
+
+        // Chips kehadiran
+        const chipsEl = $('attendance-chips');
+        if (all.length === 0) {
+          chipsEl.innerHTML = '<span class="helper-text" style="margin:0;">Belum ada daftar siswa.</span>';
         } else {
-          var shuffled = shuffleArray(students);
-          for (var s = 0; s < shuffled.length; s++) {
-            groups[s % numGroups].members.push({
-              name: shuffled[s].name,
-              gender: shuffled[s].gender
-            });
+          chipsEl.innerHTML = all.map((s) => {
+            const isAbs = state.absentKeys.has(s.key);
+            return `<button type="button" class="att-chip ${isAbs ? 'is-absent' : ''}" data-key="${escapeHtml(s.key)}" title="${isAbs ? 'Klik untuk tandai Hadir' : 'Klik untuk tandai Tidak Hadir'}">${escapeHtml(s.name)}</button>`;
+          }).join('');
+        }
+
+        // Estimasi pembagian
+        const paramVal = Math.max(1, parseInt($('group-param-val').value, 10) || 1);
+        const estEl = $('preview-estimate');
+        if (present.length < 2) {
+          estEl.textContent = 'Tambahkan minimal 2 siswa hadir';
+        } else {
+          let gCount = state.mode === 'count'
+            ? Math.max(1, Math.min(paramVal, present.length))
+            : Math.max(1, Math.ceil(present.length / paramVal));
+          const minSize = Math.floor(present.length / gCount);
+          const maxSize = Math.ceil(present.length / gCount);
+          const rangeText = minSize === maxSize ? `${minSize} siswa` : `${minSize}–${maxSize} siswa`;
+          estEl.textContent = `Estimasi: ${gCount} kelompok (${rangeText} / kelompok)`;
+        }
+
+        lsSet(STORAGE_KEYS.names, $('student-input').value);
+        lsSet(STORAGE_KEYS.absent, JSON.stringify(Array.from(state.absentKeys)));
+      }
+
+      function savePrefs() {
+        lsSet(STORAGE_KEYS.prefs, JSON.stringify({
+          mode: state.mode,
+          paramVal: $('group-param-val').value,
+          balanceMode: $('select-balance-mode').value,
+          nameTheme: $('select-name-theme').value,
+          customNames: $('custom-names-input').value,
+          leader: $('opt-leader').checked,
+          gender: $('opt-gender').checked,
+          avoidPairs: $('avoid-pairs-input').value
+        }));
+      }
+
+      /* ============================================================
+         ALGORITMA PEMBAGIAN KELOMPOK ADIL + PISAH PASANGAN + L/P
+      ============================================================ */
+      function countConflictsInBucket(bucket, studentKey, pairMap) {
+        const banned = pairMap.get(studentKey);
+        if (!banned) return 0;
+        let c = 0;
+        for (let i = 0; i < bucket.length; i++) {
+          if (banned.has(bucket[i].key)) c++;
+        }
+        return c;
+      }
+
+      function buildPairMap(pairs) {
+        const map = new Map();
+        pairs.forEach(([a, b]) => {
+          if (!map.has(a)) map.set(a, new Set());
+          if (!map.has(b)) map.set(b, new Set());
+          map.get(a).add(b);
+          map.get(b).add(a);
+        });
+        return map;
+      }
+
+      function computeGroups() {
+        const present = getPresentStudents();
+        if (present.length < 2) {
+          showToast('Minimal harus ada 2 siswa yang hadir.');
+          return null;
+        }
+
+        const paramVal = Math.max(1, parseInt($('group-param-val').value, 10) || 1);
+        const balanceMode = $('select-balance-mode').value;
+        const theme = $('select-name-theme').value;
+        const customList = ($('custom-names-input').value || '').split(',').map((s) => s.trim()).filter(Boolean);
+        const useLeader = $('opt-leader').checked;
+        const useGender = $('opt-gender').checked;
+        const pairMap = buildPairMap(parseAvoidPairs());
+
+        const numGroups = state.mode === 'count'
+          ? Math.max(1, Math.min(paramVal, present.length))
+          : Math.max(1, Math.ceil(present.length / paramVal));
+
+        const maxCap = balanceMode === 'fill'
+          ? (state.mode === 'size' ? paramVal : Math.ceil(present.length / numGroups))
+          : Math.ceil(present.length / numGroups);
+
+        const buckets = Array.from({ length: numGroups }, () => []);
+
+        function placeStudent(s) {
+          let bestIdx = 0;
+          let bestScore = Infinity;
+
+          for (let i = 0; i < numGroups; i++) {
+            const b = buckets[i];
+            if (balanceMode === 'fill' && b.length >= maxCap) continue;
+            const conflict = countConflictsInBucket(b, s.key, pairMap);
+            const genderCount = s.gender ? b.filter((m) => m.gender === s.gender).length : 0;
+
+            let score;
+            if (balanceMode === 'fill') {
+              score = conflict * 10000 + i;
+            } else {
+              // Prioritaskan kelompok paling sedikit, tanpa konflik, lalu seimbang gender
+              score = conflict * 10000 + b.length * 100 + (useGender ? genderCount * 15 : 0) + Math.random() * 0.5;
+            }
+
+            if (score < bestScore) {
+              bestScore = score;
+              bestIdx = i;
+            }
+          }
+          buckets[bestIdx].push(s);
+        }
+
+        const hasGender = present.some((s) => s.gender === 'L' || s.gender === 'P');
+        if (useGender && hasGender) {
+          const males = shuffleArray(present.filter((s) => s.gender === 'L'));
+          const females = shuffleArray(present.filter((s) => s.gender === 'P'));
+          const others = shuffleArray(present.filter((s) => !s.gender));
+          males.forEach(placeStudent);
+          females.forEach(placeStudent);
+          others.forEach(placeStudent);
+        } else {
+          shuffleArray(present).forEach(placeStudent);
+        }
+
+        // Optimasi swap sederhana untuk menghilangkan sisa konflik pasangan
+        if (pairMap.size > 0 && numGroups > 1) {
+          for (let pass = 0; pass < 30; pass++) {
+            let improved = false;
+            for (let gi = 0; gi < numGroups; gi++) {
+              for (let mi = 0; mi < buckets[gi].length; mi++) {
+                const a = buckets[gi][mi];
+                const curA = countConflictsInBucket(buckets[gi], a.key, pairMap);
+                if (curA === 0) continue;
+
+                for (let gj = 0; gj < numGroups; gj++) {
+                  if (gi === gj) continue;
+                  for (let mj = 0; mj < buckets[gj].length; mj++) {
+                    const b = buckets[gj][mj];
+                    if (useGender && hasGender && a.gender !== b.gender) continue;
+                    const curB = countConflictsInBucket(buckets[gj], b.key, pairMap);
+                    const newA = countConflictsInBucket(buckets[gj].filter((x) => x !== b), a.key, pairMap);
+                    const newB = countConflictsInBucket(buckets[gi].filter((x) => x !== a), b.key, pairMap);
+                    if (newA + newB < curA + curB) {
+                      buckets[gi][mi] = b;
+                      buckets[gj][mj] = a;
+                      improved = true;
+                      break;
+                    }
+                  }
+                  if (improved) break;
+                }
+              }
+            }
+            if (!improved) break;
           }
         }
 
-        if (els.optLeader.checked) {
-          for (var x = 0; x < groups.length; x++) {
-            if (groups[x].members.length > 0) {
-              groups[x].leaderIdx = Math.floor(Math.random() * groups[x].members.length);
-            }
-          }
-        }
+        const groups = buckets
+          .filter((b) => b.length > 0)
+          .map((members, idx) => {
+            const leader = useLeader && members.length > 0
+              ? members[Math.floor(Math.random() * members.length)].id
+              : null;
+            return {
+              id: makeId('grp'),
+              name: buildGroupName(idx, theme, customList),
+              members,
+              leaderId: leader
+            };
+          });
 
         return groups;
       }
 
-      /* ===== RENDER HASIL ===== */
-      function updateActionButtons() {
-        var hasGroups = state.groups.length > 0;
-        els.btnRerollLeaders.disabled = !hasGroups;
-        els.btnReshuffle.disabled = !hasGroups;
-        els.btnCopyWa.disabled = !hasGroups;
-        els.btnPrint.disabled = !hasGroups;
-        els.tipFooter.style.display = hasGroups ? 'block' : 'none';
-      }
-
-      function renderSummary() {
-        if (!state.groups.length) {
-          els.resultsHeading.textContent = 'Belum Ada Kelompok';
-          els.resultsSub.textContent = 'Isi daftar siswa lalu klik "Acak & Bagi Kelompok!".';
-          return;
-        }
-        var total = state.groups.reduce(function (acc, g) { return acc + g.members.length; }, 0);
-        var title = els.classTitle.value.trim();
-        els.resultsHeading.textContent = title ? title : 'Hasil Pembagian Kelompok';
-        var sizes = state.groups.map(function (g) { return g.members.length; });
-        var minS = Math.min.apply(null, sizes);
-        var maxS = Math.max.apply(null, sizes);
-        var perLabel = minS === maxS ? (minS + ' siswa/kelompok') : (minS + '–' + maxS + ' siswa/kelompok');
-        els.resultsSub.textContent = total + ' siswa • ' + state.groups.length + ' kelompok (' + perLabel + ')';
-      }
-
-      function renderSwapHint() {
-        if (state.selected && state.groups[state.selected.gIdx]) {
-          var grp = state.groups[state.selected.gIdx];
-          var mem = grp.members[state.selected.mIdx];
-          if (mem) {
-            els.swapHintText.textContent = 'Dipilih: ' + mem.name + ' (' + grp.name + '). Klik siswa lain untuk tukar tempat, atau klik "Pindah ke sini" di kelompok lain.';
-            els.swapHintBar.classList.add('show');
-            return;
-          }
-        }
-        state.selected = null;
-        els.swapHintBar.classList.remove('show');
-      }
-
-      function renderGroups(animateCards) {
-        updateActionButtons();
-        renderSummary();
-        renderSwapHint();
-
-        if (!state.groups.length) {
-          els.groupsGrid.innerHTML =
-            '<div class="empty-state">' +
-              '<div class="empty-emoji">🎯</div>' +
-              '<h2>Siap Membagi Tim Diskusi?</h2>' +
-              '<p>Masukkan daftar siswa di panel kiri (atau langsung coba tombol contoh 24 siswa), pilih jumlah kelompok atau anggota per kelompok, lalu acak secara adil dalam satu klik.</p>' +
-              '<button type="button" class="btn-action is-orange" id="btn-empty-demo-dyn" style="padding:10px 18px; font-size:14px;">✨ Coba dengan 24 Nama Contoh</button>' +
-            '</div>';
-          var dynBtn = document.getElementById('btn-empty-demo-dyn');
-          if (dynBtn) {
-            dynBtn.addEventListener('click', loadSampleAndGenerate);
-          }
-          return;
-        }
-
-        var html = '';
-        for (var gi = 0; gi < state.groups.length; gi++) {
-          var g = state.groups[gi];
-          var delay = animateCards ? 'animation-delay:' + (gi * 65) + 'ms;' : 'animation:none;';
-          html += '<article class="group-card" data-gidx="' + gi + '" style="--grp-color:' + g.color + ';--grp-lip:' + g.lip + ';--grp-soft:' + g.soft + ';' + delay + '">';
-          html += '<div class="group-card-head">';
-
-          if (state.editingGroupIdx === gi) {
-            html += '<input type="text" class="group-name-input" data-edit-gidx="' + gi + '" value="' + escapeHtml(g.name) + '" maxlength="40" />';
-          } else {
-            html += '<button type="button" class="group-name-btn" data-rename-gidx="' + gi + '" title="Klik untuk ganti nama kelompok">' +
-              '<span class="group-name-text">' + escapeHtml(g.name) + '</span>' +
-              '<span class="edit-pen" aria-hidden="true">✏️</span>' +
-            '</button>';
-          }
-
-          html += '<span class="group-count-badge">' + g.members.length + ' org</span>';
-          html += '</div>';
-
-          html += '<ul class="member-list">';
-          if (g.members.length === 0) {
-            html += '<li class="group-empty-msg">Belum ada anggota</li>';
-          } else {
-            for (var mi = 0; mi < g.members.length; mi++) {
-              var m = g.members[mi];
-              var isLeader = g.leaderIdx === mi;
-              var isSelected = state.selected && state.selected.gIdx === gi && state.selected.mIdx === mi;
-              var cls = 'member-item' + (isLeader ? ' is-leader' : '') + (isSelected ? ' is-selected' : '');
-              html += '<li class="' + cls + '" draggable="true" data-gidx="' + gi + '" data-midx="' + mi + '" title="Klik untuk tukar/pindah anggota">';
-              html += '<span class="member-num">' + (mi + 1) + '</span>';
-              html += '<span class="member-name">' + escapeHtml(m.name) + '</span>';
-              if (m.gender === 'L') {
-                html += '<span class="gender-tag is-l" title="Laki-laki">L</span>';
-              } else if (m.gender === 'P') {
-                html += '<span class="gender-tag is-p" title="Perempuan">P</span>';
+      function getRemainingConflicts() {
+        const pairMap = buildPairMap(parseAvoidPairs());
+        if (pairMap.size === 0) return [];
+        const conflicts = [];
+        state.groups.forEach((g) => {
+          for (let i = 0; i < g.members.length; i++) {
+            for (let j = i + 1; j < g.members.length; j++) {
+              const a = g.members[i];
+              const b = g.members[j];
+              if (pairMap.get(a.key) && pairMap.get(a.key).has(b.key)) {
+                conflicts.push(`${a.name} & ${b.name} (${g.name})`);
               }
-              html += '<button type="button" class="leader-toggle-btn" data-leader-gidx="' + gi + '" data-leader-midx="' + mi + '" title="' + (isLeader ? 'Ketua kelompok (klik untuk lepas)' : 'Jadikan ketua kelompok') + '">👑</button>';
-              html += '</li>';
             }
           }
-          html += '</ul>';
-
-          if (state.selected && state.selected.gIdx !== gi) {
-            html += '<button type="button" class="move-here-btn" data-move-to="' + gi + '">↳ Pindah ke ' + escapeHtml(g.name) + '</button>';
-          }
-
-          html += '</article>';
-        }
-
-        els.groupsGrid.innerHTML = html;
-
-        if (state.editingGroupIdx >= 0) {
-          var editEl = els.groupsGrid.querySelector('.group-name-input');
-          if (editEl) {
-            editEl.focus();
-            editEl.select();
-            var saveRename = function () {
-              var v = editEl.value.trim();
-              if (v && state.groups[state.editingGroupIdx]) {
-                state.groups[state.editingGroupIdx].name = v;
-              }
-              state.editingGroupIdx = -1;
-              renderGroups(false);
-            };
-            editEl.addEventListener('blur', saveRename);
-            editEl.addEventListener('keydown', function (ev) {
-              if (ev.key === 'Enter') {
-                ev.preventDefault();
-                editEl.blur();
-              } else if (ev.key === 'Escape') {
-                state.editingGroupIdx = -1;
-                renderGroups(false);
-              }
-            });
-          }
-        }
-      }
-
-      /* ===== AKSI INTERAKTIF: TUKAR, PINDAH, KETUA ===== */
-      function swapMembers(a, b) {
-        var ga = state.groups[a.gIdx];
-        var gb = state.groups[b.gIdx];
-        if (!ga || !gb || !ga.members[a.mIdx] || !gb.members[b.mIdx]) return;
-        var tmp = ga.members[a.mIdx];
-        ga.members[a.mIdx] = gb.members[b.mIdx];
-        gb.members[b.mIdx] = tmp;
-        state.selected = null;
-        playPop();
-        renderGroups(false);
-        showToast('Posisi siswa ditukar!');
-      }
-
-      function moveMemberToGroup(from, toGIdx) {
-        if (from.gIdx === toGIdx) return;
-        var src = state.groups[from.gIdx];
-        var dst = state.groups[toGIdx];
-        if (!src || !dst || !src.members[from.mIdx]) return;
-
-        var moved = src.members.splice(from.mIdx, 1)[0];
-        if (src.leaderIdx === from.mIdx) {
-          src.leaderIdx = (els.optLeader.checked && src.members.length > 0) ? 0 : -1;
-        } else if (src.leaderIdx > from.mIdx) {
-          src.leaderIdx--;
-        }
-
-        dst.members.push(moved);
-        if (dst.members.length === 1 && els.optLeader.checked) {
-          dst.leaderIdx = 0;
-        }
-
-        state.selected = null;
-        playPop();
-        renderGroups(false);
-        showToast(moved.name + ' dipindah ke ' + dst.name);
-      }
-
-      function generateGroupsNow() {
-        if (state.isShuffling) return;
-        var students = parseStudents(els.studentInput.value);
-        if (students.length < 2) {
-          showToast('Masukkan minimal 2 nama siswa dulu ya.');
-          els.studentInput.focus();
-          return;
-        }
-
-        state.selected = null;
-        state.editingGroupIdx = -1;
-        var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var shouldAnimate = els.optAnimate.checked && !reducedMotion;
-
-        if (!shouldAnimate) {
-          state.groups = buildGroups(students);
-          playFanfare();
-          renderGroups(true);
-          return;
-        }
-
-        state.isShuffling = true;
-        els.shuffleOverlay.classList.add('show');
-        var ticks = 0;
-        var maxTicks = 12;
-        var timer = setInterval(function () {
-          var randStudent = students[Math.floor(Math.random() * students.length)];
-          els.shuffleTicker.textContent = randStudent.name;
-          playTick();
-          ticks++;
-          if (ticks >= maxTicks) {
-            clearInterval(timer);
-            state.groups = buildGroups(students);
-            els.shuffleOverlay.classList.remove('show');
-            state.isShuffling = false;
-            playFanfare();
-            renderGroups(true);
-            showToast(state.groups.length + ' kelompok berhasil dibentuk!');
-          }
-        }, 95);
-      }
-
-      function loadSampleAndGenerate() {
-        els.studentInput.value = SAMPLE_STUDENTS.join('\n');
-        if (!els.classTitle.value.trim()) {
-          els.classTitle.value = 'Kelas 5A — Diskusi Kelompok';
-        }
-        refreshInputMeta();
-        generateGroupsNow();
-      }
-
-      /* ===== SALIN KE WHATSAPP ===== */
-      function buildWhatsAppText() {
-        var title = els.classTitle.value.trim() || 'Pembagian Kelompok';
-        var total = state.groups.reduce(function (a, g) { return a + g.members.length; }, 0);
-        var dateStr = new Date().toLocaleDateString('id-ID', {
-          day: 'numeric',
-          month: 'long',
-          year: 'numeric'
         });
-        var dots = ['🟠', '🔵', '🟢', '🟣', '🔴', '🟡', '🔷', '💗'];
-        var lines = [
-          '📋 *' + title.toUpperCase() + '*',
-          'Tanggal: ' + dateStr,
-          'Total: ' + total + ' siswa • ' + state.groups.length + ' kelompok',
-          ''
-        ];
-        for (var i = 0; i < state.groups.length; i++) {
-          var g = state.groups[i];
-          lines.push(dots[i % dots.length] + ' *' + g.name + '* (' + g.members.length + ' siswa)');
-          for (var j = 0; j < g.members.length; j++) {
-            var m = g.members[j];
-            var crown = (g.leaderIdx === j) ? ' 👑 (Ketua)' : '';
-            lines.push((j + 1) + '. ' + m.name + crown);
-          }
-          lines.push('');
+        return conflicts;
+      }
+
+      /* ============================================================
+         RENDER HASIL KELOMPOK (+ DRAG & DROP + TAP-TO-MOVE)
+      ============================================================ */
+      function renderGroups(isRollingFrame = false) {
+        const grid = $('groups-grid');
+        const empty = $('results-empty');
+        const hasGroups = state.groups.length > 0;
+
+        empty.style.display = hasGroups ? 'none' : 'block';
+        ['btn-reshuffle', 'btn-reroll-leaders', 'btn-copy-wa', 'btn-export-png', 'btn-print'].forEach((id) => {
+          $(id).disabled = !hasGroups || state.isRolling;
+        });
+
+        if (!hasGroups) {
+          grid.innerHTML = '';
+          $('results-subtitle').textContent = 'Siapkan daftar siswa lalu klik "Bagi Kelompok Sekarang!"';
+          $('conflict-alert').classList.remove('show');
+          return;
         }
+
+        const totalMembers = state.groups.reduce((acc, g) => acc + g.members.length, 0);
+        const srcSuffix = state.lastSourceLabel ? ` • Sumber: ${state.lastSourceLabel}` : '';
+        $('results-subtitle').textContent = isRollingFrame
+          ? 'Mengocok kelompok secara acak...'
+          : `${totalMembers} siswa hadir terbagi dalam ${state.groups.length} kelompok${srcSuffix}`;
+
+        // Move Banner
+        const moveBanner = $('move-banner');
+        if (state.selectedMember && !isRollingFrame) {
+          const srcGroup = state.groups[state.selectedMember.groupIdx];
+          const srcMem = srcGroup && srcGroup.members.find((m) => m.id === state.selectedMember.memberId);
+          if (srcMem) {
+            $('move-banner-text').innerHTML = `Memindahkan <b>${escapeHtml(srcMem.name)}</b> — ketuk <b>kartu kelompok tujuan</b> untuk pindah, atau ketuk <b>siswa lain</b> untuk bertukar.`;
+            moveBanner.classList.add('show');
+          } else {
+            state.selectedMember = null;
+            moveBanner.classList.remove('show');
+          }
+        } else {
+          moveBanner.classList.remove('show');
+        }
+
+        // Conflict Warning
+        const alertEl = $('conflict-alert');
+        if (!isRollingFrame) {
+          const conflicts = getRemainingConflicts();
+          if (conflicts.length > 0) {
+            alertEl.innerHTML = `⚠️ Sebagian pasangan belum bisa dipisah karena batas jumlah kelompok: <b>${escapeHtml(conflicts.join(', '))}</b>.`;
+            alertEl.classList.add('show');
+          } else {
+            alertEl.classList.remove('show');
+          }
+        }
+
+        grid.innerHTML = state.groups.map((g, gi) => {
+          const pal = GROUP_PALETTES[gi % GROUP_PALETTES.length];
+          const isMoveReady = state.selectedMember && state.selectedMember.groupIdx !== gi;
+          const membersHtml = g.members.map((m, mi) => {
+            const isLeader = g.leaderId === m.id;
+            const isSel = state.selectedMember && state.selectedMember.groupIdx === gi && state.selectedMember.memberId === m.id;
+            const tagHtml = m.gender
+              ? `<span class="member-tag ${m.gender.toLowerCase()}">${m.gender}</span>`
+              : '';
+            return `
+              <li class="member-item ${isLeader ? 'is-leader' : ''} ${isSel ? 'is-selected' : ''}"
+                  draggable="${!isRollingFrame}"
+                  data-gi="${gi}"
+                  data-mid="${escapeHtml(m.id)}">
+                <span class="member-idx">${mi + 1}</span>
+                <span class="member-name">${escapeHtml(m.name)}</span>
+                ${tagHtml}
+                ${isLeader ? '<span class="leader-crown" title="Ketua Kelompok">👑</span>' : ''}
+              </li>
+            `;
+          }).join('');
+
+          return `
+            <article class="group-card ${isRollingFrame ? 'is-rolling' : ''} ${isMoveReady ? 'is-move-ready' : ''}"
+                     data-gi="${gi}"
+                     style="--g-color:${pal.color}; --g-soft:${pal.soft};">
+              <div class="group-header">
+                <div class="group-title-wrap">
+                  <span class="group-num-badge">${gi + 1}</span>
+                  <div class="group-title" contenteditable="${!isRollingFrame}" spellcheck="false" data-gi="${gi}" title="Klik untuk ganti nama kelompok">${escapeHtml(g.name)}</div>
+                </div>
+                <div class="group-tools">
+                  <span class="group-count">${g.members.length} org</span>
+                  <button type="button" class="icon-mini-btn btn-group-leader" data-gi="${gi}" title="Acak ulang ketua kelompok ini">👑</button>
+                </div>
+              </div>
+              <ul class="member-list">${membersHtml}</ul>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function generateWithAnimation() {
+        if (state.isRolling) return;
+        const finalGroups = computeGroups();
+        if (!finalGroups) return;
+        savePrefs();
+
+        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        state.selectedMember = null;
+
+        if (reduceMotion) {
+          state.groups = finalGroups;
+          renderGroups(false);
+          playFanfare();
+          return;
+        }
+
+        state.isRolling = true;
+        const allPresent = getPresentStudents();
+        const totalSteps = 8;
+        let step = 0;
+
+        function rollTick() {
+          step++;
+          if (step < totalSteps) {
+            const shuffled = shuffleArray(allPresent);
+            let ptr = 0;
+            state.groups = finalGroups.map((fg) => ({
+              id: fg.id,
+              name: fg.name,
+              leaderId: null,
+              members: fg.members.map(() => shuffled[ptr++ % shuffled.length])
+            }));
+            renderGroups(true);
+            playTick(380 + step * 35);
+            setTimeout(rollTick, 95);
+          } else {
+            state.isRolling = false;
+            state.groups = finalGroups;
+            renderGroups(false);
+            playFanfare();
+            fireConfetti();
+          }
+        }
+        rollTick();
+      }
+
+      function moveMember(srcGi, memberId, dstGi) {
+        if (srcGi === dstGi) return;
+        const src = state.groups[srcGi];
+        const dst = state.groups[dstGi];
+        if (!src || !dst) return;
+        const idx = src.members.findIndex((m) => m.id === memberId);
+        if (idx === -1) return;
+        const [moved] = src.members.splice(idx, 1);
+        dst.members.push(moved);
+        if (src.leaderId === memberId) {
+          src.leaderId = src.members.length > 0 ? src.members[0].id : null;
+        }
+        if (!dst.leaderId && $('opt-leader').checked) {
+          dst.leaderId = moved.id;
+        }
+        state.selectedMember = null;
+        renderGroups(false);
+        playTick(600);
+        showToast(`${moved.name} dipindahkan ke ${dst.name}.`);
+      }
+
+      function swapMembers(giA, idA, giB, idB) {
+        const gA = state.groups[giA];
+        const gB = state.groups[giB];
+        if (!gA || !gB) return;
+        const iA = gA.members.findIndex((m) => m.id === idA);
+        const iB = gB.members.findIndex((m) => m.id === idB);
+        if (iA === -1 || iB === -1) return;
+        const tmp = gA.members[iA];
+        gA.members[iA] = gB.members[iB];
+        gB.members[iB] = tmp;
+        if (gA.leaderId === idA) gA.leaderId = gA.members[iA].id;
+        if (gB.leaderId === idB) gB.leaderId = gB.members[iB].id;
+        state.selectedMember = null;
+        renderGroups(false);
+        playTick(660);
+        showToast(`Posisi ditukar: ${gB.members[iB].name} ⇄ ${gA.members[iA].name}.`);
+      }
+
+      /* ============================================================
+         EKSPOR: SALIN WA & GAMBAR PNG (CANVAS)
+      ============================================================ */
+      function buildShareText() {
+        const dateStr = new Date().toLocaleDateString('id-ID', {
+          weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+        });
+        const lines = [`*PEMBAGIAN KELOMPOK BELAJAR*`, `_${dateStr}_`, ''];
+        state.groups.forEach((g, idx) => {
+          lines.push(`*${idx + 1}. ${g.name}* (${g.members.length} siswa)`);
+          g.members.forEach((m, mi) => {
+            const crown = g.leaderId === m.id ? ' 👑 (Ketua)' : '';
+            lines.push(`  ${mi + 1}. ${m.name}${crown}`);
+          });
+          lines.push('');
+        });
         return lines.join('\n').trim();
       }
 
-      function copyToClipboard(text) {
+      function copyForWhatsApp() {
+        const text = buildShareText();
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(function () {
-            showToast('Hasil disalin! Siap ditempel ke WhatsApp.');
-          }).catch(function () {
-            fallbackCopy(text);
-          });
+          navigator.clipboard.writeText(text)
+            .then(() => showToast('Daftar kelompok disalin! Siap tempel ke WhatsApp.'))
+            .catch(() => fallbackCopy(text));
         } else {
           fallbackCopy(text);
         }
       }
 
       function fallbackCopy(text) {
-        var ta = document.createElement('textarea');
+        const ta = document.createElement('textarea');
         ta.value = text;
         ta.style.position = 'fixed';
         ta.style.opacity = '0';
@@ -2027,331 +2321,866 @@
         ta.select();
         try {
           document.execCommand('copy');
-          showToast('Hasil disalin! Siap ditempel ke WhatsApp.');
+          showToast('Daftar kelompok disalin!');
         } catch (e) {
-          showToast('Gagal menyalin otomatis. Gunakan fitur Cetak.');
+          showToast('Gagal menyalin otomatis. Silakan salin manual.');
         }
         document.body.removeChild(ta);
       }
 
-      /* ===== PENYIMPANAN LOKAL ===== */
-      function saveInputsToStorage() {
-        lsSet(STORAGE_KEYS.students, els.studentInput.value);
-        lsSet(STORAGE_KEYS.title, els.classTitle.value);
-        lsSet(STORAGE_KEYS.opts, JSON.stringify({
-          mode: state.mode,
-          splitValue: els.splitValue.value,
-          namePreset: els.namePreset.value,
-          customNames: els.customNamesInput.value,
-          leader: els.optLeader.checked,
-          gender: els.optGender.checked,
-          animate: els.optAnimate.checked
-        }));
+      function drawRoundedRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
       }
 
-      function loadFromStorage() {
-        var savedZoom = parseInt(lsGet(STORAGE_KEYS.zoom, '100'), 10);
-        if (!isNaN(savedZoom)) applyZoom(savedZoom);
+      function exportAsPng() {
+        if (!state.groups.length) return;
+        const count = state.groups.length;
+        const cols = count === 1 ? 1 : (count === 2 || count === 4 ? 2 : 3);
+        const rows = Math.ceil(count / cols);
+        const pad = 34;
+        const gap = 22;
+        const cardW = 350;
+        const headerH = 104;
+        const footerH = 44;
+        const width = pad * 2 + cols * cardW + (cols - 1) * gap;
 
-        var savedSound = lsGet(STORAGE_KEYS.sound, '1');
-        state.soundOn = savedSound !== '0';
-        els.soundBtn.textContent = state.soundOn ? '🔊' : '🔇';
-        els.soundBtn.title = state.soundOn ? 'Suara efek aktif' : 'Suara efek mati';
-
-        var savedTitle = lsGet(STORAGE_KEYS.title, '');
-        if (savedTitle) els.classTitle.value = savedTitle;
-
-        var savedStudents = lsGet(STORAGE_KEYS.students, '');
-        if (savedStudents) els.studentInput.value = savedStudents;
-
-        var rawOpts = lsGet(STORAGE_KEYS.opts, '');
-        if (rawOpts) {
-          try {
-            var o = JSON.parse(rawOpts);
-            if (o.mode === 'size' || o.mode === 'count') state.mode = o.mode;
-            if (o.splitValue) els.splitValue.value = o.splitValue;
-            if (o.namePreset) els.namePreset.value = o.namePreset;
-            if (typeof o.customNames === 'string') els.customNamesInput.value = o.customNames;
-            if (typeof o.leader === 'boolean') els.optLeader.checked = o.leader;
-            if (typeof o.gender === 'boolean') els.optGender.checked = o.gender;
-            if (typeof o.animate === 'boolean') els.optAnimate.checked = o.animate;
-          } catch (e) {}
-        }
-
-        syncModeUI();
-        els.customNamesWrap.style.display = els.namePreset.value === 'custom' ? 'block' : 'none';
-        refreshInputMeta();
-      }
-
-      function syncModeUI() {
-        var isCount = state.mode === 'count';
-        els.tabCount.classList.toggle('active', isCount);
-        els.tabSize.classList.toggle('active', !isCount);
-        els.tabCount.setAttribute('aria-selected', isCount ? 'true' : 'false');
-        els.tabSize.setAttribute('aria-selected', !isCount ? 'true' : 'false');
-        els.stepperLabel.textContent = isCount ? 'Bagi menjadi' : 'Anggota per klp';
-      }
-
-      /* ===== EVENT BINDINGS ===== */
-      els.zoomOut.addEventListener('click', function () { applyZoom(state.zoom - 10); });
-      els.zoomIn.addEventListener('click', function () { applyZoom(state.zoom + 10); });
-      els.zoomReset.addEventListener('click', function () { applyZoom(100); });
-
-      els.soundBtn.addEventListener('click', function () {
-        state.soundOn = !state.soundOn;
-        els.soundBtn.textContent = state.soundOn ? '🔊' : '🔇';
-        els.soundBtn.title = state.soundOn ? 'Suara efek aktif' : 'Suara efek mati';
-        lsSet(STORAGE_KEYS.sound, state.soundOn ? '1' : '0');
-        if (state.soundOn) playPop();
-      });
-
-      els.fsBtn.addEventListener('click', function () {
-        var doc = document;
-        if (!doc.fullscreenElement && !doc.webkitFullscreenElement) {
-          var root = doc.documentElement;
-          if (root.requestFullscreen) root.requestFullscreen().catch(function () {});
-          else if (root.webkitRequestFullscreen) root.webkitRequestFullscreen();
-        } else {
-          if (doc.exitFullscreen) doc.exitFullscreen().catch(function () {});
-          else if (doc.webkitExitFullscreen) doc.webkitExitFullscreen();
-        }
-      });
-
-      els.studentInput.addEventListener('input', refreshInputMeta);
-      els.classTitle.addEventListener('input', function () {
-        saveInputsToStorage();
-        renderSummary();
-      });
-
-      els.loadSample.addEventListener('click', function () {
-        els.studentInput.value = SAMPLE_STUDENTS.join('\n');
-        refreshInputMeta();
-        playPop();
-        showToast('24 nama contoh dimuat!');
-      });
-
-      els.clearList.addEventListener('click', function () {
-        var prev = els.studentInput.value;
-        if (!prev.trim()) return;
-        state.lastUndoText = prev;
-        els.studentInput.value = '';
-        refreshInputMeta();
-        showToast('Daftar nama dikosongkan.', 'Urungkan', function () {
-          els.studentInput.value = state.lastUndoText;
-          refreshInputMeta();
-        }, 5000);
-      });
-
-      els.removeDups.addEventListener('click', function () {
-        var list = parseStudents(els.studentInput.value);
-        var seen = {};
-        var unique = [];
-        for (var i = 0; i < list.length; i++) {
-          var k = list[i].name.toLowerCase();
-          if (!seen[k]) {
-            seen[k] = true;
-            unique.push(list[i].gender ? (list[i].name + ' (' + list[i].gender + ')') : list[i].name);
+        const rowHeights = [];
+        for (let r = 0; r < rows; r++) {
+          let maxMembers = 0;
+          for (let c = 0; c < cols; c++) {
+            const g = state.groups[r * cols + c];
+            if (g && g.members.length > maxMembers) maxMembers = g.members.length;
           }
+          rowHeights.push(68 + Math.max(1, maxMembers) * 34 + 18);
         }
-        els.studentInput.value = unique.join('\n');
-        refreshInputMeta();
-        playPop();
-        showToast('Nama ganda berhasil dibersihkan.');
-      });
+        const height = headerH + rowHeights.reduce((a, b) => a + b, 0) + (rows - 1) * gap + footerH;
 
-      els.tabCount.addEventListener('click', function () {
-        state.mode = 'count';
-        syncModeUI();
-        refreshInputMeta();
-      });
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
 
-      els.tabSize.addEventListener('click', function () {
-        state.mode = 'size';
-        syncModeUI();
-        refreshInputMeta();
-      });
+        // Background
+        const bgGrad = ctx.createLinearGradient(0, 0, 0, height);
+        bgGrad.addColorStop(0, '#bfe8ff');
+        bgGrad.addColorStop(1, '#eef9ff');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, width, height);
 
-      els.valMinus.addEventListener('click', function () {
-        var v = parseInt(els.splitValue.value, 10) || 2;
-        els.splitValue.value = Math.max(2, v - 1);
-        refreshInputMeta();
-      });
+        // Title
+        ctx.fillStyle = '#1c395e';
+        ctx.font = 'bold 30px Fredoka, Quicksand, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Pembagian Kelompok Belajar', width / 2, 50);
 
-      els.valPlus.addEventListener('click', function () {
-        var v = parseInt(els.splitValue.value, 10) || 2;
-        els.splitValue.value = Math.min(20, v + 1);
-        refreshInputMeta();
-      });
-
-      els.splitValue.addEventListener('input', refreshInputMeta);
-      els.namePreset.addEventListener('change', function () {
-        els.customNamesWrap.style.display = els.namePreset.value === 'custom' ? 'block' : 'none';
-        saveInputsToStorage();
-      });
-      els.customNamesInput.addEventListener('input', saveInputsToStorage);
-      els.optLeader.addEventListener('change', saveInputsToStorage);
-      els.optGender.addEventListener('change', refreshInputMeta);
-      els.optAnimate.addEventListener('change', saveInputsToStorage);
-
-      els.btnGenerate.addEventListener('click', generateGroupsNow);
-      els.btnReshuffle.addEventListener('click', generateGroupsNow);
-      if (els.btnEmptyDemo) {
-        els.btnEmptyDemo.addEventListener('click', loadSampleAndGenerate);
-      }
-
-      els.btnTogglePanel.addEventListener('click', function () {
-        state.isPanelHidden = !state.isPanelHidden;
-        els.layout.classList.toggle('is-panel-hidden', state.isPanelHidden);
-        els.btnTogglePanel.textContent = state.isPanelHidden ? '▶ Tampilkan Input' : '◀ Fokus Hasil';
-      });
-
-      els.btnRerollLeaders.addEventListener('click', function () {
-        if (!state.groups.length) return;
-        for (var i = 0; i < state.groups.length; i++) {
-          var g = state.groups[i];
-          g.leaderIdx = g.members.length > 0 ? Math.floor(Math.random() * g.members.length) : -1;
-        }
-        playPop();
-        renderGroups(false);
-        showToast('Ketua kelompok berhasil diacak ulang! 👑');
-      });
-
-      els.btnCopyWa.addEventListener('click', function () {
-        if (!state.groups.length) return;
-        copyToClipboard(buildWhatsAppText());
-      });
-
-      els.btnPrint.addEventListener('click', function () {
-        if (!state.groups.length) return;
-        var title = els.classTitle.value.trim() || 'Hasil Pembagian Kelompok';
-        var total = state.groups.reduce(function (a, g) { return a + g.members.length; }, 0);
-        var dateStr = new Date().toLocaleDateString('id-ID', {
-          day: 'numeric',
-          month: 'long',
-          year: 'numeric'
+        const dateStr = new Date().toLocaleDateString('id-ID', {
+          weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
         });
-        els.printTitle.textContent = title;
-        els.printMeta.textContent = dateStr + ' • ' + total + ' siswa • ' + state.groups.length + ' kelompok';
-        window.print();
-      });
+        ctx.fillStyle = '#486b94';
+        ctx.font = '600 16px Quicksand, sans-serif';
+        ctx.fillText(dateStr + (state.lastSourceLabel ? ' • ' + state.lastSourceLabel : ''), width / 2, 78);
 
-      els.btnCancelSwap.addEventListener('click', function () {
-        state.selected = null;
-        renderGroups(false);
-      });
+        // Cards
+        let curY = headerH;
+        for (let r = 0; r < rows; r++) {
+          const cardH = rowHeights[r];
+          for (let c = 0; c < cols; c++) {
+            const gi = r * cols + c;
+            const g = state.groups[gi];
+            if (!g) continue;
+            const x = pad + c * (cardW + gap);
+            const pal = GROUP_PALETTES[gi % GROUP_PALETTES.length];
 
-      /* Delegasi klik & drag-drop pada grid kelompok */
-      els.groupsGrid.addEventListener('click', function (ev) {
-        var leaderBtn = ev.target.closest('[data-leader-gidx]');
-        if (leaderBtn) {
-          ev.stopPropagation();
-          var lg = parseInt(leaderBtn.getAttribute('data-leader-gidx'), 10);
-          var lm = parseInt(leaderBtn.getAttribute('data-leader-midx'), 10);
-          if (state.groups[lg]) {
-            state.groups[lg].leaderIdx = (state.groups[lg].leaderIdx === lm) ? -1 : lm;
-            playPop();
-            renderGroups(false);
+            // Card Lip Shadow
+            drawRoundedRect(ctx, x, curY + 5, cardW, cardH, 18);
+            ctx.fillStyle = '#9fd3f2';
+            ctx.fill();
+
+            // Card Body
+            drawRoundedRect(ctx, x, curY, cardW, cardH, 18);
+            ctx.fillStyle = '#ffffff';
+            ctx.fill();
+            ctx.lineWidth = 2.5;
+            ctx.strokeStyle = '#b7e2fa';
+            ctx.stroke();
+
+            // Top Accent Strip
+            drawRoundedRect(ctx, x, curY, cardW, 11, 12);
+            ctx.fillStyle = pal.color;
+            ctx.fill();
+
+            // Group Title
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#1c395e';
+            ctx.font = 'bold 21px Fredoka, sans-serif';
+            const title = g.name.length > 22 ? g.name.slice(0, 21) + '…' : g.name;
+            ctx.fillText(`${gi + 1}. ${title}`, x + 16, curY + 42);
+
+            ctx.textAlign = 'right';
+            ctx.fillStyle = pal.color;
+            ctx.font = 'bold 14px Fredoka, sans-serif';
+            ctx.fillText(`${g.members.length} siswa`, x + cardW - 16, curY + 40);
+
+            // Divider
+            ctx.fillStyle = '#e2f1fb';
+            ctx.fillRect(x + 14, curY + 54, cardW - 28, 2);
+
+            // Members
+            ctx.textAlign = 'left';
+            g.members.forEach((m, mi) => {
+              const my = curY + 80 + mi * 34;
+              const isLead = g.leaderId === m.id;
+              drawRoundedRect(ctx, x + 14, my - 18, cardW - 28, 28, 9);
+              ctx.fillStyle = isLead ? '#fef9c3' : '#f4fbff';
+              ctx.fill();
+
+              ctx.fillStyle = '#1c395e';
+              ctx.font = (isLead ? '700' : '600') + ' 15px Quicksand, sans-serif';
+              const crown = isLead ? ' 👑' : '';
+              const label = `${mi + 1}. ${m.name}`;
+              const shortLabel = label.length > 28 ? label.slice(0, 27) + '…' : label;
+              ctx.fillText(shortLabel + crown, x + 23, my + 1);
+            });
           }
+          curY += cardH + gap;
+        }
+
+        // Footer
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#486b94';
+        ctx.font = '600 13px Quicksand, sans-serif';
+        ctx.fillText('Dibuat dengan Neopedia • Pembagi Kelompok Interaktif', width / 2, height - 18);
+
+        const a = document.createElement('a');
+        a.download = `pembagian-kelompok-${new Date().toISOString().slice(0, 10)}.png`;
+        a.href = canvas.toDataURL('image/png');
+        a.click();
+        showToast('Gambar PNG berhasil diunduh!');
+      }
+
+      /* ============================================================
+         INTEGRASI PORTAL KELAS (FIREBASE RTDB REST API)
+      ============================================================ */
+      async function fetchJson(url, timeoutMs = 12000) {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+        try {
+          const res = await fetch(url, { signal: ctrl.signal });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return await res.json();
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      function setPortalStatus(type, msg) {
+        const el = $('portal-status');
+        if (!msg) {
+          el.className = 'portal-status';
+          el.textContent = '';
+          return;
+        }
+        el.className = 'portal-status show ' + (type === 'err' ? 'err' : 'ok');
+        el.textContent = msg;
+      }
+
+      function evaluateGuruAccess(g) {
+        if (!g) return { allowed: false, label: 'Data guru tidak ditemukan.' };
+        if (g.aksesDicabut === true) return { allowed: false, label: 'Akses akun guru sedang dicabut.' };
+        if (g.statusAkun === 'nonaktif' || g.statusAkun === 'suspended') {
+          return { allowed: false, label: 'Akun guru sedang tidak aktif.' };
+        }
+        if (g.aksesDisetujui === true) {
+          const end = Number(g.aksesBerakhir || 0);
+          if (end > 0 && Date.now() > end) return { allowed: false, label: 'Masa aktif akses telah berakhir.' };
+          return { allowed: true };
+        }
+        const trialEnd = Number(g.trialBerakhir || 0) || (Number(g.tanggalDaftar || 0) ? Number(g.tanggalDaftar) + TRIAL_MS : 0);
+        if (trialEnd > 0 && Date.now() > trialEnd) {
+          return { allowed: false, label: 'Masa uji coba 7 hari telah berakhir.' };
+        }
+        return { allowed: true };
+      }
+
+      function sanitizeStudentRecords(rawObj) {
+        if (!rawObj || typeof rawObj !== 'object') return [];
+        const out = [];
+        Object.keys(rawObj).forEach((id) => {
+          const s = rawObj[id];
+          if (!s || !s.nama) return;
+          // Sengaja tidak menyimpan password ataupun NISN ke state tampilan
+          out.push({
+            id,
+            nama: String(s.nama).trim(),
+            guruId: String(s.guruId || 'admin').trim(),
+            namaSekolah: String(s.namaSekolah || DEFAULT_SCHOOL).trim(),
+            kelas: String(s.kelas || '').trim(),
+            angkatan: String(s.angkatan || '').trim()
+          });
+        });
+        out.sort((a, b) => a.nama.localeCompare(b.nama, 'id', { sensitivity: 'base' }));
+        return out;
+      }
+
+      async function fetchStudentsForTeacher(guruId, labelTitle) {
+        setPortalStatus('ok', 'Mengambil daftar siswa...');
+        const qUrl = `${RTDB_BASE}/siswa_p05z.json?orderBy=${encodeURIComponent('"guruId"')}&equalTo=${encodeURIComponent(JSON.stringify(guruId))}`;
+        let list = [];
+        let needsFallback = guruId === 'admin'; // Data siswa lama admin kadang belum memiliki field guruId
+
+        if (!needsFallback) {
+          try {
+            const data = await fetchJson(qUrl);
+            list = sanitizeStudentRecords(data);
+          } catch (e) {
+            needsFallback = true;
+          }
+        }
+        if (needsFallback) {
+          const allData = await fetchJson(`${RTDB_BASE}/siswa_p05z.json`);
+          list = sanitizeStudentRecords(allData).filter((s) => s.guruId === guruId);
+        }
+
+        if (list.length === 0) {
+          $('student-preview-box').classList.remove('show');
+          updateImportButtons();
+          setPortalStatus('err', `Belum ada data siswa yang ditemukan untuk kelas "${labelTitle}".`);
+          return;
+        }
+        showPortalPreview(list, labelTitle);
+      }
+
+      async function handleGuruLoginFetch() {
+        const userInput = ($('portal-user').value || '').trim().toLowerCase();
+        const passInput = $('portal-pass').value || '';
+        if (!userInput || !passInput) {
+          setPortalStatus('err', 'Isi username/email guru dan password terlebih dahulu.');
           return;
         }
 
-        var renameBtn = ev.target.closest('[data-rename-gidx]');
-        if (renameBtn) {
-          state.editingGroupIdx = parseInt(renameBtn.getAttribute('data-rename-gidx'), 10);
-          renderGroups(false);
+        const btn = $('btn-login-fetch');
+        btn.disabled = true;
+        setPortalStatus('ok', 'Memeriksa akun guru...');
+        try {
+          const guruMap = await fetchJson(`${RTDB_BASE}/guru_p05z.json`);
+          let found = null;
+          if (guruMap && typeof guruMap === 'object') {
+            Object.keys(guruMap).forEach((id) => {
+              const g = guruMap[id];
+              if (!g) return;
+              const matchUser = (g.username && String(g.username).toLowerCase() === userInput)
+                || (g.email && String(g.email).toLowerCase() === userInput);
+              if (matchUser && g.password === passInput) {
+                found = {
+                  id,
+                  nama: g.nama || 'Guru',
+                  namaSekolah: g.namaSekolah || DEFAULT_SCHOOL,
+                  kelas: g.kelas || '',
+                  aksesDicabut: g.aksesDicabut,
+                  aksesDisetujui: g.aksesDisetujui,
+                  aksesBerakhir: g.aksesBerakhir,
+                  statusAkun: g.statusAkun,
+                  trialBerakhir: g.trialBerakhir,
+                  tanggalDaftar: g.tanggalDaftar
+                };
+              }
+            });
+          }
+          if (!found) {
+            setPortalStatus('err', 'Username/Email guru atau password tidak cocok. (Akun Admin Google silakan gunakan tab "Pilih Sekolah / Kelas".)');
+            return;
+          }
+          const access = evaluateGuruAccess(found);
+          if (!access.allowed) {
+            setPortalStatus('err', `Akses ditolak: ${access.label}`);
+            return;
+          }
+          const title = `${found.namaSekolah}${found.kelas ? ' • K' + found.kelas : ''} (${found.nama})`;
+          await fetchStudentsForTeacher(found.id, title);
+        } catch (err) {
+          setPortalStatus('err', 'Gagal terhubung ke Portal Kelas. Periksa koneksi internet Anda.');
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      async function handleLoadSchools() {
+        const btn = $('btn-load-schools');
+        btn.disabled = true;
+        setPortalStatus('ok', 'Memuat daftar sekolah dari Portal Kelas...');
+        try {
+          const [admRes, sisRes] = await Promise.allSettled([
+            fetchJson(`${RTDB_BASE}/admin_p05z.json`),
+            fetchJson(`${RTDB_BASE}/siswa_p05z.json`)
+          ]);
+          const adm = admRes.status === 'fulfilled' && admRes.value ? admRes.value : {};
+          const adminSchool = String(adm.namaSekolah || DEFAULT_SCHOOL).trim();
+          const rawSis = sisRes.status === 'fulfilled' ? sisRes.value : null;
+          const students = sanitizeStudentRecords(rawSis).map((s) => ({
+            ...s,
+            namaSekolah: s.guruId === 'admin' && (!rawSis[s.id] || !rawSis[s.id].namaSekolah)
+              ? adminSchool
+              : s.namaSekolah
+          }));
+
+          state.portalSchoolCache = students;
+          const schools = Array.from(new Set(students.map((s) => s.namaSekolah))).sort((a, b) => a.localeCompare(b, 'id'));
+
+          const selSchool = $('portal-school-select');
+          if (schools.length === 0) {
+            selSchool.innerHTML = '<option value="">Belum ada data siswa di portal</option>';
+            selSchool.disabled = true;
+            $('portal-angkatan-select').disabled = true;
+            $('btn-school-fetch').disabled = true;
+            setPortalStatus('err', 'Tidak ada data siswa ditemukan di Portal Kelas.');
+            return;
+          }
+
+          selSchool.innerHTML = schools.map((sc) => `<option value="${escapeHtml(sc)}">${escapeHtml(sc)}</option>`).join('');
+          selSchool.disabled = false;
+          updateAngkatanOptions();
+          $('btn-school-fetch').disabled = false;
+          setPortalStatus('ok', `Ditemukan ${schools.length} sekolah. Pilih sekolah & angkatan lalu klik "Tampilkan Siswa Kelas Ini".`);
+        } catch (err) {
+          setPortalStatus('err', 'Gagal memuat daftar sekolah. Periksa koneksi internet Anda.');
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      function updateAngkatanOptions() {
+        const school = $('portal-school-select').value;
+        const list = (state.portalSchoolCache || []).filter((s) => s.namaSekolah === school);
+        const angkSet = Array.from(new Set(list.map((s) => s.angkatan).filter(Boolean))).sort();
+        const selAngk = $('portal-angkatan-select');
+        selAngk.innerHTML = '<option value="ALL">Semua Angkatan</option>' +
+          angkSet.map((a) => `<option value="${escapeHtml(a)}">Angkatan ${escapeHtml(a)}</option>`).join('');
+        selAngk.disabled = false;
+      }
+
+      function handleSchoolFetch() {
+        const school = $('portal-school-select').value;
+        const angk = $('portal-angkatan-select').value;
+        if (!school || !state.portalSchoolCache) return;
+        const filtered = state.portalSchoolCache.filter((s) =>
+          s.namaSekolah === school && (angk === 'ALL' || s.angkatan === angk)
+        );
+        if (filtered.length === 0) {
+          setPortalStatus('err', 'Tidak ada siswa pada filter sekolah/angkatan tersebut.');
           return;
         }
+        const title = angk === 'ALL' ? school : `${school} (${angk})`;
+        showPortalPreview(filtered, title);
+      }
 
-        var moveBtn = ev.target.closest('[data-move-to]');
-        if (moveBtn && state.selected) {
-          var targetG = parseInt(moveBtn.getAttribute('data-move-to'), 10);
-          moveMemberToGroup(state.selected, targetG);
-          return;
+      function detectActiveSession() {
+        let sess = null;
+        try {
+          const raw = localStorage.getItem('session_p05z');
+          if (raw) sess = JSON.parse(raw);
+        } catch (e) {}
+        if (!sess && state.activeSession) sess = state.activeSession;
+
+        const infoEl = $('session-info-text');
+        const btn = $('btn-session-fetch');
+        if (sess && (sess.role === 'guru' || sess.role === 'admin' || sess.id === 'admin')) {
+          const room = `${sess.namaSekolah || DEFAULT_SCHOOL}${sess.kelas ? ' • K' + sess.kelas : ''}`;
+          infoEl.innerHTML = `Terdeteksi sesi aktif: <b>${escapeHtml(sess.nama || 'Guru')}</b> (${escapeHtml(room)}). Klik tombol di bawah untuk memuat daftar siswa.`;
+          btn.style.display = 'inline-flex';
+          state.activeSession = sess;
+        } else {
+          infoEl.innerHTML = 'Sesi Portal Kelas belum terdeteksi otomatis (umumnya terjadi bila file dibuka dari domain berbeda/standalone). Gunakan tab <b>Login Guru</b> atau <b>Pilih Sekolah / Kelas</b>.';
+          btn.style.display = 'none';
+        }
+      }
+
+      function showPortalPreview(list, title) {
+        state.portalFetchedStudents = list;
+        state.portalSelectedIds = new Set(list.map((s) => s.id));
+        state.portalSourceTitle = title;
+        $('preview-title').textContent = `${title} (${list.length} siswa)`;
+        $('preview-search').value = '';
+        $('student-preview-box').classList.add('show');
+        renderPortalPreviewList();
+        setPortalStatus('ok', `Berhasil memuat ${list.length} siswa. Hapus centang siswa yang tidak ikut bila perlu.`);
+      }
+
+      function renderPortalPreviewList() {
+        const q = normalizeKey($('preview-search').value);
+        const filtered = q
+          ? state.portalFetchedStudents.filter((s) => normalizeKey(s.nama).includes(q))
+          : state.portalFetchedStudents;
+
+        $('preview-list').innerHTML = filtered.map((s) => {
+          const checked = state.portalSelectedIds.has(s.id);
+          const sub = [s.kelas ? `Kelas ${s.kelas}` : '', s.angkatan || ''].filter(Boolean).join(' • ');
+          return `
+            <label class="preview-row">
+              <input type="checkbox" data-sid="${escapeHtml(s.id)}" ${checked ? 'checked' : ''} />
+              <span style="min-width:0; word-break:break-word;">
+                ${escapeHtml(s.nama)}
+                ${sub ? `<span class="sub">${escapeHtml(sub)}</span>` : ''}
+              </span>
+            </label>
+          `;
+        }).join('');
+
+        $('preview-count-badge').textContent = `${state.portalSelectedIds.size} / ${state.portalFetchedStudents.length} dipilih`;
+        updateImportButtons();
+      }
+
+      function updateImportButtons() {
+        const hasAny = state.portalFetchedStudents.length > 0 && state.portalSelectedIds.size > 0;
+        $('btn-import-replace').disabled = !hasAny;
+        $('btn-import-merge').disabled = !hasAny;
+      }
+
+      function applyPortalImport(mode) {
+        if (!state.portalFetchedStudents.length) return;
+        const keepUncheckedAsAbsent = $('opt-import-unchecked-absent').checked;
+        const toAdd = [];
+        const newAbsentKeys = mode === 'replace' ? new Set() : new Set(state.absentKeys);
+
+        state.portalFetchedStudents.forEach((s) => {
+          const isChecked = state.portalSelectedIds.has(s.id);
+          if (isChecked || keepUncheckedAsAbsent) {
+            toAdd.push(s.nama);
+            const k = normalizeKey(s.nama);
+            if (!isChecked) newAbsentKeys.add(k);
+            else newAbsentKeys.delete(k);
+          }
+        });
+
+        if (mode === 'replace') {
+          $('student-input').value = toAdd.join('\n');
+        } else {
+          const existing = getAllParsedStudents().map((s) => s.key);
+          const existingSet = new Set(existing);
+          const curLines = ($('student-input').value || '').trim();
+          const uniqueNew = toAdd.filter((nm) => !existingSet.has(normalizeKey(nm)));
+          $('student-input').value = curLines
+            ? curLines + (uniqueNew.length ? '\n' + uniqueNew.join('\n') : '')
+            : toAdd.join('\n');
         }
 
-        var item = ev.target.closest('.member-item');
-        if (item) {
-          var gi = parseInt(item.getAttribute('data-gidx'), 10);
-          var mi = parseInt(item.getAttribute('data-midx'), 10);
-          if (!state.selected) {
-            state.selected = { gIdx: gi, mIdx: mi };
-            playPop();
-            renderGroups(false);
-          } else if (state.selected.gIdx === gi && state.selected.mIdx === mi) {
-            state.selected = null;
-            renderGroups(false);
+        state.absentKeys = newAbsentKeys;
+        state.lastSourceLabel = state.portalSourceTitle;
+        const badge = $('source-badge');
+        badge.textContent = 'Portal';
+        badge.title = state.portalSourceTitle;
+        badge.style.display = 'inline-flex';
+
+        updateStudentUI();
+        closePortalModal();
+        showToast(`${state.portalSelectedIds.size} siswa siap dibagi dari ${state.portalSourceTitle}!`);
+      }
+
+      function openPortalModal() {
+        detectActiveSession();
+        $('portal-modal').classList.add('is-open');
+        $('portal-modal').setAttribute('aria-hidden', 'false');
+      }
+
+      function closePortalModal() {
+        $('portal-modal').classList.remove('is-open');
+        $('portal-modal').setAttribute('aria-hidden', 'true');
+      }
+
+      /* ============================================================
+         ZOOM, THEME, SOUND, FULLSCREEN
+      ============================================================ */
+      function applyZoom(val) {
+        state.zoom = Math.max(50, Math.min(150, val));
+        $('stage').style.zoom = state.zoom === 100 ? '' : (state.zoom / 100);
+        $('zoom-label').textContent = state.zoom + '%';
+        lsSet(STORAGE_KEYS.zoom, String(state.zoom));
+      }
+
+      function applyTheme(theme) {
+        const next = theme === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', next);
+        $('theme-icon').textContent = next === 'dark' ? '☀️' : '🌙';
+        lsSet(STORAGE_KEYS.theme, next);
+      }
+
+      function applySound(on) {
+        state.soundOn = Boolean(on);
+        $('sound-icon').textContent = state.soundOn ? '🔊' : '🔇';
+        $('btn-sound').classList.toggle('is-active', !state.soundOn);
+        lsSet(STORAGE_KEYS.sound, state.soundOn ? '1' : '0');
+      }
+
+      /* ============================================================
+         EVENT BINDINGS & INIT
+      ============================================================ */
+      function init() {
+        // Restore preferences
+        applyTheme(lsGet(STORAGE_KEYS.theme, 'light'));
+        applySound(lsGet(STORAGE_KEYS.sound, '1') !== '0');
+        applyZoom(parseInt(lsGet(STORAGE_KEYS.zoom, '100'), 10) || 100);
+
+        const savedNames = lsGet(STORAGE_KEYS.names, '');
+        if (savedNames) $('student-input').value = savedNames;
+        try {
+          const abs = JSON.parse(lsGet(STORAGE_KEYS.absent, '[]'));
+          if (Array.isArray(abs)) state.absentKeys = new Set(abs);
+        } catch (e) {}
+
+        try {
+          const p = JSON.parse(lsGet(STORAGE_KEYS.prefs, 'null'));
+          if (p) {
+            if (p.mode === 'size' || p.mode === 'count') {
+              state.mode = p.mode;
+              document.querySelectorAll('.seg-toggle button').forEach((b) => {
+                const act = b.dataset.mode === state.mode;
+                b.classList.toggle('is-active', act);
+                b.setAttribute('aria-selected', act ? 'true' : 'false');
+              });
+            }
+            if (p.paramVal) $('group-param-val').value = p.paramVal;
+            if (p.balanceMode) $('select-balance-mode').value = p.balanceMode;
+            if (p.nameTheme) {
+              $('select-name-theme').value = p.nameTheme;
+              $('custom-names-wrap').style.display = p.nameTheme === 'custom' ? 'block' : 'none';
+            }
+            if (p.customNames) $('custom-names-input').value = p.customNames;
+            if (typeof p.leader === 'boolean') $('opt-leader').checked = p.leader;
+            if (typeof p.gender === 'boolean') $('opt-gender').checked = p.gender;
+            if (p.avoidPairs) $('avoid-pairs-input').value = p.avoidPairs;
+          }
+        } catch (e) {}
+
+        updateStudentUI();
+
+        // Topbar controls
+        $('btn-zoom-in').addEventListener('click', () => applyZoom(state.zoom + 10));
+        $('btn-zoom-out').addEventListener('click', () => applyZoom(state.zoom - 10));
+        $('zoom-label').addEventListener('click', () => applyZoom(100));
+        $('btn-theme').addEventListener('click', () => {
+          const cur = document.documentElement.getAttribute('data-theme');
+          applyTheme(cur === 'dark' ? 'light' : 'dark');
+        });
+        $('btn-sound').addEventListener('click', () => applySound(!state.soundOn));
+        $('btn-focus-mode').addEventListener('click', () => {
+          const active = document.body.classList.toggle('focus-mode');
+          $('btn-focus-mode').classList.toggle('is-active', active);
+        });
+        $('btn-fullscreen').addEventListener('click', () => {
+          if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+            const req = document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen;
+            if (req) req.call(document.documentElement);
           } else {
-            swapMembers(state.selected, { gIdx: gi, mIdx: mi });
+            const exit = document.exitFullscreen || document.webkitExitFullscreen;
+            if (exit) exit.call(document);
           }
-        }
-      });
+        });
 
-      els.groupsGrid.addEventListener('dragstart', function (ev) {
-        var item = ev.target.closest('.member-item');
-        if (!item) return;
-        state.dragSource = {
-          gIdx: parseInt(item.getAttribute('data-gidx'), 10),
-          mIdx: parseInt(item.getAttribute('data-midx'), 10)
-        };
-        if (ev.dataTransfer) {
-          ev.dataTransfer.effectAllowed = 'move';
-          ev.dataTransfer.setData('text/plain', 'move');
-        }
-      });
+        // Student Input & Attendance
+        $('student-input').addEventListener('input', updateStudentUI);
+        $('attendance-chips').addEventListener('click', (e) => {
+          const btn = e.target.closest('.att-chip');
+          if (!btn) return;
+          const key = btn.dataset.key;
+          if (state.absentKeys.has(key)) state.absentKeys.delete(key);
+          else state.absentKeys.add(key);
+          updateStudentUI();
+        });
+        $('btn-load-sample').addEventListener('click', () => {
+          $('student-input').value = SAMPLE_STUDENTS.join('\n');
+          state.absentKeys.clear();
+          state.lastSourceLabel = 'Data Contoh';
+          $('source-badge').style.display = 'none';
+          updateStudentUI();
+          showToast('20 nama contoh berhasil dimuat.');
+        });
+        $('btn-empty-sample').addEventListener('click', () => {
+          $('student-input').value = SAMPLE_STUDENTS.join('\n');
+          state.absentKeys.clear();
+          state.lastSourceLabel = 'Data Contoh';
+          updateStudentUI();
+          generateWithAnimation();
+        });
+        $('btn-mark-all-present').addEventListener('click', () => {
+          state.absentKeys.clear();
+          updateStudentUI();
+          showToast('Semua siswa ditandai hadir.');
+        });
+        $('btn-clear-names').addEventListener('click', () => {
+          if (!$('student-input').value.trim()) return;
+          $('student-input').value = '';
+          state.absentKeys.clear();
+          state.lastSourceLabel = '';
+          $('source-badge').style.display = 'none';
+          updateStudentUI();
+          showToast('Daftar nama dikosongkan.');
+        });
 
-      els.groupsGrid.addEventListener('dragover', function (ev) {
-        var card = ev.target.closest('.group-card');
-        if (!card || !state.dragSource) return;
-        ev.preventDefault();
-        var prev = els.groupsGrid.querySelectorAll('.group-card.is-drop-target');
-        for (var i = 0; i < prev.length; i++) {
-          if (prev[i] !== card) prev[i].classList.remove('is-drop-target');
-        }
-        card.classList.add('is-drop-target');
-      });
+        // Group Settings
+        document.querySelectorAll('.seg-toggle button').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.mode = btn.dataset.mode;
+            document.querySelectorAll('.seg-toggle button').forEach((b) => {
+              const act = b === btn;
+              b.classList.toggle('is-active', act);
+              b.setAttribute('aria-selected', act ? 'true' : 'false');
+            });
+            savePrefs();
+            updateStudentUI();
+          });
+        });
+        $('btn-param-minus').addEventListener('click', () => {
+          const inp = $('group-param-val');
+          inp.value = Math.max(1, (parseInt(inp.value, 10) || 1) - 1);
+          savePrefs();
+          updateStudentUI();
+        });
+        $('btn-param-plus').addEventListener('click', () => {
+          const inp = $('group-param-val');
+          inp.value = Math.min(30, (parseInt(inp.value, 10) || 1) + 1);
+          savePrefs();
+          updateStudentUI();
+        });
+        $('group-param-val').addEventListener('input', () => { savePrefs(); updateStudentUI(); });
+        $('select-balance-mode').addEventListener('change', savePrefs);
+        $('select-name-theme').addEventListener('change', () => {
+          $('custom-names-wrap').style.display = $('select-name-theme').value === 'custom' ? 'block' : 'none';
+          savePrefs();
+        });
+        $('custom-names-input').addEventListener('input', savePrefs);
+        $('opt-leader').addEventListener('change', savePrefs);
+        $('opt-gender').addEventListener('change', savePrefs);
+        $('avoid-pairs-input').addEventListener('input', savePrefs);
 
-      els.groupsGrid.addEventListener('dragleave', function (ev) {
-        var card = ev.target.closest('.group-card');
-        if (card && !card.contains(ev.relatedTarget)) {
-          card.classList.remove('is-drop-target');
-        }
-      });
+        // Actions
+        $('btn-generate').addEventListener('click', generateWithAnimation);
+        $('btn-reshuffle').addEventListener('click', generateWithAnimation);
+        $('btn-reroll-leaders').addEventListener('click', () => {
+          if (!state.groups.length) return;
+          state.groups.forEach((g) => {
+            if (g.members.length > 0) {
+              g.leaderId = g.members[Math.floor(Math.random() * g.members.length)].id;
+            }
+          });
+          renderGroups(false);
+          playTick(680);
+          showToast('Ketua kelompok berhasil diacak ulang!');
+        });
+        $('btn-copy-wa').addEventListener('click', copyForWhatsApp);
+        $('btn-export-png').addEventListener('click', exportAsPng);
+        $('btn-print').addEventListener('click', () => window.print());
+        $('btn-cancel-move').addEventListener('click', () => {
+          state.selectedMember = null;
+          renderGroups(false);
+        });
 
-      els.groupsGrid.addEventListener('drop', function (ev) {
-        if (!state.dragSource) return;
-        ev.preventDefault();
-        var all = els.groupsGrid.querySelectorAll('.group-card.is-drop-target');
-        for (var i = 0; i < all.length; i++) all[i].classList.remove('is-drop-target');
-
-        var targetItem = ev.target.closest('.member-item');
-        if (targetItem) {
-          var tgi = parseInt(targetItem.getAttribute('data-gidx'), 10);
-          var tmi = parseInt(targetItem.getAttribute('data-midx'), 10);
-          if (tgi !== state.dragSource.gIdx || tmi !== state.dragSource.mIdx) {
-            swapMembers(state.dragSource, { gIdx: tgi, mIdx: tmi });
+        // Groups Grid Events (Edit Title, Reroll 1 Leader, Tap-to-Move/Swap, Drag-and-Drop)
+        const grid = $('groups-grid');
+        grid.addEventListener('click', (e) => {
+          if (state.isRolling) return;
+          const leaderBtn = e.target.closest('.btn-group-leader');
+          if (leaderBtn) {
+            const gi = Number(leaderBtn.dataset.gi);
+            const g = state.groups[gi];
+            if (g && g.members.length > 0) {
+              const others = g.members.filter((m) => m.id !== g.leaderId);
+              const pool = others.length > 0 ? others : g.members;
+              g.leaderId = pool[Math.floor(Math.random() * pool.length)].id;
+              renderGroups(false);
+              playTick(640);
+            }
+            return;
           }
-          state.dragSource = null;
-          return;
-        }
 
-        var targetCard = ev.target.closest('.group-card');
-        if (targetCard) {
-          var cgi = parseInt(targetCard.getAttribute('data-gidx'), 10);
-          if (cgi !== state.dragSource.gIdx) {
-            moveMemberToGroup(state.dragSource, cgi);
+          if (e.target.closest('.group-title')) return;
+
+          const memEl = e.target.closest('.member-item');
+          if (memEl) {
+            const gi = Number(memEl.dataset.gi);
+            const mid = memEl.dataset.mid;
+            if (!state.selectedMember) {
+              state.selectedMember = { groupIdx: gi, memberId: mid };
+              renderGroups(false);
+              playTick(520);
+            } else if (state.selectedMember.groupIdx === gi && state.selectedMember.memberId === mid) {
+              state.selectedMember = null;
+              renderGroups(false);
+            } else {
+              swapMembers(state.selectedMember.groupIdx, state.selectedMember.memberId, gi, mid);
+            }
+            return;
           }
-        }
-        state.dragSource = null;
-      });
 
-      els.groupsGrid.addEventListener('dragend', function () {
-        state.dragSource = null;
-        var all = els.groupsGrid.querySelectorAll('.group-card.is-drop-target');
-        for (var i = 0; i < all.length; i++) all[i].classList.remove('is-drop-target');
-      });
+          const cardEl = e.target.closest('.group-card');
+          if (cardEl && state.selectedMember) {
+            const dstGi = Number(cardEl.dataset.gi);
+            moveMember(state.selectedMember.groupIdx, state.selectedMember.memberId, dstGi);
+          }
+        });
 
-      loadFromStorage();
-      renderGroups(false);
+        grid.addEventListener('focusout', (e) => {
+          const titleEl = e.target.closest('.group-title');
+          if (!titleEl) return;
+          const gi = Number(titleEl.dataset.gi);
+          const clean = (titleEl.textContent || '').trim();
+          if (state.groups[gi] && clean) {
+            state.groups[gi].name = clean;
+          } else if (state.groups[gi]) {
+            titleEl.textContent = state.groups[gi].name;
+          }
+        });
+
+        grid.addEventListener('keydown', (e) => {
+          const titleEl = e.target.closest('.group-title');
+          if (titleEl && e.key === 'Enter') {
+            e.preventDefault();
+            titleEl.blur();
+          }
+        });
+
+        grid.addEventListener('dragstart', (e) => {
+          const memEl = e.target.closest('.member-item');
+          if (!memEl || state.isRolling) return;
+          state.dragPayload = { groupIdx: Number(memEl.dataset.gi), memberId: memEl.dataset.mid };
+          memEl.classList.add('is-dragging');
+          if (e.dataTransfer) {
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.setData('text/plain', memEl.dataset.mid);
+          }
+        });
+
+        grid.addEventListener('dragend', () => {
+          state.dragPayload = null;
+          grid.querySelectorAll('.is-dragging, .is-drop-target').forEach((el) => {
+            el.classList.remove('is-dragging', 'is-drop-target');
+          });
+        });
+
+        grid.addEventListener('dragover', (e) => {
+          const cardEl = e.target.closest('.group-card');
+          if (!cardEl || !state.dragPayload) return;
+          e.preventDefault();
+          grid.querySelectorAll('.is-drop-target').forEach((el) => {
+            if (el !== cardEl) el.classList.remove('is-drop-target');
+          });
+          cardEl.classList.add('is-drop-target');
+        });
+
+        grid.addEventListener('dragleave', (e) => {
+          const cardEl = e.target.closest('.group-card');
+          if (cardEl && !cardEl.contains(e.relatedTarget)) {
+            cardEl.classList.remove('is-drop-target');
+          }
+        });
+
+        grid.addEventListener('drop', (e) => {
+          const cardEl = e.target.closest('.group-card');
+          if (!cardEl || !state.dragPayload) return;
+          e.preventDefault();
+          cardEl.classList.remove('is-drop-target');
+          const dstGi = Number(cardEl.dataset.gi);
+          const memEl = e.target.closest('.member-item');
+          if (memEl && (Number(memEl.dataset.gi) !== state.dragPayload.groupIdx || memEl.dataset.mid !== state.dragPayload.memberId)) {
+            swapMembers(state.dragPayload.groupIdx, state.dragPayload.memberId, Number(memEl.dataset.gi), memEl.dataset.mid);
+          } else {
+            moveMember(state.dragPayload.groupIdx, state.dragPayload.memberId, dstGi);
+          }
+          state.dragPayload = null;
+        });
+
+        // Portal Modal Events
+        $('btn-open-portal').addEventListener('click', openPortalModal);
+        $('btn-close-portal').addEventListener('click', closePortalModal);
+        $('btn-portal-cancel').addEventListener('click', closePortalModal);
+        $('portal-modal').addEventListener('click', (e) => {
+          if (e.target === $('portal-modal')) closePortalModal();
+        });
+
+        document.querySelectorAll('.modal-tabs button').forEach((tabBtn) => {
+          tabBtn.addEventListener('click', () => {
+            const target = tabBtn.dataset.tab;
+            document.querySelectorAll('.modal-tabs button').forEach((b) => b.classList.toggle('is-active', b === tabBtn));
+            document.querySelectorAll('.tab-pane').forEach((p) => p.classList.toggle('is-active', p.id === 'pane-' + target));
+            setPortalStatus('', '');
+            if (target === 'session') detectActiveSession();
+          });
+        });
+
+        $('btn-login-fetch').addEventListener('click', handleGuruLoginFetch);
+        $('portal-pass').addEventListener('keydown', (e) => { if (e.key === 'Enter') handleGuruLoginFetch(); });
+        $('btn-load-schools').addEventListener('click', handleLoadSchools);
+        $('portal-school-select').addEventListener('change', updateAngkatanOptions);
+        $('btn-school-fetch').addEventListener('click', handleSchoolFetch);
+        $('btn-session-fetch').addEventListener('click', () => {
+          if (!state.activeSession) return;
+          const gid = state.activeSession.role === 'admin' ? 'admin' : (state.activeSession.id || 'admin');
+          const label = `${state.activeSession.namaSekolah || DEFAULT_SCHOOL} (${state.activeSession.nama || 'Guru'})`;
+          fetchStudentsForTeacher(gid, label).catch(() => setPortalStatus('err', 'Gagal mengambil siswa dari sesi aktif.'));
+        });
+
+        $('preview-search').addEventListener('input', renderPortalPreviewList);
+        $('preview-list').addEventListener('change', (e) => {
+          const cb = e.target;
+          if (!cb || cb.type !== 'checkbox') return;
+          const sid = cb.dataset.sid;
+          if (cb.checked) state.portalSelectedIds.add(sid);
+          else state.portalSelectedIds.delete(sid);
+          $('preview-count-badge').textContent = `${state.portalSelectedIds.size} / ${state.portalFetchedStudents.length} dipilih`;
+          updateImportButtons();
+        });
+        $('btn-prev-all').addEventListener('click', () => {
+          state.portalFetchedStudents.forEach((s) => state.portalSelectedIds.add(s.id));
+          renderPortalPreviewList();
+        });
+        $('btn-prev-none').addEventListener('click', () => {
+          state.portalSelectedIds.clear();
+          renderPortalPreviewList();
+        });
+        $('btn-import-replace').addEventListener('click', () => applyPortalImport('replace'));
+        $('btn-import-merge').addEventListener('click', () => applyPortalImport('merge'));
+
+        // Keyboard Escape
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            if ($('portal-modal').classList.contains('is-open')) closePortalModal();
+            else if (state.selectedMember) {
+              state.selectedMember = null;
+              renderGroups(false);
+            }
+          }
+        });
+
+        // Listener opsional postMessage dari halaman induk Neopedia
+        window.addEventListener('message', (e) => {
+          if (!e.data || typeof e.data !== 'object') return;
+          if (e.data.type === 'NEOPEDIA_SESSION' && e.data.session && typeof e.data.session === 'object') {
+            state.activeSession = e.data.session;
+            detectActiveSession();
+          } else if (e.data.type === 'NEOPEDIA_STUDENT_LIST' && Array.isArray(e.data.students)) {
+            const list = e.data.students
+              .filter((s) => s && (typeof s === 'string' || s.nama))
+              .map((s, idx) => typeof s === 'string'
+                ? { id: 'pm_' + idx, nama: s.trim(), guruId: '', namaSekolah: '', kelas: '', angkatan: '' }
+                : { id: s.id || ('pm_' + idx), nama: String(s.nama).trim(), guruId: s.guruId || '', namaSekolah: s.namaSekolah || '', kelas: s.kelas || '', angkatan: s.angkatan || '' }
+              );
+            if (list.length > 0) {
+              openPortalModal();
+              showPortalPreview(list, e.data.title || 'Portal Kelas');
+            }
+          }
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
     })();
   </script>
 </body>
