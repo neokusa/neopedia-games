@@ -1,4 +1,223 @@
 {
+  "updatedAt": "2026-12-27T17:21:00.000Z",
+  "mini": {
+    "-P8crDNgPqL_RWK2c2Jp": {
+      "createdAt": 1797055637179,
+      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/tangkap-buah.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
+      "judul": "Tangkap Buah",
+      "kategori": "Ketangkasan",
+      "thumbUrl": "https://www.wikihow.com/images/thumb/4/42/Grow-Osage-Oranges-Step-1.jpg/v4-460px-Grow-Osage-Oranges-Step-1.jpg",
+      "updatedAt": 1797087185095
+    },
+    "-P8cssqTgq526XM2ciR2": {
+      "createdAt": 1797056073265,
+      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/ketuk-hewan.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
+      "judul": "Ketuk Hewan",
+      "kategori": "Ketangkasan",
+      "thumbUrl": "https://www.wikihow.com/images/thumb/c/cd/Catch-Moles-Step-9-Version-2.jpg/v4-460px-Catch-Moles-Step-9-Version-2.jpg",
+      "updatedAt": 1797086788971
+    },
+    "-P8cu_ckoE1k0VfdsZBQ": {
+      "createdAt": 1797056518835,
+      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/balon-warna.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
+      "judul": "Balon Warna",
+      "kategori": "Ketangkasan",
+      "thumbUrl": "https://www.wikihow.com/images/thumb/7/7b/Pop-a-Balloon-Step-1.jpg/v4-459px-Pop-a-Balloon-Step-1.jpg",
+      "updatedAt": 1797086234865
+    },
+    "-P8cyIoy8phIsE8dhSYS": {
+      "createdAt": 1797057494773,
+      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/lari-dan-loncat.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
+      "judul": "Lari dan Loncat",
+      "kategori": "Ketangkasan",
+      "thumbUrl": "https://www.wikihow.com/images/thumb/8/86/Carry-a-Cat-Step-22.jpg/v4-460px-Carry-a-Cat-Step-22.jpg",
+      "updatedAt": 1797086842292
+    },
+    "-P8d38_7Bha8QZUHV4jT": {
+      "createdAt": 1797059025478,
+      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/jago-berhitung.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
+      "judul": "Jago Berhitung",
+      "kategori": "Logika",
+      "thumbUrl": "https://www.wikihow.com/images/f/fc/1425718-8.jpg",
+      "updatedAt": 1797086559158
+    },
+    "-P8d83TmOFocfgzIsR82": {
+      "createdAt": 1797060315577,
+      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/susun-kata.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
+      "judul": "Susun Kata",
+      "kategori": "Edukasi & Kata",
+      "thumbUrl": "https://www.wikihow.com/images/thumb/2/21/Solve-Anagrams-Effectively-Step-10.jpg/v4-460px-Solve-Anagrams-Effectively-Step-10.jpg",
+      "updatedAt": 1797087158279
+    },
+    "-P8d9HE6SMAZDOJIaTQV": {
+      "createdAt": 1797060633688,
+      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/kartu-kembar.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
+      "judul": "Kartu Kembar",
+      "kategori": "Daya Ingat",
+      "thumbUrl": "https://www.wikihow.com/images/thumb/2/26/Card-Games-for-2-People-Step-1.jpg/v4-460px-Card-Games-for-2-People-Step-1.jpg",
+      "updatedAt": 1797086659151
+    },
+    "-P8dBpNAVjjlM48_SoZb": {
+      "createdAt": 1797061301868,
+      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/pilah-sampah.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
+      "judul": "Pilah Sampah",
+      "kategori": "Edukasi & Kata",
+      "thumbUrl": "https://www.wikihow.com/images/thumb/d/da/Organize-a-Beach-Clean-Up-Step-7-Version-3.jpg/v4-460px-Organize-a-Beach-Clean-Up-Step-7-Version-3.jpg",
+      "updatedAt": 1797086984135
+    },
+    "-P8dDy-jH8lGdo0qnVl-": {
+      "createdAt": 1797061861524,
+      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/pilah-angka.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
+      "judul": "Pilah Angka",
+      "kategori": "Logika",
+      "thumbUrl": "https://www.wikihow.com/images/thumb/9/93/Teach-Recognition-of-Numbers-1-to-10-Step-4-Version-3.jpg/v4-460px-Teach-Recognition-of-Numbers-1-to-10-Step-4-Version-3.jpg",
+      "updatedAt": 1797086955595
+    },
+    "-P8dFRzfWXH3QBH0lav4": {
+      "createdAt": 1797062250555,
+      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/menyebrang-sungai.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
+      "judul": "Menyebrang Sungai",
+      "kategori": "Logika",
+      "thumbUrl": "https://www.wikihow.com/images/thumb/d/d1/Dam-a-River-Step-1-Version-2.jpg/v4-460px-Dam-a-River-Step-1-Version-2.jpg",
+      "updatedAt": 1797086929762
+    },
+    "-P8dGTG9RxfjLvNdgqaH": {
+      "createdAt": 1797062517921,
+      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/kasir-warung.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
+      "judul": "Kasir Warung",
+      "kategori": "Logika",
+      "thumbUrl": "https://www.wikihow.com/images/thumb/6/67/Become-a-Handbag-Designer-Step-17-Version-2.jpg/-crop-375-300-375px-nowatermark-Become-a-Handbag-Designer-Step-17-Version-2.jpg.webp",
+      "updatedAt": 1797086745814
+    },
+    "-P8dHrnl7prN9ZTLv99f": {
+      "createdAt": 1797062884699,
+      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/susun-cerita.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
+      "judul": "Susun Cerita",
+      "kategori": "Edukasi & Kata",
+      "thumbUrl": "https://www.wikihow.com/images/thumb/f/f4/Memorize-History-Lessons-Step-13-Version-2.jpg/v4-460px-Memorize-History-Lessons-Step-13-Version-2.jpg",
+      "updatedAt": 1797087103757
+    },
+    "-P8dIOkOabU7m-BZHRmo": {
+      "createdAt": 1797063023747,
+      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/ikuti-irama.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
+      "judul": "Ikuti Irama",
+      "kategori": "Daya Ingat",
+      "thumbUrl": "https://www.wikihow.com/images_en/thumb/d/df/Play-Simon-Says-Step-3-Version-4.jpg/v4-460px-Play-Simon-Says-Step-3-Version-4.jpg",
+      "updatedAt": 1797086701427
+    },
+    "-P8dNPfLdmOufaLcrRy5": {
+      "createdAt": 1797064338281,
+      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/cari-perbedaan.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
+      "judul": "Cari Perbedaan",
+      "kategori": "Ketangkasan",
+      "thumbUrl": "https://www.wikihow.com/images/thumb/d/dd/Get-a-Coin-Graded-Step-1-Version-2.jpg/v4-460px-Get-a-Coin-Graded-Step-1-Version-2.jpg",
+      "updatedAt": 1797086323397
+    },
+    "-P8dOFTVf1-vzzzsRCaH": {
+      "createdAt": 1797064558636,
+      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/jelajah-labirin.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
+      "judul": "Jelajah Labirin",
+      "kategori": "Edukasi & Kata",
+      "thumbUrl": "https://www.wikihow.com/images/thumb/3/36/Build-an-Escape-Room-Step-14.jpg/v4-460px-Build-an-Escape-Room-Step-14.jpg",
+      "updatedAt": 1797086605713
+    },
+    "-P8dSfCFZvPrCMc1roKF": {
+      "createdAt": 1797065716734,
+      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/cocokkan-bayangan.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
+      "judul": "Cocokkan Bayangan",
+      "kategori": "Ketangkasan",
+      "thumbUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdIB1xYCS5Of-qCbgrqLHqSGLSSbSutcDpyyxge2uB-pKWpv1PQuBmZEQ&s=10",
+      "updatedAt": 1797086397557
+    },
+    "-P8dVaZEAIHkJN3Pgmez": {
+      "createdAt": 1797066484191,
+      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/sambung-pipa.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
+      "judul": "Sambung Pipa",
+      "kategori": "Logika",
+      "thumbUrl": "https://www.wikihow.com/images/thumb/b/b6/Glue-PVC-Pipe-Step-5.jpg/v4-460px-Glue-PVC-Pipe-Step-5.jpg",
+      "updatedAt": 1797087005566
+    },
+    "-P8dXr37TggSlBLyUsqf": {
+      "createdAt": 1797067076068,
+      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/habitat-hewan.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
+      "judul": "Habitat Hewan",
+      "kategori": "Edukasi & Kata",
+      "thumbUrl": "https://www.wikihow.com/images/thumb/b/b5/Types-of-Monkeys-Step-19-Version-2.jpg/v4-460px-Types-of-Monkeys-Step-19-Version-2.jpg",
+      "updatedAt": 1797086469741
+    },
+    "-P8ewPbGF_ahx2RYdTzn": {
+      "createdAt": 1797090552712,
+      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/lompat-ke-langit.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
+      "judul": "Lompat ke Langit",
+      "kategori": "Strategi",
+      "thumbUrl": "https://www.wikihow.com/images/thumb/8/83/Identify-a-Li-Hua-Cat-Step-12.jpg/aid8661991-v4-1200px-Identify-a-Li-Hua-Cat-Step-12.jpg",
+      "updatedAt": 1797124007157
+    },
+    "-P8exM7io7DpClEl_PJ4": {
+      "createdAt": 1797090800562,
+      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/catur.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
+      "judul": "Catur",
+      "kategori": "Strategi",
+      "thumbUrl": "https://www.wikihow.com/images/thumb/3/39/Win-Chess-Openings_-Playing-Black-Step-1-Version-3.jpg/v4-460px-Win-Chess-Openings_-Playing-Black-Step-1-Version-3.jpg",
+      "updatedAt": 1797123728988
+    },
+    "-P8exfftcWxSw1np2HGe": {
+      "createdAt": 1797090884605,
+      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/sudoku.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
+      "judul": "Sudoku",
+      "kategori": "Strategi",
+      "thumbUrl": "https://www.wikihow.com/images/thumb/5/52/Solve-3x3-Sudoku-Puzzle-Step-10.jpg/v4-1200px-Solve-3x3-Sudoku-Puzzle-Step-10.jpg",
+      "updatedAt": 1797124131559
+    },
+    "-P8eypSLMSLqcATmh8ok": {
+      "createdAt": 1797091186784,
+      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/cocokkan-3-ubin.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
+      "judul": "Cocokkan 3 Ubin",
+      "kategori": "Strategi",
+      "thumbUrl": "https://www.wikihow.com/images_en/thumb/b/bb/Play-Candy-Crush-Saga-Step-5-Version-2.jpg/v4-460px-Play-Candy-Crush-Saga-Step-5-Version-2.jpg",
+      "updatedAt": 1797123767516
+    },
+    "-P8f15TMm_EmNWUPBUyQ": {
+      "createdAt": 1797092042955,
+      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/solitaire.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
+      "judul": "Solitaire",
+      "kategori": "Strategi",
+      "thumbUrl": "https://www.wikihow.com/images_en/thumb/b/b4/Play-Solitaire-Step-4-Version-6.jpg/v4-460px-Play-Solitaire-Step-4-Version-6.jpg",
+      "updatedAt": 1797124107077
+    },
+    "-P8f2cNW6yIcdiD_6ccu": {
+      "createdAt": 1797092443984,
+      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/blok-menara.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
+      "judul": "Blok Menara",
+      "kategori": "Strategi",
+      "thumbUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS11DhlGsAdxgx1WDRBvPXUPP9MZAsNF7MnLj9FMIiF6nsDLMMaKmM-YDs&s=10",
+      "updatedAt": 1797123701651
+    },
+    "-P8f3mSOC-Hq6mIIbpkD": {
+      "createdAt": 1797092747407,
+      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/ular-kereta-kucing.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
+      "judul": "Ular Kereta Kucing",
+      "kategori": "Strategi",
+      "thumbUrl": "https://www.wikihow.com/images/thumb/b/bd/Play-Slither.io-Step-11.jpg/-crop-342-184-245px-Play-Slither.io-Step-11.jpg",
+      "updatedAt": 1797124218984
+    },
+    "-P8f5ReE7T55j5HpPxuE": {
+      "createdAt": 1797093182422,
+      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/puzzle-geser.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
+      "judul": "Puzzle Geser",
+      "kategori": "Strategi",
+      "thumbUrl": "https://www.wikihow.com/images/thumb/1/1e/Solve-a-3-by-3-Slide-Puzzle-Step-2.jpg/v4-460px-Solve-a-3-by-3-Slide-Puzzle-Step-2.jpg",
+      "updatedAt": 1797124050866
+    },
+    "-P8fD-kihErsytUjWXJW": {
+      "createdAt": 1797095165335,
+      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/gabungkan-kucing.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
+      "judul": "Gabungkan Kucing",
+      "kategori": "Strategi",
+      "thumbUrl": "https://www.wikihow.com/images/thumb/d/d9/Draw-a-Cat-Step-21-Version-4.jpg/v4-1200px-Draw-a-Cat-Step-21-Version-4.jpg",
+      "updatedAt": 1797123905203
+    }
+  },
   "arcade": {
     "-P8erYyyBxc-PuZD0n9c": {
       "createdAt": 1797089280124,
@@ -18,7 +237,7 @@
     },
     "-P8esWistKTunXqXLd7o": {
       "createdAt": 1797089533052,
-      "htmlCode": "<center><div style=\"width: 100%; height: 100%;\"><iframe style=\"width:100%; min-height: 96vh;\" min-height: 96vh;\" src=\"https://www.retrogames.cc/embed/10654-warriors-of-fate-921002-etc.html\" width=\"600\" height=\"450\" frameborder=\"no\" allowfullscreen=\"true\" webkitallowfullscreen=\"true\" mozallowfullscreen=\"true\" scrolling=\"no\" allow=\"cross-origin-isolated\"></iframe></div></center>",
+      "htmlCode": "<center><div style=\"width: 100%; height: 100%;\"><iframe style=\"width:100%; min-height: 96vh;\" src=\"https://www.retrogames.cc/embed/10654-warriors-of-fate-921002-etc.html\" width=\"600\" height=\"450\" frameborder=\"no\" allowfullscreen=\"true\" webkitallowfullscreen=\"true\" mozallowfullscreen=\"true\" scrolling=\"no\" allow=\"cross-origin-isolated\"></iframe></div></center>",
       "judul": "Warriors of Fate",
       "kategori": "Adventure",
       "thumbUrl": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjgQp_Yo7yWBcgPf8IkkXOfha5O-JJdPm5cyQEvSxPsCK0fy8KPtn_gFAphUkp2YOZE-6NiPxTk_-dV9fvqYVdtYK-GAxpfIYRTtDOPaXpBBzDna8rsuzxmbDVK0V9qL0MU2NZ7V5rsUATxnXIaIn_js-UOre6RGT0-C8uBvSs0RPCeH2Sw66BbeGaDRZU/s1600/wofr1.png",
@@ -273,224 +492,6 @@
       "kategori": "Kuis Kelas",
       "thumbUrl": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhbZNCBE3jMnub17_A7rSEalQ5poV12xz6iAj9JbPLyF8Kr1LFf3tm0Xc2hvhPFII5ic8srVQwH9Ad9keqoRuzghUgSzqHb7adXz3VP1qLaCOAEQmSWa8WZqnSFo6fpSjTqPidZTQrX4Axp2qPT543N3_st7U2nhzzp9-MUWTZcU3CwtGc_8kWm97meVnw/s1600/Gemini_Generated_Image_vcr35xvcr35xvcr3.jpg",
       "updatedAt": 1797089084995
-    }
-  },
-  "mini": {
-    "-P8crDNgPqL_RWK2c2Jp": {
-      "createdAt": 1797055637179,
-      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/tangkap-buah.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
-      "judul": "Tangkap Buah",
-      "kategori": "Ketangkasan",
-      "thumbUrl": "https://www.wikihow.com/images/thumb/4/42/Grow-Osage-Oranges-Step-1.jpg/v4-460px-Grow-Osage-Oranges-Step-1.jpg",
-      "updatedAt": 1797087185095
-    },
-    "-P8cssqTgq526XM2ciR2": {
-      "createdAt": 1797056073265,
-      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/ketuk-hewan.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
-      "judul": "Ketuk Hewan",
-      "kategori": "Ketangkasan",
-      "thumbUrl": "https://www.wikihow.com/images/thumb/c/cd/Catch-Moles-Step-9-Version-2.jpg/v4-460px-Catch-Moles-Step-9-Version-2.jpg",
-      "updatedAt": 1797086788971
-    },
-    "-P8cu_ckoE1k0VfdsZBQ": {
-      "createdAt": 1797056518835,
-      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/balon-warna.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
-      "judul": "Balon Warna",
-      "kategori": "Ketangkasan",
-      "thumbUrl": "https://www.wikihow.com/images/thumb/7/7b/Pop-a-Balloon-Step-1.jpg/v4-459px-Pop-a-Balloon-Step-1.jpg",
-      "updatedAt": 1797086234865
-    },
-    "-P8cyIoy8phIsE8dhSYS": {
-      "createdAt": 1797057494773,
-      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/lari-dan-loncat.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
-      "judul": "Lari dan Loncat",
-      "kategori": "Ketangkasan",
-      "thumbUrl": "https://www.wikihow.com/images/thumb/8/86/Carry-a-Cat-Step-22.jpg/v4-460px-Carry-a-Cat-Step-22.jpg",
-      "updatedAt": 1797086842292
-    },
-    "-P8d38_7Bha8QZUHV4jT": {
-      "createdAt": 1797059025478,
-      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/jago-berhitung.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
-      "judul": "Jago Berhitung",
-      "kategori": "Logika",
-      "thumbUrl": "https://www.wikihow.com/images/f/fc/1425718-8.jpg",
-      "updatedAt": 1797086559158
-    },
-    "-P8d83TmOFocfgzIsR82": {
-      "createdAt": 1797060315577,
-      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/susun-kata.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
-      "judul": "Susun Kata",
-      "kategori": "Edukasi & Kata",
-      "thumbUrl": "https://www.wikihow.com/images/thumb/2/21/Solve-Anagrams-Effectively-Step-10.jpg/v4-460px-Solve-Anagrams-Effectively-Step-10.jpg",
-      "updatedAt": 1797087158279
-    },
-    "-P8d9HE6SMAZDOJIaTQV": {
-      "createdAt": 1797060633688,
-      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/kartu-kembar.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
-      "judul": "Kartu Kembar",
-      "kategori": "Daya Ingat",
-      "thumbUrl": "https://www.wikihow.com/images/thumb/2/26/Card-Games-for-2-People-Step-1.jpg/v4-460px-Card-Games-for-2-People-Step-1.jpg",
-      "updatedAt": 1797086659151
-    },
-    "-P8dBpNAVjjlM48_SoZb": {
-      "createdAt": 1797061301868,
-      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/pilah-sampah.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
-      "judul": "Pilah Sampah",
-      "kategori": "Edukasi & Kata",
-      "thumbUrl": "https://www.wikihow.com/images/thumb/d/da/Organize-a-Beach-Clean-Up-Step-7-Version-3.jpg/v4-460px-Organize-a-Beach-Clean-Up-Step-7-Version-3.jpg",
-      "updatedAt": 1797086984135
-    },
-    "-P8dDy-jH8lGdo0qnVl-": {
-      "createdAt": 1797061861524,
-      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/pilah-angka.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
-      "judul": "Pilah Angka",
-      "kategori": "Logika",
-      "thumbUrl": "https://www.wikihow.com/images/thumb/9/93/Teach-Recognition-of-Numbers-1-to-10-Step-4-Version-3.jpg/v4-460px-Teach-Recognition-of-Numbers-1-to-10-Step-4-Version-3.jpg",
-      "updatedAt": 1797086955595
-    },
-    "-P8dFRzfWXH3QBH0lav4": {
-      "createdAt": 1797062250555,
-      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/menyebrang-sungai.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
-      "judul": "Menyebrang Sungai",
-      "kategori": "Logika",
-      "thumbUrl": "https://www.wikihow.com/images/thumb/d/d1/Dam-a-River-Step-1-Version-2.jpg/v4-460px-Dam-a-River-Step-1-Version-2.jpg",
-      "updatedAt": 1797086929762
-    },
-    "-P8dGTG9RxfjLvNdgqaH": {
-      "createdAt": 1797062517921,
-      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/kasir-warung.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
-      "judul": "Kasir Warung",
-      "kategori": "Logika",
-      "thumbUrl": "https://www.wikihow.com/images/thumb/6/67/Become-a-Handbag-Designer-Step-17-Version-2.jpg/-crop-375-300-375px-nowatermark-Become-a-Handbag-Designer-Step-17-Version-2.jpg.webp",
-      "updatedAt": 1797086745814
-    },
-    "-P8dHrnl7prN9ZTLv99f": {
-      "createdAt": 1797062884699,
-      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/susun-cerita.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
-      "judul": "Susun Cerita",
-      "kategori": "Edukasi & Kata",
-      "thumbUrl": "https://www.wikihow.com/images/thumb/f/f4/Memorize-History-Lessons-Step-13-Version-2.jpg/v4-460px-Memorize-History-Lessons-Step-13-Version-2.jpg",
-      "updatedAt": 1797087103757
-    },
-    "-P8dIOkOabU7m-BZHRmo": {
-      "createdAt": 1797063023747,
-      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/ikuti-irama.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
-      "judul": "Ikuti Irama",
-      "kategori": "Daya Ingat",
-      "thumbUrl": "https://www.wikihow.com/images_en/thumb/d/df/Play-Simon-Says-Step-3-Version-4.jpg/v4-460px-Play-Simon-Says-Step-3-Version-4.jpg",
-      "updatedAt": 1797086701427
-    },
-    "-P8dNPfLdmOufaLcrRy5": {
-      "createdAt": 1797064338281,
-      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/cari-perbedaan.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
-      "judul": "Cari Perbedaan",
-      "kategori": "Ketangkasan",
-      "thumbUrl": "https://www.wikihow.com/images/thumb/d/dd/Get-a-Coin-Graded-Step-1-Version-2.jpg/v4-460px-Get-a-Coin-Graded-Step-1-Version-2.jpg",
-      "updatedAt": 1797086323397
-    },
-    "-P8dOFTVf1-vzzzsRCaH": {
-      "createdAt": 1797064558636,
-      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/jelajah-labirin.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
-      "judul": "Jelajah Labirin",
-      "kategori": "Edukasi & Kata",
-      "thumbUrl": "https://www.wikihow.com/images/thumb/3/36/Build-an-Escape-Room-Step-14.jpg/v4-460px-Build-an-Escape-Room-Step-14.jpg",
-      "updatedAt": 1797086605713
-    },
-    "-P8dSfCFZvPrCMc1roKF": {
-      "createdAt": 1797065716734,
-      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/cocokkan-bayangan.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
-      "judul": "Cocokkan Bayangan",
-      "kategori": "Ketangkasan",
-      "thumbUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdIB1xYCS5Of-qCbgrqLHqSGLSSbSutcDpyyxge2uB-pKWpv1PQuBmZEQ&s=10",
-      "updatedAt": 1797086397557
-    },
-    "-P8dVaZEAIHkJN3Pgmez": {
-      "createdAt": 1797066484191,
-      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/sambung-pipa.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
-      "judul": "Sambung Pipa",
-      "kategori": "Logika",
-      "thumbUrl": "https://www.wikihow.com/images/thumb/b/b6/Glue-PVC-Pipe-Step-5.jpg/v4-460px-Glue-PVC-Pipe-Step-5.jpg",
-      "updatedAt": 1797087005566
-    },
-    "-P8dXr37TggSlBLyUsqf": {
-      "createdAt": 1797067076068,
-      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/habitat-hewan.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
-      "judul": "Habitat Hewan",
-      "kategori": "Edukasi & Kata",
-      "thumbUrl": "https://www.wikihow.com/images/thumb/b/b5/Types-of-Monkeys-Step-19-Version-2.jpg/v4-460px-Types-of-Monkeys-Step-19-Version-2.jpg",
-      "updatedAt": 1797086469741
-    },
-    "-P8ewPbGF_ahx2RYdTzn": {
-      "createdAt": 1797090552712,
-      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/lompat-ke-langit.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
-      "judul": "Lompat ke Langit",
-      "kategori": "Strategi",
-      "thumbUrl": "https://www.wikihow.com/images/thumb/8/83/Identify-a-Li-Hua-Cat-Step-12.jpg/aid8661991-v4-1200px-Identify-a-Li-Hua-Cat-Step-12.jpg",
-      "updatedAt": 1797124007157
-    },
-    "-P8exM7io7DpClEl_PJ4": {
-      "createdAt": 1797090800562,
-      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/catur.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
-      "judul": "Catur",
-      "kategori": "Strategi",
-      "thumbUrl": "https://www.wikihow.com/images/thumb/3/39/Win-Chess-Openings_-Playing-Black-Step-1-Version-3.jpg/v4-460px-Win-Chess-Openings_-Playing-Black-Step-1-Version-3.jpg",
-      "updatedAt": 1797123728988
-    },
-    "-P8exfftcWxSw1np2HGe": {
-      "createdAt": 1797090884605,
-      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/sudoku.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
-      "judul": "Sudoku",
-      "kategori": "Strategi",
-      "thumbUrl": "https://www.wikihow.com/images/thumb/5/52/Solve-3x3-Sudoku-Puzzle-Step-10.jpg/v4-1200px-Solve-3x3-Sudoku-Puzzle-Step-10.jpg",
-      "updatedAt": 1797124131559
-    },
-    "-P8eypSLMSLqcATmh8ok": {
-      "createdAt": 1797091186784,
-      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/cocokkan-3-ubin.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
-      "judul": "Cocokkan 3 Ubin",
-      "kategori": "Strategi",
-      "thumbUrl": "https://www.wikihow.com/images_en/thumb/b/bb/Play-Candy-Crush-Saga-Step-5-Version-2.jpg/v4-460px-Play-Candy-Crush-Saga-Step-5-Version-2.jpg",
-      "updatedAt": 1797123767516
-    },
-    "-P8f15TMm_EmNWUPBUyQ": {
-      "createdAt": 1797092042955,
-      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/solitaire.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
-      "judul": "Solitaire",
-      "kategori": "Strategi",
-      "thumbUrl": "https://www.wikihow.com/images_en/thumb/b/b4/Play-Solitaire-Step-4-Version-6.jpg/v4-460px-Play-Solitaire-Step-4-Version-6.jpg",
-      "updatedAt": 1797124107077
-    },
-    "-P8f2cNW6yIcdiD_6ccu": {
-      "createdAt": 1797092443984,
-      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/blok-menara.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
-      "judul": "Blok Menara",
-      "kategori": "Strategi",
-      "thumbUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS11DhlGsAdxgx1WDRBvPXUPP9MZAsNF7MnLj9FMIiF6nsDLMMaKmM-YDs&s=10",
-      "updatedAt": 1797123701651
-    },
-    "-P8f3mSOC-Hq6mIIbpkD": {
-      "createdAt": 1797092747407,
-      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/ular-kereta-kucing.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
-      "judul": "Ular Kereta Kucing",
-      "kategori": "Strategi",
-      "thumbUrl": "https://www.wikihow.com/images/thumb/b/bd/Play-Slither.io-Step-11.jpg/-crop-342-184-245px-Play-Slither.io-Step-11.jpg",
-      "updatedAt": 1797124218984
-    },
-    "-P8f5ReE7T55j5HpPxuE": {
-      "createdAt": 1797093182422,
-      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/puzzle-geser.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
-      "judul": "Puzzle Geser",
-      "kategori": "Strategi",
-      "thumbUrl": "https://www.wikihow.com/images/thumb/1/1e/Solve-a-3-by-3-Slide-Puzzle-Step-2.jpg/v4-460px-Solve-a-3-by-3-Slide-Puzzle-Step-2.jpg",
-      "updatedAt": 1797124050866
-    },
-    "-P8fD-kihErsytUjWXJW": {
-      "createdAt": 1797095165335,
-      "htmlCode": "<div style=\"position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000;\">\n  <iframe src=\"https://neopedia-games.neokusa.workers.dev/mini/gabungkan-kucing.html\" style=\"width:100%;height:100%;border:0;display:block;\" allow=\"autoplay; fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>\n</div>",
-      "judul": "Gabungkan Kucing",
-      "kategori": "Strategi",
-      "thumbUrl": "https://www.wikihow.com/images/thumb/d/d9/Draw-a-Cat-Step-21-Version-4.jpg/v4-1200px-Draw-a-Cat-Step-21-Version-4.jpg",
-      "updatedAt": 1797123905203
     }
   }
 }

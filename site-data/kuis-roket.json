@@ -1,1102 +1,1105 @@
 {
-  "-P8twpSDo2aKq3G9f2Dd": {
-    "jawaban": "A. Jupiter",
-    "pertanyaan": "Planet terbesar di tata surya kita adalah?",
-    "pilihan": [
-      "A. Jupiter",
-      "B. Uranus",
-      "C. Neptunus",
-      "D. Saturnus"
-    ],
-    "updatedAt": 1797342320040
-  },
-  "-P8twpSED3Zqpq90QGTu": {
-    "jawaban": "C. Penguapan",
-    "pertanyaan": "Proses perubahan air menjadi uap disebut?",
-    "pilihan": [
-      "A. Sublimasi",
-      "B. Presipitasi",
-      "C. Penguapan",
-      "D. Kondensasi"
-    ],
-    "updatedAt": 1797342320040
-  },
-  "-P8twpSED3Zqpq90QGTv": {
-    "jawaban": "A. Bandung",
-    "pertanyaan": "Ibukota provinsi Jawa Barat adalah?",
-    "pilihan": [
-      "A. Bandung",
-      "B. Surabaya",
-      "C. Semarang",
-      "D. Yogyakarta"
-    ],
-    "updatedAt": 1797342320040
-  },
-  "-P8twpSED3Zqpq90QGTw": {
-    "jawaban": "B. Kangguru",
-    "pertanyaan": "Hewan berikut yang termasuk mamalia adalah?",
-    "pilihan": [
-      "A. Kadal",
-      "B. Kangguru",
-      "C. Ayam",
-      "D. Ikan"
-    ],
-    "updatedAt": 1797342320040
-  },
-  "-P8twpSED3Zqpq90QGTx": {
-    "jawaban": "A. Konduktor",
-    "pertanyaan": "Benda yang dapat menghantarkan listrik disebut?",
-    "pilihan": [
-      "A. Konduktor",
-      "B. Resistor",
-      "C. Isolator",
-      "D. Semikonduktor"
-    ],
-    "updatedAt": 1797342320040
-  },
-  "-P8twpSED3Zqpq90QGTy": {
-    "jawaban": "C. Andrea Hirata",
-    "pertanyaan": "Penulis buku \"Laskar Pelangi\" adalah?",
-    "pilihan": [
-      "A. Tere Liye",
-      "B. Habiburrahman El Shirazy",
-      "C. Andrea Hirata",
-      "D. Dewi Lestari"
-    ],
-    "updatedAt": 1797342320040
-  },
-  "-P8twpSED3Zqpq90QGTz": {
-    "jawaban": "D. Bintang",
-    "pertanyaan": "Simbol negara Indonesia pada bendera adalah?",
-    "pilihan": [
-      "A. Bulan",
-      "B. Garis",
-      "C. Lingkaran",
-      "D. Bintang"
-    ],
-    "updatedAt": 1797342320040
-  },
-  "-P8twpSFUl1ALkvPsdvF": {
-    "jawaban": "B. Bahasa Indonesia",
-    "pertanyaan": "Bahasa resmi negara Indonesia adalah?",
-    "pilihan": [
-      "A. Bahasa Melayu",
-      "B. Bahasa Indonesia",
-      "C. Bahasa Sunda",
-      "D. Bahasa Jawa"
-    ],
-    "updatedAt": 1797342320040
-  },
-  "-P8twpSFUl1ALkvPsdvG": {
-    "jawaban": "D. Gamelan",
-    "pertanyaan": "Alat musik tradisional yang berasal dari Bali adalah?",
-    "pilihan": [
-      "A. Angklung",
-      "B. Kulintang",
-      "C. Sasando",
-      "D. Gamelan"
-    ],
-    "updatedAt": 1797342320040
-  },
-  "-P8twpSFUl1ALkvPsdvH": {
-    "jawaban": "B. Fotosintesis",
-    "pertanyaan": "Proses tumbuhan menghasilkan makanan disebut?",
-    "pilihan": [
-      "A. Transpirasi",
-      "B. Fotosintesis",
-      "C. Fermentasi",
-      "D. Respirasi"
-    ],
-    "updatedAt": 1797342320040
-  },
-  "-P8twpSFUl1ALkvPsdvI": {
-    "jawaban": "C. Kalimantan",
-    "pertanyaan": "Pulau terbesar di Indonesia adalah?",
-    "pilihan": [
-      "A. Jawa",
-      "B. Sumatra",
-      "C. Kalimantan",
-      "D. Sulawesi"
-    ],
-    "updatedAt": 1797342320040
-  },
-  "-P8twpSFUl1ALkvPsdvJ": {
-    "jawaban": "D. Meter",
-    "pertanyaan": "Satuan ukuran panjang dalam sistem metrik adalah?",
-    "pilihan": [
-      "A. Liter",
-      "B. Sekon",
-      "C. Kilogram",
-      "D. Meter"
-    ],
-    "updatedAt": 1797342320040
-  },
-  "-P8twpSFUl1ALkvPsdvK": {
-    "jawaban": "B. Malin Kundang",
-    "pertanyaan": "Tokoh utama dalam cerita rakyat \"Malin Kundang\" adalah?",
-    "pilihan": [
-      "A. Bawang Merah",
-      "B. Malin Kundang",
-      "C. Sangkuriang",
-      "D. Timun Mas"
-    ],
-    "updatedAt": 1797342320040
-  },
-  "-P8twpSFUl1ALkvPsdvL": {
-    "jawaban": "A. Kelelawar",
-    "pertanyaan": "Hewan yang dapat terbang namun bukan burung adalah?",
-    "pilihan": [
-      "A. Kelelawar",
-      "B. Ular",
-      "C. Laba-laba",
-      "D. Kupu-kupu"
-    ],
-    "updatedAt": 1797342320040
-  },
-  "-P8twpSFUl1ALkvPsdvM": {
-    "jawaban": "B. Rupiah",
-    "pertanyaan": "Mata uang resmi Indonesia adalah?",
-    "pilihan": [
-      "A. Yen",
-      "B. Rupiah",
-      "C. Dollar",
-      "D. Euro"
-    ],
-    "updatedAt": 1797342320040
-  },
-  "-P8twpSFUl1ALkvPsdvN": {
-    "jawaban": "A. Meleleh",
-    "pertanyaan": "Proses perubahan padat menjadi cair disebut?",
-    "pilihan": [
-      "A. Meleleh",
-      "B. Membeku",
-      "C. Menguap",
-      "D. Mengembun"
-    ],
-    "updatedAt": 1797342320040
-  },
-  "-P8twpSFUl1ALkvPsdvO": {
-    "jawaban": "D. Tari Piring",
-    "pertanyaan": "Tarian tradisional dari Sumatera Barat yang terkenal adalah?",
-    "pilihan": [
-      "A. Tari Kecak",
-      "B. Tari Saman",
-      "C. Tari Jaipong",
-      "D. Tari Piring"
-    ],
-    "updatedAt": 1797342320040
-  },
-  "-P8twpSFUl1ALkvPsdvP": {
-    "jawaban": "A. Satelit",
-    "pertanyaan": "Benda langit yang mengelilingi bumi disebut?",
-    "pilihan": [
-      "A. Satelit",
-      "B. Bintang",
-      "C. Planet",
-      "D. Asteroid"
-    ],
-    "updatedAt": 1797342320040
-  },
-  "-P8twpSFUl1ALkvPsdvQ": {
-    "jawaban": "A. Penanaman",
-    "pertanyaan": "Kegiatan menanam bibit di lahan pertanian disebut?",
-    "pilihan": [
-      "A. Penanaman",
-      "B. Pemupukan",
-      "C. Penyiraman",
-      "D. Pemanenan"
-    ],
-    "updatedAt": 1797342320040
-  },
-  "-P8twpSFUl1ALkvPsdvR": {
-    "jawaban": "B. Jawa",
-    "pertanyaan": "Suku bangsa terbesar di Indonesia adalah?",
-    "pilihan": [
-      "A. Batak",
-      "B. Jawa",
-      "C. Sunda",
-      "D. Minangkabau"
-    ],
-    "updatedAt": 1797342320040
-  },
-  "-P8twv0iZAmiVdWGKE90": {
-    "jawaban": "D. Bakteri",
-    "pertanyaan": "Makhluk hidup terkecil yang hanya dapat dilihat dengan mikroskop adalah?",
-    "pilihan": [
-      "A. Cacing",
-      "B. Kupu-kupu",
-      "C. Katak",
-      "D. Bakteri"
-    ],
-    "updatedAt": 1797342342857
-  },
-  "-P8twv0iZAmiVdWGKE91": {
-    "jawaban": "A. Merkurius",
-    "pertanyaan": "Planet terdekat dengan Matahari adalah?",
-    "pilihan": [
-      "A. Merkurius",
-      "B. Jupiter",
-      "C. Venus",
-      "D. Mars"
-    ],
-    "updatedAt": 1797342342857
-  },
-  "-P8twv0jGM2Puynw6LQu": {
-    "jawaban": "B. Sinar matahari",
-    "pertanyaan": "Cahaya matahari yang sampai ke Bumi disebut?",
-    "pilihan": [
-      "A. Cahaya ultraviolet",
-      "B. Sinar matahari",
-      "C. Energi panas",
-      "D. Radiasi"
-    ],
-    "updatedAt": 1797342342857
-  },
-  "-P8twv0jGM2Puynw6LQv": {
-    "jawaban": "B. Gaya gravitasi",
-    "pertanyaan": "Gaya yang membuat benda jatuh ke tanah disebut?",
-    "pilihan": [
-      "A. Gaya magnet",
-      "B. Gaya gravitasi",
-      "C. Gaya sentrifugal",
-      "D. Gaya gesek"
-    ],
-    "updatedAt": 1797342342857
-  },
-  "-P8twv0jGM2Puynw6LQw": {
-    "jawaban": "D. Bunga",
-    "pertanyaan": "Bagian tumbuhan yang menghasilkan biji adalah?",
-    "pilihan": [
-      "A. Batang",
-      "B. Akar",
-      "C. Daun",
-      "D. Bunga"
-    ],
-    "updatedAt": 1797342342857
-  },
-  "-P8twv0jGM2Puynw6LQx": {
-    "jawaban": "A. Termometer",
-    "pertanyaan": "Alat yang digunakan untuk mengukur suhu udara adalah?",
-    "pilihan": [
-      "A. Termometer",
-      "B. Barometer",
-      "C. Pencacah",
-      "D. Higrometer"
-    ],
-    "updatedAt": 1797342342857
-  },
-  "-P8twv0jGM2Puynw6LQy": {
-    "jawaban": "B. Panel surya",
-    "pertanyaan": "Energi matahari dapat diubah menjadi listrik dengan alat apa?",
-    "pilihan": [
-      "A. Generator",
-      "B. Panel surya",
-      "C. Baterai",
-      "D. Kincir angin"
-    ],
-    "updatedAt": 1797342342857
-  },
-  "-P8twv0jGM2Puynw6LQz": {
-    "jawaban": "C. Amfibi",
-    "pertanyaan": "Makhluk hidup yang dapat hidup di air dan darat disebut?",
-    "pilihan": [
-      "A. Mamalia",
-      "B. Ikan",
-      "C. Amfibi",
-      "D. Reptil"
-    ],
-    "updatedAt": 1797342342857
-  },
-  "-P8twv0jGM2Puynw6LR-": {
-    "jawaban": "D. Saturnus",
-    "pertanyaan": "Planet yang memiliki cincin paling jelas terlihat dari Bumi adalah?",
-    "pilihan": [
-      "A. Jupiter",
-      "B. Neptunus",
-      "C. Uranus",
-      "D. Saturnus"
-    ],
-    "updatedAt": 1797342342857
-  },
-  "-P8twv0jGM2Puynw6LR0": {
-    "jawaban": "B. Gaya dorong",
-    "pertanyaan": "Gaya yang membuat benda meluncur pada permukaan licin disebut?",
-    "pilihan": [
-      "A. Gaya gesek",
-      "B. Gaya dorong",
-      "C. Gaya magnet",
-      "D. Gaya gravitasi"
-    ],
-    "updatedAt": 1797342342857
-  },
-  "-P8twv0jGM2Puynw6LR1": {
-    "jawaban": "A. Jantung",
-    "pertanyaan": "Bagian tubuh manusia yang berfungsi memompa darah adalah?",
-    "pilihan": [
-      "A. Jantung",
-      "B. Hati",
-      "C. Paru-paru",
-      "D. Ginjal"
-    ],
-    "updatedAt": 1797342342857
-  },
-  "-P8twv0jGM2Puynw6LR2": {
-    "jawaban": "A. Membeku",
-    "pertanyaan": "Proses perubahan air menjadi es disebut?",
-    "pilihan": [
-      "A. Membeku",
-      "B. Meleleh",
-      "C. Mendidih",
-      "D. Menyublim"
-    ],
-    "updatedAt": 1797342342857
-  },
-  "-P8twv0jGM2Puynw6LR3": {
-    "jawaban": "B. Konsumen",
-    "pertanyaan": "Makhluk hidup yang tidak dapat membuat makanan sendiri disebut?",
-    "pilihan": [
-      "A. Pengurai",
-      "B. Konsumen",
-      "C. Fotosintesis",
-      "D. Produsen"
-    ],
-    "updatedAt": 1797342342857
-  },
-  "-P8twv0jGM2Puynw6LR4": {
-    "jawaban": "D. Matahari",
-    "pertanyaan": "Sumber energi yang tidak akan habis selama manusia hidup adalah?",
-    "pilihan": [
-      "A. Batu bara",
-      "B. Minyak bumi",
-      "C. Gas alam",
-      "D. Matahari"
-    ],
-    "updatedAt": 1797342342857
-  },
-  "-P8twv0jGM2Puynw6LR5": {
-    "jawaban": "D. Venus",
-    "pertanyaan": "Planet yang memiliki hari terpanjang dibandingkan rotasinya adalah?",
-    "pilihan": [
-      "A. Merkurius",
-      "B. Mars",
-      "C. Jupiter",
-      "D. Venus"
-    ],
-    "updatedAt": 1797342342857
-  },
-  "-P8twv0jGM2Puynw6LR6": {
-    "jawaban": "C. Lampu pijar",
-    "pertanyaan": "Alat yang mengubah energi listrik menjadi cahaya disebut?",
-    "pilihan": [
-      "A. Generator",
-      "B. Baterai",
-      "C. Lampu pijar",
-      "D. Motor"
-    ],
-    "updatedAt": 1797342342857
-  },
-  "-P8twv0jGM2Puynw6LR7": {
-    "jawaban": "A. Akar",
-    "pertanyaan": "Bagian tumbuhan yang menyerap air dan nutrisi dari tanah adalah?",
-    "pilihan": [
-      "A. Akar",
-      "B. Daun",
-      "C. Batang",
-      "D. Bunga"
-    ],
-    "updatedAt": 1797342342857
-  },
-  "-P8twv0jGM2Puynw6LR8": {
-    "jawaban": "C. Gaya magnet",
-    "pertanyaan": "Gaya yang menarik logam ke magnet disebut?",
-    "pilihan": [
-      "A. Gaya listrik",
-      "B. Gaya gesek",
-      "C. Gaya magnet",
-      "D. Gaya gravitasi"
-    ],
-    "updatedAt": 1797342342857
-  },
-  "-P8twv0jGM2Puynw6LR9": {
-    "jawaban": "A. Energi potensial",
-    "pertanyaan": "Energi yang dimiliki benda karena posisinya di atas tanah disebut?",
-    "pilihan": [
-      "A. Energi potensial",
-      "B. Energi kinetik",
-      "C. Energi listrik",
-      "D. Energi panas"
-    ],
-    "updatedAt": 1797342342857
-  },
-  "-P8twv0jGM2Puynw6LRA": {
-    "jawaban": "A. Neptunus",
-    "pertanyaan": "Planet paling jauh dari Matahari di tata surya kita adalah?",
-    "pilihan": [
-      "A. Neptunus",
-      "B. Saturnus",
-      "C. Jupiter",
-      "D. Uranus"
-    ],
-    "updatedAt": 1797342342857
-  },
-  "-P8twzyHmjt5oqmbWSZn": {
-    "jawaban": "B. Jakarta",
-    "pertanyaan": "Ibu kota Indonesia terletak di kota mana?",
-    "pilihan": [
-      "A. Bandung",
-      "B. Jakarta",
-      "C. Medan",
-      "D. Surabaya"
-    ],
-    "updatedAt": 1797342363116
-  },
-  "-P8twzyIJbgVNfLz3osu": {
-    "jawaban": "C. Merapi",
-    "pertanyaan": "Gunung berapi yang aktif di Pulau Jawa dan sering mengerucut adalah?",
-    "pilihan": [
-      "A. Rinjani",
-      "B. Semeru",
-      "C. Merapi",
-      "D. Bromo"
-    ],
-    "updatedAt": 1797342363117
-  },
-  "-P8twzyIJbgVNfLz3osv": {
-    "jawaban": "B. Mahakam",
-    "pertanyaan": "Sungai terpanjang di Indonesia berasal dari?",
-    "pilihan": [
-      "A. Musi",
-      "B. Mahakam",
-      "C. Kapuas",
-      "D. Citarum"
-    ],
-    "updatedAt": 1797342363117
-  },
-  "-P8twzyIJbgVNfLz3osw": {
-    "jawaban": "B. 17 Agustus 1945",
-    "pertanyaan": "Hari kemerdekaan Indonesia diperingati pada tanggal berapa?",
-    "pilihan": [
-      "A. 1 Juni 1946",
-      "B. 17 Agustus 1945",
-      "C. 4 November 1945",
-      "D. 30 September 1945"
-    ],
-    "updatedAt": 1797342363117
-  },
-  "-P8twzyIJbgVNfLz3osx": {
-    "jawaban": "C. Ki Hajar Dewantara",
-    "pertanyaan": "Pahlawan nasional yang dikenal dengan julukan \"Paman Pahlawan\"?",
-    "pilihan": [
-      "A. Soekarno",
-      "B. Hatta",
-      "C. Ki Hajar Dewantara",
-      "D. Raden Patah"
-    ],
-    "updatedAt": 1797342363117
-  },
-  "-P8twzyIJbgVNfLz3osy": {
-    "jawaban": "A. Sutan Sjahrir",
-    "pertanyaan": "Salah satu tokoh yang memimpin pergerakan Sumpah Pemuda adalah?",
-    "pilihan": [
-      "A. Sutan Sjahrir",
-      "B. Hatta",
-      "C. Soekarno",
-      "D. J. Habibie"
-    ],
-    "updatedAt": 1797342363117
-  },
-  "-P8twzyIJbgVNfLz3osz": {
-    "jawaban": "C. Kendang",
-    "pertanyaan": "Alat musik tradisional Indonesia yang dimainkan dengan memukul kulit adalah?",
-    "pilihan": [
-      "A. Gamelan",
-      "B. Suling",
-      "C. Kendang",
-      "D. Angklung"
-    ],
-    "updatedAt": 1797342363117
-  },
-  "-P8twzyIJbgVNfLz3ot-": {
-    "jawaban": "D. Kecak",
-    "pertanyaan": "Tari tradisional Bali yang menggambarkan perang antara dewa dan setan adalah?",
-    "pilihan": [
-      "A. Gambyong",
-      "B. Barong",
-      "C. Legong",
-      "D. Kecak"
-    ],
-    "updatedAt": 1797342363117
-  },
-  "-P8twzyIJbgVNfLz3ot0": {
-    "jawaban": "D. Rendang",
-    "pertanyaan": "Kuliner khas Sumatera Barat yang terkenal dengan kuah santan dan daging kambing adalah?",
-    "pilihan": [
-      "A. Ayam Bakar",
-      "B. Sate Padang",
-      "C. Nasi Padang",
-      "D. Rendang"
-    ],
-    "updatedAt": 1797342363117
-  },
-  "-P8twzyIJbgVNfLz3ot1": {
-    "jawaban": "A. Jawa Timur",
-    "pertanyaan": "Provinsi yang memiliki jumlah penduduk terbanyak di Indonesia?",
-    "pilihan": [
-      "A. Jawa Timur",
-      "B. Jawa Tengah",
-      "C. Jawa Barat",
-      "D. DKI Jakarta"
-    ],
-    "updatedAt": 1797342363117
-  },
-  "-P8twzyIJbgVNfLz3ot2": {
-    "jawaban": "D. Peta Straits",
-    "pertanyaan": "Peta Indonesia yang menunjukkan 17 pulau utama sering disebut?",
-    "pilihan": [
-      "A. Peta Riau",
-      "B. Peta Klasik",
-      "C. Peta Kompas",
-      "D. Peta Straits"
-    ],
-    "updatedAt": 1797342363117
-  },
-  "-P8twzyIJbgVNfLz3ot3": {
-    "jawaban": "B. Merah",
-    "pertanyaan": "Warna utama bendera Indonesia?",
-    "pilihan": [
-      "A. Hijau",
-      "B. Merah",
-      "C. Putih",
-      "D. Biru"
-    ],
-    "updatedAt": 1797342363117
-  },
-  "-P8twzyIJbgVNfLz3ot4": {
-    "jawaban": "B. Pembebasan dari Jepang",
-    "pertanyaan": "Salah satu peristiwa penting dalam sejarah Indonesia pada 1945 adalah?",
-    "pilihan": [
-      "A. Perjanjian Renville",
-      "B. Pembebasan dari Jepang",
-      "C. Perjanjian Linggadjati",
-      "D. Perjanjian Linggadjati"
-    ],
-    "updatedAt": 1797342363117
-  },
-  "-P8twzyIJbgVNfLz3ot5": {
-    "jawaban": "A. Kutai",
-    "pertanyaan": "Nama kerajaan Islam pertama di Indonesia?",
-    "pilihan": [
-      "A. Kutai",
-      "B. Sriwijaya",
-      "C. Majapahit",
-      "D. Mataram"
-    ],
-    "updatedAt": 1797342363117
-  },
-  "-P8twzyJvMvXps7gR0hR": {
-    "jawaban": "A. Dani",
-    "pertanyaan": "Suku bangsa yang tinggal di Pulau Papua dikenal dengan nama?",
-    "pilihan": [
-      "A. Dani",
-      "B. Bugis",
-      "C. Dayak",
-      "D. Batak"
-    ],
-    "updatedAt": 1797342363117
-  },
-  "-P8twzyJvMvXps7gR0hS": {
-    "jawaban": "B. Joran bambu",
-    "pertanyaan": "Alat pemancing tradisional yang terbuat dari bambu dan tali disebut?",
-    "pilihan": [
-      "A. Joran kayu",
-      "B. Joran bambu",
-      "C. Umpan",
-      "D. Joran"
-    ],
-    "updatedAt": 1797342363117
-  },
-  "-P8twzyJvMvXps7gR0hT": {
-    "jawaban": "D. Pembuatan",
-    "pertanyaan": "Kegiatan mengolah hasil bumi menjadi produk jadi di desa disebut?",
-    "pilihan": [
-      "A. Pertanian",
-      "B. Perkebunan",
-      "C. Perdagangan",
-      "D. Pembuatan"
-    ],
-    "updatedAt": 1797342363117
-  },
-  "-P8twzyJvMvXps7gR0hU": {
-    "jawaban": "A. Surabaya",
-    "pertanyaan": "Kota pelabuhan terbesar di Indonesia adalah?",
-    "pilihan": [
-      "A. Surabaya",
-      "B. Batam",
-      "C. Tanjung Priok",
-      "D. Makassar"
-    ],
-    "updatedAt": 1797342363117
-  },
-  "-P8twzyJvMvXps7gR0hV": {
-    "jawaban": "B. Menari",
-    "pertanyaan": "Kegiatan menampilkan cerita rakyat melalui gerak tubuh disebut?",
-    "pilihan": [
-      "A. Menulis",
-      "B. Menari",
-      "C. Memakai",
-      "D. Menyanyi"
-    ],
-    "updatedAt": 1797342363117
-  },
-  "-P8tx-tIf1f3C7EaD6QS": {
-    "jawaban": "A. Pantai Parangtritis",
-    "pertanyaan": "Pantai yang terkenal dengan pasir putihnya di Yogyakarta adalah...",
-    "pilihan": [
-      "A. Pantai Parangtritis",
-      "B. Pantai Losari",
-      "C. Pantai Kuta",
-      "D. Pantai Sanur"
-    ],
-    "updatedAt": 1797342366894
-  },
-  "-P8tx2mJXyqUBXEqIBRH": {
-    "jawaban": "D. 180",
-    "pertanyaan": "Hasil dari 15 x 12 adalah...",
-    "pilihan": [
-      "A. 200",
-      "B. 170",
-      "C. 190",
-      "D. 180"
-    ],
-    "updatedAt": 1797342378734
-  },
-  "-P8tx2mJXyqUBXEqIBRI": {
-    "jawaban": "A. 1",
-    "pertanyaan": "Nilai dari 3/4 + 1/4 adalah...",
-    "pilihan": [
-      "A. 1",
-      "B. 4/8",
-      "C. 1/8",
-      "D. 2"
-    ],
-    "updatedAt": 1797342378734
-  },
-  "-P8tx2mJXyqUBXEqIBRJ": {
-    "jawaban": "D. 50 cm²",
-    "pertanyaan": "Sebuah persegi panjang memiliki panjang 10 cm dan lebar 5 cm. Luas bidang tersebut adalah...",
-    "pilihan": [
-      "A. 30 cm²",
-      "B. 100 cm²",
-      "C. 15 cm²",
-      "D. 50 cm²"
-    ],
-    "updatedAt": 1797342378734
-  },
-  "-P8tx2mJXyqUBXEqIBRK": {
-    "jawaban": "B. 30",
-    "pertanyaan": "Hasil pembagian 240 dibagi 8 adalah...",
-    "pilihan": [
-      "A. 50",
-      "B. 30",
-      "C. 40",
-      "D. 20"
-    ],
-    "updatedAt": 1797342378734
-  },
-  "-P8tx2mJXyqUBXEqIBRL": {
-    "jawaban": "C. 3/6",
-    "pertanyaan": "Pecahan senilai dengan 1/2 adalah...",
-    "pilihan": [
-      "A. 4/6",
-      "B. 5/6",
-      "C. 3/6",
-      "D. 2/5"
-    ],
-    "updatedAt": 1797342378734
-  },
-  "-P8tx2mJXyqUBXEqIBRM": {
-    "jawaban": "B. 21 cm",
-    "pertanyaan": "Keliling segitiga sama sisi dengan sisi 7 cm adalah...",
-    "pilihan": [
-      "A. 14 cm",
-      "B. 21 cm",
-      "C. 49 cm",
-      "D. 70 cm"
-    ],
-    "updatedAt": 1797342378735
-  },
-  "-P8tx2mJXyqUBXEqIBRN": {
-    "jawaban": "A. 105",
-    "pertanyaan": "Hasil dari 250 - 145 adalah...",
-    "pilihan": [
-      "A. 105",
-      "B. 95",
-      "C. 125",
-      "D. 115"
-    ],
-    "updatedAt": 1797342378735
-  },
-  "-P8tx2mJXyqUBXEqIBRO": {
-    "jawaban": "C. 1/2",
-    "pertanyaan": "Pecahan 5/10 jika disederhanakan menjadi...",
-    "pilihan": [
-      "A. 2/5",
-      "B. 1/5",
-      "C. 1/2",
-      "D. 3/5"
-    ],
-    "updatedAt": 1797342378735
-  },
-  "-P8tx2mJXyqUBXEqIBRP": {
-    "jawaban": "A. 36 cm²",
-    "pertanyaan": "Luas persegi dengan panjang sisi 6 cm adalah...",
-    "pilihan": [
-      "A. 36 cm²",
-      "B. 48 cm²",
-      "C. 24 cm²",
-      "D. 12 cm²"
-    ],
-    "updatedAt": 1797342378735
-  },
-  "-P8tx2mJXyqUBXEqIBRQ": {
-    "jawaban": "B. 63",
-    "pertanyaan": "Hasil dari 7 x 9 adalah...",
-    "pilihan": [
-      "A. 72",
-      "B. 63",
-      "C. 56",
-      "D. 64"
-    ],
-    "updatedAt": 1797342378735
-  },
-  "-P8tx2mJXyqUBXEqIBRR": {
-    "jawaban": "C. 5/4",
-    "pertanyaan": "Pecahan campuran 1 1/4 jika diubah menjadi pecahan biasa adalah...",
-    "pilihan": [
-      "A. 4/5",
-      "B. 1/4",
-      "C. 5/4",
-      "D. 3/4"
-    ],
-    "updatedAt": 1797342378735
-  },
-  "-P8tx2mJXyqUBXEqIBRS": {
-    "jawaban": "B. 31,4 cm",
-    "pertanyaan": "Keliling lingkaran dengan diameter 10 cm (π = 3,14) adalah...",
-    "pilihan": [
-      "A. 157 cm",
-      "B. 31,4 cm",
-      "C. 62,8 cm",
-      "D. 78,5 cm"
-    ],
-    "updatedAt": 1797342378735
-  },
-  "-P8tx2mJXyqUBXEqIBRT": {
-    "jawaban": "A. 100",
-    "pertanyaan": "Hasil dari 45 + 55 adalah...",
-    "pilihan": [
-      "A. 100",
-      "B. 80",
-      "C. 110",
-      "D. 90"
-    ],
-    "updatedAt": 1797342378735
-  },
-  "-P8tx2mJXyqUBXEqIBRU": {
-    "jawaban": "C. 4/5",
-    "pertanyaan": "Pecahan yang lebih besar dari 3/5 adalah...",
-    "pilihan": [
-      "A. 2/5",
-      "B. 3/10",
-      "C. 4/5",
-      "D. 1/5"
-    ],
-    "updatedAt": 1797342378735
-  },
-  "-P8tx2mJXyqUBXEqIBRV": {
-    "jawaban": "D. 20 cm²",
-    "pertanyaan": "Luas segitiga dengan alas 8 cm dan tinggi 5 cm adalah...",
-    "pilihan": [
-      "A. 65 cm²",
-      "B. 40 cm²",
-      "C. 13 cm²",
-      "D. 20 cm²"
-    ],
-    "updatedAt": 1797342378735
-  },
-  "-P8tx2mJXyqUBXEqIBRW": {
-    "jawaban": "C. 100",
-    "pertanyaan": "Hasil dari 500 : 5 adalah...",
-    "pilihan": [
-      "A. 150",
-      "B. 200",
-      "C. 100",
-      "D. 50"
-    ],
-    "updatedAt": 1797342378735
-  },
-  "-P8tx2mJXyqUBXEqIBRX": {
-    "jawaban": "D. 20",
-    "pertanyaan": "Pecahan 1/3 dari 60 adalah...",
-    "pilihan": [
-      "A. 10",
-      "B. 40",
-      "C. 30",
-      "D. 20"
-    ],
-    "updatedAt": 1797342378735
-  },
-  "-P8tx2mJXyqUBXEqIBRY": {
-    "jawaban": "B. 20 cm",
-    "pertanyaan": "Keliling persegi dengan sisi 5 cm adalah...",
-    "pilihan": [
-      "A. 10 cm",
-      "B. 20 cm",
-      "C. 25 cm",
-      "D. 15 cm"
-    ],
-    "updatedAt": 1797342378735
-  },
-  "-P8tx2mJXyqUBXEqIBRZ": {
-    "jawaban": "B. 144",
-    "pertanyaan": "Hasil dari 12 x 12 adalah...",
-    "pilihan": [
-      "A. 124",
-      "B. 144",
-      "C. 142",
-      "D. 122"
-    ],
-    "updatedAt": 1797342378735
-  },
-  "-P8tx2mK9vCXeIe2Jphy": {
-    "jawaban": "A. 1/4",
-    "pertanyaan": "Pecahan setara dengan 2/8 adalah...",
-    "pilihan": [
-      "A. 1/4",
-      "B. 1/8",
-      "C. 1/2",
-      "D. 3/4"
-    ],
-    "updatedAt": 1797342378735
-  },
-  "-P8tx5_thLyLPbU2IJQZ": {
-    "jawaban": "A. Nama diri",
-    "pertanyaan": "Huruf kapital wajib digunakan pada awal kalimat dan untuk menyebut...",
-    "pilihan": [
-      "A. Nama diri",
-      "B. Kata keterangan",
-      "C. Nama binatang",
-      "D. Kata kerja"
-    ],
-    "updatedAt": 1797342623898
-  },
-  "-P8tx5_thLyLPbU2IJQ_": {
-    "jawaban": "D. Tiga",
-    "pertanyaan": "Sikap menghormati perbedaan pendapat orang lain merupakan contoh pengamalan nilai Pancasila sila ke-...",
-    "pilihan": [
-      "A. Satu",
-      "B. Empat",
-      "C. Dua",
-      "D. Tiga"
-    ],
-    "updatedAt": 1797342390228
-  },
-  "-P8tx5_thLyLPbU2IJQa": {
-    "jawaban": "A. Homonim",
-    "pertanyaan": "Kata yang bunyinya sama dengan kata lain tetapi artinya berbeda disebut...",
-    "pilihan": [
-      "A. Homonim",
-      "B. Antonim",
-      "C. Polisemi",
-      "D. Sinonim"
-    ],
-    "updatedAt": 1797342390228
-  },
-  "-P8tx5_thLyLPbU2IJQb": {
-    "jawaban": "D. Satu",
-    "pertanyaan": "Simbol bintang pada lambang negara Garuda Pancasila mewakilkan sila ke-...",
-    "pilihan": [
-      "A. Tiga",
-      "B. Dua",
-      "C. Lima",
-      "D. Satu"
-    ],
-    "updatedAt": 1797342390228
-  },
-  "-P8tx5_thLyLPbU2IJQc": {
-    "jawaban": "B. Imperatif",
-    "pertanyaan": "Kalimat yang berisi ajakan atau perintah disebut kalimat...",
-    "pilihan": [
-      "A. Pernyataan",
-      "B. Imperatif",
-      "C. Tanya",
-      "D. Interogatif"
-    ],
-    "updatedAt": 1797342390228
-  },
-  "-P8tx5_thLyLPbU2IJQd": {
-    "jawaban": "D. Pancasila",
-    "pertanyaan": "Pandangan hidup bangsa Indonesia yang menjadi dasar negara adalah...",
-    "pilihan": [
-      "A. NKRI",
-      "B. UUD 1945",
-      "C. Bhinneka Tunggal Ika",
-      "D. Pancasila"
-    ],
-    "updatedAt": 1797342390228
-  },
-  "-P8tx5_thLyLPbU2IJQe": {
-    "jawaban": "D. Otomati",
-    "pertanyaan": "Teks yang menceritakan pengalaman pribadi penulis secara kronologis disebut...",
-    "pilihan": [
-      "A. Fabel",
-      "B. Biografi",
-      "C. Esai",
-      "D. Otomati"
-    ],
-    "updatedAt": 1797342390228
-  },
-  "-P8tx5_thLyLPbU2IJQf": {
-    "jawaban": "C. Empat",
-    "pertanyaan": "Kegiatan musyawarah untuk mencapai mufakat merupakan perwujudan sila ke-...",
-    "pilihan": [
-      "A. Dua",
-      "B. Lima",
-      "C. Empat",
-      "D. Tiga"
-    ],
-    "updatedAt": 1797342390228
-  },
-  "-P8tx5_thLyLPbU2IJQg": {
-    "jawaban": "B. Gerah",
-    "pertanyaan": "Kata yang berlawanan arti dengan 'sejuk' adalah...",
-    "pilihan": [
-      "A. Hangat",
-      "B. Gerah",
-      "C. Tua",
-      "D. Dingin"
-    ],
-    "updatedAt": 1797342390228
-  },
-  "-P8tx5_thLyLPbU2IJQh": {
-    "jawaban": "A. Beda-beda tetapi tetap satu",
-    "pertanyaan": "Garis miring (/) pada 'Bhinneka Tunggal Ika' dalam lambang Garuda memiliki arti...",
-    "pilihan": [
-      "A. Beda-beda tetapi tetap satu",
-      "B. Kesatuan dalam kebhinekaan",
-      "C. Persatuan dalam perbedaan",
-      "D. Satu dalam keberagaman"
-    ],
-    "updatedAt": 1797342390228
-  },
-  "-P8tx5_thLyLPbU2IJQi": {
-    "jawaban": "A. a, i, u, e, o",
-    "pertanyaan": "Huruf vokal dalam bahasa Indonesia adalah...",
-    "pilihan": [
-      "A. a, i, u, e, o",
-      "B. b, c, d, f, g",
-      "C. e, o, u, i, a",
-      "D. a, i, u, y, v"
-    ],
-    "updatedAt": 1797342390228
-  },
-  "-P8tx5_thLyLPbU2IJQj": {
-    "jawaban": "B. Lima",
-    "pertanyaan": "Sikap adil terhadap semua golongan tanpa membeda-bedakan adalah pengamalan sila ke-...",
-    "pilihan": [
-      "A. Dua",
-      "B. Lima",
-      "C. Tiga",
-      "D. Empat"
-    ],
-    "updatedAt": 1797342390228
-  },
-  "-P8tx5_thLyLPbU2IJQk": {
-    "jawaban": "D. Bangun",
-    "pertanyaan": "Kata 'pembangunan' berasal dari kata dasar...",
-    "pilihan": [
-      "A. Pembangun",
-      "B. Membangun",
-      "C. Bangun + an",
-      "D. Bangun"
-    ],
-    "updatedAt": 1797342390228
-  },
-  "-P8tx5_uimrdBhTcDBCo": {
-    "jawaban": "B. Undang-undang",
-    "pertanyaan": "Teks yang berisi ketentuan atau peraturan yang harus dipatuhi disebut...",
-    "pilihan": [
-      "A. Dongeng",
-      "B. Undang-undang",
-      "C. Fabel",
-      "D. Legenda"
-    ],
-    "updatedAt": 1797342390228
-  },
-  "-P8tx5_uimrdBhTcDBCp": {
-    "jawaban": "B. Tiga",
-    "pertanyaan": "Sikap gotong royong membersihkan lingkungan sekolah mencerminkan nilai Pancasila sila ke-...",
-    "pilihan": [
-      "A. Empat",
-      "B. Tiga",
-      "C. Satu",
-      "D. Dua"
-    ],
-    "updatedAt": 1797342390228
-  },
-  "-P8tx5_uimrdBhTcDBCq": {
-    "jawaban": "D. Aktif",
-    "pertanyaan": "Kalimat 'Ayu membaca buku dengan saksama.' merupakan kalimat...",
-    "pilihan": [
-      "A. Ajakan",
-      "B. Tanya",
-      "C. Pasif",
-      "D. Aktif"
-    ],
-    "updatedAt": 1797342390228
-  },
-  "-P8tx5_uimrdBhTcDBCr": {
-    "jawaban": "D. Lima",
-    "pertanyaan": "Kewajiban warga negara untuk membayar pajak merupakan pengamalan sila ke-...",
-    "pilihan": [
-      "A. Tiga",
-      "B. Empat",
-      "C. Dua",
-      "D. Lima"
-    ],
-    "updatedAt": 1797342390228
-  },
-  "-P8tx5_uimrdBhTcDBCs": {
-    "jawaban": "B. Sekolah",
-    "pertanyaan": "Kata serapan dari bahasa Arab dengan ejaan yang benar adalah...",
-    "pilihan": [
-      "A. Kemerdekaan",
-      "B. Sekolah",
-      "C. Pendidikan",
-      "D. Bahasa"
-    ],
-    "updatedAt": 1797342390228
-  },
-  "-P8tx5_uimrdBhTcDBCt": {
-    "jawaban": "C. Satu",
-    "pertanyaan": "Sikap toleran beragama merupakan pengamalan Pancasila sila ke-...",
-    "pilihan": [
-      "A. Dua",
-      "B. Tiga",
-      "C. Satu",
-      "D. Empat"
-    ],
-    "updatedAt": 1797342390228
-  },
-  "-P8tx5_uimrdBhTcDBCu": {
-    "jawaban": "A. Koma (,)",
-    "pertanyaan": "Tanda baca yang digunakan untuk memisahkan klausa dalam kalimat majemuk adalah...",
-    "pilihan": [
-      "A. Koma (,)",
-      "B. Tanda tanya (?)",
-      "C. Titik (.)",
-      "D. Tanda seru (!)"
-    ],
-    "updatedAt": 1797342390228
+  "updatedAt": "2026-12-28T00:00:00.000Z",
+  "items": {
+    "-P8twpSDo2aKq3G9f2Dd": {
+      "jawaban": "A. Jupiter",
+      "pertanyaan": "Planet terbesar di tata surya kita adalah?",
+      "pilihan": [
+        "A. Jupiter",
+        "B. Uranus",
+        "C. Neptunus",
+        "D. Saturnus"
+      ],
+      "updatedAt": 1797342320040
+    },
+    "-P8twpSED3Zqpq90QGTu": {
+      "jawaban": "C. Penguapan",
+      "pertanyaan": "Proses perubahan air menjadi uap disebut?",
+      "pilihan": [
+        "A. Sublimasi",
+        "B. Presipitasi",
+        "C. Penguapan",
+        "D. Kondensasi"
+      ],
+      "updatedAt": 1797342320040
+    },
+    "-P8twpSED3Zqpq90QGTv": {
+      "jawaban": "A. Bandung",
+      "pertanyaan": "Ibukota provinsi Jawa Barat adalah?",
+      "pilihan": [
+        "A. Bandung",
+        "B. Surabaya",
+        "C. Semarang",
+        "D. Yogyakarta"
+      ],
+      "updatedAt": 1797342320040
+    },
+    "-P8twpSED3Zqpq90QGTw": {
+      "jawaban": "B. Kangguru",
+      "pertanyaan": "Hewan berikut yang termasuk mamalia adalah?",
+      "pilihan": [
+        "A. Kadal",
+        "B. Kangguru",
+        "C. Ayam",
+        "D. Ikan"
+      ],
+      "updatedAt": 1797342320040
+    },
+    "-P8twpSED3Zqpq90QGTx": {
+      "jawaban": "A. Konduktor",
+      "pertanyaan": "Benda yang dapat menghantarkan listrik disebut?",
+      "pilihan": [
+        "A. Konduktor",
+        "B. Resistor",
+        "C. Isolator",
+        "D. Semikonduktor"
+      ],
+      "updatedAt": 1797342320040
+    },
+    "-P8twpSED3Zqpq90QGTy": {
+      "jawaban": "C. Andrea Hirata",
+      "pertanyaan": "Penulis buku \"Laskar Pelangi\" adalah?",
+      "pilihan": [
+        "A. Tere Liye",
+        "B. Habiburrahman El Shirazy",
+        "C. Andrea Hirata",
+        "D. Dewi Lestari"
+      ],
+      "updatedAt": 1797342320040
+    },
+    "-P8twpSED3Zqpq90QGTz": {
+      "jawaban": "D. Bintang",
+      "pertanyaan": "Simbol negara Indonesia pada bendera adalah?",
+      "pilihan": [
+        "A. Bulan",
+        "B. Garis",
+        "C. Lingkaran",
+        "D. Bintang"
+      ],
+      "updatedAt": 1797342320040
+    },
+    "-P8twpSFUl1ALkvPsdvF": {
+      "jawaban": "B. Bahasa Indonesia",
+      "pertanyaan": "Bahasa resmi negara Indonesia adalah?",
+      "pilihan": [
+        "A. Bahasa Melayu",
+        "B. Bahasa Indonesia",
+        "C. Bahasa Sunda",
+        "D. Bahasa Jawa"
+      ],
+      "updatedAt": 1797342320040
+    },
+    "-P8twpSFUl1ALkvPsdvG": {
+      "jawaban": "D. Gamelan",
+      "pertanyaan": "Alat musik tradisional yang berasal dari Bali adalah?",
+      "pilihan": [
+        "A. Angklung",
+        "B. Kulintang",
+        "C. Sasando",
+        "D. Gamelan"
+      ],
+      "updatedAt": 1797342320040
+    },
+    "-P8twpSFUl1ALkvPsdvH": {
+      "jawaban": "B. Fotosintesis",
+      "pertanyaan": "Proses tumbuhan menghasilkan makanan disebut?",
+      "pilihan": [
+        "A. Transpirasi",
+        "B. Fotosintesis",
+        "C. Fermentasi",
+        "D. Respirasi"
+      ],
+      "updatedAt": 1797342320040
+    },
+    "-P8twpSFUl1ALkvPsdvI": {
+      "jawaban": "C. Kalimantan",
+      "pertanyaan": "Pulau terbesar di Indonesia adalah?",
+      "pilihan": [
+        "A. Jawa",
+        "B. Sumatra",
+        "C. Kalimantan",
+        "D. Sulawesi"
+      ],
+      "updatedAt": 1797342320040
+    },
+    "-P8twpSFUl1ALkvPsdvJ": {
+      "jawaban": "D. Meter",
+      "pertanyaan": "Satuan ukuran panjang dalam sistem metrik adalah?",
+      "pilihan": [
+        "A. Liter",
+        "B. Sekon",
+        "C. Kilogram",
+        "D. Meter"
+      ],
+      "updatedAt": 1797342320040
+    },
+    "-P8twpSFUl1ALkvPsdvK": {
+      "jawaban": "B. Malin Kundang",
+      "pertanyaan": "Tokoh utama dalam cerita rakyat \"Malin Kundang\" adalah?",
+      "pilihan": [
+        "A. Bawang Merah",
+        "B. Malin Kundang",
+        "C. Sangkuriang",
+        "D. Timun Mas"
+      ],
+      "updatedAt": 1797342320040
+    },
+    "-P8twpSFUl1ALkvPsdvL": {
+      "jawaban": "A. Kelelawar",
+      "pertanyaan": "Hewan yang dapat terbang namun bukan burung adalah?",
+      "pilihan": [
+        "A. Kelelawar",
+        "B. Ular",
+        "C. Laba-laba",
+        "D. Kupu-kupu"
+      ],
+      "updatedAt": 1797342320040
+    },
+    "-P8twpSFUl1ALkvPsdvM": {
+      "jawaban": "B. Rupiah",
+      "pertanyaan": "Mata uang resmi Indonesia adalah?",
+      "pilihan": [
+        "A. Yen",
+        "B. Rupiah",
+        "C. Dollar",
+        "D. Euro"
+      ],
+      "updatedAt": 1797342320040
+    },
+    "-P8twpSFUl1ALkvPsdvN": {
+      "jawaban": "A. Meleleh",
+      "pertanyaan": "Proses perubahan padat menjadi cair disebut?",
+      "pilihan": [
+        "A. Meleleh",
+        "B. Membeku",
+        "C. Menguap",
+        "D. Mengembun"
+      ],
+      "updatedAt": 1797342320040
+    },
+    "-P8twpSFUl1ALkvPsdvO": {
+      "jawaban": "D. Tari Piring",
+      "pertanyaan": "Tarian tradisional dari Sumatera Barat yang terkenal adalah?",
+      "pilihan": [
+        "A. Tari Kecak",
+        "B. Tari Saman",
+        "C. Tari Jaipong",
+        "D. Tari Piring"
+      ],
+      "updatedAt": 1797342320040
+    },
+    "-P8twpSFUl1ALkvPsdvP": {
+      "jawaban": "A. Satelit",
+      "pertanyaan": "Benda langit yang mengelilingi bumi disebut?",
+      "pilihan": [
+        "A. Satelit",
+        "B. Bintang",
+        "C. Planet",
+        "D. Asteroid"
+      ],
+      "updatedAt": 1797342320040
+    },
+    "-P8twpSFUl1ALkvPsdvQ": {
+      "jawaban": "A. Penanaman",
+      "pertanyaan": "Kegiatan menanam bibit di lahan pertanian disebut?",
+      "pilihan": [
+        "A. Penanaman",
+        "B. Pemupukan",
+        "C. Penyiraman",
+        "D. Pemanenan"
+      ],
+      "updatedAt": 1797342320040
+    },
+    "-P8twpSFUl1ALkvPsdvR": {
+      "jawaban": "B. Jawa",
+      "pertanyaan": "Suku bangsa terbesar di Indonesia adalah?",
+      "pilihan": [
+        "A. Batak",
+        "B. Jawa",
+        "C. Sunda",
+        "D. Minangkabau"
+      ],
+      "updatedAt": 1797342320040
+    },
+    "-P8twv0iZAmiVdWGKE90": {
+      "jawaban": "D. Bakteri",
+      "pertanyaan": "Makhluk hidup terkecil yang hanya dapat dilihat dengan mikroskop adalah?",
+      "pilihan": [
+        "A. Cacing",
+        "B. Kupu-kupu",
+        "C. Katak",
+        "D. Bakteri"
+      ],
+      "updatedAt": 1797342342857
+    },
+    "-P8twv0iZAmiVdWGKE91": {
+      "jawaban": "A. Merkurius",
+      "pertanyaan": "Planet terdekat dengan Matahari adalah?",
+      "pilihan": [
+        "A. Merkurius",
+        "B. Jupiter",
+        "C. Venus",
+        "D. Mars"
+      ],
+      "updatedAt": 1797342342857
+    },
+    "-P8twv0jGM2Puynw6LQu": {
+      "jawaban": "B. Sinar matahari",
+      "pertanyaan": "Cahaya matahari yang sampai ke Bumi disebut?",
+      "pilihan": [
+        "A. Cahaya ultraviolet",
+        "B. Sinar matahari",
+        "C. Energi panas",
+        "D. Radiasi"
+      ],
+      "updatedAt": 1797342342857
+    },
+    "-P8twv0jGM2Puynw6LQv": {
+      "jawaban": "B. Gaya gravitasi",
+      "pertanyaan": "Gaya yang membuat benda jatuh ke tanah disebut?",
+      "pilihan": [
+        "A. Gaya magnet",
+        "B. Gaya gravitasi",
+        "C. Gaya sentrifugal",
+        "D. Gaya gesek"
+      ],
+      "updatedAt": 1797342342857
+    },
+    "-P8twv0jGM2Puynw6LQw": {
+      "jawaban": "D. Bunga",
+      "pertanyaan": "Bagian tumbuhan yang menghasilkan biji adalah?",
+      "pilihan": [
+        "A. Batang",
+        "B. Akar",
+        "C. Daun",
+        "D. Bunga"
+      ],
+      "updatedAt": 1797342342857
+    },
+    "-P8twv0jGM2Puynw6LQx": {
+      "jawaban": "A. Termometer",
+      "pertanyaan": "Alat yang digunakan untuk mengukur suhu udara adalah?",
+      "pilihan": [
+        "A. Termometer",
+        "B. Barometer",
+        "C. Pencacah",
+        "D. Higrometer"
+      ],
+      "updatedAt": 1797342342857
+    },
+    "-P8twv0jGM2Puynw6LQy": {
+      "jawaban": "B. Panel surya",
+      "pertanyaan": "Energi matahari dapat diubah menjadi listrik dengan alat apa?",
+      "pilihan": [
+        "A. Generator",
+        "B. Panel surya",
+        "C. Baterai",
+        "D. Kincir angin"
+      ],
+      "updatedAt": 1797342342857
+    },
+    "-P8twv0jGM2Puynw6LQz": {
+      "jawaban": "C. Amfibi",
+      "pertanyaan": "Makhluk hidup yang dapat hidup di air dan darat disebut?",
+      "pilihan": [
+        "A. Mamalia",
+        "B. Ikan",
+        "C. Amfibi",
+        "D. Reptil"
+      ],
+      "updatedAt": 1797342342857
+    },
+    "-P8twv0jGM2Puynw6LR-": {
+      "jawaban": "D. Saturnus",
+      "pertanyaan": "Planet yang memiliki cincin paling jelas terlihat dari Bumi adalah?",
+      "pilihan": [
+        "A. Jupiter",
+        "B. Neptunus",
+        "C. Uranus",
+        "D. Saturnus"
+      ],
+      "updatedAt": 1797342342857
+    },
+    "-P8twv0jGM2Puynw6LR0": {
+      "jawaban": "B. Gaya dorong",
+      "pertanyaan": "Gaya yang membuat benda meluncur pada permukaan licin disebut?",
+      "pilihan": [
+        "A. Gaya gesek",
+        "B. Gaya dorong",
+        "C. Gaya magnet",
+        "D. Gaya gravitasi"
+      ],
+      "updatedAt": 1797342342857
+    },
+    "-P8twv0jGM2Puynw6LR1": {
+      "jawaban": "A. Jantung",
+      "pertanyaan": "Bagian tubuh manusia yang berfungsi memompa darah adalah?",
+      "pilihan": [
+        "A. Jantung",
+        "B. Hati",
+        "C. Paru-paru",
+        "D. Ginjal"
+      ],
+      "updatedAt": 1797342342857
+    },
+    "-P8twv0jGM2Puynw6LR2": {
+      "jawaban": "A. Membeku",
+      "pertanyaan": "Proses perubahan air menjadi es disebut?",
+      "pilihan": [
+        "A. Membeku",
+        "B. Meleleh",
+        "C. Mendidih",
+        "D. Menyublim"
+      ],
+      "updatedAt": 1797342342857
+    },
+    "-P8twv0jGM2Puynw6LR3": {
+      "jawaban": "B. Konsumen",
+      "pertanyaan": "Makhluk hidup yang tidak dapat membuat makanan sendiri disebut?",
+      "pilihan": [
+        "A. Pengurai",
+        "B. Konsumen",
+        "C. Fotosintesis",
+        "D. Produsen"
+      ],
+      "updatedAt": 1797342342857
+    },
+    "-P8twv0jGM2Puynw6LR4": {
+      "jawaban": "D. Matahari",
+      "pertanyaan": "Sumber energi yang tidak akan habis selama manusia hidup adalah?",
+      "pilihan": [
+        "A. Batu bara",
+        "B. Minyak bumi",
+        "C. Gas alam",
+        "D. Matahari"
+      ],
+      "updatedAt": 1797342342857
+    },
+    "-P8twv0jGM2Puynw6LR5": {
+      "jawaban": "D. Venus",
+      "pertanyaan": "Planet yang memiliki hari terpanjang dibandingkan rotasinya adalah?",
+      "pilihan": [
+        "A. Merkurius",
+        "B. Mars",
+        "C. Jupiter",
+        "D. Venus"
+      ],
+      "updatedAt": 1797342342857
+    },
+    "-P8twv0jGM2Puynw6LR6": {
+      "jawaban": "C. Lampu pijar",
+      "pertanyaan": "Alat yang mengubah energi listrik menjadi cahaya disebut?",
+      "pilihan": [
+        "A. Generator",
+        "B. Baterai",
+        "C. Lampu pijar",
+        "D. Motor"
+      ],
+      "updatedAt": 1797342342857
+    },
+    "-P8twv0jGM2Puynw6LR7": {
+      "jawaban": "A. Akar",
+      "pertanyaan": "Bagian tumbuhan yang menyerap air dan nutrisi dari tanah adalah?",
+      "pilihan": [
+        "A. Akar",
+        "B. Daun",
+        "C. Batang",
+        "D. Bunga"
+      ],
+      "updatedAt": 1797342342857
+    },
+    "-P8twv0jGM2Puynw6LR8": {
+      "jawaban": "C. Gaya magnet",
+      "pertanyaan": "Gaya yang menarik logam ke magnet disebut?",
+      "pilihan": [
+        "A. Gaya listrik",
+        "B. Gaya gesek",
+        "C. Gaya magnet",
+        "D. Gaya gravitasi"
+      ],
+      "updatedAt": 1797342342857
+    },
+    "-P8twv0jGM2Puynw6LR9": {
+      "jawaban": "A. Energi potensial",
+      "pertanyaan": "Energi yang dimiliki benda karena posisinya di atas tanah disebut?",
+      "pilihan": [
+        "A. Energi potensial",
+        "B. Energi kinetik",
+        "C. Energi listrik",
+        "D. Energi panas"
+      ],
+      "updatedAt": 1797342342857
+    },
+    "-P8twv0jGM2Puynw6LRA": {
+      "jawaban": "A. Neptunus",
+      "pertanyaan": "Planet paling jauh dari Matahari di tata surya kita adalah?",
+      "pilihan": [
+        "A. Neptunus",
+        "B. Saturnus",
+        "C. Jupiter",
+        "D. Uranus"
+      ],
+      "updatedAt": 1797342342857
+    },
+    "-P8twzyHmjt5oqmbWSZn": {
+      "jawaban": "B. Jakarta",
+      "pertanyaan": "Ibu kota Indonesia terletak di kota mana?",
+      "pilihan": [
+        "A. Bandung",
+        "B. Jakarta",
+        "C. Medan",
+        "D. Surabaya"
+      ],
+      "updatedAt": 1797342363116
+    },
+    "-P8twzyIJbgVNfLz3osu": {
+      "jawaban": "C. Merapi",
+      "pertanyaan": "Gunung berapi yang aktif di Pulau Jawa dan sering mengerucut adalah?",
+      "pilihan": [
+        "A. Rinjani",
+        "B. Semeru",
+        "C. Merapi",
+        "D. Bromo"
+      ],
+      "updatedAt": 1797342363117
+    },
+    "-P8twzyIJbgVNfLz3osv": {
+      "jawaban": "B. Mahakam",
+      "pertanyaan": "Sungai terpanjang di Indonesia berasal dari?",
+      "pilihan": [
+        "A. Musi",
+        "B. Mahakam",
+        "C. Kapuas",
+        "D. Citarum"
+      ],
+      "updatedAt": 1797342363117
+    },
+    "-P8twzyIJbgVNfLz3osw": {
+      "jawaban": "B. 17 Agustus 1945",
+      "pertanyaan": "Hari kemerdekaan Indonesia diperingati pada tanggal berapa?",
+      "pilihan": [
+        "A. 1 Juni 1946",
+        "B. 17 Agustus 1945",
+        "C. 4 November 1945",
+        "D. 30 September 1945"
+      ],
+      "updatedAt": 1797342363117
+    },
+    "-P8twzyIJbgVNfLz3osx": {
+      "jawaban": "C. Ki Hajar Dewantara",
+      "pertanyaan": "Pahlawan nasional yang dikenal dengan julukan \"Paman Pahlawan\"?",
+      "pilihan": [
+        "A. Soekarno",
+        "B. Hatta",
+        "C. Ki Hajar Dewantara",
+        "D. Raden Patah"
+      ],
+      "updatedAt": 1797342363117
+    },
+    "-P8twzyIJbgVNfLz3osy": {
+      "jawaban": "A. Sutan Sjahrir",
+      "pertanyaan": "Salah satu tokoh yang memimpin pergerakan Sumpah Pemuda adalah?",
+      "pilihan": [
+        "A. Sutan Sjahrir",
+        "B. Hatta",
+        "C. Soekarno",
+        "D. J. Habibie"
+      ],
+      "updatedAt": 1797342363117
+    },
+    "-P8twzyIJbgVNfLz3osz": {
+      "jawaban": "C. Kendang",
+      "pertanyaan": "Alat musik tradisional Indonesia yang dimainkan dengan memukul kulit adalah?",
+      "pilihan": [
+        "A. Gamelan",
+        "B. Suling",
+        "C. Kendang",
+        "D. Angklung"
+      ],
+      "updatedAt": 1797342363117
+    },
+    "-P8twzyIJbgVNfLz3ot-": {
+      "jawaban": "D. Kecak",
+      "pertanyaan": "Tari tradisional Bali yang menggambarkan perang antara dewa dan setan adalah?",
+      "pilihan": [
+        "A. Gambyong",
+        "B. Barong",
+        "C. Legong",
+        "D. Kecak"
+      ],
+      "updatedAt": 1797342363117
+    },
+    "-P8twzyIJbgVNfLz3ot0": {
+      "jawaban": "D. Rendang",
+      "pertanyaan": "Kuliner khas Sumatera Barat yang terkenal dengan kuah santan dan daging kambing adalah?",
+      "pilihan": [
+        "A. Ayam Bakar",
+        "B. Sate Padang",
+        "C. Nasi Padang",
+        "D. Rendang"
+      ],
+      "updatedAt": 1797342363117
+    },
+    "-P8twzyIJbgVNfLz3ot1": {
+      "jawaban": "A. Jawa Timur",
+      "pertanyaan": "Provinsi yang memiliki jumlah penduduk terbanyak di Indonesia?",
+      "pilihan": [
+        "A. Jawa Timur",
+        "B. Jawa Tengah",
+        "C. Jawa Barat",
+        "D. DKI Jakarta"
+      ],
+      "updatedAt": 1797342363117
+    },
+    "-P8twzyIJbgVNfLz3ot2": {
+      "jawaban": "D. Peta Straits",
+      "pertanyaan": "Peta Indonesia yang menunjukkan 17 pulau utama sering disebut?",
+      "pilihan": [
+        "A. Peta Riau",
+        "B. Peta Klasik",
+        "C. Peta Kompas",
+        "D. Peta Straits"
+      ],
+      "updatedAt": 1797342363117
+    },
+    "-P8twzyIJbgVNfLz3ot3": {
+      "jawaban": "B. Merah",
+      "pertanyaan": "Warna utama bendera Indonesia?",
+      "pilihan": [
+        "A. Hijau",
+        "B. Merah",
+        "C. Putih",
+        "D. Biru"
+      ],
+      "updatedAt": 1797342363117
+    },
+    "-P8twzyIJbgVNfLz3ot4": {
+      "jawaban": "B. Pembebasan dari Jepang",
+      "pertanyaan": "Salah satu peristiwa penting dalam sejarah Indonesia pada 1945 adalah?",
+      "pilihan": [
+        "A. Perjanjian Renville",
+        "B. Pembebasan dari Jepang",
+        "C. Perjanjian Linggadjati",
+        "D. Perjanjian Linggadjati"
+      ],
+      "updatedAt": 1797342363117
+    },
+    "-P8twzyIJbgVNfLz3ot5": {
+      "jawaban": "A. Kutai",
+      "pertanyaan": "Nama kerajaan Islam pertama di Indonesia?",
+      "pilihan": [
+        "A. Kutai",
+        "B. Sriwijaya",
+        "C. Majapahit",
+        "D. Mataram"
+      ],
+      "updatedAt": 1797342363117
+    },
+    "-P8twzyJvMvXps7gR0hR": {
+      "jawaban": "A. Dani",
+      "pertanyaan": "Suku bangsa yang tinggal di Pulau Papua dikenal dengan nama?",
+      "pilihan": [
+        "A. Dani",
+        "B. Bugis",
+        "C. Dayak",
+        "D. Batak"
+      ],
+      "updatedAt": 1797342363117
+    },
+    "-P8twzyJvMvXps7gR0hS": {
+      "jawaban": "B. Joran bambu",
+      "pertanyaan": "Alat pemancing tradisional yang terbuat dari bambu dan tali disebut?",
+      "pilihan": [
+        "A. Joran kayu",
+        "B. Joran bambu",
+        "C. Umpan",
+        "D. Joran"
+      ],
+      "updatedAt": 1797342363117
+    },
+    "-P8twzyJvMvXps7gR0hT": {
+      "jawaban": "D. Pembuatan",
+      "pertanyaan": "Kegiatan mengolah hasil bumi menjadi produk jadi di desa disebut?",
+      "pilihan": [
+        "A. Pertanian",
+        "B. Perkebunan",
+        "C. Perdagangan",
+        "D. Pembuatan"
+      ],
+      "updatedAt": 1797342363117
+    },
+    "-P8twzyJvMvXps7gR0hU": {
+      "jawaban": "A. Surabaya",
+      "pertanyaan": "Kota pelabuhan terbesar di Indonesia adalah?",
+      "pilihan": [
+        "A. Surabaya",
+        "B. Batam",
+        "C. Tanjung Priok",
+        "D. Makassar"
+      ],
+      "updatedAt": 1797342363117
+    },
+    "-P8twzyJvMvXps7gR0hV": {
+      "jawaban": "B. Menari",
+      "pertanyaan": "Kegiatan menampilkan cerita rakyat melalui gerak tubuh disebut?",
+      "pilihan": [
+        "A. Menulis",
+        "B. Menari",
+        "C. Memakai",
+        "D. Menyanyi"
+      ],
+      "updatedAt": 1797342363117
+    },
+    "-P8tx-tIf1f3C7EaD6QS": {
+      "jawaban": "A. Pantai Parangtritis",
+      "pertanyaan": "Pantai yang terkenal dengan pasir putihnya di Yogyakarta adalah...",
+      "pilihan": [
+        "A. Pantai Parangtritis",
+        "B. Pantai Losari",
+        "C. Pantai Kuta",
+        "D. Pantai Sanur"
+      ],
+      "updatedAt": 1797342366894
+    },
+    "-P8tx2mJXyqUBXEqIBRH": {
+      "jawaban": "D. 180",
+      "pertanyaan": "Hasil dari 15 x 12 adalah...",
+      "pilihan": [
+        "A. 200",
+        "B. 170",
+        "C. 190",
+        "D. 180"
+      ],
+      "updatedAt": 1797342378734
+    },
+    "-P8tx2mJXyqUBXEqIBRI": {
+      "jawaban": "A. 1",
+      "pertanyaan": "Nilai dari 3/4 + 1/4 adalah...",
+      "pilihan": [
+        "A. 1",
+        "B. 4/8",
+        "C. 1/8",
+        "D. 2"
+      ],
+      "updatedAt": 1797342378734
+    },
+    "-P8tx2mJXyqUBXEqIBRJ": {
+      "jawaban": "D. 50 cm²",
+      "pertanyaan": "Sebuah persegi panjang memiliki panjang 10 cm dan lebar 5 cm. Luas bidang tersebut adalah...",
+      "pilihan": [
+        "A. 30 cm²",
+        "B. 100 cm²",
+        "C. 15 cm²",
+        "D. 50 cm²"
+      ],
+      "updatedAt": 1797342378734
+    },
+    "-P8tx2mJXyqUBXEqIBRK": {
+      "jawaban": "B. 30",
+      "pertanyaan": "Hasil pembagian 240 dibagi 8 adalah...",
+      "pilihan": [
+        "A. 50",
+        "B. 30",
+        "C. 40",
+        "D. 20"
+      ],
+      "updatedAt": 1797342378734
+    },
+    "-P8tx2mJXyqUBXEqIBRL": {
+      "jawaban": "C. 3/6",
+      "pertanyaan": "Pecahan senilai dengan 1/2 adalah...",
+      "pilihan": [
+        "A. 4/6",
+        "B. 5/6",
+        "C. 3/6",
+        "D. 2/5"
+      ],
+      "updatedAt": 1797342378734
+    },
+    "-P8tx2mJXyqUBXEqIBRM": {
+      "jawaban": "B. 21 cm",
+      "pertanyaan": "Keliling segitiga sama sisi dengan sisi 7 cm adalah...",
+      "pilihan": [
+        "A. 14 cm",
+        "B. 21 cm",
+        "C. 49 cm",
+        "D. 70 cm"
+      ],
+      "updatedAt": 1797342378735
+    },
+    "-P8tx2mJXyqUBXEqIBRN": {
+      "jawaban": "A. 105",
+      "pertanyaan": "Hasil dari 250 - 145 adalah...",
+      "pilihan": [
+        "A. 105",
+        "B. 95",
+        "C. 125",
+        "D. 115"
+      ],
+      "updatedAt": 1797342378735
+    },
+    "-P8tx2mJXyqUBXEqIBRO": {
+      "jawaban": "C. 1/2",
+      "pertanyaan": "Pecahan 5/10 jika disederhanakan menjadi...",
+      "pilihan": [
+        "A. 2/5",
+        "B. 1/5",
+        "C. 1/2",
+        "D. 3/5"
+      ],
+      "updatedAt": 1797342378735
+    },
+    "-P8tx2mJXyqUBXEqIBRP": {
+      "jawaban": "A. 36 cm²",
+      "pertanyaan": "Luas persegi dengan panjang sisi 6 cm adalah...",
+      "pilihan": [
+        "A. 36 cm²",
+        "B. 48 cm²",
+        "C. 24 cm²",
+        "D. 12 cm²"
+      ],
+      "updatedAt": 1797342378735
+    },
+    "-P8tx2mJXyqUBXEqIBRQ": {
+      "jawaban": "B. 63",
+      "pertanyaan": "Hasil dari 7 x 9 adalah...",
+      "pilihan": [
+        "A. 72",
+        "B. 63",
+        "C. 56",
+        "D. 64"
+      ],
+      "updatedAt": 1797342378735
+    },
+    "-P8tx2mJXyqUBXEqIBRR": {
+      "jawaban": "C. 5/4",
+      "pertanyaan": "Pecahan campuran 1 1/4 jika diubah menjadi pecahan biasa adalah...",
+      "pilihan": [
+        "A. 4/5",
+        "B. 1/4",
+        "C. 5/4",
+        "D. 3/4"
+      ],
+      "updatedAt": 1797342378735
+    },
+    "-P8tx2mJXyqUBXEqIBRS": {
+      "jawaban": "B. 31,4 cm",
+      "pertanyaan": "Keliling lingkaran dengan diameter 10 cm (π = 3,14) adalah...",
+      "pilihan": [
+        "A. 157 cm",
+        "B. 31,4 cm",
+        "C. 62,8 cm",
+        "D. 78,5 cm"
+      ],
+      "updatedAt": 1797342378735
+    },
+    "-P8tx2mJXyqUBXEqIBRT": {
+      "jawaban": "A. 100",
+      "pertanyaan": "Hasil dari 45 + 55 adalah...",
+      "pilihan": [
+        "A. 100",
+        "B. 80",
+        "C. 110",
+        "D. 90"
+      ],
+      "updatedAt": 1797342378735
+    },
+    "-P8tx2mJXyqUBXEqIBRU": {
+      "jawaban": "C. 4/5",
+      "pertanyaan": "Pecahan yang lebih besar dari 3/5 adalah...",
+      "pilihan": [
+        "A. 2/5",
+        "B. 3/10",
+        "C. 4/5",
+        "D. 1/5"
+      ],
+      "updatedAt": 1797342378735
+    },
+    "-P8tx2mJXyqUBXEqIBRV": {
+      "jawaban": "D. 20 cm²",
+      "pertanyaan": "Luas segitiga dengan alas 8 cm dan tinggi 5 cm adalah...",
+      "pilihan": [
+        "A. 65 cm²",
+        "B. 40 cm²",
+        "C. 13 cm²",
+        "D. 20 cm²"
+      ],
+      "updatedAt": 1797342378735
+    },
+    "-P8tx2mJXyqUBXEqIBRW": {
+      "jawaban": "C. 100",
+      "pertanyaan": "Hasil dari 500 : 5 adalah...",
+      "pilihan": [
+        "A. 150",
+        "B. 200",
+        "C. 100",
+        "D. 50"
+      ],
+      "updatedAt": 1797342378735
+    },
+    "-P8tx2mJXyqUBXEqIBRX": {
+      "jawaban": "D. 20",
+      "pertanyaan": "Pecahan 1/3 dari 60 adalah...",
+      "pilihan": [
+        "A. 10",
+        "B. 40",
+        "C. 30",
+        "D. 20"
+      ],
+      "updatedAt": 1797342378735
+    },
+    "-P8tx2mJXyqUBXEqIBRY": {
+      "jawaban": "B. 20 cm",
+      "pertanyaan": "Keliling persegi dengan sisi 5 cm adalah...",
+      "pilihan": [
+        "A. 10 cm",
+        "B. 20 cm",
+        "C. 25 cm",
+        "D. 15 cm"
+      ],
+      "updatedAt": 1797342378735
+    },
+    "-P8tx2mJXyqUBXEqIBRZ": {
+      "jawaban": "B. 144",
+      "pertanyaan": "Hasil dari 12 x 12 adalah...",
+      "pilihan": [
+        "A. 124",
+        "B. 144",
+        "C. 142",
+        "D. 122"
+      ],
+      "updatedAt": 1797342378735
+    },
+    "-P8tx2mK9vCXeIe2Jphy": {
+      "jawaban": "A. 1/4",
+      "pertanyaan": "Pecahan setara dengan 2/8 adalah...",
+      "pilihan": [
+        "A. 1/4",
+        "B. 1/8",
+        "C. 1/2",
+        "D. 3/4"
+      ],
+      "updatedAt": 1797342378735
+    },
+    "-P8tx5_thLyLPbU2IJQZ": {
+      "jawaban": "A. Nama diri",
+      "pertanyaan": "Huruf kapital wajib digunakan pada awal kalimat dan untuk menyebut...",
+      "pilihan": [
+        "A. Nama diri",
+        "B. Kata keterangan",
+        "C. Nama binatang",
+        "D. Kata kerja"
+      ],
+      "updatedAt": 1797342623898
+    },
+    "-P8tx5_thLyLPbU2IJQ_": {
+      "jawaban": "D. Tiga",
+      "pertanyaan": "Sikap menghormati perbedaan pendapat orang lain merupakan contoh pengamalan nilai Pancasila sila ke-...",
+      "pilihan": [
+        "A. Satu",
+        "B. Empat",
+        "C. Dua",
+        "D. Tiga"
+      ],
+      "updatedAt": 1797342390228
+    },
+    "-P8tx5_thLyLPbU2IJQa": {
+      "jawaban": "A. Homonim",
+      "pertanyaan": "Kata yang bunyinya sama dengan kata lain tetapi artinya berbeda disebut...",
+      "pilihan": [
+        "A. Homonim",
+        "B. Antonim",
+        "C. Polisemi",
+        "D. Sinonim"
+      ],
+      "updatedAt": 1797342390228
+    },
+    "-P8tx5_thLyLPbU2IJQb": {
+      "jawaban": "D. Satu",
+      "pertanyaan": "Simbol bintang pada lambang negara Garuda Pancasila mewakilkan sila ke-...",
+      "pilihan": [
+        "A. Tiga",
+        "B. Dua",
+        "C. Lima",
+        "D. Satu"
+      ],
+      "updatedAt": 1797342390228
+    },
+    "-P8tx5_thLyLPbU2IJQc": {
+      "jawaban": "B. Imperatif",
+      "pertanyaan": "Kalimat yang berisi ajakan atau perintah disebut kalimat...",
+      "pilihan": [
+        "A. Pernyataan",
+        "B. Imperatif",
+        "C. Tanya",
+        "D. Interogatif"
+      ],
+      "updatedAt": 1797342390228
+    },
+    "-P8tx5_thLyLPbU2IJQd": {
+      "jawaban": "D. Pancasila",
+      "pertanyaan": "Pandangan hidup bangsa Indonesia yang menjadi dasar negara adalah...",
+      "pilihan": [
+        "A. NKRI",
+        "B. UUD 1945",
+        "C. Bhinneka Tunggal Ika",
+        "D. Pancasila"
+      ],
+      "updatedAt": 1797342390228
+    },
+    "-P8tx5_thLyLPbU2IJQe": {
+      "jawaban": "D. Otomati",
+      "pertanyaan": "Teks yang menceritakan pengalaman pribadi penulis secara kronologis disebut...",
+      "pilihan": [
+        "A. Fabel",
+        "B. Biografi",
+        "C. Esai",
+        "D. Otomati"
+      ],
+      "updatedAt": 1797342390228
+    },
+    "-P8tx5_thLyLPbU2IJQf": {
+      "jawaban": "C. Empat",
+      "pertanyaan": "Kegiatan musyawarah untuk mencapai mufakat merupakan perwujudan sila ke-...",
+      "pilihan": [
+        "A. Dua",
+        "B. Lima",
+        "C. Empat",
+        "D. Tiga"
+      ],
+      "updatedAt": 1797342390228
+    },
+    "-P8tx5_thLyLPbU2IJQg": {
+      "jawaban": "B. Gerah",
+      "pertanyaan": "Kata yang berlawanan arti dengan 'sejuk' adalah...",
+      "pilihan": [
+        "A. Hangat",
+        "B. Gerah",
+        "C. Tua",
+        "D. Dingin"
+      ],
+      "updatedAt": 1797342390228
+    },
+    "-P8tx5_thLyLPbU2IJQh": {
+      "jawaban": "A. Beda-beda tetapi tetap satu",
+      "pertanyaan": "Garis miring (/) pada 'Bhinneka Tunggal Ika' dalam lambang Garuda memiliki arti...",
+      "pilihan": [
+        "A. Beda-beda tetapi tetap satu",
+        "B. Kesatuan dalam kebhinekaan",
+        "C. Persatuan dalam perbedaan",
+        "D. Satu dalam keberagaman"
+      ],
+      "updatedAt": 1797342390228
+    },
+    "-P8tx5_thLyLPbU2IJQi": {
+      "jawaban": "A. a, i, u, e, o",
+      "pertanyaan": "Huruf vokal dalam bahasa Indonesia adalah...",
+      "pilihan": [
+        "A. a, i, u, e, o",
+        "B. b, c, d, f, g",
+        "C. e, o, u, i, a",
+        "D. a, i, u, y, v"
+      ],
+      "updatedAt": 1797342390228
+    },
+    "-P8tx5_thLyLPbU2IJQj": {
+      "jawaban": "B. Lima",
+      "pertanyaan": "Sikap adil terhadap semua golongan tanpa membeda-bedakan adalah pengamalan sila ke-...",
+      "pilihan": [
+        "A. Dua",
+        "B. Lima",
+        "C. Tiga",
+        "D. Empat"
+      ],
+      "updatedAt": 1797342390228
+    },
+    "-P8tx5_thLyLPbU2IJQk": {
+      "jawaban": "D. Bangun",
+      "pertanyaan": "Kata 'pembangunan' berasal dari kata dasar...",
+      "pilihan": [
+        "A. Pembangun",
+        "B. Membangun",
+        "C. Bangun + an",
+        "D. Bangun"
+      ],
+      "updatedAt": 1797342390228
+    },
+    "-P8tx5_uimrdBhTcDBCo": {
+      "jawaban": "B. Undang-undang",
+      "pertanyaan": "Teks yang berisi ketentuan atau peraturan yang harus dipatuhi disebut...",
+      "pilihan": [
+        "A. Dongeng",
+        "B. Undang-undang",
+        "C. Fabel",
+        "D. Legenda"
+      ],
+      "updatedAt": 1797342390228
+    },
+    "-P8tx5_uimrdBhTcDBCp": {
+      "jawaban": "B. Tiga",
+      "pertanyaan": "Sikap gotong royong membersihkan lingkungan sekolah mencerminkan nilai Pancasila sila ke-...",
+      "pilihan": [
+        "A. Empat",
+        "B. Tiga",
+        "C. Satu",
+        "D. Dua"
+      ],
+      "updatedAt": 1797342390228
+    },
+    "-P8tx5_uimrdBhTcDBCq": {
+      "jawaban": "D. Aktif",
+      "pertanyaan": "Kalimat 'Ayu membaca buku dengan saksama.' merupakan kalimat...",
+      "pilihan": [
+        "A. Ajakan",
+        "B. Tanya",
+        "C. Pasif",
+        "D. Aktif"
+      ],
+      "updatedAt": 1797342390228
+    },
+    "-P8tx5_uimrdBhTcDBCr": {
+      "jawaban": "D. Lima",
+      "pertanyaan": "Kewajiban warga negara untuk membayar pajak merupakan pengamalan sila ke-...",
+      "pilihan": [
+        "A. Tiga",
+        "B. Empat",
+        "C. Dua",
+        "D. Lima"
+      ],
+      "updatedAt": 1797342390228
+    },
+    "-P8tx5_uimrdBhTcDBCs": {
+      "jawaban": "B. Sekolah",
+      "pertanyaan": "Kata serapan dari bahasa Arab dengan ejaan yang benar adalah...",
+      "pilihan": [
+        "A. Kemerdekaan",
+        "B. Sekolah",
+        "C. Pendidikan",
+        "D. Bahasa"
+      ],
+      "updatedAt": 1797342390228
+    },
+    "-P8tx5_uimrdBhTcDBCt": {
+      "jawaban": "C. Satu",
+      "pertanyaan": "Sikap toleran beragama merupakan pengamalan Pancasila sila ke-...",
+      "pilihan": [
+        "A. Dua",
+        "B. Tiga",
+        "C. Satu",
+        "D. Empat"
+      ],
+      "updatedAt": 1797342390228
+    },
+    "-P8tx5_uimrdBhTcDBCu": {
+      "jawaban": "A. Koma (,)",
+      "pertanyaan": "Tanda baca yang digunakan untuk memisahkan klausa dalam kalimat majemuk adalah...",
+      "pilihan": [
+        "A. Koma (,)",
+        "B. Tanda tanya (?)",
+        "C. Titik (.)",
+        "D. Tanda seru (!)"
+      ],
+      "updatedAt": 1797342390228
+    }
   }
 }
